@@ -482,18 +482,24 @@
 
   /* ---- section top bar: ← 전체 메뉴 ---- */
   .section-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0 8px; min-width: 0; }
+  /* wide left-pointing arrow banner button: ← 🏠 홈으로 */
   .back-home {
-    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    min-height: 52px; padding: 0 20px 0 16px;
-    border: 0; border-radius: 999px;
+    flex: none; display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px;
+    min-width: 190px; min-height: 58px;
+    padding: 0 22px 0 40px;
+    border: 0; border-radius: 0;
     background: var(--accent-fill); color: var(--accent-ink);
-    box-shadow: 0 3px 0 rgb(0 0 0 / .16), 0 5px 12px rgb(0 0 0 / .16);
-    font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    font-size: 19px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    clip-path: polygon(0 50%, 26px 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 26px 100%);
+    -webkit-clip-path: polygon(0 50%, 26px 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 26px 100%);
+    filter: drop-shadow(0 4px 4px rgb(0 0 0 / .22));
     transition: transform 120ms ease-out, filter 140ms ease-out;
   }
-  .back-home:active { transform: scale(.96); filter: brightness(.94); }
-  .back-home .glyph { width: 22px; height: 22px; color: var(--accent-ink); }
-  .back-home:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .back-home:active { transform: scale(.96); filter: brightness(.94) drop-shadow(0 2px 2px rgb(0 0 0 / .2)); }
+  .back-home .glyph { width: 25px; height: 25px; color: var(--accent-ink); flex: none; }
+  .back-home .back-home-arrow { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .back-home .back-home-arrow .glyph { width: 27px; height: 27px; }
+  .back-home:focus-visible { filter: drop-shadow(0 0 0 3px var(--text)) drop-shadow(0 4px 4px rgb(0 0 0 / .22)); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) body[data-tab="special"] .back-home { background: #C2410C; }
   }
@@ -1498,8 +1504,9 @@
     .chip { padding: 0 8px; }
     .edit-toggle { padding: 0 8px; }
     .home-tile-title { font-size: 17px; }
-    .back-home { min-height: 48px; padding: 0 14px 0 12px; gap: 5px; font-size: 15.5px; }
+    .back-home { min-width: 158px; min-height: 52px; padding: 0 14px 0 30px; gap: 5px; font-size: 16.5px; }
     .back-home .glyph { width: 20px; height: 20px; }
+    .back-home .back-home-arrow .glyph { width: 22px; height: 22px; }
   }
 </style>
 </head>
@@ -1612,7 +1619,7 @@
 
   <section class="panel" id="panelGoal" role="region" aria-label="방문목표 · 계산" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">방문목표 · 계산</span>
     </div>
     <div class="goal-switch" id="goalSwitch" role="group" aria-label="방문목표 · 계산 보기">
@@ -1774,7 +1781,7 @@
 
   <section class="panel" id="panelCodes" role="region" aria-label="매장 정보" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">매장 정보</span>
     </div>
     <div class="code-search-wrap" id="codeSearchWrap">
@@ -1803,7 +1810,7 @@
 
   <section class="panel" id="panelBulk" role="region" aria-label="매장 일괄 등록" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">매장 일괄 등록</span>
     </div>
 
@@ -1842,7 +1849,7 @@
 
   <section class="panel" id="panelNotices" role="region" aria-label="전달 · 체크" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">전달 · 체크</span>
     </div>
     <button class="ntc-add" id="ntcAddBtn" type="button">
@@ -1859,7 +1866,7 @@
 
   <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 요청" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">스페셜 요청</span>
     </div>
     <div class="sp-card">
