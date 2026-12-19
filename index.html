@@ -97,6 +97,10 @@
     --coral-off-ink: #9A3412;
     --coral-strong: #C2410C;
     --coral-bright: #FB923C;
+
+    /* top-bar '홈으로' nav: always deep slate, never the section accent */
+    --home-nav-bg: #1E293B;
+    --home-nav-ink: #FFFFFF;
   }
   /* data-theme="light" keeps light even when the OS is dark */
   :root[data-theme="light"] { color-scheme: light; }
@@ -163,6 +167,9 @@
       --box-border: #3F4858;
       --tile-shadow: none;
       --row-rule: rgb(255 255 255 / .12);
+
+      --home-nav-bg: #E2E8F0;
+      --home-nav-ink: #0F172A;
     }
   }
   /* data-theme="dark" forces dark even when the OS is light */
@@ -228,6 +235,9 @@
     --box-border: #3F4858;
     --tile-shadow: none;
     --row-rule: rgb(255 255 255 / .12);
+
+    --home-nav-bg: #E2E8F0;
+    --home-nav-ink: #0F172A;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -361,10 +371,10 @@
 
   /* ---- important schedule board (중요 일정 · 알림) inside the summary bar ---- */
   .sum-alert {
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column; gap: 6px;
     width: 100%; min-width: 0;
-    margin-top: 12px; padding: 12px;
-    border: 2px solid #FBBF24; border-radius: 18px;
+    margin-top: 8px; padding: 8px 10px 9px;
+    border: 2px solid #FBBF24; border-radius: 16px;
     background: #FEF3C7; color: #1F1300;
     box-shadow: 0 4px 14px rgb(0 0 0 / .20);
   }
@@ -372,7 +382,7 @@
   .sum-alert-head { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 2px; }
   .sum-alert-head-ico {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
-    width: 30px; height: 30px; border-radius: 10px;
+    width: 28px; height: 28px; border-radius: 9px;
     background: #B45309; color: #FEF3C7;
   }
   .sum-alert.is-urgent .sum-alert-head-ico { background: #B91C1C; color: #FFFFFF; }
@@ -381,12 +391,12 @@
   .sum-alert.is-urgent .sum-alert-head-title { color: #7F1D1D; }
   .sum-alert-head-note { flex: none; font-size: 13px; font-weight: 700; color: #7C4A05; white-space: nowrap; }
   .sum-alert.is-urgent .sum-alert-head-note { color: #991B1B; }
-  .sum-alert-rows { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .sum-alert-tasks { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .sum-alert-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sum-alert-tasks { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .sum-alert-row {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%; min-width: 0; min-height: 68px;
-    padding: 12px 12px 12px 14px;
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; min-width: 0; min-height: 56px;
+    padding: 8px 10px 8px 12px;
     border: 1.5px solid #F59E0B; border-radius: 14px;
     background: #FFFFFF; color: #1F1300;
     text-align: left; cursor: pointer;
@@ -397,26 +407,28 @@
   .sum-alert-row:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }
   .sum-alert-contract { border-color: #F59E0B; background: #FFF7E0; }
   .sum-alert-contract.is-urgent { border-color: #EF4444; background: #FEF2F2; }
-  .sum-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .sum-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   .sum-alert-tag {
     display: inline-flex; align-items: center;
-    padding: 3px 11px; border-radius: 999px;
+    padding: 2px 10px; border-radius: 999px;
     background: #B45309; color: #FFFFFF;
-    font-size: 13px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
+    font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap;
   }
   .sum-alert-contract.is-urgent .sum-alert-tag { background: #DC2626; color: #FFFFFF; }
   .sum-alert-tag.is-task { background: #6D28D9; }
+  .sum-alert-tag.is-task.is-register { background: #1D4ED8; }
+  .sum-alert-tag.is-task.is-notice { background: #B45309; }
   .sum-alert-task.is-soon .sum-alert-tag.is-task { background: #DC2626; }
   .sum-alert-list {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
-    font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: #1F1300;
+    font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; color: #1F1300;
   }
   .sum-alert-item { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
   .sum-alert-name { font-weight: 800; color: #111827; }
   .sum-alert-date { font-size: 15px; font-weight: 700; color: #6B4A0B; }
   .sum-alert-dday {
-    display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
-    background: #FDE68A; color: #78350F; font-size: 14px; font-weight: 800; line-height: 1.45;
+    display: inline-flex; align-items: center; padding: 0 8px; border-radius: 999px;
+    background: #FDE68A; color: #78350F; font-size: 14px; font-weight: 800; line-height: 1.35;
   }
   .sum-alert-contract.is-urgent .sum-alert-name { color: #7F1D1D; }
   .sum-alert-contract.is-urgent .sum-alert-date { color: #991B1B; }
@@ -427,7 +439,7 @@
   .sum-task-title { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; color: #111827; overflow-wrap: anywhere; }
   .sum-task-meta { font-size: 15px; font-weight: 700; line-height: 1.35; color: #4B5563; }
   .sum-alert-task.is-soon .sum-task-meta { color: #B91C1C; }
-  .sum-alert-chev { width: 26px; height: 26px; transform: rotate(-90deg); color: #B45309; flex: none; }
+  .sum-alert-chev { width: 24px; height: 24px; transform: rotate(-90deg); color: #B45309; flex: none; }
   .sum-alert-contract.is-urgent .sum-alert-chev { color: #DC2626; }
   .sum-alert-task .sum-alert-chev { color: #6D28D9; }
   .sum-alert-more-row .sum-alert-chev { color: #4B5563; }
@@ -488,7 +500,7 @@
     min-width: 190px; min-height: 58px;
     padding: 0 22px 0 40px;
     border: 0; border-radius: 0;
-    background: var(--accent-fill); color: var(--accent-ink);
+    background: var(--home-nav-bg); color: var(--home-nav-ink);
     font-size: 19px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
     clip-path: polygon(0 50%, 26px 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 26px 100%);
     -webkit-clip-path: polygon(0 50%, 26px 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 26px 100%);
@@ -496,14 +508,10 @@
     transition: transform 120ms ease-out, filter 140ms ease-out;
   }
   .back-home:active { transform: scale(.96); filter: brightness(.94) drop-shadow(0 2px 2px rgb(0 0 0 / .2)); }
-  .back-home .glyph { width: 25px; height: 25px; color: var(--accent-ink); flex: none; }
+  .back-home .glyph { width: 25px; height: 25px; color: var(--home-nav-ink); flex: none; }
   .back-home .back-home-arrow { display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .back-home .back-home-arrow .glyph { width: 27px; height: 27px; }
   .back-home:focus-visible { filter: drop-shadow(0 0 0 3px var(--text)) drop-shadow(0 4px 4px rgb(0 0 0 / .22)); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) body[data-tab="special"] .back-home { background: #C2410C; }
-  }
-  :root[data-theme="dark"] body[data-tab="special"] .back-home { background: #C2410C; }
   .section-bar-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* ---- 방문목표 · 계산: 매장별 달성율 | 근무일 · 목표 계산 toggle ---- */
@@ -1129,10 +1137,17 @@
   .ntc-head-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
   .ntc-badge {
     display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
-    background: var(--violet-off); color: var(--violet-off-ink);
+    background: var(--fill); color: var(--text);
     font-size: 13px; font-weight: 800; line-height: 1.4; white-space: nowrap;
   }
   .ntc-badge.is-done { background: var(--green-soft); color: var(--green); }
+  .ntc-type {
+    display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .ntc-type.is-photo { background: var(--violet-off); color: var(--violet-off-ink); }
+  .ntc-type.is-register { background: var(--blue-off); color: var(--blue-off-ink); }
+  .ntc-type.is-notice { background: var(--amber-off); color: var(--amber-off-ink); }
   .ntc-date { font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ntc-chev {
     width: 22px; height: 22px; color: var(--quiet); flex: none;
@@ -1148,37 +1163,69 @@
   .ntc-label .glyph { width: 17px; height: 17px; color: var(--accent-strong); }
   .ntc-label b { color: var(--text); font-weight: 800; }
 
-  .ntc-presets, .ph-row {
-    display: flex; gap: 6px; overflow-x: auto; margin: 0 -12px 8px; padding: 2px 12px;
-    scrollbar-width: none;
-  }
-  .ntc-presets::-webkit-scrollbar, .ph-row::-webkit-scrollbar { display: none; }
-  .ntc-preset {
-    flex: 0 0 auto; min-height: 44px; padding: 0 14px;
-    display: inline-flex; align-items: center;
-    border: 0; border-radius: 999px;
+  /* shared phrase list: one phrase per row, stacked top-to-bottom (no sideways scroll, expands naturally) */
+  .ph-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; }
+  .ph-row-item { display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+  .ph-pick {
+    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+    min-height: 52px; padding: 7px 12px;
+    border: 1.5px solid transparent; border-radius: 13px;
     background: var(--accent-soft); color: var(--accent-soft-ink);
-    font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
-    transition: transform 120ms ease-out;
+    text-align: left; cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
   }
-  .ntc-preset:active { transform: scale(.96); }
-  .ntc-preset-add { background: var(--fill); color: var(--text); }
-  .ph-chip-wrap { flex: 0 0 auto; display: inline-flex; align-items: center; }
-  .ph-chip-wrap .ph-pick { border-radius: 999px 0 0 999px; padding-right: 10px; }
+  .ph-pick:active { transform: scale(.985); filter: brightness(.95); }
+  .ph-name {
+    display: block; max-width: 100%; font-size: 15.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ph-text {
+    display: block; max-width: 100%; font-size: 13.5px; font-weight: 600; line-height: 1.3;
+    color: var(--accent-soft-ink); opacity: .8;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
   .ph-del {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; margin-left: -1px; padding: 0;
-    border: 0; border-radius: 0 999px 999px 0;
+    min-width: 48px; min-height: 52px; padding: 0;
+    border: 1.5px solid var(--box-border); border-radius: 13px;
     background: var(--fill); color: var(--quiet); cursor: pointer;
+    font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    transition: background-color 120ms ease-out, color 120ms ease-out;
   }
-  .ph-del .glyph { width: 15px; height: 15px; }
+  .ph-del .glyph { width: 16px; height: 16px; }
   .ph-del:active { background: var(--red-soft); color: var(--red); }
-  .ph-del.is-armed { background: var(--danger-bg); color: var(--on-danger); }
-  .ntc-preset:focus-visible, .ph-del:focus-visible, .ntc-filter:focus-visible, .ntc-tog:focus-visible, .ntc-copy:focus-visible,
+  .ph-del.is-armed { min-width: 56px; padding: 0 8px; background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  .ph-add {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 48px; padding: 0 12px;
+    border: 1.5px solid var(--box-border); border-radius: 13px;
+    background: var(--fill); color: var(--text);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ph-add:active { transform: scale(.985); }
+  .ph-pick:focus-visible, .ph-del:focus-visible, .ph-add:focus-visible, .ntc-type-btn:focus-visible, .ntc-filter:focus-visible, .ntc-tog:focus-visible, .ntc-copy:focus-visible,
   .ntc-names:focus-visible, .ntc-tool:focus-visible, .ntc-mini:focus-visible, .ntc-autopick:focus-visible,
   .ntc-chip:focus-visible, .tpl-del:focus-visible, .sp-store:focus-visible, .sp-clear:focus-visible {
     outline: 2px solid var(--accent-strong); outline-offset: 2px;
   }
+
+  /* type selector inside the new / edit delivery sheet */
+  .ntc-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ntc-type-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 62px; min-width: 0; padding: 7px 4px;
+    border: 2px solid var(--rule); border-radius: 14px;
+    background: var(--card); color: var(--text); text-align: center; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  }
+  .ntc-type-btn:active { transform: scale(.96); }
+  .ntc-type-btn .ntc-type-name { font-size: 15.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
+  .ntc-type-btn .ntc-type-desc { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--quiet); white-space: nowrap; }
+  .ntc-type-btn[data-type="photo"][aria-pressed="true"] { background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink); }
+  .ntc-type-btn[data-type="register"][aria-pressed="true"] { background: var(--blue-tab); border-color: var(--blue-tab); color: var(--blue-tab-ink); }
+  .ntc-type-btn[data-type="notice"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
+  .ntc-type-btn[aria-pressed="true"] .ntc-type-desc { color: inherit; opacity: .85; }
 
   .ntc-msg {
     display: block; width: 100%; min-height: 104px; padding: 12px 14px;
@@ -1247,6 +1294,7 @@
     background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink);
   }
   .ntc-tog[aria-pressed="true"] .glyph { display: block; }
+  .ntc-tog-only { min-width: 106px; }
 
   .ntc-store-empty { padding: 14px 4px; text-align: center; font-size: 14px; color: var(--quiet); }
 
@@ -1818,11 +1866,9 @@
       <div class="bulk-lead-title">엑셀 · ERP · 카톡 목록을 그대로 붙여넣어요</div>
       <div class="bulk-lead-desc">한 줄에 매장 하나씩. 칸 수에 맞는 형식을 자동으로 알아서 넣어요.</div>
       <ul class="bulk-formats" id="bulkFormats">
-        <li><b>3칸</b>호점명 · 코드 · 비번</li>
-        <li><b>4칸</b>호점명 · 계약 시작일 · 계약 종료일 · 수수료</li>
-        <li><b>6칸</b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</li>
-        <li><b>8칸</b>매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일 <span class="bulk-tag">엑셀 실적표</span></li>
-        <li><b>9칸</b>NO. · 매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일 <span class="bulk-tag">엑셀 실적표</span></li>
+        <li><b>기본</b>호점명 · 코드 · 비번</li>
+        <li><b>계약</b>호점명 · 코드 · 비번 + 계약 시작일 · 계약 종료일 · 수수료</li>
+        <li><b>매출</b>월 매출 · 본사 · 매니저 표 그대로 붙여넣기 <span class="bulk-tag">매출 · 본사 · 매니저 자동 반영</span></li>
       </ul>
     </div>
 
@@ -1881,7 +1927,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
         <span>자주 쓰는 문구</span>
       </div>
-      <div class="ph-row" id="spPhrases" role="group" aria-label="자주 쓰는 문구"></div>
+      <div class="ph-list" id="spPhrases" role="group" aria-label="자주 쓰는 문구"></div>
 
       <div class="sp-label">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg>
@@ -2066,6 +2112,23 @@
       </button>
     </div>
     <div class="form-sub" id="ntcFormSub">제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.</div>
+    <div class="f-group">
+      <div class="f-label" id="ntcTypeLabel">유형 <span class="f-opt">매장별 체크 버튼이 달라져요</span></div>
+      <div class="ntc-types" id="ntcTypePick" role="group" aria-labelledby="ntcTypeLabel">
+        <button class="ntc-type-btn" type="button" data-type="photo" aria-pressed="true">
+          <span class="ntc-type-name">사진 취합</span>
+          <span class="ntc-type-desc">보냄 · 사진완료</span>
+        </button>
+        <button class="ntc-type-btn" type="button" data-type="register" aria-pressed="false">
+          <span class="ntc-type-name">등록 확인</span>
+          <span class="ntc-type-desc">보냄 · 등록완료</span>
+        </button>
+        <button class="ntc-type-btn" type="button" data-type="notice" aria-pressed="false">
+          <span class="ntc-type-name">공지 전달</span>
+          <span class="ntc-type-desc">전달완료 하나만</span>
+        </button>
+      </div>
+    </div>
     <label class="f-group">
       <span class="f-label">제목 <span class="f-opt">필수 · 짧게</span></span>
       <input class="f-input" id="ntcTitleInput" type="text" maxlength="40" autocomplete="off" placeholder="예: 가방 반품, 티니핑 신상 진열">
@@ -2669,6 +2732,7 @@
     var MAX_TASKS = 4;
     tasks.slice(0, MAX_TASKS).forEach(function (row) {
       var task = row.task, prog = row.prog, due = row.due;
+      var T = ntcType(task);
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'sum-alert-row sum-alert-task' + ((due && due.days <= 7) ? ' is-soon' : '');
@@ -2679,8 +2743,8 @@
       var top = document.createElement('span');
       top.className = 'sum-task-top';
       var tag = document.createElement('span');
-      tag.className = 'sum-alert-tag is-task';
-      tag.textContent = (due && due.days < 0) ? '기한 지남' : '전달';
+      tag.className = 'sum-alert-tag is-task is-' + T.key;
+      tag.textContent = (due && due.days < 0) ? '기한 지남' : T.label;
       var title = document.createElement('span');
       title.className = 'sum-task-title';
       title.textContent = task.title;
@@ -2695,8 +2759,8 @@
       } else if (task.memo && task.memo.trim()) {
         bits.push(task.memo.trim());
       }
-      if (prog.incomplete > 0) bits.push('미완료 ' + prog.incomplete + '곳');
-      else bits.push('모두 완료 ✓');
+      if (prog.incomplete > 0) bits.push(T.done + ' ' + prog.done + '/' + prog.total);
+      else bits.push(T.allDone);
       meta.textContent = bits.join(' · ');
 
       body.appendChild(top);
@@ -4430,9 +4494,9 @@
     });
     var hint = $('bulkHint');
     if (bulk.mode === 'replace') {
-      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸), <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸), <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸), <b>엑셀 실적표</b>(8·9칸) 줄을 넣을 수 있어요.';
+      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>, <b>호점명 · 계약 시작일 · 계약 종료일 · 수수료</b>, <b>호점명 · 코드 · 비번 · 계약 시작일 · 계약 종료일 · 수수료</b>, <b>월 매출 · 본사 · 매니저 표 그대로 붙여넣기</b> 줄을 넣을 수 있어요.';
     } else {
-      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 계약 정보만 바꿔 넣어요. <b>엑셀 실적표</b>(NO. · 매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일) 줄은 목록에 있는 매장의 월 매출 · 본사 · 매니저 · 수수료 · 계약종료일을 바꿔 넣고, 목록에 없는 줄은 건너뛰어요.';
+      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b> 또는 <b>호점명 · 코드 · 비번 · 계약 시작일 · 계약 종료일 · 수수료</b>로 추가해요. <b>호점명 · 계약 시작일 · 계약 종료일 · 수수료</b> 줄은 계약 정보만 바꿔 넣어요. <b>월 매출 · 본사 · 매니저 표 그대로 붙여넣기</b> 줄은 목록에 있는 매장의 월 매출 · 본사 · 매니저 · 수수료 · 계약종료일을 바꿔 넣고, 목록에 없는 줄은 건너뛰어요.';
     }
     $('bulkSubmit').textContent = bulk.mode === 'replace' ? '새로 덮어쓰기' : '기존 목록에 추가 · 병합하기';
     $('bulkResult').hidden = true;
@@ -4840,6 +4904,17 @@
     return null;
   }
 
+  // 전달 건 유형: 매장 행에서 무엇을 확인하는지가 다르다.
+  // photo(사진 취합) · register(등록 확인) · notice(공지 전달: 전달완료 하나만). type이 없는 옛 건은 photo.
+  var NTC_TYPES = {
+    photo: { key: 'photo', label: '사진 취합', done: '사진완료', allDone: '모두 사진완료 ✓', emptyDone: '모두 사진완료했어요!', hasSent: true, icon: 'camera' },
+    register: { key: 'register', label: '등록 확인', done: '등록완료', allDone: '모두 등록완료 ✓', emptyDone: '모두 등록완료했어요!', hasSent: true, icon: 'clipboard' },
+    notice: { key: 'notice', label: '공지 전달', done: '전달완료', allDone: '모두 전달완료 ✓', emptyDone: '모두 전달완료했어요!', hasSent: false, icon: 'send' }
+  };
+  function ntcNormType(v) { return (v === 'register' || v === 'notice') ? v : 'photo'; }
+  function ntcType(task) { return NTC_TYPES[ntcNormType(task && task.type)]; }
+  function ntcFilterLabel(T) { return T.key === 'notice' ? '전달 미완료' : (T.key === 'register' ? '등록 미완료' : '사진 미완료'); }
+
   function normalizeNoticeTask(t) {
     if (!t || typeof t !== 'object') return null;
     var id = String(t.id == null ? '' : t.id).trim();
@@ -4862,6 +4937,7 @@
     if (!dueDate) dueDate = '';
     return {
       id: id,
+      type: ntcNormType(t.type),
       title: title,
       memo: String(t.memo == null ? '' : t.memo),
       dueDate: dueDate,
@@ -4938,39 +5014,58 @@
   }
 
   function ntcSummary(task) {
+    var T = ntcType(task);
     var n = task.stores.length;
     var sent = 0, done = 0;
     task.stores.forEach(function (s) { if (s.sent) sent++; if (s.done) done++; });
-    if (n > 0 && done === n) return { text: '모두 완료 ✓', cls: 'is-done' };
-    return { text: n + '곳 · 보냄 ' + sent + ' · 완료 ' + done, cls: '' };
+    if (n > 0 && done === n) return { text: T.allDone, cls: 'is-done' };
+    if (!T.hasSent) return { text: n + '곳 · ' + T.done + ' ' + done, cls: '' };
+    return { text: n + '곳 · 보냄 ' + sent + ' · ' + T.done + ' ' + done, cls: '' };
   }
 
-  // Shared phrase chips: [문구 이름][×] [+ 자주 쓰는 문구 등록] — same on 전달·체크 and 스페셜 요청.
+  // Shared phrase list: one phrase per row, stacked top-to-bottom (no sideways scroll, expands naturally) —
+  // [문구 이름 + 미리보기][× 2번 탭 삭제] · [+ 자주 쓰는 문구 등록] — same on 전달·체크 and 스페셜 요청.
   function renderSharedPhrases(host, onPick) {
     if (!host) return;
     host.innerHTML = '';
     ntc.templates.forEach(function (tpl) {
-      var wrap = document.createElement('span');
-      wrap.className = 'ph-chip-wrap';
+      var row = document.createElement('div');
+      row.className = 'ph-row-item';
       var pick = document.createElement('button');
       pick.type = 'button';
-      pick.className = 'ntc-preset ph-pick';
-      pick.textContent = tpl.name;
+      pick.className = 'ph-pick';
       pick.setAttribute('data-tpl', tpl.id);
+      var nm = document.createElement('span');
+      nm.className = 'ph-name';
+      nm.textContent = tpl.name;
+      var tx = document.createElement('span');
+      tx.className = 'ph-text';
+      tx.textContent = String(tpl.text || '').replace(/\s+/g, ' ').trim();
+      pick.appendChild(nm);
+      pick.appendChild(tx);
+      pick.setAttribute('aria-label', tpl.name + ' 문구 넣기');
       pick.addEventListener('click', function () { onPick(tpl); });
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'ph-del';
       del.setAttribute('data-tpl', tpl.id);
-      del.setAttribute('aria-label', tpl.name + ' 문구 삭제');
+      del.setAttribute('aria-label', tpl.name + ' 문구 삭제 (한 번 더 누르면 삭제)');
       del.innerHTML = icon('x');
       var armed = false, timer = null;
+      function disarm() {
+        armed = false;
+        del.classList.remove('is-armed');
+        del.innerHTML = icon('x');
+        del.setAttribute('aria-label', tpl.name + ' 문구 삭제 (한 번 더 누르면 삭제)');
+      }
       del.addEventListener('click', function (ev) {
         ev.stopPropagation();
         if (!armed) {
           armed = true;
           del.classList.add('is-armed');
-          timer = setTimeout(function () { armed = false; del.classList.remove('is-armed'); }, 3000);
+          del.textContent = '삭제';
+          del.setAttribute('aria-label', tpl.name + ' 문구 정말 삭제');
+          timer = setTimeout(disarm, 3000);
           return;
         }
         if (timer) clearTimeout(timer);
@@ -4980,13 +5075,13 @@
         renderSpecial();
         snack('문구를 삭제했어요');
       });
-      wrap.appendChild(pick);
-      wrap.appendChild(del);
-      host.appendChild(wrap);
+      row.appendChild(pick);
+      row.appendChild(del);
+      host.appendChild(row);
     });
     var add = document.createElement('button');
     add.type = 'button';
-    add.className = 'ntc-preset ntc-preset-add ph-add';
+    add.className = 'ph-add';
     add.textContent = '+ 자주 쓰는 문구 등록';
     add.addEventListener('click', function () { openTplMgr(add); });
     host.appendChild(add);
@@ -5012,6 +5107,7 @@
     card.dataset.id = task.id;
 
     var sum = ntcSummary(task);
+    var T = ntcType(task);
     var head = document.createElement('button');
     head.type = 'button';
     head.className = 'ntc-head';
@@ -5021,12 +5117,14 @@
       '<span class="ntc-head-main">' +
         '<span class="ntc-title"></span>' +
         '<span class="ntc-head-sub">' +
+          '<span class="ntc-type is-' + T.key + '"></span>' +
           '<span class="ntc-badge' + (sum.cls ? ' ' + sum.cls : '') + '"></span>' +
           '<span class="ntc-date"></span>' +
         '</span>' +
       '</span>' +
       '<svg class="glyph ntc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>';
     head.querySelector('.ntc-title').textContent = task.title;
+    head.querySelector('.ntc-type').textContent = T.label;
     head.querySelector('.ntc-badge').textContent = sum.text;
     var meta = ntcDateLabel(task.created);
     var dueInfo = ntcDueInfo(task);
@@ -5050,7 +5148,7 @@
     body.appendChild(msgLabel);
 
     var presets = document.createElement('div');
-    presets.className = 'ntc-presets';
+    presets.className = 'ph-list';
     presets.setAttribute('role', 'group');
     presets.setAttribute('aria-label', '자주 쓰는 문구');
 
@@ -5101,7 +5199,7 @@
     });
     body.appendChild(copyBtn);
 
-    // 대상 매장: 이름 + 보냄 + 사진완료
+    // 대상 매장: 유형별 체크 버튼 (사진 취합·등록 확인: 보냄 + 완료 / 공지 전달: 전달완료 하나만)
     var flt = ntc.filters[task.id] || 'all';
     var total = task.stores.length;
     var notDone = [];
@@ -5110,10 +5208,10 @@
     var storeHead = document.createElement('div');
     storeHead.className = 'ntc-stores-head';
     storeHead.innerHTML =
-      '<div class="ntc-label">' + icon('camera') + '<span>대상 매장</span><b></b></div>' +
+      '<div class="ntc-label">' + icon(T.icon) + '<span>대상 매장</span><b></b></div>' +
       '<div class="ntc-filters" role="group" aria-label="매장 필터">' +
         '<button class="ntc-filter" type="button" data-ntc-filter="all">전체 ' + total + '</button>' +
-        '<button class="ntc-filter" type="button" data-ntc-filter="open">미완료만 ' + notDone.length + '</button>' +
+        '<button class="ntc-filter" type="button" data-ntc-filter="open">' + ntcFilterLabel(T) + ' ' + notDone.length + '</button>' +
       '</div>';
     storeHead.querySelector('.ntc-label b').textContent = total + '곳';
     Array.prototype.forEach.call(storeHead.querySelectorAll('.ntc-filter'), function (fb) {
@@ -5137,30 +5235,43 @@
       row.dataset.store = entry.id;
       row.innerHTML =
         '<span class="ntc-store-name"></span>' +
-        '<button class="ntc-tog ntc-tog-sent" type="button" aria-pressed="' + (entry.sent ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' 보냄">' +
-          '<span>보냄</span>' + icon('check') +
-        '</button>' +
-        '<button class="ntc-tog ntc-tog-done" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' 사진완료">' +
-          '<span>사진완료</span>' + icon('check') +
-        '</button>';
+        (T.hasSent
+          ? '<button class="ntc-tog ntc-tog-sent" type="button" aria-pressed="' + (entry.sent ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' 보냄">' +
+              '<span>보냄</span>' + icon('check') +
+            '</button>' +
+            '<button class="ntc-tog ntc-tog-done" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.done + '">' +
+              '<span>' + T.done + '</span>' + icon('check') +
+            '</button>'
+          : '<button class="ntc-tog ntc-tog-done ntc-tog-only" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.done + '">' +
+              '<span>' + T.done + '</span>' + icon('check') +
+            '</button>');
       row.querySelector('.ntc-store-name').textContent = entry.name;
-      row.querySelector('.ntc-tog-sent').addEventListener('click', function () {
-        entry.sent = !entry.sent;
-        saveNotices();
-        renderNotices();
-      });
-      row.querySelector('.ntc-tog-done').addEventListener('click', function () {
-        entry.done = !entry.done;
-        if (entry.done) entry.sent = true;
-        saveNotices();
-        renderNotices();
-      });
+      if (T.hasSent) {
+        row.querySelector('.ntc-tog-sent').addEventListener('click', function () {
+          entry.sent = !entry.sent;
+          saveNotices();
+          renderNotices();
+        });
+        row.querySelector('.ntc-tog-done').addEventListener('click', function () {
+          entry.done = !entry.done;
+          if (entry.done) entry.sent = true;
+          saveNotices();
+          renderNotices();
+        });
+      } else {
+        row.querySelector('.ntc-tog-done').addEventListener('click', function () {
+          entry.done = !entry.done;
+          entry.sent = entry.done;
+          saveNotices();
+          renderNotices();
+        });
+      }
       storeHost.appendChild(row);
     });
     if (!shown) {
       var emp = document.createElement('div');
       emp.className = 'ntc-store-empty';
-      emp.textContent = flt === 'open' ? '모두 사진완료했어요!' : '대상 매장이 없어요. ‘수정’을 눌러 매장을 골라 주세요.';
+      emp.textContent = flt === 'open' ? T.emptyDone : '대상 매장이 없어요. ‘수정’을 눌러 매장을 골라 주세요.';
       storeHost.appendChild(emp);
     }
     body.appendChild(storeHost);
@@ -5221,7 +5332,16 @@
   }
 
   // ---- new / edit notice task sheet ----
-  var ntcForm = { open: false, mode: 'new', taskId: null, picked: {}, returnFocus: null };
+  var ntcForm = { open: false, mode: 'new', taskId: null, picked: {}, type: 'photo', returnFocus: null };
+
+  function setNtcFormType(v) {
+    ntcForm.type = ntcNormType(v);
+    var host = $('ntcTypePick');
+    if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll('.ntc-type-btn'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === ntcForm.type ? 'true' : 'false');
+    });
+  }
 
   function showNtcErr(msg) {
     var el = $('ntcErr');
@@ -5285,6 +5405,7 @@
     var task = ntcForm.mode === 'edit' ? opts.task : null;
     $('ntcFormTitle').textContent = task ? '전달 건 수정' : '새 전달 건';
     $('ntcFormSub').textContent = task ? '제목·대상 매장·문구를 바꿀 수 있어요.' : '제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.';
+    setNtcFormType(task ? task.type : 'photo');
     $('ntcTitleInput').value = task ? task.title : '';
     $('ntcMemoInput').value = task ? (task.memo || '') : '';
     $('ntcDueInput').value = task ? (normalizeDateStr(task.dueDate) || '') : '';
@@ -5355,10 +5476,12 @@
     var memo = ($('ntcMemoInput').value || '').trim();
     var dueDate = normalizeDateStr($('ntcDueInput').value || '');
     if (!dueDate) dueDate = '';
+    var type = ntcNormType(ntcForm.type);
 
     if (ntcForm.mode === 'edit') {
       var task = findNotice(ntcForm.taskId);
       if (!task) { closeNoticeForm(); return; }
+      task.type = type;
       task.title = title;
       task.memo = memo;
       task.dueDate = dueDate;
@@ -5391,7 +5514,7 @@
     }
 
     var t = {
-      id: ntcNewId('nt'), title: title, memo: memo, dueDate: dueDate, message: message,
+      id: ntcNewId('nt'), type: type, title: title, memo: memo, dueDate: dueDate, message: message,
       created: ntcToday(), stores: []
     };
     state.stores.forEach(function (s) {
@@ -5590,6 +5713,9 @@
   });
   $('ntcTitleInput').addEventListener('input', clearNtcErr);
   $('ntcDueClear').addEventListener('click', function () { $('ntcDueInput').value = ''; });
+  Array.prototype.forEach.call($('ntcTypePick').querySelectorAll('.ntc-type-btn'), function (b) {
+    b.addEventListener('click', function () { setNtcFormType(b.getAttribute('data-type')); clearNtcErr(); });
+  });
 
   $('tplClose').addEventListener('click', closeTplMgr);
   $('tplDone').addEventListener('click', closeTplMgr);
