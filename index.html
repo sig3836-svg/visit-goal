@@ -391,8 +391,8 @@
   .sum-alert.is-urgent .sum-alert-head-title { color: #7F1D1D; }
   .sum-alert-head-note { flex: none; font-size: 13px; font-weight: 700; color: #7C4A05; white-space: nowrap; }
   .sum-alert.is-urgent .sum-alert-head-note { color: #991B1B; }
-  .sum-alert-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .sum-alert-tasks { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sum-alert-rows { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .sum-alert-tasks { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .sum-alert-row {
     display: flex; align-items: center; gap: 8px;
     width: 100%; min-width: 0; min-height: 56px;
@@ -434,12 +434,21 @@
   .sum-alert-contract.is-urgent .sum-alert-date { color: #991B1B; }
   .sum-alert-contract.is-urgent .sum-alert-dday { background: #DC2626; color: #FFFFFF; }
   .sum-alert-sep { color: #B45309; font-weight: 800; }
-  .sum-alert-more { font-size: 16px; font-weight: 800; color: #78350F; }
-  .sum-task-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
-  .sum-task-title { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; color: #111827; overflow-wrap: anywhere; }
-  .sum-task-meta { font-size: 15px; font-weight: 700; line-height: 1.35; color: #4B5563; }
+  .sum-alert-more { font-size: 14.5px; font-weight: 800; color: #78350F; }
+  /* compact single-line task rows inside the board: [유형] 제목 · 마감 · 진행률 > (38px tall) */
+  .sum-alert-row.sum-alert-task { min-height: 38px; padding: 4px 7px 4px 9px; gap: 5px; border-radius: 12px; }
+  .sum-alert-task .sum-row-body { flex-direction: row; align-items: center; gap: 5px; flex-wrap: nowrap; }
+  .sum-alert-task .sum-alert-tag.is-task { flex: none; padding: 2px 7px; font-size: 12px; line-height: 1.3; }
+  .sum-task-title { flex: 0 1 auto; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sum-task-sep { flex: none; font-size: 12.5px; font-weight: 800; line-height: 1; color: #9CA3AF; }
+  .sum-task-meta { flex: 0 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: #4B5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sum-alert-task.is-soon .sum-task-meta { color: #B91C1C; }
   .sum-alert-chev { width: 24px; height: 24px; transform: rotate(-90deg); color: #B45309; flex: none; }
+  .sum-alert-task .sum-alert-chev { width: 20px; height: 20px; }
+  .sum-alert-row.sum-alert-more-row { min-height: 36px; padding: 4px 8px 4px 10px; }
+  .sum-alert-more-row .sum-row-body { gap: 0; }
+  .sum-alert-more-row .sum-alert-list { font-size: 14.5px; }
+  .sum-alert-more-row .sum-alert-chev { width: 20px; height: 20px; }
   .sum-alert-contract.is-urgent .sum-alert-chev { color: #DC2626; }
   .sum-alert-task .sum-alert-chev { color: #6D28D9; }
   .sum-alert-more-row .sum-alert-chev { color: #4B5563; }
@@ -1165,44 +1174,44 @@
   .ntc-label .glyph { width: 17px; height: 17px; color: var(--accent-strong); }
   .ntc-label b { color: var(--text); font-weight: 800; }
 
-  /* shared phrase list: one phrase per row, stacked top-to-bottom (no sideways scroll, expands naturally) */
-  .ph-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; }
-  .ph-row-item { display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+  /* shared phrase list: compact 2-column grid (left/right pairs) — slim 40px tiles, 1-line title + × (2-tap delete).
+     6 phrases = 3 rows; [+ 자주 쓰는 문구 등록] spans the full width below. Same on 전달·체크 and 스페셜 요청. */
+  .ph-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; align-items: stretch; }
+  .ph-row-item { position: relative; display: flex; min-width: 0; }
   .ph-pick {
-    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
-    min-height: 52px; padding: 7px 12px;
-    border: 1.5px solid transparent; border-radius: 13px;
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-start;
+    min-height: 40px; padding: 0 38px 0 12px;
+    border: 1.5px solid transparent; border-radius: 12px;
     background: var(--accent-soft); color: var(--accent-soft-ink);
     text-align: left; cursor: pointer;
     transition: transform 120ms ease-out, filter 120ms ease-out;
   }
   .ph-pick:active { transform: scale(.985); filter: brightness(.95); }
   .ph-name {
-    display: block; max-width: 100%; font-size: 15.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .ph-text {
-    display: block; max-width: 100%; font-size: 13.5px; font-weight: 600; line-height: 1.3;
-    color: var(--accent-soft-ink); opacity: .8;
+    display: block; max-width: 100%; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .ph-del {
-    flex: none; display: inline-flex; align-items: center; justify-content: center;
-    min-width: 48px; min-height: 52px; padding: 0;
-    border: 1.5px solid var(--box-border); border-radius: 13px;
+    position: absolute; top: 50%; right: 5px; transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; min-width: 30px; padding: 0;
+    border: 1.5px solid var(--box-border); border-radius: 9px;
     background: var(--fill); color: var(--quiet); cursor: pointer;
-    font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
     transition: background-color 120ms ease-out, color 120ms ease-out;
   }
-  .ph-del .glyph { width: 16px; height: 16px; }
+  .ph-del::after { content: ""; position: absolute; inset: -6px; }
+  .ph-del .glyph { width: 14px; height: 14px; }
   .ph-del:active { background: var(--red-soft); color: var(--red); }
-  .ph-del.is-armed { min-width: 56px; padding: 0 8px; background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  .ph-del.is-armed { width: auto; min-width: 44px; padding: 0 8px; background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  .ph-row-item.is-arming .ph-pick { padding-right: 52px; }
   .ph-add {
+    grid-column: 1 / -1;
     display: flex; align-items: center; justify-content: center;
-    width: 100%; min-height: 48px; padding: 0 12px;
-    border: 1.5px solid var(--box-border); border-radius: 13px;
+    width: 100%; min-height: 42px; padding: 0 12px;
+    border: 1.5px solid var(--box-border); border-radius: 12px;
     background: var(--fill); color: var(--text);
-    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
     transition: transform 120ms ease-out;
   }
   .ph-add:active { transform: scale(.985); }
@@ -2744,30 +2753,34 @@
 
       var body = document.createElement('span');
       body.className = 'sum-row-body';
-      var top = document.createElement('span');
-      top.className = 'sum-task-top';
       var tag = document.createElement('span');
       tag.className = 'sum-alert-tag is-task is-' + T.key;
       tag.textContent = (due && due.days < 0) ? '기한 지남' : T.label;
       var title = document.createElement('span');
       title.className = 'sum-task-title';
       title.textContent = task.title;
-      top.appendChild(tag);
-      top.appendChild(title);
+      var sep = document.createElement('span');
+      sep.className = 'sum-task-sep';
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
 
       var meta = document.createElement('span');
       meta.className = 'sum-task-meta';
       var bits = [];
       if (due) {
-        bits.push(due.text + ' (' + due.dday + ')');
+        if (due.days < 0) bits.push(due.short);
+        else if (due.days === 0) bits.push('오늘 마감');
+        else bits.push(due.short + ' (' + due.dday + ')');
       } else if (task.memo && task.memo.trim()) {
         bits.push(task.memo.trim());
       }
-      if (prog.incomplete > 0) bits.push(T.done + ' ' + prog.done + '/' + prog.total);
+      if (prog.incomplete > 0) bits.push(prog.done + '/' + prog.total);
       else bits.push(T.allDone);
       meta.textContent = bits.join(' · ');
 
-      body.appendChild(top);
+      body.appendChild(tag);
+      body.appendChild(title);
+      body.appendChild(sep);
       body.appendChild(meta);
       b.appendChild(body);
       b.insertAdjacentHTML('beforeend', '<svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>');
@@ -5027,8 +5040,8 @@
     return { text: n + '곳 · 보냄 ' + sent + ' · ' + T.done + ' ' + done, cls: '' };
   }
 
-  // Shared phrase list: one phrase per row, stacked top-to-bottom (no sideways scroll, expands naturally) —
-  // [문구 이름 + 미리보기][× 2번 탭 삭제] · [+ 자주 쓰는 문구 등록] — same on 전달·체크 and 스페셜 요청.
+  // Shared phrase list: compact 2-column grid (left/right pairs) — slim 1-line title + × (2-tap delete) —
+  // [+ 자주 쓰는 문구 등록] spans the full width below. Same on 전달·체크 and 스페셜 요청.
   function renderSharedPhrases(host, onPick) {
     if (!host) return;
     host.innerHTML = '';
@@ -5042,12 +5055,9 @@
       var nm = document.createElement('span');
       nm.className = 'ph-name';
       nm.textContent = tpl.name;
-      var tx = document.createElement('span');
-      tx.className = 'ph-text';
-      tx.textContent = String(tpl.text || '').replace(/\s+/g, ' ').trim();
       pick.appendChild(nm);
-      pick.appendChild(tx);
-      pick.setAttribute('aria-label', tpl.name + ' 문구 넣기');
+      var preview = String(tpl.text || '').replace(/\s+/g, ' ').trim();
+      pick.setAttribute('aria-label', tpl.name + ' 문구 넣기' + (preview ? ': ' + preview : ''));
       pick.addEventListener('click', function () { onPick(tpl); });
       var del = document.createElement('button');
       del.type = 'button';
@@ -5059,6 +5069,7 @@
       function disarm() {
         armed = false;
         del.classList.remove('is-armed');
+        row.classList.remove('is-arming');
         del.innerHTML = icon('x');
         del.setAttribute('aria-label', tpl.name + ' 문구 삭제 (한 번 더 누르면 삭제)');
       }
@@ -5067,6 +5078,7 @@
         if (!armed) {
           armed = true;
           del.classList.add('is-armed');
+          row.classList.add('is-arming');
           del.textContent = '삭제';
           del.setAttribute('aria-label', tpl.name + ' 문구 정말 삭제');
           timer = setTimeout(disarm, 3000);
