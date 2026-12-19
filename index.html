@@ -3194,20 +3194,23 @@
         joined.indexOf('매장명') !== -1 || joined.indexOf('수수료율') !== -1 || joined.indexOf('계약종료일') !== -1) {
       return { kind: 'skip' };
     }
-    if (cells.length < 8) return null;
-
-    var end9 = stripClock(cells[8]);
-    var end8 = stripClock(cells[7]);
+    var cell = function (i) { return cells[i] == null ? '' : cells[i]; };
     var layout = null;
-    if (cells.length >= 9 && (first === '' || /^\d+\.?$/.test(first)) && normalizeDateStr(end9) && looksPercentCell(cells[7])) layout = 9;
-    else if (normalizeDateStr(end8) && looksPercentCell(cells[6])) layout = 8;
+    // 계약종료일이 비어 있어도(칸 수가 하나 줄어도) 알아서 찾아요.
+    if ((cells.length >= 9 || (cells.length === 8 && /^\d+\.?$/.test(first))) && looksPercentCell(cell(7)) &&
+        (normalizeDateStr(stripClock(cell(8))) || (typeof normalizeMoney(cell(2)) === 'number' && typeof normalizeMoney(cell(3)) === 'number' && normalizeMoney(cell(5)) !== null))) {
+      layout = 9;
+    } else if (cells.length >= 7 && looksPercentCell(cell(6)) &&
+        (normalizeDateStr(stripClock(cell(7))) || (typeof normalizeMoney(cell(1)) === 'number' && typeof normalizeMoney(cell(2)) === 'number' && normalizeMoney(cell(4)) !== null))) {
+      layout = 8;
+    }
     if (!layout) return null;
 
     var name, salesRaw, profitRaw, rateRaw, endRaw;
     if (layout === 9) {
-      name = cells[1]; salesRaw = cells[3]; profitRaw = cells[5]; rateRaw = cells[7]; endRaw = cells[8];
+      name = cell(1); salesRaw = cell(3); profitRaw = cell(5); rateRaw = cell(7); endRaw = cell(8);
     } else {
-      name = cells[0]; salesRaw = cells[2]; profitRaw = cells[4]; rateRaw = cells[6]; endRaw = cells[7];
+      name = cell(0); salesRaw = cell(2); profitRaw = cell(4); rateRaw = cell(6); endRaw = cell(7);
     }
     name = trimStr(String(name).replace(/\s+/g, ' '));
     if (!name || name.length > 80 || !/[0-9A-Za-z가-힣]/.test(name)) return null;
