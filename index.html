@@ -16,6 +16,7 @@
 <title>매장 방문목표</title>
 <style>
   :root {
+    color-scheme: light dark;
     --ground: #F6F7F9;
     --card: #FFFFFF;
     --fill: #F3F4F6;
@@ -61,6 +62,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
+      color-scheme: dark;
       --ground: #101114;
       --card: #1B1D22;
       --fill: rgb(255 255 255 / .07);
@@ -766,10 +768,14 @@
   .mc-cell.mc-fee .mc-val { font-size: 22px; color: var(--green); }
   .mc-cell .dday { margin-top: 4px; font-size: 14px; padding: 2px 10px; }
 
-  .f-date { font-variant-numeric: tabular-nums; }
-  .f-date::-webkit-calendar-picker-indicator { opacity: .7; cursor: pointer; }
+  .f-date { font-variant-numeric: tabular-nums; color-scheme: light dark; }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 22px; height: 22px; margin-left: 4px;
+    opacity: .9; cursor: pointer;
+  }
   @media (prefers-color-scheme: dark) {
-    .f-date::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .8; }
+    .f-date { color-scheme: dark; }
+    input[type="date"]::-webkit-calendar-picker-indicator { opacity: .95; }
   }
   .f-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
   .f-two label, .f-comm { display: block; min-width: 0; }
