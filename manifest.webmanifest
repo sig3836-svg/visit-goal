@@ -1,0 +1,25 @@
+{
+  "name": "매장 방문목표",
+  "short_name": "방문목표",
+  "description": "매장 방문 목표와 달성 현황, 매장 코드·비밀번호를 한 화면에서 관리하는 웹앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#334155",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
