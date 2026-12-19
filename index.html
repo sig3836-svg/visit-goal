@@ -587,6 +587,7 @@
   .sheet th.sheet-no, .sheet td.sheet-no { width: 42px; padding-left: 2px; padding-right: 2px; text-align: center; color: var(--quiet); font-weight: 700; }
   .sheet td.sheet-region { width: 42px; text-align: center; font-weight: 600; color: var(--quiet); background: var(--sheet-region); }
   .sheet td.sheet-goal { width: 48px; text-align: center; font-weight: 700; }
+  .sheet.is-noregion th.sheet-goal, .sheet.is-noregion td.sheet-goal { width: 52px; }
   .sheet td.sheet-store { font-weight: 500; }
   .sheet tr.is-total td { background: var(--sheet-total); font-weight: 700; color: var(--text); }
 
@@ -1282,11 +1283,17 @@
     <div id="formMain">
       <form id="storeForm" novalidate autocomplete="off">
         <div class="f-group">
-          <div class="f-label" id="formRegionLabel">구분</div>
+          <div class="f-label" id="formRegionLabel">구분 <span class="f-opt">선택 · 안 골라도 돼요</span></div>
           <div class="pill-row" id="formRegion" role="group" aria-labelledby="formRegionLabel">
-            <button class="pill" type="button" data-region="경기" aria-pressed="true">경기</button>
+            <button class="pill" type="button" data-region="" aria-pressed="true">없음</button>
             <button class="pill" type="button" data-region="서울" aria-pressed="false">서울</button>
-            <button class="pill" type="button" data-region="기타" aria-pressed="false">기타</button>
+            <button class="pill" type="button" data-region="경기" aria-pressed="false">경기</button>
+            <button class="pill" type="button" data-region="인천" aria-pressed="false">인천</button>
+            <button class="pill" type="button" data-region="충청" aria-pressed="false">충청</button>
+            <button class="pill" type="button" data-region="영남" aria-pressed="false">영남</button>
+            <button class="pill" type="button" data-region="호남" aria-pressed="false">호남</button>
+            <button class="pill" type="button" data-region="강원" aria-pressed="false">강원</button>
+            <button class="pill" type="button" data-region="제주" aria-pressed="false">제주</button>
           </div>
         </div>
         <label class="f-group">
@@ -1523,6 +1530,16 @@
     return { text: 'D-' + days, cls: '', days: days };
   }
 
+  // 구분(region)은 선택 사항이다. '' = 없음(미지정), '기타' = 예전에 저장된 값 호환용.
+  var REGION_VALUES = ['', '서울', '경기', '인천', '충청', '영남', '호남', '강원', '제주', '기타'];
+  function normalizeRegion(v) {
+    var s = String(v == null ? '' : v).trim();
+    return REGION_VALUES.indexOf(s) === -1 ? '' : s;
+  }
+  function hasAnyRegion(list) {
+    return (list || []).some(function (s) { return !!normalizeRegion(s && s.region); });
+  }
+
   // A store definition from vg_store_list (or DEFAULT_STORES) -> clean object, or null if unusable.
   function normalizeStoreDef(def) {
     if (!def || typeof def !== 'object') return null;
@@ -1537,8 +1554,7 @@
     var name = String(def.shortName == null ? '' : def.shortName).trim();
     if (!name) return null;
     var full = String(def.fullName == null ? '' : def.fullName).trim() || name;
-    var region = String(def.region == null ? '' : def.region).trim();
-    if (region !== '경기' && region !== '서울' && region !== '기타') region = '기타';
+    var region = normalizeRegion(def.region);
     var goal = parseInt(def.defaultGoal, 10);
     if (!isFinite(goal)) goal = 2;
     goal = clamp(goal, 0, 99);
@@ -1942,6 +1958,7 @@
       targetSum: c.targetSum,
       diff: c.diff,
       count: state.stores.length,
+      hasRegion: hasAnyRegion(state.stores),
       list: state.stores
     };
   }
@@ -1965,10 +1982,12 @@
       warn.className = 'state-tag ' + info.cls + ' report-warn';
     }
 
-    var html = '<table class="sheet" aria-label="팀장 보고용 매장 방문 목표 표">' +
+    // 구분(region)이 하나도 없는 매장들뿐이면 구분 칸을 아예 빼고, 일부만 있으면 빈 칸은 '-'로 보여 준다.
+    var showRegion = m.hasRegion;
+    var html = '<table class="sheet' + (showRegion ? '' : ' is-noregion') + '" aria-label="팀장 보고용 매장 방문 목표 표">' +
       '<thead><tr>' +
         '<th class="sheet-no">번호</th>' +
-        '<th class="sheet-region">구분</th>' +
+        (showRegion ? '<th class="sheet-region">구분</th>' : '') +
         '<th class="sheet-store">매장</th>' +
         '<th class="sheet-goal">목표</th>' +
       '</tr></thead><tbody>';
@@ -1976,13 +1995,13 @@
     m.list.forEach(function (s) {
       html += '<tr>' +
         '<td class="sheet-no">' + s.pos + '</td>' +
-        '<td class="sheet-region">' + escapeHtml(s.region) + '</td>' +
+        (showRegion ? '<td class="sheet-region">' + escapeHtml(s.region || '-') + '</td>' : '') +
         '<td class="sheet-store">' + escapeHtml(s.name) + '</td>' +
         '<td class="sheet-goal">' + s.t + '</td></tr>';
     });
 
     html += '<tr class="is-total">' +
-              '<td class="sheet-store" colspan="3">합계 · ' + m.count + '개 매장</td>' +
+              '<td class="sheet-store" colspan="' + (showRegion ? 3 : 2) + '">합계 · ' + m.count + '개 매장</td>' +
               '<td class="sheet-goal">' + m.targetSum + '</td></tr>' +
             '</tbody></table>';
 
@@ -2094,8 +2113,10 @@
     var S = 2;
     var W = 560;
     var PAD = 28;
-    var COL = [42, 58, 306, 114];
-    var TW = COL[0] + COL[1] + COL[2] + COL[3];
+    // 구분(region)이 있는 매장이 하나라도 있으면 구분 칸을 넣고, 전부 비어 있으면 구분 칸을 뺀다.
+    var showRegion = !!m.hasRegion;
+    var COL = showRegion ? [42, 58, 306, 114] : [42, 364, 114];
+    var TW = COL.reduce(function (a, b) { return a + b; }, 0);
     var HEAD_H = 34;
     var ROW_H = 30;
     var FONT = 'Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif';
@@ -2141,42 +2162,40 @@
     }
 
     var x0 = Math.round((W - TW) / 2);
-    var x1 = x0 + COL[0];
-    var x2 = x1 + COL[1];
-    var x3 = x2 + COL[2];
+    var xs = [x0];
+    for (var ci = 0; ci < COL.length; ci++) xs.push(xs[ci] + COL[ci]);
+    var iNo = 0;
+    var iReg = showRegion ? 1 : -1;
+    var iStore = showRegion ? 2 : 1;
+    var iGoal = COL.length - 1;
 
     textAt(m.month + '월 매장 방문 목표', x0, titleTop + titleH / 2, 21, '700', INK, 'left', TW);
     textAt('총 ' + m.total + '일 · 제외 ' + m.excluded + '일 · 근무일 ' + m.workdays + '일 · 방문목표 ' + m.goal + '곳 · 배분 합계 ' + m.targetSum + '곳',
       x0, metaTop + metaH / 2 + 1, 13, '400', '#5A6069', 'left', TW);
 
     var y = tableTop;
-    box(x0, y, COL[0], HEAD_H, '#EDEFF3');
-    box(x1, y, COL[1], HEAD_H, '#EDEFF3');
-    box(x2, y, COL[2], HEAD_H, '#EDEFF3');
-    box(x3, y, COL[3], HEAD_H, '#EDEFF3');
-    textAt('번호', x0 + COL[0] / 2, y + HEAD_H / 2 + 1, 12, '700', QUIET, 'center');
-    textAt('구분', x1 + COL[1] / 2, y + HEAD_H / 2 + 1, 12, '700', QUIET, 'center');
-    textAt('매장', x2 + 10, y + HEAD_H / 2 + 1, 12.5, '700', QUIET, 'left');
-    textAt('목표', x3 + COL[3] / 2, y + HEAD_H / 2 + 1, 12.5, '700', QUIET, 'center');
+    for (var ch = 0; ch < COL.length; ch++) box(xs[ch], y, COL[ch], HEAD_H, '#EDEFF3');
+    textAt('번호', xs[iNo] + COL[iNo] / 2, y + HEAD_H / 2 + 1, 12, '700', QUIET, 'center');
+    if (showRegion) textAt('구분', xs[iReg] + COL[iReg] / 2, y + HEAD_H / 2 + 1, 12, '700', QUIET, 'center');
+    textAt('매장', xs[iStore] + 10, y + HEAD_H / 2 + 1, 12.5, '700', QUIET, 'left');
+    textAt('목표', xs[iGoal] + COL[iGoal] / 2, y + HEAD_H / 2 + 1, 12.5, '700', QUIET, 'center');
     y += HEAD_H;
 
     m.list.forEach(function (s, i) {
       var ry = y + i * ROW_H;
-      box(x0, ry, COL[0], ROW_H, '#FFFFFF');
-      box(x1, ry, COL[1], ROW_H, '#F7F8FA');
-      box(x2, ry, COL[2], ROW_H, '#FFFFFF');
-      box(x3, ry, COL[3], ROW_H, '#FFFFFF');
-      textAt(String(s.pos), x0 + COL[0] / 2, ry + ROW_H / 2 + 1, 12.5, '700', QUIET, 'center');
-      textAt(s.region, x1 + COL[1] / 2, ry + ROW_H / 2 + 1, 12.5, '600', QUIET, 'center');
-      textAt(s.name, x2 + 10, ry + ROW_H / 2 + 1, 13.5, '500', INK, 'left', COL[2] - 16);
-      textAt(String(s.t), x3 + COL[3] / 2, ry + ROW_H / 2 + 1, 14, '700', INK, 'center');
+      for (var cr = 0; cr < COL.length; cr++) box(xs[cr], ry, COL[cr], ROW_H, cr === iReg ? '#F7F8FA' : '#FFFFFF');
+      textAt(String(s.pos), xs[iNo] + COL[iNo] / 2, ry + ROW_H / 2 + 1, 12.5, '700', QUIET, 'center');
+      if (showRegion) textAt(s.region || '-', xs[iReg] + COL[iReg] / 2, ry + ROW_H / 2 + 1, 12.5, '600', QUIET, 'center');
+      textAt(s.name, xs[iStore] + 10, ry + ROW_H / 2 + 1, 13.5, '500', INK, 'left', COL[iStore] - 16);
+      textAt(String(s.t), xs[iGoal] + COL[iGoal] / 2, ry + ROW_H / 2 + 1, 14, '700', INK, 'center');
     });
     y += m.list.length * ROW_H;
 
-    box(x0, y, COL[0] + COL[1] + COL[2], ROW_H, '#E7EAEE');
-    box(x3, y, COL[3], ROW_H, '#E7EAEE');
-    textAt('합계 · ' + m.count + '개 매장', x0 + 12, y + ROW_H / 2 + 1, 13, '700', INK, 'left', COL[0] + COL[1] + COL[2] - 20);
-    textAt(String(m.targetSum), x3 + COL[3] / 2, y + ROW_H / 2 + 1, 13.5, '700', INK, 'center');
+    var leftW = xs[iGoal] - x0;
+    box(x0, y, leftW, ROW_H, '#E7EAEE');
+    box(xs[iGoal], y, COL[iGoal], ROW_H, '#E7EAEE');
+    textAt('합계 · ' + m.count + '개 매장', x0 + 12, y + ROW_H / 2 + 1, 13, '700', INK, 'left', leftW - 20);
+    textAt(String(m.targetSum), xs[iGoal] + COL[iGoal] / 2, y + ROW_H / 2 + 1, 13.5, '700', INK, 'center');
 
     return cv;
   }
@@ -2393,7 +2412,9 @@
         '</span>' +
         '<svg class="glyph scc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>';
       el.querySelector('.scc-num').textContent = s.pos;
-      el.querySelector('.region-badge').textContent = s.region;
+      var badgeEl = el.querySelector('.region-badge');
+      badgeEl.textContent = s.region || '';
+      badgeEl.hidden = !s.region;
       el.querySelector('.scc-name').textContent = s.full;
       var codeEl = el.querySelector('.scc-code');
       var pwEl = el.querySelector('.scc-pw');
@@ -2496,7 +2517,8 @@
   }
 
   function fillModal(s) {
-    $('modalRegion').textContent = s.region;
+    $('modalRegion').textContent = s.region || '';
+    $('modalRegion').hidden = !s.region;
     $('modalNum').textContent = s.pos + '번 · ' + s.name;
     $('modalName').textContent = s.full;
     $('modalCode').textContent = codeText(s.code);
@@ -2707,7 +2729,7 @@
     open: false,
     mode: 'add',
     store: null,
-    region: '경기',
+    region: '',
     backToDetail: false,
     returnFocus: null,
     confirming: false
@@ -2754,7 +2776,7 @@
   }
 
   function setFormRegion(region) {
-    if (region !== '경기' && region !== '서울' && region !== '기타') region = '기타';
+    region = normalizeRegion(region);
     form.region = region;
     Array.prototype.forEach.call(document.querySelectorAll('#formRegion .pill'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-region') === region ? 'true' : 'false');
@@ -2798,7 +2820,7 @@
       ? (s.pos + '번 · 지금 이름 ' + s.name)
       : '새 담당 매장을 넣으면 3개 탭과 팀장 보고용 표에 바로 반영돼요.';
 
-    setFormRegion(editing ? s.region : '경기');
+    setFormRegion(editing ? s.region : '');
     $('formName').value = editing ? s.name : '';
     $('formFull').value = editing ? s.full : '';
     $('formGoal').value = editing ? s.t : 2;
@@ -3102,13 +3124,27 @@
   function trimStr(v) { return String(v == null ? '' : v).replace(/^\s+|\s+$/g, ''); }
   function removeKey(key) { try { window.localStorage.removeItem(key); } catch (e) {} }
 
-  // 매장명에 '서울' 또는 '경기'가 들어 있으면 그 구분으로, 아니면 '기타'로 둔다.
-  // (붙여넣은 뒤 ‘정보 수정’에서 구분을 바꿀 수 있다.)
+  // 일괄 등록: 매장 이름에 확실한 지역·동네 이름이 있을 때만 해당 권역으로 자동 인식하고,
+  // 분명하지 않으면 비워 둔다('없음'). (붙여넣은 뒤 ‘정보 수정’에서 언제든 바꿀 수 있다.)
+  var REGION_KEYWORDS = [
+    ['서울', ['서울', '강남', '서초', '송파', '잠실', '코엑스', '홍대', '신촌', '명동', '여의도', '영등포', '신림', '건대', '수유', '노원', '중계', '방학', '강동', '천호', '압구정', '마포', '용산', '종로', '동대문', '성수', '구로', '가산', '목동', '은평', '왕십리']],
+    ['경기', ['경기', '수원', '용인', '성남', '분당', '판교', '서현', '야탑', '모란', '위례', '기흥', '동백', '쥬네브', '김량장', '동탄', '화성', '의정부', '지행', '동두천', '포천', '양주', '진접', '남양주', '구리', '일산', '고양', '파주', '부천', '안양', '평촌', '안산', '시흥', '광명', '하남', '이천', '평택', '오산', '김포']],
+    ['인천', ['인천', '부평', '송도', '청라', '구월', '연수', '계양']],
+    ['충청', ['충청', '충북', '충남', '대전', '세종', '천안', '아산', '청주', '충주', '서산', '당진', '홍성', '제천']],
+    ['영남', ['영남', '경남', '경북', '부산', '해운대', '서면', '대구', '동성로', '울산', '창원', '마산', '김해', '진주', '양산', '포항', '구미', '경주', '안동', '거제']],
+    ['호남', ['호남', '전북', '전남', '광주', '전주', '익산', '군산', '목포', '여수', '순천', '광양']],
+    ['강원', ['강원', '춘천', '원주', '강릉', '속초', '동해', '삼척', '태백']],
+    ['제주', ['제주', '서귀포']]
+  ];
   function inferRegion(fullName) {
     var s = String(fullName || '');
-    if (s.indexOf('서울') !== -1) return '서울';
-    if (s.indexOf('경기') !== -1) return '경기';
-    return '기타';
+    for (var i = 0; i < REGION_KEYWORDS.length; i++) {
+      var keys = REGION_KEYWORDS[i][1];
+      for (var j = 0; j < keys.length; j++) {
+        if (s.indexOf(keys[j]) !== -1) return REGION_KEYWORDS[i][0];
+      }
+    }
+    return '';
   }
 
   // '001호점(강남역점)(C)' -> '강남' · '034호점(홍대입구몰점)(C)' -> '홍대입구'
