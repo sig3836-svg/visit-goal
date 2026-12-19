@@ -13,7 +13,7 @@
   })();
 </script>
 <meta name="theme-color" content="#334155">
-<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보, 전달·체크와 스페셜 요청을 한 화면에서 관리하는 웹앱">
+<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보, 전달·체크, 스페셜 요청과 팀 일정 공유를 한 화면에서 관리하는 웹앱">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -98,6 +98,14 @@
     --coral-strong: #C2410C;
     --coral-bright: #FB923C;
 
+    /* section 6 팀 일정: teal/cyan */
+    --teal-tab: #0E7490;
+    --teal-tab-ink: #FFFFFF;
+    --teal-off: #CFFAFE;
+    --teal-off-ink: #155E75;
+    --teal-strong: #0E7490;
+    --teal-bright: #22D3EE;
+
     /* top-bar '홈으로' nav: always deep slate, never the section accent */
     --home-nav-bg: #1E293B;
     --home-nav-ink: #FFFFFF;
@@ -163,6 +171,13 @@
       --coral-off-ink: #FED7AA;
       --coral-strong: #FDBA74;
       --coral-bright: #FB923C;
+
+      --teal-tab: #0E7490;
+      --teal-tab-ink: #FFFFFF;
+      --teal-off: rgb(34 211 238 / .22);
+      --teal-off-ink: #A5F3FC;
+      --teal-strong: #67E8F9;
+      --teal-bright: #22D3EE;
 
       --box-border: #3F4858;
       --tile-shadow: none;
@@ -232,6 +247,13 @@
     --coral-strong: #FDBA74;
     --coral-bright: #FB923C;
 
+    --teal-tab: #0E7490;
+    --teal-tab-ink: #FFFFFF;
+    --teal-off: rgb(34 211 238 / .22);
+    --teal-off-ink: #A5F3FC;
+    --teal-strong: #67E8F9;
+    --teal-bright: #22D3EE;
+
     --box-border: #3F4858;
     --tile-shadow: none;
     --row-rule: rgb(255 255 255 / .12);
@@ -287,6 +309,11 @@
     --accent-fill: var(--coral-tab); --accent-ink: var(--coral-tab-ink);
     --accent-soft: var(--coral-off); --accent-soft-ink: var(--coral-off-ink);
     --accent-strong: var(--coral-strong); --accent-bright: var(--coral-bright);
+  }
+  body[data-tab="teamcal"] {
+    --accent-fill: var(--teal-tab); --accent-ink: var(--teal-tab-ink);
+    --accent-soft: var(--teal-off); --accent-soft-ink: var(--teal-off-ink);
+    --accent-strong: var(--teal-strong); --accent-bright: var(--teal-bright);
   }
   /* dark steppers keep the tab-tinted look */
   @media (prefers-color-scheme: dark) {
@@ -465,7 +492,7 @@
 
   /* ---- home: smartphone app-launcher icon grid ---- */
   .home-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 7px;
     margin: 6px 0 0;
   }
   .home-tile {
@@ -488,17 +515,13 @@
   .home-tile-bulk .home-tile-ico { background: linear-gradient(145deg, #38BDF8 0%, #0369A1 100%); color: #FFFFFF; }
   .home-tile-notices .home-tile-ico { background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%); color: #FFFFFF; }
   .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FB923C 0%, #E11D48 100%); color: #FFFFFF; }
+  .home-tile-teamcal .home-tile-ico { background: linear-gradient(145deg, #2DD4BF 0%, #0E7490 100%); color: #FFFFFF; }
   .home-tile-title {
     margin-top: 8px; font-size: 17.5px; font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
     color: var(--text); word-break: keep-all;
   }
   .home-tile-sub { margin-top: 2px; font-size: 13px; font-weight: 600; line-height: 1.32; color: var(--quiet); }
   #homeGoalSub { white-space: pre-line; }
-  .home-tile-wide {
-    grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 11px; min-height: 70px;
-  }
-  .home-tile-wide .home-tile-title { margin-top: 0; }
-  .home-tile-txt { display: flex; flex-direction: column; min-width: 0; }
   .home-tile:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 
   /* ---- section top bar: ← 전체 메뉴 ---- */
@@ -1374,6 +1397,74 @@
   .sp-clear:active { transform: scale(.98); }
   .sp-clear.is-armed { background: var(--danger-bg); color: var(--on-danger); }
 
+  /* ---- section 6: 팀 일정 (공유 구글 캘린더) ---- */
+  .tc-toolbar { display: flex; align-items: stretch; gap: 6px; margin: 0 0 8px; min-width: 0; }
+  .tc-switch {
+    flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; min-width: 0;
+    padding: 4px; background: var(--track); border-radius: 16px;
+  }
+  .tc-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 46px; min-width: 0; padding: 0 4px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--quiet);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .tc-pill .glyph { width: 16px; height: 16px; flex: none; }
+  .tc-pill:active { transform: scale(.97); }
+  .tc-pill.is-active {
+    background: var(--card); color: var(--text);
+    box-shadow: 0 1px 3px rgb(15 23 42 / .16), 0 0 0 1.5px var(--teal-tab);
+  }
+  .tc-pill.is-active .glyph { color: var(--teal-strong); }
+  .tc-pill:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .tc-refresh {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 46px; padding: 0 11px; border: 0; border-radius: 14px;
+    background: var(--teal-tab); color: var(--teal-tab-ink);
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .tc-refresh .glyph { width: 16px; height: 16px; }
+  .tc-refresh:active { transform: scale(.96); filter: brightness(.94); }
+  .tc-refresh:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .tc-refresh.is-spinning .glyph { animation: tc-spin 620ms linear infinite; }
+  @keyframes tc-spin { to { transform: rotate(360deg); } }
+  .tc-frame-wrap {
+    position: relative; width: 100%; min-width: 0; height: 544px;
+    border: 1.5px solid var(--box-border); border-radius: 18px; overflow: hidden;
+    background: var(--card); box-shadow: var(--tile-shadow);
+  }
+  .tc-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--card); }
+  .tc-loading {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px; background: var(--card); color: var(--quiet);
+    font-size: 14.5px; font-weight: 700; line-height: 1.5; text-align: center;
+    transition: opacity 160ms ease-out;
+  }
+  .tc-loading.is-off { opacity: 0; pointer-events: none; }
+  .tc-spinner {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 3px solid var(--track); border-top-color: var(--teal-tab);
+    animation: tc-spin 800ms linear infinite;
+  }
+  .tc-open {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 54px; margin-top: 10px; padding: 0 14px;
+    border-radius: 16px; background: var(--teal-tab); color: var(--teal-tab-ink);
+    font-size: 16px; font-weight: 800; letter-spacing: -0.01em; text-align: center; text-decoration: none;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .tc-open .glyph { width: 19px; height: 19px; }
+  .tc-open:active { transform: scale(.98); filter: brightness(.94); }
+  .tc-open:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .tc-note { margin: 8px 4px 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--quiet); text-align: center; }
+  @media (max-width: 359px) {
+    .tc-pill { font-size: 13px; }
+    .tc-refresh { padding: 0 10px; }
+    .tc-refresh span { display: none; }
+  }
+
   /* ---- 전달 건 입력 시트: 붙여넣기 · 매장 칩 · 문구 관리 ---- */
   .ntc-paste {
     display: block; width: 100%; min-height: 64px; padding: 10px 13px;
@@ -1535,13 +1626,13 @@
     .sum-count { font-size: 16px; }
     .sum-alloc, .sum-other { font-size: 12.5px; }
     .toolbar { max-width: 640px; }
-    .home-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .home-grid { max-width: 640px; margin-left: auto; margin-right: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .home-tile { min-height: 118px; padding: 12px 14px; }
-    .home-tile-wide { min-height: 80px; }
     .home-tile-ico { width: 46px; height: 46px; border-radius: 13px; }
     .home-tile-ico .glyph { width: 25px; height: 25px; }
     .home-tile-title { font-size: 19px; }
-    .section-bar, .ntc-add, .ntc-list, .ntc-empty, .sp-card { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .section-bar, .ntc-add, .ntc-list, .ntc-empty, .sp-card, .tc-toolbar, .tc-frame-wrap, .tc-open, .tc-note { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .tc-frame-wrap { height: 640px; }
     .chip, .edit-toggle { min-height: 44px; font-size: 14px; padding: 0 14px; }
     .stores { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .tile { padding: 8px 10px 9px; }
@@ -1594,6 +1685,9 @@
   <symbol id="glyph-chat" viewBox="0 0 24 24"><path d="M12 4c-4.4 0-8 2.7-8 6 0 1.9 1.1 3.6 2.8 4.7L6 19l3.9-1.8c.7.1 1.4.2 2.1.2 4.4 0 8-2.7 8-6s-3.6-6-8-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-camera" viewBox="0 0 24 24"><path d="M4 8.2h3.2L8.8 5.8h6.4l1.6 2.4H20v10.6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="glyph-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4.5h6v2.6H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.8h17M8 3.2v3.8M16 3.2v3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-list" viewBox="0 0 24 24"><path d="M8.5 6.5h11.5M8.5 12h11.5M8.5 17.5h11.5M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <main class="app">
@@ -1668,12 +1762,15 @@
         <span class="home-tile-title">전달 · 체크</span>
         <span class="home-tile-sub" id="homeNoticesSub">새 전달 건 만들기</span>
       </button>
-      <button class="home-tile home-tile-special home-tile-wide" id="homeSpecial" type="button">
+      <button class="home-tile home-tile-special" id="homeSpecial" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></span>
-        <span class="home-tile-txt">
-          <span class="home-tile-title">스페셜 요청</span>
-          <span class="home-tile-sub" id="homeSpecialSub">매장 선택 → 문구 복사</span>
-        </span>
+        <span class="home-tile-title">스페셜 요청</span>
+        <span class="home-tile-sub" id="homeSpecialSub">매장 선택 → 문구 복사</span>
+      </button>
+      <button class="home-tile home-tile-teamcal" id="homeTeamCal" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></span>
+        <span class="home-tile-title">팀 일정</span>
+        <span class="home-tile-sub" id="homeTeamCalSub">오픈 · 폐점 · 실사 공유</span>
       </button>
     </div>
   </section>
@@ -1955,6 +2052,41 @@
       </button>
       <button class="sp-clear" id="spClear" type="button">지우기</button>
     </div>
+  </section>
+
+  <section class="panel" id="panelTeamCal" role="region" aria-label="팀 일정" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <span class="section-bar-title">팀 일정</span>
+    </div>
+    <div class="tc-toolbar">
+      <div class="tc-switch" id="tcSwitch" role="group" aria-label="팀 일정 보기 방식">
+        <button class="tc-pill is-active" type="button" data-tc="month" aria-pressed="true">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+          <span>월간 달력</span>
+        </button>
+        <button class="tc-pill" type="button" data-tc="agenda" aria-pressed="false">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+          <span>일정 목록</span>
+        </button>
+      </div>
+      <button class="tc-refresh" id="tcRefresh" type="button" aria-label="팀 일정 새로고침">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-refresh"></use></svg>
+        <span>새로고침</span>
+      </button>
+    </div>
+    <div class="tc-frame-wrap">
+      <iframe class="tc-frame" id="tcFrame" title="SV 팀 일정 구글 캘린더" src="https://calendar.google.com/calendar/embed?src=e47f9ab99ce9e98a92bdf38916e1de78febd9594131be521334024676fb629b1%40group.calendar.google.com&amp;ctz=Asia%2FSeoul&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0&amp;mode=MONTH" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="tc-loading" id="tcLoading">
+        <div class="tc-spinner" aria-hidden="true"></div>
+        <div id="tcLoadingText">팀 일정 달력을 불러오는 중…</div>
+      </div>
+    </div>
+    <a class="tc-open" id="tcOpen" href="https://calendar.google.com/calendar/u/0/r?cid=e47f9ab99ce9e98a92bdf38916e1de78febd9594131be521334024676fb629b1%40group.calendar.google.com" target="_blank" rel="noopener">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+      <span>내 구글 캘린더에도 추가 / 크게 보기</span>
+    </a>
+    <div class="tc-note">오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 실시간으로 공유됩니다.</div>
   </section>
 
 </main>
@@ -3664,14 +3796,82 @@
     if (v === 'calc') renderResults();
   }
 
+  // ---- section 6: 팀 일정 (팀 공유 구글 캘린더) ----
+  var TC_CAL_ID = 'e47f9ab99ce9e98a92bdf38916e1de78febd9594131be521334024676fb629b1%40group.calendar.google.com';
+  var TC_BASE = 'https://calendar.google.com/calendar/embed?src=' + TC_CAL_ID +
+    '&ctz=Asia%2FSeoul&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0';
+  var TC_URL = { month: TC_BASE + '&mode=MONTH', agenda: TC_BASE + '&mode=AGENDA' };
+  var TC_OPEN_URL = 'https://calendar.google.com/calendar/u/0/r?cid=' + TC_CAL_ID;
+  var tc = { view: 'month', loaded: false, timer: null };
+
+  function tcShowLoading() {
+    var l = $('tcLoading'), t = $('tcLoadingText');
+    if (!l) return;
+    l.hidden = false;
+    l.classList.remove('is-off');
+    if (t) t.textContent = '팀 일정 달력을 불러오는 중…';
+    if (tc.timer) clearTimeout(tc.timer);
+    tc.timer = setTimeout(function () {
+      if (t && !l.hidden && !l.classList.contains('is-off')) {
+        t.textContent = '달력이 바로 안 보이면 아래 버튼으로 크게 열어 보세요.';
+      }
+    }, 8000);
+  }
+  function tcHideLoading() {
+    var l = $('tcLoading');
+    if (!l) return;
+    if (tc.timer) { clearTimeout(tc.timer); tc.timer = null; }
+    l.classList.add('is-off');
+    setTimeout(function () { if (l.classList.contains('is-off')) l.hidden = true; }, 220);
+  }
+  function setTeamCalView(view) {
+    var v = view === 'agenda' ? 'agenda' : 'month';
+    tc.view = v;
+    Array.prototype.forEach.call(document.querySelectorAll('#tcSwitch .tc-pill'), function (b) {
+      var on = b.getAttribute('data-tc') === v;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var f = $('tcFrame');
+    if (!f) return;
+    tcShowLoading();
+    f.src = TC_URL[v];
+  }
+  function onTeamCalOpen() {
+    var f = $('tcFrame');
+    if (!f) return;
+    if (!f.getAttribute('src') || !tc.loaded) tcShowLoading();
+  }
+  (function initTeamCal() {
+    var f = $('tcFrame');
+    if (!f) return;
+    f.addEventListener('load', function () {
+      if (f.getAttribute('src') === 'about:blank') return;
+      tc.loaded = true;
+      tcHideLoading();
+    });
+    var sw = $('tcSwitch');
+    if (sw) sw.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.tc-pill') : null;
+      if (!b) return;
+      setTeamCalView(b.getAttribute('data-tc'));
+    });
+    var rb = $('tcRefresh');
+    if (rb) rb.addEventListener('click', function () {
+      setTeamCalView(tc.view);
+      rb.classList.add('is-spinning');
+      setTimeout(function () { rb.classList.remove('is-spinning'); }, 900);
+    });
+  })();
+
   function setTab(tab) {
     if (tab === 'stores') { setGoalView('stores'); tab = 'goal'; }
     else if (tab === 'calc') { setGoalView('calc'); tab = 'goal'; }
-    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial') };
+    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial'), teamcal: $('panelTeamCal') };
     if (!panels[tab]) tab = 'home';
     state.tab = tab;
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
-    var tiles = { goal: $('homeGoal'), codes: $('homeCodes'), bulk: $('homeBulk'), notices: $('homeNotices'), special: $('homeSpecial') };
+    var tiles = { goal: $('homeGoal'), codes: $('homeCodes'), bulk: $('homeBulk'), notices: $('homeNotices'), special: $('homeSpecial'), teamcal: $('homeTeamCal') };
     Object.keys(tiles).forEach(function (k) {
       if (!tiles[k]) return;
       var on = k === tab;
@@ -3682,6 +3882,7 @@
     hideSnack();
     if (tab === 'notices') renderNotices();
     if (tab === 'special') renderSpecial();
+    if (tab === 'teamcal') onTeamCalOpen();
     if (tab === 'home') renderHome();
     if (tab === 'bulk' && $('bulkCount')) updateBulkCount();
     if (tab === 'goal') setGoalView(state.goalView);
@@ -3692,6 +3893,7 @@
   $('homeBulk').addEventListener('click', function () { openBulk(); });
   $('homeNotices').addEventListener('click', function () { setTab('notices'); });
   $('homeSpecial').addEventListener('click', function () { setTab('special'); });
+  $('homeTeamCal').addEventListener('click', function () { setTab('teamcal'); });
   $('goalSwitch').addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('.goal-pill') : null;
     if (!b) return;
