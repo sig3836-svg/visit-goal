@@ -954,6 +954,8 @@
   .bulk-lead { padding: 14px 16px; }
   .bulk-lead-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
   .bulk-lead-desc { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--quiet); }
+  .bulk-lead-desc b { color: var(--text); font-weight: 800; }
+  .bulk-lead-foot { margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
   .bulk-formats { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .bulk-formats li { font-size: 14px; line-height: 1.45; color: var(--quiet); padding-left: 2px; }
   .bulk-formats b {
@@ -1864,12 +1866,14 @@
 
     <div class="card bulk-lead">
       <div class="bulk-lead-title">엑셀 · ERP · 카톡 목록을 그대로 붙여넣어요</div>
-      <div class="bulk-lead-desc">한 줄에 매장 하나씩. 칸 수에 맞는 형식을 자동으로 알아서 넣어요.</div>
+      <div class="bulk-lead-desc">한 줄에 매장 하나씩.<br><b>매장명은 필수!</b> 매장명이 맨 앞에 들어가야 해당 매장에 알맞게 들어갑니다.</div>
       <ul class="bulk-formats" id="bulkFormats">
-        <li><b>기본</b>호점명 · 코드 · 비번</li>
-        <li><b>계약</b>호점명 · 코드 · 비번 + 계약 시작일 · 계약 종료일 · 수수료</li>
-        <li><b>매출</b>월 매출 · 본사 · 매니저 표 그대로 붙여넣기 <span class="bulk-tag">매출 · 본사 · 매니저 자동 반영</span></li>
+        <li><b>필수</b>매장명 (호점명) — 맨 앞에 꼭!</li>
+        <li><b>함께</b>코드 · 비번</li>
+        <li><b>함께</b>계약 시작일 · 종료일 · 수수료(%)</li>
+        <li><b>함께</b>월 매출 · 본사 · 매니저</li>
       </ul>
+      <div class="bulk-lead-foot">엑셀에서 복사한 그대로 붙여넣으시면 필요한 항목만 자동으로 골라 넣습니다.</div>
     </div>
 
     <div class="section-cap">1. 등록 방식</div>
@@ -4494,9 +4498,9 @@
     });
     var hint = $('bulkHint');
     if (bulk.mode === 'replace') {
-      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>, <b>호점명 · 계약 시작일 · 계약 종료일 · 수수료</b>, <b>호점명 · 코드 · 비번 · 계약 시작일 · 계약 종료일 · 수수료</b>, <b>월 매출 · 본사 · 매니저 표 그대로 붙여넣기</b> 줄을 넣을 수 있어요.';
+      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. 한 줄에 매장 하나씩 <b>매장명(호점명)</b>을 맨 앞에 넣고, <b>코드 · 비번</b>, <b>계약 시작일 · 종료일 · 수수료(%)</b>, <b>월 매출 · 본사 · 매니저</b>를 함께 붙여넣을 수 있어요.';
     } else {
-      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b> 또는 <b>호점명 · 코드 · 비번 · 계약 시작일 · 계약 종료일 · 수수료</b>로 추가해요. <b>호점명 · 계약 시작일 · 계약 종료일 · 수수료</b> 줄은 계약 정보만 바꿔 넣어요. <b>월 매출 · 본사 · 매니저 표 그대로 붙여넣기</b> 줄은 목록에 있는 매장의 월 매출 · 본사 · 매니저 · 수수료 · 계약종료일을 바꿔 넣고, 목록에 없는 줄은 건너뛰어요.';
+      hint.innerHTML = '새 매장은 <b>매장명(호점명)</b>을 맨 앞에 넣고 <b>코드 · 비번</b>이나 <b>계약 시작일 · 종료일 · 수수료(%)</b>를 함께 붙여넣어요. <b>월 매출 · 본사 · 매니저</b>까지 있으면 목록에 있는 매장의 실적 · 수수료 · 계약종료일을 같이 바꿔 넣고, 목록에 없는 매장은 건너뛰어요.';
     }
     $('bulkSubmit').textContent = bulk.mode === 'replace' ? '새로 덮어쓰기' : '기존 목록에 추가 · 병합하기';
     $('bulkResult').hidden = true;
