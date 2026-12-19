@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#334155">
-<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호를 한 화면에서 관리하는 웹앱">
+<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보를 한 화면에서 관리하는 웹앱">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -460,6 +460,20 @@
   .code-search:focus { outline: none; border-color: var(--green-tab); }
   .code-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
+  .code-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; }
+  .sort-chips { display: flex; gap: 4px; min-width: 0; }
+  .sort-chip {
+    flex: 0 0 auto; min-height: 44px; padding: 0 13px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    border: 0; border-radius: 999px;
+    background: var(--card); color: var(--quiet);
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out;
+  }
+  .sort-chip:active { transform: scale(.97); }
+  .sort-chip[aria-pressed="true"] { background: var(--green-tab); color: var(--green-tab-ink); }
+  .sort-chip:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
+
   .code-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .store-code-card {
     display: flex; align-items: center; gap: 10px;
@@ -488,6 +502,23 @@
   .scc-meta { font-size: 15px; color: var(--quiet); white-space: nowrap; }
   .scc-meta b { color: var(--text); font-weight: 800; font-size: 16px; letter-spacing: .02em; }
   .scc-chev { width: 18px; height: 18px; color: var(--quiet); flex: none; transform: rotate(-90deg); }
+  .scc-contract {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px;
+    margin-top: 1px; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--quiet);
+  }
+  .scc-contract b { color: var(--text); font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; }
+  .scc-contract .scc-fee b { color: var(--green); }
+  .scc-contract .scc-end b { font-variant-numeric: tabular-nums; }
+  .scc-contract.is-none { font-size: 14.5px; color: var(--quiet); }
+  .scc-end .dday { margin-left: 6px; }
+  .dday {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 9px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; line-height: 1.4; white-space: nowrap; letter-spacing: 0;
+    background: var(--green-soft); color: var(--green);
+  }
+  .dday.is-warn { background: var(--amber-soft); color: var(--amber); }
+  .dday.is-urgent, .dday.is-expired { background: var(--danger-bg); color: var(--on-danger); }
   .code-note { margin-top: 10px; text-align: center; font-size: 13px; color: var(--quiet); }
 
   /* ---- store detail modal (big, standalone, only one store) ---- */
@@ -700,6 +731,34 @@
   .modal-edit + .modal-done { margin-top: 8px; }
   .scc-meta b.is-none { color: var(--quiet); font-weight: 700; font-size: 14.5px; letter-spacing: 0; }
 
+  /* ---- contract info (tab 3 cards & detail modal) ---- */
+  .modal-contract {
+    margin-top: 14px; padding: 12px 12px 12px; border-radius: 18px;
+    background: var(--green-off);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 8px;
+  }
+  .mc-cell { min-width: 0; text-align: center; }
+  .mc-cell.mc-fee { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid rgb(4 120 87 / .18); }
+  .mc-cap { font-size: 14.5px; font-weight: 700; color: var(--green-off-ink); }
+  .mc-val {
+    margin-top: 1px; font-size: 19px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em;
+    color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .mc-val.is-none { font-size: 17px; font-weight: 700; color: var(--quiet); }
+  .mc-cell.mc-fee .mc-val { font-size: 22px; color: var(--green); }
+  .mc-cell .dday { margin-top: 4px; font-size: 14px; padding: 2px 10px; }
+
+  .f-date { font-variant-numeric: tabular-nums; }
+  .f-date::-webkit-calendar-picker-indicator { opacity: .7; cursor: pointer; }
+  @media (prefers-color-scheme: dark) {
+    .f-date::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .8; }
+  }
+  .f-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+  .f-two label, .f-comm { display: block; min-width: 0; }
+  .f-two .f-opt, .f-comm .f-opt { display: block; margin: 0 2px 6px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .f-two .f-input { font-size: 17px; padding-left: 10px; padding-right: 6px; }
+  .f-comm { margin-top: 12px; }
+
   /* ---- wide windows ---- */
   @media (min-width: 800px) {
     .app { max-width: 1000px; padding: 20px 24px calc(44px + env(safe-area-inset-bottom)); }
@@ -765,7 +824,7 @@
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab tab-stores is-active" id="tabStores" type="button" role="tab" aria-selected="true" aria-controls="panelStores">매장별 달성</button>
     <button class="tab tab-calc" id="tabCalc" type="button" role="tab" aria-selected="false" aria-controls="panelCalc">근무일 · 목표 계산</button>
-    <button class="tab tab-codes" id="tabCodes" type="button" role="tab" aria-selected="false" aria-controls="panelCodes">코드 · 비번</button>
+    <button class="tab tab-codes" id="tabCodes" type="button" role="tab" aria-selected="false" aria-controls="panelCodes">코드 · 계약</button>
   </div>
 
   <section class="panel" id="panelStores" role="tabpanel" aria-labelledby="tabStores">
@@ -782,8 +841,8 @@
 
     <div class="card empty-card" id="storesEmpty" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">‘코드 · 비번’ 탭에서 ‘일괄 등록’이나 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
-      <button class="empty-go" id="emptyGoCodes" type="button">코드 · 비번 탭으로 가기</button>
+      <div class="empty-desc">‘코드 · 계약’ 탭에서 ‘일괄 등록’이나 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
+      <button class="empty-go" id="emptyGoCodes" type="button">코드 · 계약 탭으로 가기</button>
     </div>
     <div class="stores" id="storeList" aria-label="매장별 달성 현황"></div>
     <div class="empty" id="emptyMsg" hidden>이번 달 모든 매장을 달성했어요!</div>
@@ -898,7 +957,13 @@
 
   <section class="panel" id="panelCodes" role="tabpanel" aria-labelledby="tabCodes" hidden>
     <div class="code-search-wrap" id="codeSearchWrap">
-      <input class="code-search" id="codeSearch" type="search" inputmode="search" autocomplete="off" placeholder="매장명·코드 검색 (예: 강남, A123)" aria-label="매장 검색">
+      <input class="code-search" id="codeSearch" type="search" inputmode="search" autocomplete="off" placeholder="매장명·코드·수수료 검색 (예: 강남, A123, 15%)" aria-label="매장 검색">
+    </div>
+    <div class="code-tools" id="codeTools">
+      <div class="sort-chips" id="codeSort" role="group" aria-label="계약 정렬">
+        <button class="sort-chip" type="button" data-sort="default" aria-pressed="true">기본순</button>
+        <button class="sort-chip" type="button" data-sort="end" aria-pressed="false">계약 만료순</button>
+      </div>
     </div>
     <div class="add-row">
       <button class="add-store" id="addStoreCodes" type="button">
@@ -914,9 +979,9 @@
       <div class="empty-title">아직 등록된 매장이 없어요</div>
       <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 <b>일괄 등록</b>을 누르면 한 번에 들어가요!</div>
     </div>
-    <div class="code-list" id="codeList" aria-label="매장 코드와 비밀번호"></div>
+    <div class="code-list" id="codeList" aria-label="매장 코드·비밀번호·계약 정보"></div>
     <div class="empty" id="codeEmpty" hidden>검색 결과가 없어요</div>
-    <div class="code-note" id="codeNote">매장을 탭하면 코드와 비밀번호를 크게 볼 수 있어요.</div>
+    <div class="code-note" id="codeNote">매장을 탭하면 코드·비밀번호·계약 정보를 크게 볼 수 있어요.</div>
   </section>
 
 </main>
@@ -937,6 +1002,21 @@
       <div class="modal-cap">비밀번호</div>
       <div class="modal-val" id="modalPw"></div>
       <button class="modal-copy" type="button" id="modalCopyPw">비번 복사</button>
+    </div>
+    <div class="modal-contract" aria-label="계약 정보">
+      <div class="mc-cell">
+        <div class="mc-cap">계약 시작일</div>
+        <div class="mc-val" id="modalStart"></div>
+      </div>
+      <div class="mc-cell">
+        <div class="mc-cap">계약 종료일</div>
+        <div class="mc-val" id="modalEnd"></div>
+        <div><span class="dday" id="modalDday" hidden></span></div>
+      </div>
+      <div class="mc-cell mc-fee">
+        <div class="mc-cap">수수료</div>
+        <div class="mc-val" id="modalComm"></div>
+      </div>
     </div>
     <button class="modal-edit" type="button" id="modalEdit">정보 수정</button>
     <button class="modal-done" type="button" id="modalClose">닫기</button>
@@ -985,8 +1065,25 @@
         </label>
         <label class="f-group">
           <span class="f-label">비밀번호 <span class="f-opt">선택</span></span>
-          <input class="f-input f-mono" id="formPw" type="text" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: 1234 (비우면 미등록)" enterkeyhint="done">
+          <input class="f-input f-mono" id="formPw" type="text" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: 1234 (비우면 미등록)" enterkeyhint="next">
         </label>
+        <div class="f-group">
+          <span class="f-label">계약 기간 · 수수료 <span class="f-opt">선택</span></span>
+          <div class="f-two">
+            <label>
+              <span class="f-opt">계약 시작일</span>
+              <input class="f-input f-date" id="formContractStart" type="date" autocomplete="off">
+            </label>
+            <label>
+              <span class="f-opt">계약 종료일</span>
+              <input class="f-input f-date" id="formContractEnd" type="date" autocomplete="off">
+            </label>
+          </div>
+          <label class="f-comm">
+            <span class="f-opt">수수료</span>
+            <input class="f-input" id="formCommission" type="text" maxlength="8" inputmode="decimal" autocomplete="off" placeholder="예: 15% 또는 11.5%">
+          </label>
+        </div>
         <div class="form-error" id="formError" role="alert" hidden></div>
         <button class="form-save" id="formSave" type="submit">저장</button>
         <button class="form-cancel" id="formCancel" type="button">취소</button>
@@ -1026,7 +1123,7 @@
     </div>
     <div class="bulk-hint" id="bulkHint"></div>
     <label class="sr-only" for="bulkInput">매장 목록 붙여넣기</label>
-    <textarea class="bulk-input" id="bulkInput" rows="8" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" aria-describedby="bulkHint" placeholder="예:&#10;001호점(강남역점)(C)&#9;A123&#9;1234&#10;034호점(홍대입구점)(C)&#9;B456&#9;5678"></textarea>
+    <textarea class="bulk-input" id="bulkInput" rows="8" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" aria-describedby="bulkHint" placeholder="예:&#10;001호점(강남역점)(C)&#9;A123&#9;1234&#10;034호점(홍대입구점)(C)&#9;2026-03-01&#9;2027-02-28&#9;14%"></textarea>
     <div class="bulk-count" id="bulkCount" aria-live="polite">0줄 인식됨</div>
     <div class="form-error" id="bulkError" role="alert" hidden></div>
     <button class="form-save" id="bulkSubmit" type="button">일괄 등록하기</button>
@@ -1043,7 +1140,7 @@
   var PER_DAY = 3;
 
   // No stores are preloaded. Every colleague starts with an empty list and adds
-  // their own stores in the 코드 · 비번 tab (일괄 등록 or + 매장 추가).
+  // their own stores in the 코드 · 계약 tab (일괄 등록 or + 매장 추가).
   // Saved in vg_store_list as: id, region, shortName, fullName, defaultGoal, code, password.
   var DEFAULT_STORES = [];
 
@@ -1091,6 +1188,56 @@
     return { total: daysInMonth(month), annual: 0, holiday: 0, off: 0, office: 0, special: 0, support: 0 };
   }
 
+  // ---- contract info helpers (계약 시작일 · 종료일 · 수수료) ----
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // '2026-10-08' · '2026.10.8' · '2026/10/08' → '2026-10-08'. '' when empty, null when not a real date.
+  function normalizeDateStr(v) {
+    var s = String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
+    if (!s) return '';
+    var m = s.match(/^(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\.?$/);
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return y + '-' + pad2(mo) + '-' + pad2(d);
+  }
+
+  // '15%' · '15' · '11.5%' → '15%' / '11.5%'. '' when empty, null when not a number.
+  function normalizeCommission(v) {
+    var s = String(v == null ? '' : v).replace(/\s+/g, '');
+    if (!s) return '';
+    s = s.replace(/％/g, '%');
+    if (/^\d+(\.\d+)?$/.test(s)) s += '%';
+    if (!/^\d+(\.\d+)?%$/.test(s)) return null;
+    return s;
+  }
+
+  function ymdToDate(ymd) {
+    var n = normalizeDateStr(ymd);
+    if (!n) return null;
+    var p = n.split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+
+  function todayStart() {
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  // D-day → { text, cls, days } · null when no end date.
+  function ddayInfo(ymd) {
+    var end = ymdToDate(ymd);
+    if (!end) return null;
+    var days = Math.round((end.getTime() - todayStart().getTime()) / 86400000);
+    if (days < 0) return { text: '만료', cls: 'is-expired', days: days };
+    if (days === 0) return { text: 'D-day', cls: 'is-urgent', days: 0 };
+    if (days <= 7) return { text: 'D-' + days, cls: 'is-urgent', days: days };
+    if (days <= 30) return { text: 'D-' + days, cls: 'is-warn', days: days };
+    return { text: 'D-' + days, cls: '', days: days };
+  }
+
   // A store definition from vg_store_list (or DEFAULT_STORES) -> clean object, or null if unusable.
   function normalizeStoreDef(def) {
     if (!def || typeof def !== 'object') return null;
@@ -1110,10 +1257,14 @@
     var goal = parseInt(def.defaultGoal, 10);
     if (!isFinite(goal)) goal = 2;
     goal = clamp(goal, 0, 99);
+    var cs = normalizeDateStr(def.contractStart); if (cs === null) cs = '';
+    var ce = normalizeDateStr(def.contractEnd); if (ce === null) ce = '';
+    var cm = normalizeCommission(def.commission); if (cm === null) cm = '';
     return {
       id: id, region: region, shortName: name, fullName: full, defaultGoal: goal,
       code: String(def.code == null ? '' : def.code).trim(),
-      password: String(def.password == null ? '' : def.password).trim()
+      password: String(def.password == null ? '' : def.password).trim(),
+      contractStart: cs, contractEnd: ce, commission: cm
     };
   }
 
@@ -1179,7 +1330,8 @@
       var s = {
         id: def.id, pos: i + 1, region: def.region,
         name: def.shortName, full: def.fullName,
-        t: def.defaultGoal, d: 0, code: def.code, pw: def.password
+        t: def.defaultGoal, d: 0, code: def.code, pw: def.password,
+        contractStart: def.contractStart, contractEnd: def.contractEnd, commission: def.commission
       };
       var raw = read(K.store(s.id));
       if (raw === null || raw === '') return s;
@@ -1201,7 +1353,8 @@
     var list = state.stores.map(function (s) {
       return {
         id: s.id, region: s.region, shortName: s.name, fullName: s.full,
-        defaultGoal: s.t, code: s.code, password: s.pw
+        defaultGoal: s.t, code: s.code, password: s.pw,
+        contractStart: s.contractStart || '', contractEnd: s.contractEnd || '', commission: s.commission || ''
       };
     });
     write(K.list, JSON.stringify(list));
@@ -1807,13 +1960,77 @@
     });
   }
 
-  // ---- tab 3: store codes & passwords ----
+  // ---- tab 3: store codes, passwords & contracts ----
   var codeCardRefs = {};
   var codeQuery = '';
+  var codeSort = 'default';
+
+  function sortStoresForCodes() {
+    if (codeSort !== 'end') return state.stores.slice();
+    return state.stores.slice().sort(function (a, b) {
+      var da = ymdToDate(a.contractEnd), db = ymdToDate(b.contractEnd);
+      if (da && db) {
+        if (da.getTime() !== db.getTime()) return da.getTime() - db.getTime();
+        return a.pos - b.pos;
+      }
+      if (da) return -1;
+      if (db) return 1;
+      return a.pos - b.pos;
+    });
+  }
+
+  // One card's contract line: “수수료 15% · 종료 2026-12-31 [D-12]”
+  function fillContractLine(el, s) {
+    el.innerHTML = '';
+    el.classList.remove('is-none');
+    var fee = s.commission || '';
+    var end = s.contractEnd || '';
+    var start = s.contractStart || '';
+    if (!fee && !end && !start) {
+      el.classList.add('is-none');
+      el.textContent = '계약 정보 없음';
+      return;
+    }
+    if (fee) {
+      var feeSpan = document.createElement('span');
+      feeSpan.className = 'scc-fee';
+      feeSpan.appendChild(document.createTextNode('수수료 '));
+      var feeB = document.createElement('b');
+      feeB.textContent = fee;
+      feeSpan.appendChild(feeB);
+      el.appendChild(feeSpan);
+    } else {
+      var noFee = document.createElement('span');
+      noFee.textContent = '수수료 미입력';
+      el.appendChild(noFee);
+    }
+    if (end) {
+      var endSpan = document.createElement('span');
+      endSpan.className = 'scc-end';
+      endSpan.appendChild(document.createTextNode('종료 '));
+      var endB = document.createElement('b');
+      endB.textContent = end;
+      endSpan.appendChild(endB);
+      var dd = ddayInfo(end);
+      if (dd) {
+        var badge = document.createElement('span');
+        badge.className = 'dday' + (dd.cls ? ' ' + dd.cls : '');
+        badge.textContent = dd.text;
+        endSpan.appendChild(badge);
+      }
+      el.appendChild(endSpan);
+    } else {
+      var noEnd = document.createElement('span');
+      noEnd.textContent = '종료일 미입력';
+      el.appendChild(noEnd);
+    }
+  }
 
   function buildCodeList() {
     var list = $('codeList');
-    state.stores.forEach(function (s) {
+    list.innerHTML = '';
+    codeCardRefs = {};
+    sortStoresForCodes().forEach(function (s) {
       var el = document.createElement('button');
       el.type = 'button';
       el.className = 'store-code-card';
@@ -1823,6 +2040,7 @@
         '<span class="scc-main">' +
           '<span class="scc-top"><span class="region-badge"></span><span class="scc-name"></span></span>' +
           '<span class="scc-meta">코드 <b class="scc-code"></b> · 비번 <b class="scc-pw"></b></span>' +
+          '<span class="scc-contract"></span>' +
         '</span>' +
         '<svg class="glyph scc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>';
       el.querySelector('.scc-num').textContent = s.pos;
@@ -1834,7 +2052,8 @@
       pwEl.textContent = codeText(s.pw);
       codeEl.classList.toggle('is-none', !hasCode(s.code));
       pwEl.classList.toggle('is-none', !hasCode(s.pw));
-      el.setAttribute('aria-label', s.pos + '번 ' + s.full + ' — 코드와 비밀번호 크게 보기');
+      fillContractLine(el.querySelector('.scc-contract'), s);
+      el.setAttribute('aria-label', s.pos + '번 ' + s.full + ' — 코드·비밀번호·계약 정보 크게 보기');
       el.addEventListener('click', function () { openModal(s, el); });
       codeCardRefs[s.id] = el;
       list.appendChild(el);
@@ -1846,20 +2065,34 @@
     $('codeEmptyState').hidden = !noStores;
     $('codeSearchWrap').hidden = noStores;
     $('codeNote').hidden = noStores;
+    $('codeTools').hidden = noStores;
     if (noStores) { $('codeEmpty').hidden = true; return; }
     var q = codeQuery.trim().toLowerCase();
     var visible = 0;
     state.stores.forEach(function (s) {
-      var hit = !q
-        || s.full.toLowerCase().indexOf(q) !== -1
-        || s.name.toLowerCase().indexOf(q) !== -1
-        || s.code.toLowerCase().indexOf(q) !== -1
-        || s.pw.toLowerCase().indexOf(q) !== -1;
+      var dd = ddayInfo(s.contractEnd);
+      var hay = [s.full, s.name, s.code, s.pw, s.commission, s.contractStart, s.contractEnd, dd ? dd.text : '']
+        .join(' ').toLowerCase();
+      var hit = !q || hay.indexOf(q) !== -1;
       if (codeCardRefs[s.id]) codeCardRefs[s.id].hidden = !hit;
       if (hit) visible += 1;
     });
     $('codeEmpty').hidden = visible > 0;
   }
+
+  function setCodeSort(sort) {
+    codeSort = sort === 'end' ? 'end' : 'default';
+    Array.prototype.forEach.call(document.querySelectorAll('#codeSort .sort-chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-sort') === codeSort ? 'true' : 'false');
+    });
+    buildCodeList();
+    applyCodeFilter();
+  }
+  $('codeSort').addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.sort-chip') : null;
+    if (!b) return;
+    setCodeSort(b.getAttribute('data-sort'));
+  });
 
   // ---- store detail modal ----
   var modalReturnFocus = null;
@@ -1905,6 +2138,22 @@
     $('modalCopyPw').disabled = !hasCode(s.pw);
     setCopyBtn($('modalCopyCode'), '코드 복사', false);
     setCopyBtn($('modalCopyPw'), '비번 복사', false);
+    $('modalStart').textContent = s.contractStart || '미입력';
+    $('modalStart').classList.toggle('is-none', !s.contractStart);
+    $('modalEnd').textContent = s.contractEnd || '미입력';
+    $('modalEnd').classList.toggle('is-none', !s.contractEnd);
+    $('modalComm').textContent = s.commission || '미입력';
+    $('modalComm').classList.toggle('is-none', !s.commission);
+    var dd = ddayInfo(s.contractEnd);
+    var ddEl = $('modalDday');
+    if (dd) {
+      ddEl.hidden = false;
+      ddEl.textContent = dd.text;
+      ddEl.className = 'dday' + (dd.cls ? ' ' + dd.cls : '');
+    } else {
+      ddEl.hidden = true;
+      ddEl.textContent = '';
+    }
   }
 
   function openModal(s, fromEl) {
@@ -2176,6 +2425,9 @@
     $('formGoal').value = editing ? s.t : 2;
     $('formCode').value = editing ? s.code : '';
     $('formPw').value = editing ? s.pw : '';
+    $('formContractStart').value = editing ? (s.contractStart || '') : '';
+    $('formContractEnd').value = editing ? (s.contractEnd || '') : '';
+    $('formCommission').value = editing ? (s.commission || '') : '';
     $('formSave').textContent = editing ? '수정 저장' : '저장';
     clearFormError();
     $('formMain').hidden = false;
@@ -2243,13 +2495,39 @@
       return null;
     }
     var full = String($('formFull').value || '').trim() || name;
+    var cs = normalizeDateStr($('formContractStart').value || '');
+    if (cs === null) {
+      showFormError('계약 시작일을 확인해 주세요. 예: 2026-10-08');
+      focusField($('formContractStart'));
+      return null;
+    }
+    var ce = normalizeDateStr($('formContractEnd').value || '');
+    if (ce === null) {
+      showFormError('계약 종료일을 확인해 주세요. 예: 2027-10-31');
+      focusField($('formContractEnd'));
+      return null;
+    }
+    if (cs && ce && cs > ce) {
+      showFormError('계약 시작일이 종료일보다 늦어요. 날짜를 다시 확인해 주세요.');
+      focusField($('formContractEnd'));
+      return null;
+    }
+    var cm = normalizeCommission($('formCommission').value || '');
+    if (cm === null) {
+      showFormError('수수료는 숫자로 넣어 주세요. 예: 15% 또는 11.5%');
+      focusField($('formCommission'));
+      return null;
+    }
     return {
       region: form.region,
       name: name,
       full: full,
       goal: goal,
       code: String($('formCode').value || '').trim(),
-      pw: String($('formPw').value || '').trim()
+      pw: String($('formPw').value || '').trim(),
+      contractStart: cs,
+      contractEnd: ce,
+      commission: cm
     };
   }
 
@@ -2268,7 +2546,8 @@
       id: newStoreId(),
       pos: state.stores.length + 1,
       region: data.region, name: data.name, full: data.full,
-      t: data.goal, d: 0, code: data.code, pw: data.pw
+      t: data.goal, d: 0, code: data.code, pw: data.pw,
+      contractStart: data.contractStart || '', contractEnd: data.contractEnd || '', commission: data.commission || ''
     };
     state.stores.push(s);
     saveStore(s);
@@ -2303,7 +2582,7 @@
     form.confirming = true;
     hideSnack();
     $('confirmQ').textContent = '‘' + form.store.name + '’ 매장을 삭제할까요?';
-    $('confirmDesc').textContent = '매장별 달성·근무일 목표 계산·코드 비번 목록에서 모두 빠지고, 팀장 보고용 표와 카톡·이미지에서도 빠져요.';
+    $('confirmDesc').textContent = '매장별 달성·근무일 목표 계산·코드 계약 목록에서 모두 빠지고, 팀장 보고용 표와 카톡·이미지에서도 빠져요.';
     $('formMain').hidden = true;
     $('formConfirm').hidden = false;
     var sheet = $('formBackdrop').querySelector('.sheet-modal');
@@ -2324,8 +2603,12 @@
     if (!b) return;
     setFormRegion(b.getAttribute('data-region'));
   });
-  ['formName', 'formFull', 'formCode', 'formPw'].forEach(function (id) {
+  ['formName', 'formFull', 'formCode', 'formPw', 'formContractStart', 'formContractEnd', 'formCommission'].forEach(function (id) {
     $(id).addEventListener('input', clearFormError);
+  });
+  $('formCommission').addEventListener('blur', function () {
+    var cm = normalizeCommission(this.value || '');
+    if (cm) this.value = cm;
   });
   $('formGoal').addEventListener('input', function () {
     var cleaned = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 2);
@@ -2358,6 +2641,9 @@
       s.t = data.goal;
       s.code = data.code;
       s.pw = data.pw;
+      s.contractStart = data.contractStart;
+      s.contractEnd = data.contractEnd;
+      s.commission = data.commission;
       saveStore(s);
       saveStoreList();
       refreshStoreUi();
@@ -2451,8 +2737,9 @@
     return out;
   }
 
-  // One pasted line -> { fullName, code, password, shortName, region } or null.
-  // Accepts Excel tabs, pipes, commas, runs of spaces, and Kakao's single-space "name code pw".
+  // One pasted line -> a code row { kind:'code', fullName, code, password, shortName, region }
+  // or a contract row { kind:'contract', fullName, contractStart, contractEnd, commission, shortName, region } — or null.
+  // Accepts Excel tabs, pipes, commas, runs of spaces, and Kakao's single-space "name code pw" / "name start end fee".
   function parseBulkLine(line) {
     var s = trimStr(String(line == null ? '' : line).replace(/\u00a0/g, ' '));
     if (!s) return null;
@@ -2473,13 +2760,39 @@
       } else {
         var toks = s.split(/\s+/);
         var n = toks.length;
-        if (n >= 3 && BULK_CODE_RE.test(toks[n - 2]) && BULK_PW_RE.test(toks[n - 1])) {
+        if (n >= 4 && normalizeDateStr(toks[n - 3]) && normalizeDateStr(toks[n - 2]) && normalizeCommission(toks[n - 1])) {
+          parts = [toks.slice(0, n - 3).join(' '), toks[n - 3], toks[n - 2], toks[n - 1]];
+        } else if (n >= 3 && normalizeDateStr(toks[n - 2]) && normalizeDateStr(toks[n - 1])) {
+          parts = [toks.slice(0, n - 2).join(' '), toks[n - 2], toks[n - 1]];
+        } else if (n >= 3 && BULK_CODE_RE.test(toks[n - 2]) && BULK_PW_RE.test(toks[n - 1])) {
           parts = [toks.slice(0, n - 2).join(' '), toks[n - 2], toks[n - 1]];
         } else if (n >= 2 && BULK_CODE_RE.test(toks[n - 1])) {
           parts = [toks.slice(0, n - 1).join(' '), toks[n - 1]];
         } else {
           parts = [s];
         }
+      }
+    }
+
+    // Contract line: 호점명 | 계약 시작일 | 계약 종료일 | 수수료
+    if (parts.length >= 3) {
+      var cStart = normalizeDateStr(parts[1]);
+      var cEnd = normalizeDateStr(parts[2]);
+      if (cStart && cEnd) {
+        var cFee = parts.length >= 4 ? normalizeCommission(parts[3]) : '';
+        if (cFee === null) cFee = '';
+        var cName = trimStr(parts[0].replace(/\s+/g, ' '));
+        if (!cName || cName.length > 80) return null;
+        if (!/[0-9A-Za-z가-힣]/.test(cName)) return null;
+        if (cStart > cEnd) return null;
+        return {
+          kind: 'contract',
+          fullName: cName,
+          code: '', password: '',
+          shortName: deriveShortName(cName),
+          region: inferRegion(cName),
+          contractStart: cStart, contractEnd: cEnd, commission: cFee
+        };
       }
     }
 
@@ -2507,8 +2820,9 @@
     if (!/[0-9A-Za-z가-힣]/.test(fullName)) return null;
 
     code = trimStr(code).toUpperCase();
-    pw = trimStr(pw); // keep as text: leading zeros (0123) and lowercase letters (a0123) stay intact
+    pw = trimStr(pw); // keep as text: leading zeros (0607) and lowercase letters (b0127) stay intact
     return {
+      kind: 'code',
       fullName: fullName,
       code: code,
       password: pw,
@@ -2568,9 +2882,9 @@
     });
     var hint = $('bulkHint');
     if (bulk.mode === 'replace') {
-      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. 처음 시작할 때 좋아요.';
+      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄을 넣을 수 있어요.';
     } else {
-      hint.innerHTML = '지금 목록에 새 매장만 더해요. 이미 있는 매장과 이름·호점·코드가 같은 줄은 건너뛰어요.';
+      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 목록에 이미 있는 매장이면 계약 정보만 바꿔 넣어요.';
     }
     clearBulkError();
   }
@@ -2601,6 +2915,20 @@
     }
   }
 
+  function normKey(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ''); }
+
+  // Find the store a 4-column contract line refers to (by full name or short name).
+  function findStoreForContract(row) {
+    var f = normKey(row.fullName), n = normKey(row.shortName);
+    for (var i = 0; i < state.stores.length; i++) {
+      var s = state.stores[i];
+      var sf = normKey(s.full), sn = normKey(s.name);
+      if (f && (sf === f || sn === f)) return s;
+      if (n && (sn === n || sf === n)) return s;
+    }
+    return null;
+  }
+
   function applyBulk() {
     var text = $('bulkInput').value || '';
     if (!trimStr(text)) {
@@ -2610,7 +2938,7 @@
     }
     var parsed = parseBulkText(text);
     if (!parsed.rows.length) {
-      showBulkError('매장으로 읽을 수 있는 줄이 없어요. 한 줄에 매장명, 코드, 비번 순서로 넣어 주세요.');
+      showBulkError('매장으로 읽을 수 있는 줄이 없어요. 한 줄에 호점명, 코드, 비번 또는 호점명, 계약 시작일, 계약 종료일, 수수료 순서로 넣어 주세요.');
       focusField($('bulkInput'));
       return;
     }
@@ -2618,6 +2946,7 @@
     var mode = bulk.mode;
     var now = Date.now();
     var added = 0;
+    var updated = 0;
     var skipped = 0;
     var used = {};
 
@@ -2636,6 +2965,27 @@
       var fresh = [];
       var seenReplace = {};
       parsed.rows.forEach(function (r, idx) {
+        if (r.kind === 'contract') {
+          var match = null;
+          var fk = [normKey(r.fullName), normKey(r.shortName)];
+          for (var j = 0; j < fresh.length; j++) {
+            var fs = [normKey(fresh[j].full), normKey(fresh[j].name)];
+            if ((fk[0] && (fs.indexOf(fk[0]) !== -1)) || (fk[1] && (fs.indexOf(fk[1]) !== -1))) { match = fresh[j]; break; }
+          }
+          if (match) {
+            match.contractStart = r.contractStart; match.contractEnd = r.contractEnd; match.commission = r.commission;
+            updated += 1;
+          } else {
+            fresh.push({
+              id: nextId(idx), pos: fresh.length + 1, region: r.region,
+              name: r.shortName, full: r.fullName, t: 2, d: 0,
+              code: '', pw: '',
+              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
+            });
+            fk.forEach(function (k) { if (k) seenReplace[k] = true; });
+          }
+          return;
+        }
         var keys = dupKeys(r.shortName, r.fullName, r.code);
         var dup = keys.some(function (k) { return !!seenReplace[k]; });
         if (dup) { skipped += 1; return; }
@@ -2643,7 +2993,8 @@
         fresh.push({
           id: nextId(idx), pos: fresh.length + 1, region: r.region,
           name: r.shortName, full: r.fullName, t: 2, d: 0,
-          code: r.code, pw: r.password
+          code: r.code, pw: r.password,
+          contractStart: '', contractEnd: '', commission: ''
         });
       });
       var oldIds = state.stores.map(function (s) { return s.id; });
@@ -2662,6 +3013,26 @@
         dupKeys(s.name, s.full, s.code).forEach(function (k) { seenAdd[k] = true; });
       });
       parsed.rows.forEach(function (r, idx) {
+        if (r.kind === 'contract') {
+          // 4-column contract line: update the matching store in place, or add it as a new store.
+          var hit = findStoreForContract(r);
+          if (hit) {
+            hit.contractStart = r.contractStart; hit.contractEnd = r.contractEnd; hit.commission = r.commission;
+            updated += 1;
+          } else {
+            var ns = {
+              id: nextId(idx), pos: state.stores.length + 1, region: r.region,
+              name: r.shortName, full: r.fullName, t: 2, d: 0,
+              code: '', pw: '',
+              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
+            };
+            state.stores.push(ns);
+            dupKeys(ns.name, ns.full, ns.code).forEach(function (k) { seenAdd[k] = true; });
+            saveStore(ns);
+            added += 1;
+          }
+          return;
+        }
         var keys = dupKeys(r.shortName, r.fullName, r.code);
         var dup = keys.some(function (k) { return !!seenAdd[k]; });
         if (dup) { skipped += 1; return; }
@@ -2669,14 +3040,15 @@
         var s = {
           id: nextId(idx), pos: state.stores.length + 1, region: r.region,
           name: r.shortName, full: r.fullName, t: 2, d: 0,
-          code: r.code, pw: r.password
+          code: r.code, pw: r.password,
+          contractStart: '', contractEnd: '', commission: ''
         };
         state.stores.push(s);
         saveStore(s);
         added += 1;
       });
-      if (added > 0) saveStoreList();
-      if (added === 0) {
+      if (added > 0 || updated > 0) saveStoreList();
+      if (added === 0 && updated === 0) {
         showBulkError('이미 목록에 있는 매장 ' + skipped + '곳뿐이에요. 새 목록으로 채우려면 ‘새로 덮어쓰기’를 골라 주세요.');
         return;
       }
@@ -2690,12 +3062,15 @@
 
     if (mode === 'replace') {
       var repMsg = '목록을 ' + added + '개 매장으로 새로 채웠어요.';
+      if (updated > 0) repMsg += ' 계약 정보 ' + updated + '곳을 넣었어요.';
       if (skipped > 0) repMsg += ' 겹친 ' + skipped + '줄은 건너뛰었어요.';
-      snack(repMsg, 4200);
-    } else if (skipped > 0) {
-      snack(added + '개 추가 · ' + skipped + '개는 이미 있어 건너뛰었어요', 4200);
+      snack(repMsg, 4600);
     } else {
-      snack(added + '개 매장을 추가했어요', 3600);
+      var parts = [];
+      if (added > 0) parts.push(added + '개 추가');
+      if (updated > 0) parts.push('계약 정보 ' + updated + '곳 수정');
+      if (skipped > 0) parts.push(skipped + '개는 이미 있어 건너뛰었어요');
+      snack(parts.join(' · '), 4600);
     }
   }
 
@@ -2746,7 +3121,7 @@
   buildDayRows();
   renderDays();
   refreshStoreUi();
-  // 처음 실행했을 때 등록된 매장이 없으면 코드 · 비번 탭에서 시작한다.
+  // 처음 실행했을 때 등록된 매장이 없으면 코드 · 계약 탭에서 시작한다.
   setTab(state.stores.length === 0 ? 'codes' : 'stores');
 })();
 </script>
