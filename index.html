@@ -188,6 +188,24 @@
     transition: transform 200ms ease-out, background-color 160ms ease-out;
   }
 
+  /* ---- contract expiry alert inside the summary bar (shown on all tabs) ---- */
+  .sum-alert {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; min-width: 0; min-height: 44px;
+    margin-top: 8px; padding: 7px 8px 8px 11px;
+    border: 0; border-radius: 12px;
+    background: var(--amber-tab); color: var(--amber-tab-ink);
+    text-align: left; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .sum-alert.is-urgent { background: var(--danger-bg); color: var(--on-danger); }
+  .sum-alert:active { transform: scale(.985); }
+  .sum-alert:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  .sum-alert-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .sum-alert-tag { font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+  .sum-alert-list { font-size: 14.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+  .sum-alert-chev { width: 18px; height: 18px; transform: rotate(-90deg); opacity: .9; }
+
   /* ---- tabs: each category has its own unmistakable color ---- */
   .tabs {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
@@ -819,12 +837,19 @@
       </div>
     </div>
     <div class="sum-bar" aria-hidden="true"><div class="sum-bar-fill" id="sumBarFill"></div></div>
+    <button type="button" class="sum-alert" id="sumAlert" hidden>
+      <span class="sum-alert-body">
+        <span class="sum-alert-tag" id="sumAlertTag">계약 임박</span>
+        <span class="sum-alert-list" id="sumAlertList"></span>
+      </span>
+      <svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </button>
   </section>
 
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab tab-stores is-active" id="tabStores" type="button" role="tab" aria-selected="true" aria-controls="panelStores">매장별 달성</button>
+    <button class="tab tab-codes" id="tabCodes" type="button" role="tab" aria-selected="false" aria-controls="panelCodes">매장 정보</button>
     <button class="tab tab-calc" id="tabCalc" type="button" role="tab" aria-selected="false" aria-controls="panelCalc">근무일 · 목표 계산</button>
-    <button class="tab tab-codes" id="tabCodes" type="button" role="tab" aria-selected="false" aria-controls="panelCodes">코드 · 계약</button>
   </div>
 
   <section class="panel" id="panelStores" role="tabpanel" aria-labelledby="tabStores">
@@ -841,8 +866,8 @@
 
     <div class="card empty-card" id="storesEmpty" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">‘코드 · 계약’ 탭에서 ‘일괄 등록’이나 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
-      <button class="empty-go" id="emptyGoCodes" type="button">코드 · 계약 탭으로 가기</button>
+      <div class="empty-desc">‘매장 정보’ 탭에서 ‘일괄 등록’이나 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
+      <button class="empty-go" id="emptyGoCodes" type="button">매장 정보 탭으로 가기</button>
     </div>
     <div class="stores" id="storeList" aria-label="매장별 달성 현황"></div>
     <div class="empty" id="emptyMsg" hidden>이번 달 모든 매장을 달성했어요!</div>
@@ -1140,7 +1165,7 @@
   var PER_DAY = 3;
 
   // No stores are preloaded. Every colleague starts with an empty list and adds
-  // their own stores in the 코드 · 계약 tab (일괄 등록 or + 매장 추가).
+  // their own stores in the 매장 정보 tab (일괄 등록 or + 매장 추가).
   // Saved in vg_store_list as: id, region, shortName, fullName, defaultGoal, code, password.
   var DEFAULT_STORES = [];
 
@@ -1530,6 +1555,42 @@
   }
 
   // ---- summary ----
+  // Stores whose contract ends within 90 days (already expired included), most urgent first.
+  function expiringContractList() {
+    var out = [];
+    state.stores.forEach(function (s) {
+      var dd = ddayInfo(s.contractEnd);
+      if (dd && dd.days <= 90) out.push({ store: s, dd: dd });
+    });
+    out.sort(function (a, b) {
+      if (a.dd.days !== b.dd.days) return a.dd.days - b.dd.days;
+      return a.store.pos - b.store.pos;
+    });
+    return out;
+  }
+
+  function renderSumAlert() {
+    var el = $('sumAlert');
+    var list = expiringContractList();
+    if (!list.length) {
+      el.hidden = true;
+      el.classList.remove('is-urgent');
+      el.removeAttribute('aria-label');
+      return;
+    }
+    var hasExpired = list.some(function (x) { return x.dd.days < 0; });
+    var isUrgent = list.some(function (x) { return x.dd.days <= 30; });
+    var label = hasExpired ? '계약 만료·임박' : '계약 임박';
+    var names = list.slice(0, 3).map(function (x) { return x.store.name + '(' + x.dd.text + ')'; });
+    var text = names.join(' · ');
+    if (list.length > 3) text += ' 외 ' + (list.length - 3) + '곳';
+    $('sumAlertTag').textContent = label;
+    $('sumAlertList').textContent = text;
+    el.classList.toggle('is-urgent', isUrgent);
+    el.setAttribute('aria-label', label + ' ' + text + ' — 매장 정보 탭에서 계약 만료순으로 보기');
+    el.hidden = false;
+  }
+
   function renderSummary() {
     var c = calc();
     var totalDone = state.stores.reduce(function (a, s) { return a + s.d; }, 0);
@@ -1547,6 +1608,7 @@
       $('sumAlloc').textContent = allocText.indexOf('배분') === 0 ? allocText : '배분 ' + allocText;
     }
     $('resetDesc').textContent = '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다. 목표와 기준 설정은 그대로 유지돼요.';
+    renderSumAlert();
   }
 
   function renderResults() {
@@ -2321,6 +2383,15 @@
   $('tabStores').addEventListener('click', function () { setTab('stores'); });
   $('tabCalc').addEventListener('click', function () { setTab('calc'); });
   $('tabCodes').addEventListener('click', function () { setTab('codes'); });
+
+  // Tap the contract alert: open 매장 정보, sorted by contract expiry, with no search filter.
+  $('sumAlert').addEventListener('click', function () {
+    $('codeSearch').value = '';
+    codeQuery = '';
+    setCodeSort('end');
+    setTab('codes');
+    window.scrollTo(0, 0);
+  });
   $('emptyGoCodes').addEventListener('click', function () { setTab('codes'); });
 
   // ---- store add / edit / delete / reorder ----
@@ -3121,7 +3192,7 @@
   buildDayRows();
   renderDays();
   refreshStoreUi();
-  // 처음 실행했을 때 등록된 매장이 없으면 코드 · 계약 탭에서 시작한다.
+  // 처음 실행했을 때 등록된 매장이 없으면 매장 정보 탭에서 시작한다.
   setTab(state.stores.length === 0 ? 'codes' : 'stores');
 })();
 </script>
