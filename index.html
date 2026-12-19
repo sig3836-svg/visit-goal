@@ -90,6 +90,14 @@
     --violet-strong: #5B21B6;
     --violet-bright: #A78BFA;
 
+    /* 전달 유형 4 반품 회수(회수완료): rose */
+    --rose-tab: #BE123C;
+    --rose-tab-ink: #FFFFFF;
+    --rose-off: #FFE4E6;
+    --rose-off-ink: #881337;
+    --rose-strong: #9F1239;
+    --rose-bright: #FB7185;
+
     /* section 5 스페셜 요청: coral/orange */
     --coral-tab: #C2410C;
     --coral-tab-ink: #FFFFFF;
@@ -165,6 +173,13 @@
       --violet-strong: #C4B5FD;
       --violet-bright: #A78BFA;
 
+      --rose-tab: #E11D48;
+      --rose-tab-ink: #FFFFFF;
+      --rose-off: rgb(244 63 94 / .24);
+      --rose-off-ink: #FECDD3;
+      --rose-strong: #FDA4AF;
+      --rose-bright: #FB7185;
+
       --coral-tab: #EA580C;
       --coral-tab-ink: #FFFFFF;
       --coral-off: rgb(251 146 60 / .24);
@@ -239,6 +254,13 @@
     --violet-off-ink: #DDD6FE;
     --violet-strong: #C4B5FD;
     --violet-bright: #A78BFA;
+
+    --rose-tab: #E11D48;
+    --rose-tab-ink: #FFFFFF;
+    --rose-off: rgb(244 63 94 / .24);
+    --rose-off-ink: #FECDD3;
+    --rose-strong: #FDA4AF;
+    --rose-bright: #FB7185;
 
     --coral-tab: #EA580C;
     --coral-tab-ink: #FFFFFF;
@@ -445,6 +467,7 @@
   .sum-alert-tag.is-task { background: #6D28D9; }
   .sum-alert-tag.is-task.is-register { background: #1D4ED8; }
   .sum-alert-tag.is-task.is-notice { background: #B45309; }
+  .sum-alert-tag.is-task.is-pickup { background: #BE123C; }
   .sum-alert-task.is-soon .sum-alert-tag.is-task { background: #DC2626; }
   .sum-alert-list {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
@@ -1183,6 +1206,7 @@
   .ntc-type.is-photo { background: var(--violet-off); color: var(--violet-off-ink); }
   .ntc-type.is-register { background: var(--blue-off); color: var(--blue-off-ink); }
   .ntc-type.is-notice { background: var(--amber-off); color: var(--amber-off-ink); }
+  .ntc-type.is-pickup { background: var(--rose-off); color: var(--rose-off-ink); }
   .ntc-date { font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ntc-chev {
     width: 22px; height: 22px; color: var(--quiet); flex: none;
@@ -1246,7 +1270,7 @@
   }
 
   /* type selector inside the new / edit delivery sheet */
-  .ntc-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ntc-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ntc-type-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     min-height: 62px; min-width: 0; padding: 7px 4px;
@@ -1260,6 +1284,7 @@
   .ntc-type-btn[data-type="photo"][aria-pressed="true"] { background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink); }
   .ntc-type-btn[data-type="register"][aria-pressed="true"] { background: var(--blue-tab); border-color: var(--blue-tab); color: var(--blue-tab-ink); }
   .ntc-type-btn[data-type="notice"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
+  .ntc-type-btn[data-type="pickup"][aria-pressed="true"] { background: var(--rose-tab); border-color: var(--rose-tab); color: var(--rose-tab-ink); }
   .ntc-type-btn[aria-pressed="true"] .ntc-type-desc { color: inherit; opacity: .85; }
 
   .ntc-msg {
@@ -1304,7 +1329,7 @@
   .ntc-filter[aria-pressed="true"] { background: var(--violet-tab); color: var(--violet-tab-ink); }
 
   /* store checklist: clean 2-column tiles (left/right pairs) — store name on top, compact toggle buttons at the bottom.
-     photo/register: two side-by-side buttons (보냄 | 사진완료·등록완료); notice: one full-width 전달완료 button. */
+     photo/register: two side-by-side buttons (보냄 | 사진완료·등록완료); notice/pickup: one full-width 전달완료·회수완료 button. */
   .ntc-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; align-items: stretch; }
   .ntc-store {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto;
@@ -2287,6 +2312,10 @@
           <span class="ntc-type-name">공지 전달</span>
           <span class="ntc-type-desc">전달완료 하나만</span>
         </button>
+        <button class="ntc-type-btn" type="button" data-type="pickup" aria-pressed="false">
+          <span class="ntc-type-name">반품 회수</span>
+          <span class="ntc-type-desc">회수완료 하나만</span>
+        </button>
       </div>
     </div>
     <label class="f-group">
@@ -2926,7 +2955,7 @@
       } else if (task.memo && task.memo.trim()) {
         bits.push(task.memo.trim());
       }
-      if (prog.incomplete > 0) bits.push(prog.done + '/' + prog.total);
+      if (prog.incomplete > 0) bits.push(T.key === 'pickup' ? T.done + ' ' + prog.done + '/' + prog.total : prog.done + '/' + prog.total);
       else bits.push(T.allDone);
       meta.textContent = bits.join(' · ');
 
@@ -5144,15 +5173,16 @@
   }
 
   // 전달 건 유형: 매장 행에서 무엇을 확인하는지가 다르다.
-  // photo(사진 취합) · register(등록 확인) · notice(공지 전달: 전달완료 하나만). type이 없는 옛 건은 photo.
+  // photo(사진 취합) · register(등록 확인) · notice(공지 전달: 전달완료 하나만) · pickup(반품 회수: 회수완료 하나만). type이 없는 옛 건은 photo.
   var NTC_TYPES = {
-    photo: { key: 'photo', label: '사진 취합', done: '사진완료', allDone: '모두 사진완료 ✓', emptyDone: '모두 사진완료했어요!', hasSent: true, icon: 'camera' },
-    register: { key: 'register', label: '등록 확인', done: '등록완료', allDone: '모두 등록완료 ✓', emptyDone: '모두 등록완료했어요!', hasSent: true, icon: 'clipboard' },
-    notice: { key: 'notice', label: '공지 전달', done: '전달완료', allDone: '모두 전달완료 ✓', emptyDone: '모두 전달완료했어요!', hasSent: false, icon: 'send' }
+    photo: { key: 'photo', label: '사진 취합', done: '사진완료', allDone: '모두 사진완료 ✓', emptyDone: '모두 사진완료했어요!', hasSent: true, icon: 'camera', openLabel: '사진 미완료' },
+    register: { key: 'register', label: '등록 확인', done: '등록완료', allDone: '모두 등록완료 ✓', emptyDone: '모두 등록완료했어요!', hasSent: true, icon: 'clipboard', openLabel: '등록 미완료' },
+    notice: { key: 'notice', label: '공지 전달', done: '전달완료', allDone: '모두 전달완료 ✓', emptyDone: '모두 전달완료했어요!', hasSent: false, icon: 'send', openLabel: '전달 미완료' },
+    pickup: { key: 'pickup', label: '반품 회수', done: '회수완료', allDone: '모두 회수완료 ✓', emptyDone: '모두 회수완료했어요!', hasSent: false, icon: 'refresh', openLabel: '회수 미완료' }
   };
-  function ntcNormType(v) { return (v === 'register' || v === 'notice') ? v : 'photo'; }
+  function ntcNormType(v) { return (v === 'register' || v === 'notice' || v === 'pickup') ? v : 'photo'; }
   function ntcType(task) { return NTC_TYPES[ntcNormType(task && task.type)]; }
-  function ntcFilterLabel(T) { return T.key === 'notice' ? '전달 미완료' : (T.key === 'register' ? '등록 미완료' : '사진 미완료'); }
+  function ntcFilterLabel(T) { return T.openLabel || '미완료'; }
 
   function normalizeNoticeTask(t) {
     if (!t || typeof t !== 'object') return null;
@@ -5258,6 +5288,7 @@
     var sent = 0, done = 0;
     task.stores.forEach(function (s) { if (s.sent) sent++; if (s.done) done++; });
     if (n > 0 && done === n) return { text: T.allDone, cls: 'is-done' };
+    if (T.key === 'pickup') return { text: T.done + ' ' + done + '/' + n, cls: '' };
     if (!T.hasSent) return { text: n + '곳 · ' + T.done + ' ' + done, cls: '' };
     return { text: n + '곳 · 보냄 ' + sent + ' · ' + T.done + ' ' + done, cls: '' };
   }
@@ -5437,7 +5468,7 @@
     });
     body.appendChild(copyBtn);
 
-    // 대상 매장: 유형별 체크 버튼 (사진 취합·등록 확인: 보냄 + 완료 / 공지 전달: 전달완료 하나만)
+    // 대상 매장: 유형별 체크 버튼 (사진 취합·등록 확인: 보냄 + 완료 / 공지 전달·반품 회수: 전달완료·회수완료 하나만)
     var flt = ntc.filters[task.id] || 'all';
     var total = task.stores.length;
     var notDone = [];
