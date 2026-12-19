@@ -481,6 +481,31 @@
   .other-cap { font-size: 11.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .other-val { min-width: 30px; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.2; }
 
+  /* ---- live totals card (목표·달성 합계) ---- */
+  .total-card {
+    margin-top: 6px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .total-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .total-cell { min-width: 0; }
+  .total-cell + .total-cell { border-left: 1px solid var(--row-rule); padding-left: 12px; }
+  .total-label { display: block; font-size: 14.5px; font-weight: 700; color: var(--quiet); letter-spacing: -0.01em; }
+  .total-val {
+    display: flex; align-items: baseline; gap: 3px; margin-top: 2px;
+    font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .total-unit { font-size: 16px; font-weight: 700; color: var(--quiet); margin-left: 1px; }
+  .total-sep { font-size: 21px; font-weight: 700; color: var(--faint); margin: 0 1px; }
+  .total-of { font-size: 21px; font-weight: 700; color: var(--quiet); }
+  .total-basis {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px;
+    padding-top: 10px; border-top: 1px solid var(--row-rule);
+  }
+  .total-basis-text { font-size: 15.5px; font-weight: 700; color: var(--quiet); letter-spacing: -0.01em; white-space: nowrap; }
+  .total-basis-text b { color: var(--text); font-weight: 800; }
+  .state-tag.total-diff { font-size: 15px; padding: 5px 12px; }
+
   /* ---- tab 2: workday & goal calculator ---- */
   .calc-grid { display: grid; grid-template-columns: 1fr; }
   .calc-col { min-width: 0; }
@@ -932,6 +957,7 @@
     .tile-row { margin-top: 5px; }
     .tile-step { width: 44px; height: 44px; }
     .other-card { max-width: 640px; }
+    .total-card { max-width: 640px; }
     .calc-grid { grid-template-columns: 1fr 1fr; column-gap: 16px; }
     .report-card { max-width: 640px; }
     .report-title { font-size: 17px; }
@@ -992,7 +1018,7 @@
   </section>
 
   <div class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab tab-stores is-active" id="tabStores" type="button" role="tab" aria-selected="true" aria-controls="panelStores">매장별 달성</button>
+    <button class="tab tab-stores is-active" id="tabStores" type="button" role="tab" aria-selected="true" aria-controls="panelStores">매장별 달성율</button>
     <button class="tab tab-codes" id="tabCodes" type="button" role="tab" aria-selected="false" aria-controls="panelCodes">매장 정보</button>
     <button class="tab tab-calc" id="tabCalc" type="button" role="tab" aria-selected="false" aria-controls="panelCalc">근무일 · 목표 계산</button>
   </div>
@@ -1014,12 +1040,29 @@
       <div class="empty-desc">‘매장 정보’ 탭에서 ‘일괄 등록’이나 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
       <button class="empty-go" id="emptyGoCodes" type="button">매장 정보 탭으로 가기</button>
     </div>
-    <div class="stores" id="storeList" aria-label="매장별 달성 현황"></div>
+    <div class="stores" id="storeList" aria-label="매장별 달성율 현황"></div>
     <div class="empty" id="emptyMsg" hidden>이번 달 모든 매장을 달성했어요!</div>
     <button class="add-store" id="addStoreStores" type="button" hidden>
       <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
       <span>매장 추가</span>
     </button>
+
+    <div class="card total-card" id="totalCard" aria-label="목표·달성 합계">
+      <div class="total-grid">
+        <div class="total-cell">
+          <span class="total-label">목표 합계</span>
+          <span class="total-val"><b id="totalTarget">0</b><span class="total-unit">곳</span></span>
+        </div>
+        <div class="total-cell">
+          <span class="total-label">달성 합계</span>
+          <span class="total-val"><b id="totalDone">0</b><span class="total-sep">/</span><span class="total-of" id="totalTargetOf">0</span><span class="total-unit">회</span></span>
+        </div>
+      </div>
+      <div class="total-basis">
+        <span class="total-basis-text">기준 <b id="totalGoal">0</b>곳 ·</span>
+        <span class="state-tag total-diff is-ok" id="totalDiff">딱 맞음</span>
+      </div>
+    </div>
 
     <div class="card other-card" id="otherCard">
       <div class="other-info">
@@ -1554,6 +1597,11 @@
     if (diff === 0) return { text: '배분 완료', cls: 'is-ok' };
     return { text: Math.abs(diff) + '곳 초과', cls: 'is-over' };
   }
+  function basisInfo(diff) {
+    if (diff > 0) return { text: diff + '곳 부족', cls: 'is-warn' };
+    if (diff === 0) return { text: '딱 맞음', cls: 'is-ok' };
+    return { text: Math.abs(diff) + '곳 초과', cls: 'is-over' };
+  }
   function storePct(s) {
     if (s.t <= 0) return null;
     return Math.round(s.d / s.t * 100);
@@ -1694,6 +1742,7 @@
     $('storesEmpty').hidden = !noStores;
     $('storesToolbar').hidden = noStores;
     $('otherCard').hidden = noStores;
+    $('totalCard').hidden = noStores;
     if (noStores) { $('emptyMsg').hidden = true; return; }
     var empty = $('emptyMsg');
     empty.textContent = state.filter === 'miss' ? '이번 달 모든 매장을 달성했어요!' : '표시할 매장이 없어요';
@@ -1755,6 +1804,21 @@
     }
     $('resetDesc').textContent = '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다. 목표와 기준 설정은 그대로 유지돼요.';
     renderSumAlert();
+    renderStoreTotals();
+  }
+
+  // Live 목표·달성 합계 card at the bottom of the store list on the 매장별 달성율 tab.
+  function renderStoreTotals() {
+    var c = calc();
+    var totalDone = state.stores.reduce(function (a, s) { return a + s.d; }, 0);
+    $('totalTarget').textContent = c.targetSum;
+    $('totalTargetOf').textContent = c.targetSum;
+    $('totalDone').textContent = totalDone;
+    $('totalGoal').textContent = c.goalCount;
+    var info = basisInfo(c.diff);
+    var tag = $('totalDiff');
+    tag.textContent = info.text;
+    tag.className = 'state-tag total-diff ' + info.cls;
   }
 
   function renderResults() {
@@ -2799,7 +2863,7 @@
     form.confirming = true;
     hideSnack();
     $('confirmQ').textContent = '‘' + form.store.name + '’ 매장을 삭제할까요?';
-    $('confirmDesc').textContent = '매장별 달성·근무일 목표 계산·코드 계약 목록에서 모두 빠지고, 팀장 보고용 표와 카톡·이미지에서도 빠져요.';
+    $('confirmDesc').textContent = '매장별 달성율·근무일 목표 계산·코드 계약 목록에서 모두 빠지고, 팀장 보고용 표와 카톡·이미지에서도 빠져요.';
     $('formMain').hidden = true;
     $('formConfirm').hidden = false;
     var sheet = $('formBackdrop').querySelector('.sheet-modal');
