@@ -40,6 +40,7 @@
     --amber-soft: #FFF2D9;
     --red: #B3261E;
     --red-soft: #FBE7E5;
+    --profit-red: #DC2626;
     --danger-bg: #B3261E;
     --on-danger: #FFFFFF;
     --rule: #D7DBE2;
@@ -101,6 +102,7 @@
       --amber-soft: rgb(245 192 74 / .15);
       --red: #FF8A80;
       --red-soft: rgb(255 138 128 / .15);
+      --profit-red: #F87171;
       --danger-bg: #FF8A80;
       --on-danger: #1A0C0B;
       --rule: rgb(255 255 255 / .22);
@@ -151,6 +153,7 @@
     --amber-soft: rgb(245 192 74 / .15);
     --red: #FF8A80;
     --red-soft: rgb(255 138 128 / .15);
+    --profit-red: #F87171;
     --danger-bg: #FF8A80;
     --on-danger: #1A0C0B;
     --rule: rgb(255 255 255 / .22);
@@ -706,7 +709,7 @@
   .modal {
     width: 100%; max-width: 420px; max-height: calc(100vh - 28px); overflow-y: auto;
     background: var(--card); color: var(--text);
-    border-radius: 24px; padding: 18px 18px 16px;
+    border-radius: 24px; padding: 14px 18px 12px;
     box-shadow: 0 18px 50px rgb(0 0 0 / .35);
   }
   .modal-head { display: flex; align-items: center; gap: 8px; }
@@ -716,7 +719,7 @@
     letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: anywhere;
   }
   .modal-field {
-    margin-top: 14px; padding: 12px 12px 12px; border-radius: 18px;
+    margin-top: 10px; padding: 10px 12px 10px; border-radius: 18px;
     background: var(--green-off);
   }
   .modal-cap { font-size: 15px; font-weight: 700; color: var(--green-off-ink); text-align: center; }
@@ -738,7 +741,7 @@
   .modal-copy.is-copied { background: var(--text); color: var(--card); }
   .modal-done {
     display: flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 54px; margin-top: 14px; border: 0; border-radius: 14px;
+    min-height: 50px; margin-top: 10px; border: 0; border-radius: 14px;
     background: var(--fill); color: var(--text);
     box-shadow: inset 0 0 0 2px var(--rule);
     font-size: 19px; font-weight: 800; cursor: pointer;
@@ -895,7 +898,7 @@
   .modal-copy:disabled { opacity: .38; cursor: default; }
   .modal-edit {
     display: flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 54px; margin-top: 14px; border: 0; border-radius: 14px;
+    min-height: 50px; margin-top: 10px; border: 0; border-radius: 14px;
     background: var(--card); color: var(--green-strong);
     box-shadow: inset 0 0 0 2px var(--green-strong);
     font-size: 18px; font-weight: 800; cursor: pointer;
@@ -908,7 +911,7 @@
 
   /* ---- contract info (tab 3 cards & detail modal) ---- */
   .modal-contract {
-    margin-top: 14px; padding: 12px 12px 12px; border-radius: 18px;
+    margin-top: 10px; padding: 10px 12px 10px; border-radius: 18px;
     background: var(--green-off);
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 8px;
   }
@@ -922,6 +925,26 @@
   .mc-val.is-none { font-size: 17px; font-weight: 700; color: var(--quiet); }
   .mc-cell.mc-fee .mc-val { font-size: 22px; color: var(--green); }
   .mc-cell .dday { margin-top: 4px; font-size: 14px; padding: 2px 10px; }
+
+  /* ---- monthly sales & HQ profit (detail modal) ---- */
+  .modal-sales {
+    margin-top: 10px; padding: 2px 14px; border-radius: 18px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1.5px var(--box-border);
+  }
+  .ms-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 44px; padding: 6px 0;
+  }
+  .ms-row + .ms-row { border-top: 1px solid var(--row-rule); }
+  .ms-cap { flex: none; font-size: 15px; font-weight: 700; color: var(--quiet); }
+  .ms-val {
+    min-width: 0; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--text);
+  }
+  .ms-val.is-empty { font-size: 17px; font-weight: 700; color: var(--quiet); }
+  .ms-val.is-plus { color: var(--green); }
+  .ms-val.is-minus { color: var(--profit-red); }
 
   .f-date { font-variant-numeric: tabular-nums; color-scheme: light dark; }
   input[type="date"]::-webkit-calendar-picker-indicator {
@@ -1231,6 +1254,16 @@
         <div class="mc-val" id="modalComm"></div>
       </div>
     </div>
+    <div class="modal-sales" aria-label="월 매출과 본사 실적">
+      <div class="ms-row">
+        <span class="ms-cap">월 매출</span>
+        <span class="ms-val" id="modalSales"></span>
+      </div>
+      <div class="ms-row">
+        <span class="ms-cap">본사</span>
+        <span class="ms-val" id="modalProfit"></span>
+      </div>
+    </div>
     <button class="modal-edit" type="button" id="modalEdit">정보 수정</button>
     <button class="modal-done" type="button" id="modalClose">닫기</button>
     <div class="sr-only" id="modalLive" role="status" aria-live="polite"></div>
@@ -1296,6 +1329,19 @@
             <span class="f-opt">수수료</span>
             <input class="f-input" id="formCommission" type="text" maxlength="8" inputmode="decimal" autocomplete="off" placeholder="예: 15% 또는 11.5%">
           </label>
+        </div>
+        <div class="f-group">
+          <span class="f-label">월 매출 · 본사 <span class="f-opt">선택</span></span>
+          <div class="f-two">
+            <label>
+              <span class="f-opt">월 매출 (원)</span>
+              <input class="f-input" id="formMonthlySales" type="text" maxlength="16" inputmode="text" autocomplete="off" placeholder="예: 12,345,678">
+            </label>
+            <label>
+              <span class="f-opt">본사 (원, 적자는 -)</span>
+              <input class="f-input" id="formHqProfit" type="text" maxlength="16" inputmode="text" autocomplete="off" placeholder="예: 3,456,789 / -1,234,567">
+            </label>
+          </div>
         </div>
         <div class="form-error" id="formError" role="alert" hidden></div>
         <button class="form-save" id="formSave" type="submit">저장</button>
@@ -1428,6 +1474,31 @@
     return s;
   }
 
+  // '16,803,681' · '16803681원' · '-2,060,536' · '(2,060,536)' → number. '' when empty, null when not a number.
+  function normalizeMoney(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'number') return isFinite(v) ? Math.round(v) : null;
+    var s = String(v).replace(/\s+/g, '').replace(/원/g, '').replace(/,/g, '')
+      .replace(/＋/g, '+').replace(/－/g, '-').replace(/−/g, '-');
+    if (!s) return '';
+    var neg = false;
+    if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+    if (s.charAt(0) === '+') s = s.slice(1);
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    if (!isFinite(n)) return null;
+    if (neg) n = -Math.abs(n);
+    return Math.round(n);
+  }
+
+  // 16803681 → '16,803,681' · -2060536 → '-2,060,536' · '' → ''
+  function formatMoney(v) {
+    var n = (typeof v === 'number') ? v : normalizeMoney(v);
+    if (n === null || n === '') return '';
+    var digits = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '-' : '') + digits;
+  }
+
   function ymdToDate(ymd) {
     var n = normalizeDateStr(ymd);
     if (!n) return null;
@@ -1474,11 +1545,14 @@
     var cs = normalizeDateStr(def.contractStart); if (cs === null) cs = '';
     var ce = normalizeDateStr(def.contractEnd); if (ce === null) ce = '';
     var cm = normalizeCommission(def.commission); if (cm === null) cm = '';
+    var ms = normalizeMoney(def.monthlySales); if (ms === null) ms = '';
+    var hp = normalizeMoney(def.hqProfit); if (hp === null) hp = '';
     return {
       id: id, region: region, shortName: name, fullName: full, defaultGoal: goal,
       code: String(def.code == null ? '' : def.code).trim(),
       password: String(def.password == null ? '' : def.password).trim(),
-      contractStart: cs, contractEnd: ce, commission: cm
+      contractStart: cs, contractEnd: ce, commission: cm,
+      monthlySales: ms, hqProfit: hp
     };
   }
 
@@ -1545,7 +1619,8 @@
         id: def.id, pos: i + 1, region: def.region,
         name: def.shortName, full: def.fullName,
         t: def.defaultGoal, d: 0, code: def.code, pw: def.password,
-        contractStart: def.contractStart, contractEnd: def.contractEnd, commission: def.commission
+        contractStart: def.contractStart, contractEnd: def.contractEnd, commission: def.commission,
+        monthlySales: def.monthlySales, hqProfit: def.hqProfit
       };
       var raw = read(K.store(s.id));
       if (raw === null || raw === '') return s;
@@ -1568,7 +1643,9 @@
       return {
         id: s.id, region: s.region, shortName: s.name, fullName: s.full,
         defaultGoal: s.t, code: s.code, password: s.pw,
-        contractStart: s.contractStart || '', contractEnd: s.contractEnd || '', commission: s.commission || ''
+        contractStart: s.contractStart || '', contractEnd: s.contractEnd || '', commission: s.commission || '',
+        monthlySales: (s.monthlySales === '' || s.monthlySales == null) ? '' : s.monthlySales,
+        hqProfit: (s.hqProfit === '' || s.hqProfit == null) ? '' : s.hqProfit
       };
     });
     write(K.list, JSON.stringify(list));
@@ -2398,6 +2475,26 @@
     });
   }
 
+  function fillModalMoney(s) {
+    var salesEl = $('modalSales'), profitEl = $('modalProfit');
+    var ms = normalizeMoney(s.monthlySales);
+    if (ms === '' || ms === null) {
+      salesEl.textContent = '미입력';
+      salesEl.className = 'ms-val is-empty';
+    } else {
+      salesEl.textContent = formatMoney(ms) + '원';
+      salesEl.className = 'ms-val';
+    }
+    var hp = normalizeMoney(s.hqProfit);
+    if (hp === '' || hp === null) {
+      profitEl.textContent = '미입력';
+      profitEl.className = 'ms-val is-empty';
+    } else {
+      profitEl.textContent = (hp > 0 ? '+' : '') + formatMoney(hp) + '원';
+      profitEl.className = 'ms-val' + (hp > 0 ? ' is-plus' : hp < 0 ? ' is-minus' : '');
+    }
+  }
+
   function fillModal(s) {
     $('modalRegion').textContent = s.region;
     $('modalNum').textContent = s.pos + '번 · ' + s.name;
@@ -2416,6 +2513,7 @@
     $('modalEnd').classList.toggle('is-none', !s.contractEnd);
     $('modalComm').textContent = s.commission || '미입력';
     $('modalComm').classList.toggle('is-none', !s.commission);
+    fillModalMoney(s);
     var dd = ddayInfo(s.contractEnd);
     var ddEl = $('modalDday');
     if (dd) {
@@ -2709,6 +2807,8 @@
     $('formContractStart').value = editing ? (s.contractStart || '') : '';
     $('formContractEnd').value = editing ? (s.contractEnd || '') : '';
     $('formCommission').value = editing ? (s.commission || '') : '';
+    $('formMonthlySales').value = editing ? formatMoney(s.monthlySales) : '';
+    $('formHqProfit').value = editing ? formatMoney(s.hqProfit) : '';
     $('formSave').textContent = editing ? '수정 저장' : '저장';
     clearFormError();
     $('formMain').hidden = false;
@@ -2799,6 +2899,18 @@
       focusField($('formCommission'));
       return null;
     }
+    var ms = normalizeMoney($('formMonthlySales').value || '');
+    if (ms === null) {
+      showFormError('월 매출은 숫자로 넣어 주세요. 예: 12,345,678');
+      focusField($('formMonthlySales'));
+      return null;
+    }
+    var hp = normalizeMoney($('formHqProfit').value || '');
+    if (hp === null) {
+      showFormError('본사 금액은 숫자로 넣어 주세요. 예: 3,456,789 또는 -1,234,567');
+      focusField($('formHqProfit'));
+      return null;
+    }
     return {
       region: form.region,
       name: name,
@@ -2808,7 +2920,9 @@
       pw: String($('formPw').value || '').trim(),
       contractStart: cs,
       contractEnd: ce,
-      commission: cm
+      commission: cm,
+      monthlySales: ms,
+      hqProfit: hp
     };
   }
 
@@ -2828,7 +2942,9 @@
       pos: state.stores.length + 1,
       region: data.region, name: data.name, full: data.full,
       t: data.goal, d: 0, code: data.code, pw: data.pw,
-      contractStart: data.contractStart || '', contractEnd: data.contractEnd || '', commission: data.commission || ''
+      contractStart: data.contractStart || '', contractEnd: data.contractEnd || '', commission: data.commission || '',
+      monthlySales: (data.monthlySales === '' || data.monthlySales == null) ? '' : data.monthlySales,
+      hqProfit: (data.hqProfit === '' || data.hqProfit == null) ? '' : data.hqProfit
     };
     state.stores.push(s);
     saveStore(s);
@@ -2884,12 +3000,18 @@
     if (!b) return;
     setFormRegion(b.getAttribute('data-region'));
   });
-  ['formName', 'formFull', 'formCode', 'formPw', 'formContractStart', 'formContractEnd', 'formCommission'].forEach(function (id) {
+  ['formName', 'formFull', 'formCode', 'formPw', 'formContractStart', 'formContractEnd', 'formCommission', 'formMonthlySales', 'formHqProfit'].forEach(function (id) {
     $(id).addEventListener('input', clearFormError);
   });
   $('formCommission').addEventListener('blur', function () {
     var cm = normalizeCommission(this.value || '');
     if (cm) this.value = cm;
+  });
+  ['formMonthlySales', 'formHqProfit'].forEach(function (id) {
+    $(id).addEventListener('blur', function () {
+      var n = normalizeMoney(this.value || '');
+      if (n !== null) this.value = formatMoney(n);
+    });
   });
   $('formGoal').addEventListener('input', function () {
     var cleaned = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 2);
@@ -2925,6 +3047,8 @@
       s.contractStart = data.contractStart;
       s.contractEnd = data.contractEnd;
       s.commission = data.commission;
+      s.monthlySales = data.monthlySales;
+      s.hqProfit = data.hqProfit;
       saveStore(s);
       saveStoreList();
       refreshStoreUi();
@@ -3018,12 +3142,100 @@
     return out;
   }
 
+  // ---- Excel 실적표 한 줄 (월 매출 · 본사 · 수수료율 · 계약종료일) ----
+  // 9칸: NO. | 매장명 | 연매출 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+  // 8칸: 매장명 | 연매출 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+  function stripClock(v) {
+    return trimStr(String(v == null ? '' : v).replace(/\s+\d{1,2}:\d{2}(:\d{2})?\s*$/, ''));
+  }
+  function looksPercentCell(v) {
+    var s = trimStr(String(v == null ? '' : v)).replace(/％/g, '%');
+    return s !== '' && /^\d+(\.\d+)?%?$/.test(s);
+  }
+  function normalizeRateCell(v) {
+    var s = trimStr(String(v == null ? '' : v)).replace(/\s+/g, '').replace(/％/g, '%');
+    if (!s) return '';
+    if (s.charAt(s.length - 1) === '%') {
+      var c = normalizeCommission(s);
+      return c === null ? '' : c;
+    }
+    if (!/^\d+(\.\d+)?$/.test(s)) return '';
+    var n = parseFloat(s);
+    if (!isFinite(n)) return '';
+    if (n > 0 && n < 1) n = Math.round(n * 1000) / 10; // 엑셀 퍼센트 서식이 0.21로 붙여넣어진 경우
+    n = Math.round(n * 10) / 10;
+    return n + '%';
+  }
+
+  // Excel 실적표 줄이면 { kind:'perf', ... } · 머리글/합계 줄이면 { kind:'skip' } · 아니면 null.
+  function parsePerfLine(line) {
+    var s = trimStr(String(line == null ? '' : line).replace(/\u00a0/g, ' '));
+    if (!s) return null;
+    var cells = null;
+    if (s.indexOf('\t') !== -1) {
+      cells = s.split('\t').map(trimStr);
+    } else if (s.indexOf('|') !== -1) {
+      cells = s.split('|').map(trimStr);
+    } else {
+      var wide = s.split(/\s{2,}/).map(trimStr);
+      if (wide.length >= 8) cells = wide;
+      else {
+        var toks = s.split(/\s+/);
+        if (toks.length >= 8) cells = toks;
+      }
+    }
+    if (!cells) return null;
+    while (cells.length && cells[cells.length - 1] === '') cells.pop();
+    if (cells.length < 2) return null;
+
+    var first = trimStr(cells[0]).replace(/\s+/g, '');
+    var joined = cells.join(' ');
+    if (/^no\.?$/i.test(first) || first === '매장명' || /^(평균|합계|총계|소계)/.test(first) ||
+        joined.indexOf('매장명') !== -1 || joined.indexOf('수수료율') !== -1 || joined.indexOf('계약종료일') !== -1) {
+      return { kind: 'skip' };
+    }
+    if (cells.length < 8) return null;
+
+    var end9 = stripClock(cells[8]);
+    var end8 = stripClock(cells[7]);
+    var layout = null;
+    if (cells.length >= 9 && (first === '' || /^\d+\.?$/.test(first)) && normalizeDateStr(end9) && looksPercentCell(cells[7])) layout = 9;
+    else if (normalizeDateStr(end8) && looksPercentCell(cells[6])) layout = 8;
+    if (!layout) return null;
+
+    var name, salesRaw, profitRaw, rateRaw, endRaw;
+    if (layout === 9) {
+      name = cells[1]; salesRaw = cells[3]; profitRaw = cells[5]; rateRaw = cells[7]; endRaw = cells[8];
+    } else {
+      name = cells[0]; salesRaw = cells[2]; profitRaw = cells[4]; rateRaw = cells[6]; endRaw = cells[7];
+    }
+    name = trimStr(String(name).replace(/\s+/g, ' '));
+    if (!name || name.length > 80 || !/[0-9A-Za-z가-힣]/.test(name)) return null;
+    var sales = normalizeMoney(salesRaw);
+    var profit = normalizeMoney(profitRaw);
+    if (sales === null || profit === null) return null;
+    return {
+      kind: 'perf',
+      fullName: name,
+      shortName: deriveShortName(name),
+      region: inferRegion(name),
+      monthlySales: sales,
+      hqProfit: profit,
+      commission: normalizeRateCell(rateRaw),
+      contractStart: '',
+      contractEnd: normalizeDateStr(endRaw) || ''
+    };
+  }
+
   // One pasted line -> a code row { kind:'code', fullName, code, password, shortName, region }
   // or a contract row { kind:'contract', fullName, contractStart, contractEnd, commission, shortName, region } — or null.
   // Accepts Excel tabs, pipes, commas, runs of spaces, and Kakao's single-space "name code pw" / "name start end fee".
   function parseBulkLine(line) {
     var s = trimStr(String(line == null ? '' : line).replace(/\u00a0/g, ' '));
     if (!s) return null;
+
+    var perf = parsePerfLine(s);
+    if (perf) return perf;
 
     var parts = null;
     var seps = ['\t', '|', ','];
@@ -3144,6 +3356,7 @@
     lines.forEach(function (line) {
       if (!trimStr(line)) return;
       var r = parseBulkLine(line);
+      if (r && r.kind === 'skip') return;
       if (r) rows.push(r); else bad += 1;
     });
     return { rows: rows, bad: bad };
@@ -3188,9 +3401,9 @@
     });
     var hint = $('bulkHint');
     if (bulk.mode === 'replace') {
-      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸), <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸), <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸) 줄을 넣을 수 있어요.';
+      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸), <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸), <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸), <b>엑셀 실적표</b> 줄을 넣을 수 있어요.';
     } else {
-      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 목록에 이미 있는 매장이면 계약 정보만 바꿔 넣어요.';
+      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 계약 정보만 바꿔 넣어요. <b>엑셀 실적표</b>(NO. · 매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일) 줄은 목록에 있는 매장의 월 매출 · 본사 · 수수료 · 계약종료일을 바꿔 넣고, 목록에 없는 줄은 건너뛰어요.';
     }
     clearBulkError();
   }
@@ -3254,6 +3467,8 @@
     var added = 0;
     var updated = 0;
     var skipped = 0;
+    var excelUpdated = 0;
+    var unmatchedPerf = [];
     var used = {};
 
     function nextId(idx) {
@@ -3271,6 +3486,29 @@
       var fresh = [];
       var seenReplace = {};
       parsed.rows.forEach(function (r, idx) {
+        if (r.kind === 'perf') {
+          var pmatch = null;
+          var pfk = [normKey(r.fullName), normKey(r.shortName)];
+          for (var jp = 0; jp < fresh.length; jp++) {
+            var pfs = [normKey(fresh[jp].full), normKey(fresh[jp].name)];
+            if ((pfk[0] && pfs.indexOf(pfk[0]) !== -1) || (pfk[1] && pfs.indexOf(pfk[1]) !== -1)) { pmatch = fresh[jp]; break; }
+          }
+          if (pmatch) {
+            pmatch.monthlySales = r.monthlySales; pmatch.hqProfit = r.hqProfit;
+            if (r.commission) pmatch.commission = r.commission;
+            if (r.contractEnd) pmatch.contractEnd = r.contractEnd;
+            updated += 1;
+          } else {
+            fresh.push({
+              id: nextId(idx), pos: fresh.length + 1, region: r.region,
+              name: r.shortName, full: r.fullName, t: 2, d: 0,
+              code: '', pw: '',
+              contractStart: '', contractEnd: r.contractEnd || '', commission: r.commission || '',
+              monthlySales: r.monthlySales, hqProfit: r.hqProfit
+            });
+          }
+          return;
+        }
         if (r.kind === 'contract') {
           var match = null;
           var fk = [normKey(r.fullName), normKey(r.shortName)];
@@ -3344,6 +3582,20 @@
         dupKeys(s.name, s.full, s.code).forEach(function (k) { seenAdd[k] = true; });
       });
       parsed.rows.forEach(function (r, idx) {
+        if (r.kind === 'perf') {
+          // 엑셀 실적표 줄: 목록에 있는 매장만 찾아 실적·수수료·계약종료일을 바꿔 넣어요(목록에 없는 매장은 새로 만들지 않아요).
+          var phit = findStoreForContract(r);
+          if (phit) {
+            if (r.monthlySales !== '') phit.monthlySales = r.monthlySales;
+            if (r.hqProfit !== '') phit.hqProfit = r.hqProfit;
+            if (r.commission) phit.commission = r.commission;
+            if (r.contractEnd) phit.contractEnd = r.contractEnd;
+            excelUpdated += 1;
+          } else {
+            unmatchedPerf.push(r.shortName || r.fullName);
+          }
+          return;
+        }
         if (r.kind === 'contract') {
           // 4-column contract line: update the matching store in place, or add it as a new store.
           var hit = findStoreForContract(r);
@@ -3408,9 +3660,13 @@
         saveStore(s);
         added += 1;
       });
-      if (added > 0 || updated > 0) saveStoreList();
-      if (added === 0 && updated === 0) {
-        showBulkError('이미 목록에 있는 매장 ' + skipped + '곳뿐이에요. 새 목록으로 채우려면 ‘새로 덮어쓰기’를 골라 주세요.');
+      if (added > 0 || updated > 0 || excelUpdated > 0) saveStoreList();
+      if (added === 0 && updated === 0 && excelUpdated === 0) {
+        if (unmatchedPerf.length > 0) {
+          showBulkError('목록에서 일치하는 매장을 찾지 못했어요. 붙여넣은 ' + unmatchedPerf.length + '줄의 매장 이름을 확인해 주세요.');
+        } else {
+          showBulkError('이미 목록에 있는 매장 ' + skipped + '곳뿐이에요. 새 목록으로 채우려면 ‘새로 덮어쓰기’를 골라 주세요.');
+        }
         return;
       }
     }
@@ -3429,8 +3685,13 @@
     } else {
       var parts = [];
       if (added > 0) parts.push(added + '개 추가');
+      if (excelUpdated > 0) parts.push('실적 ' + excelUpdated + '곳 업데이트');
       if (updated > 0) parts.push('계약 정보 ' + updated + '곳 수정');
       if (skipped > 0) parts.push(skipped + '개는 이미 있어 건너뛰었어요');
+      if (unmatchedPerf.length > 0) {
+        var un = unmatchedPerf.slice(0, 2).join(', ') + (unmatchedPerf.length > 2 ? ' 외' : '');
+        parts.push('목록에 없는 ' + unmatchedPerf.length + '곳(' + un + ')은 건너뛰었어요');
+      }
       snack(parts.join(' · '), 4600);
     }
   }
