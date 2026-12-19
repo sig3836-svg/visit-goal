@@ -1474,7 +1474,7 @@
     return s;
   }
 
-  // '16,803,681' · '16803681원' · '-2,060,536' · '(2,060,536)' → number. '' when empty, null when not a number.
+  // '12,345,678' · '12345678원' · '-1,234,567' · '(1,234,567)' → number. '' when empty, null when not a number.
   function normalizeMoney(v) {
     if (v === null || v === undefined) return '';
     if (typeof v === 'number') return isFinite(v) ? Math.round(v) : null;
@@ -1491,7 +1491,7 @@
     return Math.round(n);
   }
 
-  // 16803681 → '16,803,681' · -2060536 → '-2,060,536' · '' → ''
+  // 12345678 → '12,345,678' · -1234567 → '-1,234,567' · '' → ''
   function formatMoney(v) {
     var n = (typeof v === 'number') ? v : normalizeMoney(v);
     if (n === null || n === '') return '';
