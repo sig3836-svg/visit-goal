@@ -483,17 +483,21 @@
   /* ---- section top bar: ← 전체 메뉴 ---- */
   .section-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0 8px; min-width: 0; }
   .back-home {
-    flex: none; display: inline-flex; align-items: center; gap: 5px;
-    min-height: 48px; padding: 0 16px 0 12px;
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 52px; padding: 0 20px 0 16px;
     border: 0; border-radius: 999px;
-    background: var(--card); color: var(--text);
-    box-shadow: inset 0 0 0 1.5px var(--box-border);
-    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
-    transition: transform 120ms ease-out, background-color 120ms ease-out;
+    background: var(--accent-fill); color: var(--accent-ink);
+    box-shadow: 0 3px 0 rgb(0 0 0 / .16), 0 5px 12px rgb(0 0 0 / .16);
+    font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: transform 120ms ease-out, filter 140ms ease-out;
   }
-  .back-home:active { transform: scale(.96); background: var(--fill); }
-  .back-home .glyph { width: 19px; height: 19px; color: var(--accent-strong); }
+  .back-home:active { transform: scale(.96); filter: brightness(.94); }
+  .back-home .glyph { width: 22px; height: 22px; color: var(--accent-ink); }
   .back-home:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body[data-tab="special"] .back-home { background: #C2410C; }
+  }
+  :root[data-theme="dark"] body[data-tab="special"] .back-home { background: #C2410C; }
   .section-bar-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* ---- 방문목표 · 계산: 매장별 달성율 | 근무일 · 목표 계산 toggle ---- */
@@ -1494,6 +1498,8 @@
     .chip { padding: 0 8px; }
     .edit-toggle { padding: 0 8px; }
     .home-tile-title { font-size: 17px; }
+    .back-home { min-height: 48px; padding: 0 14px 0 12px; gap: 5px; font-size: 15.5px; }
+    .back-home .glyph { width: 20px; height: 20px; }
   }
 </style>
 </head>
@@ -1509,6 +1515,7 @@
   <symbol id="glyph-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="glyph-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-home" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.4V19.5h12V9.4M9.8 19.5v-5.2h4.4v5.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="glyph-chart" viewBox="0 0 24 24"><path d="M4 20V11.5M10 20V5.5M16 20v-6.5M20.5 20h-17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="glyph-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8h7M8.5 12h1.5M12 12h1.5M15.5 12h.01M8.5 16h1.5M12 16h1.5M15.5 16h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-store" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10M5 10v9.5h14V10M9.5 19.5V14h5v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -1605,7 +1612,7 @@
 
   <section class="panel" id="panelGoal" role="region" aria-label="방문목표 · 계산" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">방문목표 · 계산</span>
     </div>
     <div class="goal-switch" id="goalSwitch" role="group" aria-label="방문목표 · 계산 보기">
@@ -1767,7 +1774,7 @@
 
   <section class="panel" id="panelCodes" role="region" aria-label="매장 정보" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">매장 정보</span>
     </div>
     <div class="code-search-wrap" id="codeSearchWrap">
@@ -1796,7 +1803,7 @@
 
   <section class="panel" id="panelBulk" role="region" aria-label="매장 일괄 등록" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">매장 일괄 등록</span>
     </div>
 
@@ -1835,7 +1842,7 @@
 
   <section class="panel" id="panelNotices" role="region" aria-label="전달 · 체크" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">전달 · 체크</span>
     </div>
     <button class="ntc-add" id="ntcAddBtn" type="button">
@@ -1852,7 +1859,7 @@
 
   <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 요청" hidden>
     <div class="section-bar">
-      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
       <span class="section-bar-title">스페셜 요청</span>
     </div>
     <div class="sp-card">
