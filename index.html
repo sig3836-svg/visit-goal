@@ -516,23 +516,23 @@
   /* ---- home: smartphone app-launcher icon grid ---- */
   .home-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 7px;
-    margin: 6px 0 0;
+    margin: 0;
   }
   .home-tile {
     display: flex; flex-direction: column; align-items: flex-start;
-    min-width: 0; min-height: 106px; padding: 10px 12px 11px;
-    border: 1.5px solid var(--box-border); border-radius: 18px;
+    min-width: 0; min-height: 0; padding: 10px 10px;
+    border: 1.5px solid var(--box-border); border-radius: 15px;
     background: var(--card); color: var(--text); text-align: left; cursor: pointer;
     box-shadow: var(--tile-shadow);
     transition: transform 130ms ease-out, background-color 130ms ease-out;
   }
   .home-tile:active { transform: scale(.97); background: var(--fill); }
   .home-tile-ico {
-    flex: none; width: 42px; height: 42px; border-radius: 12px;
+    flex: none; width: 36px; height: 36px; border-radius: 10px; margin-bottom: 5px;
     display: flex; align-items: center; justify-content: center;
     box-shadow: inset 0 -2px 0 rgb(0 0 0 / .14), 0 3px 7px rgb(0 0 0 / .16);
   }
-  .home-tile-ico .glyph { width: 23px; height: 23px; }
+  .home-tile-ico .glyph { width: 20px; height: 20px; }
   .home-tile-goal .home-tile-ico { background: linear-gradient(145deg, #FDE047 0%, #F59E0B 100%); color: #422006; }
   .home-tile-codes .home-tile-ico { background: linear-gradient(145deg, #34D399 0%, #047857 100%); color: #FFFFFF; }
   .home-tile-bulk .home-tile-ico { background: linear-gradient(145deg, #38BDF8 0%, #0369A1 100%); color: #FFFFFF; }
@@ -540,12 +540,49 @@
   .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FB923C 0%, #E11D48 100%); color: #FFFFFF; }
   .home-tile-teamcal .home-tile-ico { background: linear-gradient(145deg, #2DD4BF 0%, #0E7490 100%); color: #FFFFFF; }
   .home-tile-title {
-    margin-top: 8px; font-size: 17.5px; font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
+    margin-top: 0; font-size: 13.5px; font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
     color: var(--text); word-break: keep-all;
   }
-  .home-tile-sub { margin-top: 2px; font-size: 13px; font-weight: 600; line-height: 1.32; color: var(--quiet); }
-  #homeGoalSub { white-space: pre-line; }
+  .home-tile-sub {
+    margin-top: 1px; font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--quiet);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  #homeGoalSub { white-space: pre-line; overflow: visible; text-overflow: clip; }
   .home-tile:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+  /* ---- home (first screen): compact one-screen fit, no vertical scroll ---- */
+  body[data-tab="home"] .app { padding-top: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  body[data-tab="home"] .app-head { padding: 0 4px 4px; }
+  body[data-tab="home"] .summary { padding: 8px 12px; margin-bottom: 8px; }
+  body[data-tab="home"] .summary .sum-alert { margin-top: 6px; padding: 6px 9px 7px; gap: 5px; border-radius: 14px; }
+  body[data-tab="home"] .summary .sum-alert-head { gap: 6px; }
+  body[data-tab="home"] .summary .sum-alert-head-ico { width: 24px; height: 24px; border-radius: 8px; }
+  body[data-tab="home"] .summary .sum-alert-head-ico .glyph { width: 15px; height: 15px; }
+  body[data-tab="home"] .summary .sum-alert-head-title { font-size: 14.5px; }
+  body[data-tab="home"] .summary .sum-alert-head-note { font-size: 12px; }
+  /* 내부 목록만 높이 제한: 게시판이 길어져도 6개 타일을 밀어내지 못한다 (1~3건은 스크롤 없이 그대로 보임) */
+  body[data-tab="home"] .summary .sum-alert-rows {
+    gap: 4px; max-height: 152px; padding: 3px; margin: -3px;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  }
+  body[data-tab="home"] .summary .sum-alert-rows > *,
+  body[data-tab="home"] .summary .sum-alert-tasks > * { flex: none; }
+  body[data-tab="home"] .summary .sum-alert-tasks { gap: 4px; }
+  body[data-tab="home"] .summary .sum-alert-row { gap: 5px; min-height: 32px; padding: 4px 7px 4px 9px; border-radius: 11px; }
+  body[data-tab="home"] .summary .sum-alert-contract .sum-row-body { gap: 2px; }
+  body[data-tab="home"] .summary .sum-alert-tag { padding: 2px 8px; font-size: 12px; }
+  body[data-tab="home"] .summary .sum-alert-list { gap: 1px 5px; font-size: 14px; line-height: 1.28; }
+  body[data-tab="home"] .summary .sum-alert-date { font-size: 12.5px; }
+  body[data-tab="home"] .summary .sum-alert-dday { padding: 0 6px; font-size: 12px; }
+  body[data-tab="home"] .summary .sum-alert-more { font-size: 13px; }
+  body[data-tab="home"] .summary .sum-alert-chev { width: 20px; height: 20px; }
+  body[data-tab="home"] .summary .sum-alert-row.sum-alert-task { min-height: 32px; padding: 4px 7px 4px 9px; gap: 5px; border-radius: 11px; }
+  body[data-tab="home"] .summary .sum-alert-task .sum-alert-tag.is-task { padding: 1px 6px; font-size: 11.5px; }
+  body[data-tab="home"] .summary .sum-task-title { font-size: 13.5px; }
+  body[data-tab="home"] .summary .sum-task-meta { font-size: 11.5px; }
+  body[data-tab="home"] .summary .sum-alert-task .sum-alert-chev { width: 18px; height: 18px; }
+  body[data-tab="home"] .summary .sum-alert-row.sum-alert-more-row { min-height: 30px; padding: 4px 8px; }
+  body[data-tab="home"] .summary .sum-alert-more-row .sum-alert-list { font-size: 13px; }
 
   /* ---- section top bar: ← 전체 메뉴 ---- */
   .section-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0 8px; min-width: 0; }
@@ -1693,7 +1730,8 @@
     .tile-step { width: 30px; height: 30px; }
     .chip { padding: 0 8px; }
     .edit-toggle { padding: 0 8px; }
-    .home-tile-title { font-size: 16px; }
+    .home-tile-title { font-size: 13px; }
+    .home-tile-sub { font-size: 10.5px; }
     .back-home { min-width: 158px; min-height: 52px; padding: 0 14px 0 30px; gap: 5px; font-size: 16.5px; }
     .back-home .glyph { width: 20px; height: 20px; }
     .back-home .back-home-arrow .glyph { width: 22px; height: 22px; }
