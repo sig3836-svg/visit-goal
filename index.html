@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var t = window.localStorage.getItem('vg_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 <meta name="theme-color" content="#334155">
 <meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보를 한 화면에서 관리하는 웹앱">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,6 +48,19 @@
     --sheet-sub: #F1F3F6;
     --sheet-total: #E7EAEE;
 
+    /* card & stepper contrast tokens (light) */
+    --box-border: #CBD5E1;
+    --tile-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 2px 6px rgb(15 23 42 / .05);
+    --row-rule: #E2E8F0;
+    --step-bg: #E2E8F0;
+    --step-border: #94A3B8;
+    --step-ink: #0F172A;
+    --step-active-bg: #CBD5E1;
+    --step-disabled-opacity: 1;
+    --step-disabled-bg: #F1F5F9;
+    --step-disabled-border: #CBD5E1;
+    --step-disabled-ink: #64748B;
+
     /* tab identity colors: 1 yellow/amber · 2 blue · 3 emerald */
     --amber-tab: #F59E0B;
     --amber-tab-ink: #111827;
@@ -60,8 +81,10 @@
     --green-strong: #047857;
     --green-bright: #34D399;
   }
+  /* data-theme="light" keeps light even when the OS is dark */
+  :root[data-theme="light"] { color-scheme: light; }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       color-scheme: dark;
       --ground: #101114;
       --card: #1B1D22;
@@ -104,7 +127,60 @@
       --green-off-ink: #6EE7B7;
       --green-strong: #6EE7B7;
       --green-bright: #34D399;
+
+      --box-border: #3F4858;
+      --tile-shadow: none;
+      --row-rule: rgb(255 255 255 / .12);
     }
+  }
+  /* data-theme="dark" forces dark even when the OS is light */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --track: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #5BD98A;
+    --green-soft: rgb(91 217 138 / .15);
+    --amber: #F5C04A;
+    --amber-soft: rgb(245 192 74 / .15);
+    --red: #FF8A80;
+    --red-soft: rgb(255 138 128 / .15);
+    --danger-bg: #FF8A80;
+    --on-danger: #1A0C0B;
+    --rule: rgb(255 255 255 / .22);
+    --sheet-head: rgb(255 255 255 / .12);
+    --sheet-region: rgb(255 255 255 / .04);
+    --sheet-sub: rgb(255 255 255 / .08);
+    --sheet-total: rgb(255 255 255 / .14);
+
+    --amber-tab: #F59E0B;
+    --amber-tab-ink: #111827;
+    --amber-off: rgb(245 158 11 / .2);
+    --amber-off-ink: #FDE68A;
+    --amber-strong: #FBBF24;
+    --amber-bright: #FBBF24;
+    --blue-tab: #2563EB;
+    --blue-tab-ink: #FFFFFF;
+    --blue-off: rgb(37 99 235 / .28);
+    --blue-off-ink: #BFDBFE;
+    --blue-strong: #93C5FD;
+    --blue-bright: #60A5FA;
+    --green-tab: #047857;
+    --green-tab-ink: #FFFFFF;
+    --green-off: rgb(16 185 129 / .2);
+    --green-off-ink: #6EE7B7;
+    --green-strong: #6EE7B7;
+    --green-bright: #34D399;
+
+    --box-border: #3F4858;
+    --tile-shadow: none;
+    --row-rule: rgb(255 255 255 / .12);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -145,6 +221,29 @@
     --accent-soft: var(--green-off); --accent-soft-ink: var(--green-off-ink);
     --accent-strong: var(--green-strong); --accent-bright: var(--green-bright);
   }
+  /* dark steppers keep the tab-tinted look */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body {
+      --step-bg: var(--accent-soft);
+      --step-border: transparent;
+      --step-ink: var(--accent-soft-ink);
+      --step-active-bg: var(--accent-soft);
+      --step-disabled-opacity: .32;
+      --step-disabled-bg: var(--accent-soft);
+      --step-disabled-border: transparent;
+      --step-disabled-ink: var(--accent-soft-ink);
+    }
+  }
+  :root[data-theme="dark"] body {
+    --step-bg: var(--accent-soft);
+    --step-border: transparent;
+    --step-ink: var(--accent-soft-ink);
+    --step-active-bg: var(--accent-soft);
+    --step-disabled-opacity: .32;
+    --step-disabled-bg: var(--accent-soft);
+    --step-disabled-border: transparent;
+    --step-disabled-ink: var(--accent-soft-ink);
+  }
   button { font: inherit; color: inherit; appearance: none; -webkit-appearance: none; }
   button { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   .glyph { display: block; width: 20px; height: 20px; flex: none; }
@@ -168,8 +267,9 @@
     overflow: hidden;
   }
   @media (prefers-color-scheme: dark) {
-    .summary { background: #1E293B; }
+    :root:not([data-theme="light"]) .summary { background: #1E293B; }
   }
+  :root[data-theme="dark"] .summary { background: #1E293B; }
   .sum-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .sum-main { display: flex; align-items: baseline; gap: 5px; min-width: 0; white-space: nowrap; }
   .sum-month { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
@@ -189,24 +289,47 @@
     transform-origin: left center; transform: scaleX(0);
     transition: transform 200ms ease-out, background-color 160ms ease-out;
   }
+  .theme-toggle {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; min-width: 44px; padding: 0 10px 0 8px;
+    border: 1px solid rgb(255 255 255 / .34); border-radius: 999px;
+    background: rgb(255 255 255 / .14); color: #FFFFFF;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out;
+  }
+  .theme-toggle .glyph { width: 15px; height: 15px; }
+  .theme-toggle:active { transform: scale(.96); background: rgb(255 255 255 / .24); }
+  .theme-toggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 
   /* ---- contract expiry alert inside the summary bar (shown on all tabs) ---- */
   .sum-alert {
     display: flex; align-items: center; gap: 8px;
     width: 100%; min-width: 0; min-height: 44px;
-    margin-top: 8px; padding: 7px 8px 8px 11px;
-    border: 0; border-radius: 12px;
-    background: var(--amber-tab); color: var(--amber-tab-ink);
+    margin-top: 8px; padding: 8px 10px;
+    border: 1px solid rgba(253, 224, 71, 0.40); border-radius: 12px;
+    background: rgba(245, 158, 11, 0.18); color: #FEF3C7;
     text-align: left; cursor: pointer;
-    transition: transform 120ms ease-out;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
   }
-  .sum-alert.is-urgent { background: var(--danger-bg); color: var(--on-danger); }
+  .sum-alert.is-urgent {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(252, 165, 165, 0.45);
+    color: #FEE2E2;
+  }
   .sum-alert:active { transform: scale(.985); }
   .sum-alert:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-  .sum-alert-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-  .sum-alert-tag { font-size: 13.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
-  .sum-alert-list { font-size: 14.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
-  .sum-alert-chev { width: 18px; height: 18px; transform: rotate(-90deg); opacity: .9; }
+  .sum-alert-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .sum-alert-tag {
+    display: inline-flex; align-items: center;
+    padding: 2px 9px; border-radius: 999px;
+    background: #F59E0B; color: #111827;
+    font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em;
+  }
+  .sum-alert.is-urgent .sum-alert-tag { background: #DC2626; color: #FFFFFF; }
+  .sum-alert-list { font-size: 14.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: #FEF3C7; }
+  .sum-alert.is-urgent .sum-alert-list { color: #FFFFFF; }
+  .sum-alert-chev { width: 18px; height: 18px; transform: rotate(-90deg); opacity: .9; flex: none; }
 
   /* ---- tabs: each category has its own unmistakable color ---- */
   .tabs {
@@ -283,9 +406,10 @@
   .code-empty-card { margin-top: 2px; }
 
   .tile {
-    background: var(--card); border-radius: 16px; padding: 5px 7px 5px 8px;
-    min-width: 0;
-    transition: background-color 140ms ease-out;
+    background: var(--card); border: 1.5px solid var(--box-border); border-radius: 16px;
+    padding: 5px 7px 5px 8px; min-width: 0;
+    box-shadow: var(--tile-shadow);
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
   }
   .tile.is-done { background: var(--green-soft); }
   .tile-top { display: flex; align-items: baseline; gap: 3px; min-width: 0; height: 18px; line-height: 1.15; }
@@ -322,12 +446,16 @@
   .stepper { display: flex; align-items: center; gap: 2px; }
   .step {
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 0; border: 0; border-radius: 12px;
-    background: var(--accent-soft); color: var(--accent-soft-ink); cursor: pointer; flex: none;
-    transition: transform 120ms ease-out, opacity 120ms ease-out;
+    padding: 0; border: 1.5px solid var(--step-border); border-radius: 12px;
+    background: var(--step-bg); color: var(--step-ink); cursor: pointer; flex: none;
+    transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out;
   }
-  .step:active:not(:disabled) { transform: scale(.94); }
-  .step:disabled { opacity: .32; cursor: default; }
+  .step:active:not(:disabled) { transform: scale(.94); background: var(--step-active-bg); }
+  .step:disabled {
+    opacity: var(--step-disabled-opacity);
+    background: var(--step-disabled-bg); border-color: var(--step-disabled-border); color: var(--step-disabled-ink);
+    cursor: default;
+  }
   .step-sm { width: 44px; height: 44px; }
   .step-sm .glyph { width: 16px; height: 16px; }
   .step-md { width: 44px; height: 44px; border-radius: 12px; }
@@ -341,7 +469,7 @@
   .bump { display: inline-block; animation: bump 180ms ease-out; }
 
   /* ---- cards ---- */
-  .card { background: var(--card); border-radius: 16px; }
+  .card { background: var(--card); border: 1.5px solid var(--box-border); border-radius: 16px; }
 
   /* ---- other stores row ---- */
   .other-card {
@@ -363,11 +491,13 @@
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     min-height: 52px; padding: 4px 0;
   }
+  .calc-row + .calc-row { border-top: 1px solid var(--row-rule); }
   .calc-label { font-size: 15px; font-weight: 500; min-width: 0; }
   .calc-val { min-width: 46px; text-align: center; font-size: 16px; font-weight: 700; color: var(--accent-strong); }
 
   .res-card { padding: 14px 16px 16px; }
   .res-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; }
+  .res-row + .res-row { border-top: 1px solid var(--row-rule); }
   .res-label { font-size: 14px; color: var(--quiet); }
   .res-val { font-size: 17px; font-weight: 700; white-space: nowrap; }
   .res-unit { font-size: 13px; font-weight: 600; color: var(--quiet); margin-left: 2px; }
@@ -774,9 +904,12 @@
     opacity: .9; cursor: pointer;
   }
   @media (prefers-color-scheme: dark) {
-    .f-date { color-scheme: dark; }
-    input[type="date"]::-webkit-calendar-picker-indicator { opacity: .95; }
+    :root:not([data-theme="light"]) .f-date { color-scheme: dark; }
+    :root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator { opacity: .95; }
   }
+  :root[data-theme="light"] .f-date { color-scheme: light; }
+  :root[data-theme="dark"] .f-date { color-scheme: dark; }
+  :root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator { opacity: .95; }
   .f-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
   .f-two label, .f-comm { display: block; min-width: 0; }
   .f-two .f-opt, .f-comm .f-opt { display: block; margin: 0 2px 6px; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
@@ -826,6 +959,8 @@
   <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="glyph-bulk" viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h6M18 15v6M15 18h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 </svg>
 
 <main class="app">
@@ -840,6 +975,10 @@
       <div class="sum-side">
         <span class="sum-alloc" id="sumAlloc">—</span>
         <span class="sum-other">타매장 <b id="sumOther">0</b></span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 바꾸기" title="어두운 화면으로 바꾸기">
+          <svg class="glyph" aria-hidden="true"><use id="themeUse" href="#glyph-moon"></use></svg>
+          <span id="themeToggleLabel">다크</span>
+        </button>
       </div>
     </div>
     <div class="sum-bar" aria-hidden="true"><div class="sum-bar-fill" id="sumBarFill"></div></div>
@@ -1193,6 +1332,7 @@
     days: 'vg_days',
     other: 'vg_other',
     list: 'vg_store_list',
+    theme: 'vg_theme',
     store: function (id) { return 'vg_store_' + id; }
   };
 
@@ -2837,7 +2977,9 @@
       } else {
         var toks = s.split(/\s+/);
         var n = toks.length;
-        if (n >= 4 && normalizeDateStr(toks[n - 3]) && normalizeDateStr(toks[n - 2]) && normalizeCommission(toks[n - 1])) {
+        if (n >= 6 && BULK_CODE_RE.test(toks[n - 5]) && BULK_PW_RE.test(toks[n - 4]) && normalizeDateStr(toks[n - 3]) && normalizeDateStr(toks[n - 2]) && normalizeCommission(toks[n - 1])) {
+          parts = [toks.slice(0, n - 5).join(' '), toks[n - 5], toks[n - 4], toks[n - 3], toks[n - 2], toks[n - 1]];
+        } else if (n >= 4 && normalizeDateStr(toks[n - 3]) && normalizeDateStr(toks[n - 2]) && normalizeCommission(toks[n - 1])) {
           parts = [toks.slice(0, n - 3).join(' '), toks[n - 3], toks[n - 2], toks[n - 1]];
         } else if (n >= 3 && normalizeDateStr(toks[n - 2]) && normalizeDateStr(toks[n - 1])) {
           parts = [toks.slice(0, n - 2).join(' '), toks[n - 2], toks[n - 1]];
@@ -2848,6 +2990,29 @@
         } else {
           parts = [s];
         }
+      }
+    }
+
+    // Full 6-column line: 호점명 | 코드 | 비번 | 계약 시작일 | 계약 종료일 | 수수료
+    if (parts.length >= 6) {
+      var fStart = normalizeDateStr(parts[3]);
+      var fEnd = normalizeDateStr(parts[4]);
+      if (fStart && fEnd) {
+        var fFee = normalizeCommission(parts[5]);
+        if (fFee === null) fFee = '';
+        var fName = trimStr(parts[0].replace(/\s+/g, ' '));
+        if (!fName || fName.length > 80) return null;
+        if (!/[0-9A-Za-z가-힣]/.test(fName)) return null;
+        if (fStart > fEnd) return null;
+        return {
+          kind: 'full',
+          fullName: fName,
+          code: trimStr(parts[1]).toUpperCase(),
+          password: trimStr(parts[2]),
+          shortName: deriveShortName(fName),
+          region: inferRegion(fName),
+          contractStart: fStart, contractEnd: fEnd, commission: fFee
+        };
       }
     }
 
@@ -2959,9 +3124,9 @@
     });
     var hint = $('bulkHint');
     if (bulk.mode === 'replace') {
-      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄을 넣을 수 있어요.';
+      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸), <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸), <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸) 줄을 넣을 수 있어요.';
     } else {
-      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 목록에 이미 있는 매장이면 계약 정보만 바꿔 넣어요.';
+      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 목록에 이미 있는 매장이면 계약 정보만 바꿔 넣어요.';
     }
     clearBulkError();
   }
@@ -3063,6 +3228,31 @@
           }
           return;
         }
+        if (r.kind === 'full') {
+          var fmatch = null;
+          var ffk = [normKey(r.fullName), normKey(r.shortName)];
+          for (var jf = 0; jf < fresh.length; jf++) {
+            var ffs = [normKey(fresh[jf].full), normKey(fresh[jf].name)];
+            if ((ffk[0] && ffs.indexOf(ffk[0]) !== -1) || (ffk[1] && ffs.indexOf(ffk[1]) !== -1)) { fmatch = fresh[jf]; break; }
+          }
+          if (fmatch) {
+            fmatch.code = r.code; fmatch.pw = r.password;
+            fmatch.contractStart = r.contractStart; fmatch.contractEnd = r.contractEnd; fmatch.commission = r.commission;
+            updated += 1;
+            return;
+          }
+          var fkeys = dupKeys(r.shortName, r.fullName, r.code);
+          var fdup = fkeys.some(function (k) { return !!seenReplace[k]; });
+          if (fdup) { skipped += 1; return; }
+          fkeys.forEach(function (k) { seenReplace[k] = true; });
+          fresh.push({
+            id: nextId(idx), pos: fresh.length + 1, region: r.region,
+            name: r.shortName, full: r.fullName, t: 2, d: 0,
+            code: r.code, pw: r.password,
+            contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
+          });
+          return;
+        }
         var keys = dupKeys(r.shortName, r.fullName, r.code);
         var dup = keys.some(function (k) { return !!seenReplace[k]; });
         if (dup) { skipped += 1; return; }
@@ -3106,6 +3296,36 @@
             state.stores.push(ns);
             dupKeys(ns.name, ns.full, ns.code).forEach(function (k) { seenAdd[k] = true; });
             saveStore(ns);
+            added += 1;
+          }
+          return;
+        }
+        if (r.kind === 'full') {
+          // 6-column line: update a matching store with code/password + contract info, or add a new store.
+          var fhit = findStoreForContract(r);
+          if (!fhit && r.code) {
+            for (var fi = 0; fi < state.stores.length; fi++) {
+              if (String(state.stores[fi].code || '').trim().toUpperCase() === r.code) { fhit = state.stores[fi]; break; }
+            }
+          }
+          if (fhit) {
+            if (r.code) fhit.code = r.code;
+            if (r.password) fhit.pw = r.password;
+            fhit.contractStart = r.contractStart; fhit.contractEnd = r.contractEnd; fhit.commission = r.commission;
+            updated += 1;
+          } else {
+            var fk2 = dupKeys(r.shortName, r.fullName, r.code);
+            var fdup2 = fk2.some(function (k) { return !!seenAdd[k]; });
+            if (fdup2) { skipped += 1; return; }
+            fk2.forEach(function (k) { seenAdd[k] = true; });
+            var fs2 = {
+              id: nextId(idx), pos: state.stores.length + 1, region: r.region,
+              name: r.shortName, full: r.fullName, t: 2, d: 0,
+              code: r.code, pw: r.password,
+              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
+            };
+            state.stores.push(fs2);
+            saveStore(fs2);
             added += 1;
           }
           return;
@@ -3188,12 +3408,55 @@
       modalReturnFocus = null;
     }
     document.body.classList.remove('modal-open');
+    applyTheme(savedTheme(), false);
     loadState();
     refreshStoreUi();
     renderDays();
   });
 
+  // ---- theme toggle (라이트 / 다크) ----
+  var themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function savedTheme() {
+    var t = read(K.theme);
+    return (t === 'light' || t === 'dark') ? t : null;
+  }
+  function effectiveTheme() {
+    var t = savedTheme();
+    if (t) return t;
+    return themeMedia && themeMedia.matches ? 'dark' : 'light';
+  }
+  function applyTheme(theme, persist) {
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', theme);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    if (persist) write(K.theme, theme);
+    renderThemeToggle();
+  }
+  function renderThemeToggle() {
+    var cur = effectiveTheme();
+    var next = cur === 'dark' ? 'light' : 'dark';
+    var btn = $('themeToggle');
+    if (!btn) return;
+    $('themeToggleLabel').textContent = next === 'dark' ? '다크' : '라이트';
+    $('themeUse').setAttribute('href', next === 'dark' ? '#glyph-moon' : '#glyph-sun');
+    btn.setAttribute('aria-label', next === 'dark' ? '다크 모드로 바꾸기' : '라이트 모드로 바꾸기');
+    btn.setAttribute('title', next === 'dark' ? '어두운 화면으로 바꾸기' : '밝은 화면으로 바꾸기');
+    btn.setAttribute('data-current', cur);
+  }
+  $('themeToggle').addEventListener('click', function () {
+    applyTheme(effectiveTheme() === 'dark' ? 'light' : 'dark', true);
+  });
+  if (themeMedia) {
+    var onSchemeChange = function () { if (!savedTheme()) renderThemeToggle(); };
+    if (themeMedia.addEventListener) themeMedia.addEventListener('change', onSchemeChange);
+    else if (themeMedia.addListener) themeMedia.addListener(onSchemeChange);
+  }
+
   // ---- init ----
+  applyTheme(savedTheme(), false);
   loadState();
   buildDayRows();
   renderDays();
