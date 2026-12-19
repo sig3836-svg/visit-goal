@@ -13,15 +13,15 @@
   })();
 </script>
 <meta name="theme-color" content="#334155">
-<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보를 한 화면에서 관리하는 웹앱">
+<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보, 전달·체크와 스페셜 요청을 한 화면에서 관리하는 웹앱">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="방문목표">
+<meta name="apple-mobile-web-app-title" content="SV 업무 어플">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<title>매장 방문목표</title>
+<title>SV 업무 어플</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -81,6 +81,22 @@
     --green-off-ink: #065F46;
     --green-strong: #047857;
     --green-bright: #34D399;
+
+    /* section 4 전달 · 체크: violet */
+    --violet-tab: #6D28D9;
+    --violet-tab-ink: #FFFFFF;
+    --violet-off: #EDE9FE;
+    --violet-off-ink: #4C1D95;
+    --violet-strong: #5B21B6;
+    --violet-bright: #A78BFA;
+
+    /* section 5 스페셜 요청: coral/orange */
+    --coral-tab: #C2410C;
+    --coral-tab-ink: #FFFFFF;
+    --coral-off: #FFEDD5;
+    --coral-off-ink: #9A3412;
+    --coral-strong: #C2410C;
+    --coral-bright: #FB923C;
   }
   /* data-theme="light" keeps light even when the OS is dark */
   :root[data-theme="light"] { color-scheme: light; }
@@ -129,6 +145,20 @@
       --green-off-ink: #6EE7B7;
       --green-strong: #6EE7B7;
       --green-bright: #34D399;
+
+      --violet-tab: #7C3AED;
+      --violet-tab-ink: #FFFFFF;
+      --violet-off: rgb(139 92 246 / .26);
+      --violet-off-ink: #DDD6FE;
+      --violet-strong: #C4B5FD;
+      --violet-bright: #A78BFA;
+
+      --coral-tab: #EA580C;
+      --coral-tab-ink: #FFFFFF;
+      --coral-off: rgb(251 146 60 / .24);
+      --coral-off-ink: #FED7AA;
+      --coral-strong: #FDBA74;
+      --coral-bright: #FB923C;
 
       --box-border: #3F4858;
       --tile-shadow: none;
@@ -181,6 +211,20 @@
     --green-strong: #6EE7B7;
     --green-bright: #34D399;
 
+    --violet-tab: #7C3AED;
+    --violet-tab-ink: #FFFFFF;
+    --violet-off: rgb(139 92 246 / .26);
+    --violet-off-ink: #DDD6FE;
+    --violet-strong: #C4B5FD;
+    --violet-bright: #A78BFA;
+
+    --coral-tab: #EA580C;
+    --coral-tab-ink: #FFFFFF;
+    --coral-off: rgb(251 146 60 / .24);
+    --coral-off-ink: #FED7AA;
+    --coral-strong: #FDBA74;
+    --coral-bright: #FB923C;
+
     --box-border: #3F4858;
     --tile-shadow: none;
     --row-rule: rgb(255 255 255 / .12);
@@ -223,6 +267,16 @@
     --accent-fill: var(--green-tab); --accent-ink: var(--green-tab-ink);
     --accent-soft: var(--green-off); --accent-soft-ink: var(--green-off-ink);
     --accent-strong: var(--green-strong); --accent-bright: var(--green-bright);
+  }
+  body[data-tab="notices"] {
+    --accent-fill: var(--violet-tab); --accent-ink: var(--violet-tab-ink);
+    --accent-soft: var(--violet-off); --accent-soft-ink: var(--violet-off-ink);
+    --accent-strong: var(--violet-strong); --accent-bright: var(--violet-bright);
+  }
+  body[data-tab="special"] {
+    --accent-fill: var(--coral-tab); --accent-ink: var(--coral-tab-ink);
+    --accent-soft: var(--coral-off); --accent-soft-ink: var(--coral-off-ink);
+    --accent-strong: var(--coral-strong); --accent-bright: var(--coral-bright);
   }
   /* dark steppers keep the tab-tinted look */
   @media (prefers-color-scheme: dark) {
@@ -334,27 +388,70 @@
   .sum-alert.is-urgent .sum-alert-list { color: #FFFFFF; }
   .sum-alert-chev { width: 18px; height: 18px; transform: rotate(-90deg); opacity: .9; flex: none; }
 
-  /* ---- tabs: each category has its own unmistakable color ---- */
-  .tabs {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
-    margin: 6px 0;
+  /* ---- app header ---- */
+  .app-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 5px; }
+  .app-head-ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 9px;
+    background: linear-gradient(145deg, #818CF8 0%, #4338CA 100%); color: #FFFFFF;
   }
-  .tab {
-    min-width: 0; min-height: 48px; padding: 4px 3px;
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    border: 0; border-radius: 14px;
-    font-size: 13.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
-    cursor: pointer;
-    transition: transform 120ms ease-out, background-color 140ms ease-out;
+  .app-head-ico .glyph { width: 17px; height: 17px; }
+  .app-name { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1.2; }
+
+  /* ---- home: smartphone app-launcher icon grid ---- */
+  .home-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin: 8px 0 0;
   }
-  .tab:active { transform: scale(.97); }
-  .tab-stores { background: var(--amber-off); color: var(--amber-off-ink); }
-  .tab-calc { background: var(--blue-off); color: var(--blue-off-ink); }
-  .tab-codes { background: var(--green-off); color: var(--green-off-ink); }
-  .tab-stores.is-active { background: var(--amber-tab); color: var(--amber-tab-ink); }
-  .tab-calc.is-active { background: var(--blue-tab); color: var(--blue-tab-ink); }
-  .tab-codes.is-active { background: var(--green-tab); color: var(--green-tab-ink); }
-  .tab:focus-visible, .chip:focus-visible, .edit-toggle:focus-visible, .step:focus-visible, .btn:focus-visible, .btn-reset:focus-visible,
+  .home-tile {
+    display: flex; flex-direction: column; align-items: flex-start;
+    min-width: 0; min-height: 152px; padding: 14px 14px 14px;
+    border: 1.5px solid var(--box-border); border-radius: 24px;
+    background: var(--card); color: var(--text); text-align: left; cursor: pointer;
+    box-shadow: var(--tile-shadow);
+    transition: transform 130ms ease-out, background-color 130ms ease-out;
+  }
+  .home-tile:active { transform: scale(.97); background: var(--fill); }
+  .home-tile-ico {
+    flex: none; width: 62px; height: 62px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / .16), 0 4px 10px rgb(0 0 0 / .18);
+  }
+  .home-tile-ico .glyph { width: 34px; height: 34px; }
+  .home-tile-stores .home-tile-ico { background: linear-gradient(145deg, #FDE047 0%, #F59E0B 100%); color: #422006; }
+  .home-tile-calc .home-tile-ico { background: linear-gradient(145deg, #60A5FA 0%, #2563EB 100%); color: #FFFFFF; }
+  .home-tile-codes .home-tile-ico { background: linear-gradient(145deg, #34D399 0%, #047857 100%); color: #FFFFFF; }
+  .home-tile-notices .home-tile-ico { background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%); color: #FFFFFF; }
+  .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FB923C 0%, #E11D48 100%); color: #FFFFFF; }
+  .home-tile-title {
+    margin-top: 12px; font-size: 19px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em;
+    color: var(--text); word-break: keep-all;
+  }
+  .home-tile-sub { margin-top: 3px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--quiet); }
+  .home-tile-wide {
+    grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; min-height: 98px;
+  }
+  .home-tile-wide .home-tile-title { margin-top: 0; }
+  .home-tile-txt { display: flex; flex-direction: column; min-width: 0; }
+  .home-tile:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+  /* ---- section top bar: ← 전체 메뉴 ---- */
+  .section-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0 8px; min-width: 0; }
+  .back-home {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 48px; padding: 0 16px 0 12px;
+    border: 0; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    box-shadow: inset 0 0 0 1.5px var(--box-border);
+    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+  }
+  .back-home:active { transform: scale(.96); background: var(--fill); }
+  .back-home .glyph { width: 19px; height: 19px; color: var(--accent-strong); }
+  .back-home:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .section-bar-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .chip:focus-visible, .edit-toggle:focus-visible, .step:focus-visible, .btn:focus-visible, .btn-reset:focus-visible,
   .store-code-card:focus-visible, .modal-copy:focus-visible, .modal-done:focus-visible, .code-search:focus-visible {
     outline: 2px solid var(--accent-strong); outline-offset: 2px;
   }
@@ -882,6 +979,301 @@
   .confirm-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
   .confirm-acts .btn { width: 100%; min-height: 54px; font-size: 17px; }
 
+  /* ---- section 4: 전달 · 체크 ---- */
+  .ntc-add {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; min-height: 64px; padding: 8px 16px 8px 10px;
+    border: 0; border-radius: 20px;
+    background: var(--violet-tab); color: var(--violet-tab-ink);
+    font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+    text-align: left; cursor: pointer;
+    box-shadow: var(--tile-shadow);
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .ntc-add:active { transform: scale(.985); filter: brightness(.95); }
+  .ntc-add:focus-visible { outline: 2px solid var(--violet-strong); outline-offset: 2px; }
+  .ntc-ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 13px;
+  }
+  .ntc-ico .glyph { width: 24px; height: 24px; }
+  .ntc-add .ntc-ico { background: rgb(255 255 255 / .22); color: #FFFFFF; }
+
+  .ntc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .ntc-card {
+    background: var(--card); border: 1.5px solid var(--box-border); border-radius: 20px;
+    box-shadow: var(--tile-shadow); overflow: hidden;
+    transition: border-color 140ms ease-out;
+  }
+  .ntc-card.is-open { border-color: var(--violet-tab); }
+  .ntc-head {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; min-height: 72px; padding: 10px 12px 10px 11px;
+    border: 0; background: transparent; color: var(--text);
+    text-align: left; cursor: pointer;
+  }
+  .ntc-head:active { background: var(--fill); }
+  .ntc-head:focus-visible { outline: 2px solid var(--violet-strong); outline-offset: -2px; }
+  .ntc-head .ntc-ico { background: var(--violet-off); color: var(--violet-strong); }
+  .ntc-head-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ntc-title {
+    font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ntc-head-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  .ntc-badge {
+    display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+    background: var(--violet-off); color: var(--violet-off-ink);
+    font-size: 13px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+  }
+  .ntc-badge.is-done { background: var(--green-soft); color: var(--green); }
+  .ntc-date { font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ntc-chev {
+    width: 22px; height: 22px; color: var(--quiet); flex: none;
+    transform: rotate(-90deg); transition: transform 160ms ease-out;
+  }
+  .ntc-card.is-open .ntc-chev { transform: rotate(0deg); color: var(--violet-strong); }
+
+  .ntc-body { padding: 4px 12px 14px; border-top: 1px solid var(--row-rule); }
+  .ntc-label {
+    display: flex; align-items: center; gap: 6px;
+    margin: 12px 2px 8px; font-size: 14.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em;
+  }
+  .ntc-label .glyph { width: 17px; height: 17px; color: var(--accent-strong); }
+  .ntc-label b { color: var(--text); font-weight: 800; }
+
+  .ntc-presets, .ph-row {
+    display: flex; gap: 6px; overflow-x: auto; margin: 0 -12px 8px; padding: 2px 12px;
+    scrollbar-width: none;
+  }
+  .ntc-presets::-webkit-scrollbar, .ph-row::-webkit-scrollbar { display: none; }
+  .ntc-preset {
+    flex: 0 0 auto; min-height: 44px; padding: 0 14px;
+    display: inline-flex; align-items: center;
+    border: 0; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-soft-ink);
+    font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ntc-preset:active { transform: scale(.96); }
+  .ntc-preset-add { background: var(--fill); color: var(--text); }
+  .ph-chip-wrap { flex: 0 0 auto; display: inline-flex; align-items: center; }
+  .ph-chip-wrap .ph-pick { border-radius: 999px 0 0 999px; padding-right: 10px; }
+  .ph-del {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; margin-left: -1px; padding: 0;
+    border: 0; border-radius: 0 999px 999px 0;
+    background: var(--fill); color: var(--quiet); cursor: pointer;
+  }
+  .ph-del .glyph { width: 15px; height: 15px; }
+  .ph-del:active { background: var(--red-soft); color: var(--red); }
+  .ph-del.is-armed { background: var(--danger-bg); color: var(--on-danger); }
+  .ntc-preset:focus-visible, .ph-del:focus-visible, .ntc-filter:focus-visible, .ntc-tog:focus-visible, .ntc-copy:focus-visible,
+  .ntc-names:focus-visible, .ntc-tool:focus-visible, .ntc-mini:focus-visible, .ntc-autopick:focus-visible,
+  .ntc-chip:focus-visible, .tpl-del:focus-visible, .sp-store:focus-visible, .sp-clear:focus-visible {
+    outline: 2px solid var(--accent-strong); outline-offset: 2px;
+  }
+
+  .ntc-msg {
+    display: block; width: 100%; min-height: 104px; padding: 12px 14px;
+    border: 2px solid var(--rule); border-radius: 14px;
+    background: var(--card); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; font-weight: 500; line-height: 1.55;
+    resize: vertical;
+  }
+  .ntc-msg::placeholder { color: var(--quiet); }
+  .ntc-msg:focus { outline: none; border-color: var(--accent-fill); }
+
+  .ntc-copy {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 56px; margin-top: 8px; padding: 0 14px;
+    border: 0; border-radius: 16px;
+    background: var(--accent-fill); color: var(--accent-ink);
+    font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .ntc-copy:active { transform: scale(.98); filter: brightness(.95); }
+  .ntc-btn-ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 9px; background: rgb(255 255 255 / .22); color: #FFFFFF;
+  }
+  .ntc-btn-ico .glyph { width: 18px; height: 18px; }
+
+  .ntc-stores-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 4px; min-width: 0;
+  }
+  .ntc-filters { display: flex; gap: 4px; flex: none; }
+  .ntc-filter {
+    min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
+    background: var(--fill); color: var(--quiet);
+    font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ntc-filter:active { transform: scale(.96); }
+  .ntc-filter[aria-pressed="true"] { background: var(--violet-tab); color: var(--violet-tab-ink); }
+
+  .ntc-store {
+    display: flex; align-items: center; gap: 6px;
+    min-height: 62px; padding: 6px 0;
+    border-top: 1px solid var(--row-rule);
+  }
+  .ntc-store-name {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ntc-tog {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 46px; min-width: 70px; padding: 0 10px;
+    border: 2px solid var(--box-border); border-radius: 13px;
+    background: var(--card); color: var(--quiet);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  }
+  .ntc-tog:active { transform: scale(.95); }
+  .ntc-tog .glyph { width: 17px; height: 17px; display: none; }
+  .ntc-tog-sent[aria-pressed="true"] {
+    background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink);
+  }
+  .ntc-tog-done[aria-pressed="true"] {
+    background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink);
+  }
+  .ntc-tog[aria-pressed="true"] .glyph { display: block; }
+
+  .ntc-store-empty { padding: 14px 4px; text-align: center; font-size: 14px; color: var(--quiet); }
+
+  .ntc-names {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 48px; margin-top: 10px; padding: 0 12px;
+    border: 0; border-radius: 14px;
+    background: var(--fill); color: var(--text);
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ntc-names:active { transform: scale(.98); }
+  .ntc-names .glyph { width: 18px; height: 18px; color: var(--violet-strong); }
+
+  .ntc-foot { display: flex; gap: 8px; margin-top: 10px; }
+  .ntc-tool {
+    flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 10px;
+    border: 0; border-radius: 14px; background: var(--fill); color: var(--text);
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ntc-tool:active { transform: scale(.97); }
+  .ntc-tool.is-danger { color: var(--red); }
+  .ntc-confirm { margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--red-soft); }
+  .ntc-confirm-q { font-size: 15.5px; font-weight: 800; color: var(--text); text-align: center; }
+  .ntc-confirm-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ntc-confirm-acts .btn { width: 100%; min-height: 46px; font-size: 15px; }
+
+  .ntc-empty { margin-top: 12px; padding: 26px 18px 24px; text-align: center; }
+  .ntc-empty-ico {
+    width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--violet-off); color: var(--violet-strong);
+  }
+  .ntc-empty-ico .glyph { width: 30px; height: 30px; }
+  .ntc-empty-title { font-size: 17px; font-weight: 800; color: var(--text); }
+  .ntc-empty-desc { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--quiet); }
+  .ntc-empty-desc b { color: var(--text); font-weight: 700; }
+
+  /* ---- section 5: 스페셜 요청 ---- */
+  .sp-card {
+    background: var(--card); border: 1.5px solid var(--box-border); border-radius: 20px;
+    padding: 2px 12px 14px; box-shadow: var(--tile-shadow);
+  }
+  .sp-label {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px;
+    margin: 14px 2px 8px; font-size: 14.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em;
+  }
+  .sp-label .glyph { width: 17px; height: 17px; color: var(--coral-strong); }
+  .sp-label .sp-hint { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .sp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp-store {
+    min-height: 46px; padding: 0 12px; border-radius: 13px;
+    border: 2px solid var(--box-border); background: var(--card); color: var(--text);
+    font-size: 14.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  }
+  .sp-store:active { transform: scale(.96); background: var(--coral-tab); border-color: var(--coral-tab); color: var(--coral-tab-ink); }
+  .sp-clear {
+    display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 0 12px;
+    border: 0; border-radius: 14px; background: var(--fill); color: var(--quiet);
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .sp-clear:active { transform: scale(.98); }
+  .sp-clear.is-armed { background: var(--danger-bg); color: var(--on-danger); }
+
+  /* ---- 전달 건 입력 시트: 붙여넣기 · 매장 칩 · 문구 관리 ---- */
+  .ntc-paste {
+    display: block; width: 100%; min-height: 64px; padding: 10px 13px;
+    border: 2px solid var(--rule); border-radius: 14px;
+    background: var(--card); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; font-weight: 500; line-height: 1.45; resize: vertical;
+  }
+  .ntc-paste::placeholder { color: var(--quiet); }
+  .ntc-paste:focus { outline: none; border-color: var(--violet-tab); }
+  .ntc-autopick {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 48px; margin-top: 6px; padding: 0 12px;
+    border: 2px solid var(--violet-tab); border-radius: 14px;
+    background: var(--violet-off); color: var(--violet-off-ink);
+    font-size: 15.5px; font-weight: 800; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .ntc-autopick:active { transform: scale(.98); }
+  .ntc-match { min-height: 18px; margin: 6px 2px 0; font-size: 13.5px; font-weight: 700; color: var(--green); line-height: 1.4; }
+  .ntc-match.is-warn { color: var(--red); }
+  .ntc-pick-tools { display: flex; gap: 6px; margin-top: 8px; }
+  .ntc-mini {
+    flex: 1 1 0; min-height: 44px; padding: 0 8px;
+    border: 0; border-radius: 12px; background: var(--fill); color: var(--text);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .ntc-mini:active { transform: scale(.97); }
+  .ntc-chips {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; margin-top: 8px;
+  }
+  .ntc-chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 46px; padding: 0 4px; min-width: 0;
+    border: 2px solid var(--rule); border-radius: 13px;
+    background: var(--card); color: var(--quiet);
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .ntc-chip:active { transform: scale(.96); }
+  .ntc-chip .glyph { width: 15px; height: 15px; display: none; }
+  .ntc-chip[aria-pressed="true"] {
+    background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink);
+  }
+  .ntc-chip[aria-pressed="true"] .glyph { display: block; }
+
+  .tpl-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .tpl-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border: 1.5px solid var(--box-border); border-radius: 14px; background: var(--card);
+  }
+  .tpl-main { flex: 1 1 auto; min-width: 0; }
+  .tpl-name { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .tpl-text-prev {
+    margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--quiet);
+    overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .tpl-del {
+    flex: none; min-height: 44px; min-width: 64px; padding: 0 10px;
+    border: 0; border-radius: 12px; background: var(--fill); color: var(--red);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .tpl-del.is-armed { background: var(--danger-bg); color: var(--on-danger); }
+  .tpl-text { min-height: 88px; margin-top: 6px; }
+  .tpl-add-btn { margin-top: 8px; }
+
   /* ---- snackbar ---- */
   .snack {
     position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); z-index: 90;
@@ -972,8 +1364,14 @@
     .sum-month { font-size: 15px; }
     .sum-pct { font-size: 28px; }
     .sum-alloc, .sum-other { font-size: 12.5px; }
-    .tabs, .toolbar { max-width: 640px; }
-    .tab { min-height: 48px; font-size: 15px; }
+    .toolbar { max-width: 640px; }
+    .home-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .home-tile { min-height: 168px; padding: 18px; }
+    .home-tile-wide { min-height: 116px; }
+    .home-tile-ico { width: 70px; height: 70px; border-radius: 20px; }
+    .home-tile-ico .glyph { width: 38px; height: 38px; }
+    .home-tile-title { font-size: 21px; }
+    .section-bar, .ntc-add, .ntc-list, .ntc-empty, .sp-card { max-width: 640px; margin-left: auto; margin-right: auto; }
     .chip, .edit-toggle { min-height: 44px; font-size: 14px; padding: 0 14px; }
     .stores { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .tile { padding: 8px 10px; }
@@ -996,7 +1394,7 @@
     .tile-step { width: 40px; }
     .chip { padding: 0 8px; }
     .edit-toggle { padding: 0 8px; }
-    .tab { font-size: 12.5px; }
+    .home-tile-title { font-size: 17px; }
   }
 </style>
 </head>
@@ -1011,9 +1409,25 @@
   <symbol id="glyph-bulk" viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h6M18 15v6M15 18h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="glyph-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="glyph-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chart" viewBox="0 0 24 24"><path d="M4 20V11.5M10 20V5.5M16 20v-6.5M20.5 20h-17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8h7M8.5 12h1.5M12 12h1.5M15.5 12h.01M8.5 16h1.5M12 16h1.5M15.5 16h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-store" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10M5 10v9.5h14V10M9.5 19.5V14h5v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-6.2 17.2-3.3-6.7-6.7-3.3L21 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.2 1.03 6-5.38-2.83L6.62 19.8l1.03-6L3.3 9.6l6-.9L12 3.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 15V6.2A2.2 2.2 0 0 1 7.7 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-chat" viewBox="0 0 24 24"><path d="M12 4c-4.4 0-8 2.7-8 6 0 1.9 1.1 3.6 2.8 4.7L6 19l3.9-1.8c.7.1 1.4.2 2.1.2 4.4 0 8-2.7 8-6s-3.6-6-8-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-camera" viewBox="0 0 24 24"><path d="M4 8.2h3.2L8.8 5.8h6.4l1.6 2.4H20v10.6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="glyph-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4.5h6v2.6H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <main class="app">
+
+  <div class="app-head">
+    <span class="app-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-clipboard"></use></svg></span>
+    <h1 class="app-name">SV 업무 어플</h1>
+  </div>
 
   <section class="summary" aria-label="이번 달 방문 요약">
     <div class="sum-row">
@@ -1041,13 +1455,43 @@
     </button>
   </section>
 
-  <div class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab tab-stores is-active" id="tabStores" type="button" role="tab" aria-selected="true" aria-controls="panelStores">매장별 달성율</button>
-    <button class="tab tab-calc" id="tabCalc" type="button" role="tab" aria-selected="false" aria-controls="panelCalc">근무일 · 목표 계산</button>
-    <button class="tab tab-codes" id="tabCodes" type="button" role="tab" aria-selected="false" aria-controls="panelCodes">매장 정보</button>
-  </div>
+  <section class="panel" id="panelHome" role="region" aria-label="전체 메뉴">
+    <div class="home-grid">
+      <button class="home-tile home-tile-stores" id="homeStores" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart"></use></svg></span>
+        <span class="home-tile-title">매장별 달성율</span>
+        <span class="home-tile-sub" id="homeStoresSub">0% · 0곳</span>
+      </button>
+      <button class="home-tile home-tile-calc" id="homeCalc" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calc"></use></svg></span>
+        <span class="home-tile-title">근무일 · 목표 계산</span>
+        <span class="home-tile-sub" id="homeCalcSub">근무일 0일 · 목표 0곳</span>
+      </button>
+      <button class="home-tile home-tile-codes" id="homeCodes" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
+        <span class="home-tile-title">매장 정보</span>
+        <span class="home-tile-sub" id="homeCodesSub">등록 매장 0곳</span>
+      </button>
+      <button class="home-tile home-tile-notices" id="homeNotices" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+        <span class="home-tile-title">전달 · 체크</span>
+        <span class="home-tile-sub" id="homeNoticesSub">새 전달 건 만들기</span>
+      </button>
+      <button class="home-tile home-tile-special home-tile-wide" id="homeSpecial" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></span>
+        <span class="home-tile-txt">
+          <span class="home-tile-title">스페셜 요청</span>
+          <span class="home-tile-sub" id="homeSpecialSub">매장 선택 → 문구 복사</span>
+        </span>
+      </button>
+    </div>
+  </section>
 
-  <section class="panel" id="panelStores" role="tabpanel" aria-labelledby="tabStores">
+  <section class="panel" id="panelStores" role="region" aria-label="매장별 달성율" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <span class="section-bar-title">매장별 달성율</span>
+    </div>
     <div class="toolbar" id="storesToolbar">
       <div class="chips" role="group" aria-label="매장 필터">
         <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="chip-n" id="allChipN">0</span></button>
@@ -1101,7 +1545,11 @@
     </div>
   </section>
 
-  <section class="panel" id="panelCalc" role="tabpanel" aria-labelledby="tabCalc" hidden>
+  <section class="panel" id="panelCalc" role="region" aria-label="근무일 · 목표 계산" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <span class="section-bar-title">근무일 · 목표 계산</span>
+    </div>
     <div class="calc-grid">
       <div class="calc-col">
         <div class="section-cap">기준 설정</div>
@@ -1192,7 +1640,11 @@
     </div>
   </section>
 
-  <section class="panel" id="panelCodes" role="tabpanel" aria-labelledby="tabCodes" hidden>
+  <section class="panel" id="panelCodes" role="region" aria-label="매장 정보" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <span class="section-bar-title">매장 정보</span>
+    </div>
     <div class="code-search-wrap" id="codeSearchWrap">
       <input class="code-search" id="codeSearch" type="search" inputmode="search" autocomplete="off" placeholder="매장명·코드·수수료 검색 (예: 강남, A123, 15%)" aria-label="매장 검색">
     </div>
@@ -1219,6 +1671,55 @@
     <div class="code-list" id="codeList" aria-label="매장 코드·비밀번호·계약 정보"></div>
     <div class="empty" id="codeEmpty" hidden>검색 결과가 없어요</div>
     <div class="code-note" id="codeNote">매장을 탭하면 코드·비밀번호·계약 정보를 크게 볼 수 있어요.</div>
+  </section>
+
+  <section class="panel" id="panelNotices" role="region" aria-label="전달 · 체크" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <span class="section-bar-title">전달 · 체크</span>
+    </div>
+    <button class="ntc-add" id="ntcAddBtn" type="button">
+      <span class="ntc-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+      <span>+ 새 전달 건 만들기</span>
+    </button>
+    <div class="card ntc-empty" id="ntcEmpty" hidden>
+      <div class="ntc-empty-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></div>
+      <div class="ntc-empty-title">아직 전달한 건이 없어요</div>
+      <div class="ntc-empty-desc">위의 <b>+ 새 전달 건 만들기</b>를 눌러<br>매장에 보낼 내용과 대상을 골라 보세요.</div>
+    </div>
+    <div class="ntc-list" id="ntcList" aria-label="전달 · 체크 목록"></div>
+  </section>
+
+  <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 요청" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <span class="section-bar-title">스페셜 요청</span>
+    </div>
+    <div class="sp-card">
+      <div class="sp-label">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
+        <span>매장 선택</span>
+        <span class="sp-hint">누르면 요청 문구에 매장명이 들어가요</span>
+      </div>
+      <div class="sp-chips" id="spStores" role="group" aria-label="매장 선택"></div>
+
+      <div class="sp-label">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
+        <span>자주 쓰는 문구</span>
+      </div>
+      <div class="ph-row" id="spPhrases" role="group" aria-label="자주 쓰는 문구"></div>
+
+      <div class="sp-label">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg>
+        <span>요청 문구</span>
+      </div>
+      <textarea class="ntc-msg" id="spMsg" rows="5" autocomplete="off" autocapitalize="off" placeholder="매장을 누르면 여기에 매장명이 들어가요. 문구를 고르고 품목·수량을 적어 주세요." aria-label="요청 문구"></textarea>
+      <button class="ntc-copy" id="spCopy" type="button">
+        <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
+        <span>문구 복사 / 카톡 공유</span>
+      </button>
+      <button class="sp-clear" id="spClear" type="button">지우기</button>
+    </div>
   </section>
 
 </main>
@@ -1394,6 +1895,65 @@
     <div class="form-error" id="bulkError" role="alert" hidden></div>
     <button class="form-save" id="bulkSubmit" type="button">일괄 등록하기</button>
     <button class="form-cancel" id="bulkCancel" type="button">취소</button>
+  </div>
+</div>
+
+<div class="modal-backdrop sheet-backdrop" id="ntcBackdrop" hidden>
+  <div class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="ntcFormTitle">
+    <div class="form-head">
+      <div class="form-title" id="ntcFormTitle">새 전달 건</div>
+      <button class="form-close" id="ntcClose" type="button" aria-label="입력 창 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="form-sub" id="ntcFormSub">제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.</div>
+    <label class="f-group">
+      <span class="f-label">제목 <span class="f-opt">필수 · 짧게</span></span>
+      <input class="f-input" id="ntcTitleInput" type="text" maxlength="40" autocomplete="off" placeholder="예: 가방 반품, 티니핑 신상 진열">
+    </label>
+    <label class="f-group">
+      <span class="f-label">메모 <span class="f-opt">선택</span></span>
+      <input class="f-input" id="ntcMemoInput" type="text" maxlength="60" autocomplete="off" placeholder="예: 12/20 오전까지">
+    </label>
+    <div class="f-group">
+      <div class="f-label">대상 매장 <span class="f-opt" id="ntcPickCount">0곳 선택</span></div>
+      <textarea class="ntc-paste" id="ntcPaste" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 방학, 수유, 의정부, 야탑, 코엑스" aria-label="매장 이름 붙여넣기"></textarea>
+      <button class="ntc-autopick" id="ntcAutoPick" type="button">텍스트로 매장 자동 체크</button>
+      <div class="ntc-match" id="ntcMatchMsg" role="status" aria-live="polite"></div>
+      <div class="ntc-pick-tools">
+        <button class="ntc-mini" id="ntcSelectAll" type="button">전체 선택</button>
+        <button class="ntc-mini" id="ntcClearAll" type="button">전체 해제</button>
+      </div>
+      <div class="ntc-chips" id="ntcStoreChips" role="group" aria-label="대상 매장 선택"></div>
+    </div>
+    <label class="f-group">
+      <span class="f-label">전달 문구</span>
+      <textarea class="ntc-msg" id="ntcMsgInput" rows="4" autocomplete="off" placeholder="매장에 보낼 문구를 적어 주세요"></textarea>
+    </label>
+    <div class="form-error" id="ntcErr" role="alert" hidden></div>
+    <button class="form-save" id="ntcSave" type="button">저장</button>
+    <button class="form-cancel" id="ntcCancel" type="button">취소</button>
+  </div>
+</div>
+
+<div class="modal-backdrop sheet-backdrop" id="tplBackdrop" hidden>
+  <div class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="tplTitle">
+    <div class="form-head">
+      <div class="form-title" id="tplTitle">자주 쓰는 문구 등록</div>
+      <button class="form-close" id="tplClose" type="button" aria-label="문구 등록 창 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="form-sub">여기서 등록한 문구는 <b>전달 · 체크</b>와 <b>스페셜 요청</b> 어디서나 같이 써요. 누르면 바로 문구가 들어가요.</div>
+    <div class="tpl-list" id="tplList"></div>
+    <div class="f-group">
+      <span class="f-label">새 문구 추가</span>
+      <input class="f-input" id="tplName" type="text" maxlength="20" autocomplete="off" placeholder="이름 (예: 완료+사진 부탁)">
+      <textarea class="ntc-msg tpl-text" id="tplText" rows="3" autocomplete="off" placeholder="문구 내용을 적어 주세요"></textarea>
+      <div class="form-error" id="tplErr" role="alert" hidden></div>
+      <button class="ntc-autopick tpl-add-btn" id="tplAdd" type="button">+ 이 문구 저장</button>
+    </div>
+    <button class="form-cancel" id="tplDone" type="button">닫기</button>
   </div>
 </div>
 
@@ -1898,6 +2458,7 @@
     $('resetDesc').textContent = '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다. 목표와 기준 설정은 그대로 유지돼요.';
     renderSumAlert();
     renderStoreTotals();
+    renderHome();
   }
 
   // Live 목표·달성 합계 card at the bottom of the store list on the 매장별 달성율 tab.
@@ -2584,6 +3145,10 @@
       closeBulk();
     } else if (!$('formBackdrop').hidden) {
       if (!$('formConfirm').hidden) cancelDelete(); else closeForm();
+    } else if (!$('ntcBackdrop').hidden) {
+      closeNoticeForm();
+    } else if (!$('tplBackdrop').hidden) {
+      closeTplMgr();
     } else if (!$('codeModal').hidden) {
       closeModal();
     }
@@ -2697,22 +3262,31 @@
   });
 
   function setTab(tab) {
+    var panels = { home: $('panelHome'), stores: $('panelStores'), calc: $('panelCalc'), codes: $('panelCodes'), notices: $('panelNotices'), special: $('panelSpecial') };
+    if (!panels[tab]) tab = 'home';
     state.tab = tab;
-    var tabs = { stores: $('tabStores'), calc: $('tabCalc'), codes: $('tabCodes') };
-    var panels = { stores: $('panelStores'), calc: $('panelCalc'), codes: $('panelCodes') };
-    Object.keys(tabs).forEach(function (k) {
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
+    var tiles = { stores: $('homeStores'), calc: $('homeCalc'), codes: $('homeCodes'), notices: $('homeNotices'), special: $('homeSpecial') };
+    Object.keys(tiles).forEach(function (k) {
       var on = k === tab;
-      tabs[k].classList.toggle('is-active', on);
-      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
-      panels[k].hidden = !on;
+      tiles[k].classList.toggle('is-active', on);
+      if (on) tiles[k].setAttribute('aria-current', 'page'); else tiles[k].removeAttribute('aria-current');
     });
     document.body.setAttribute('data-tab', tab);
     hideSnack();
+    if (tab === 'notices') renderNotices();
+    if (tab === 'special') renderSpecial();
+    if (tab === 'home') renderHome();
     window.scrollTo(0, 0);
   }
-  $('tabStores').addEventListener('click', function () { setTab('stores'); });
-  $('tabCalc').addEventListener('click', function () { setTab('calc'); });
-  $('tabCodes').addEventListener('click', function () { setTab('codes'); });
+  $('homeStores').addEventListener('click', function () { setTab('stores'); });
+  $('homeCalc').addEventListener('click', function () { setTab('calc'); });
+  $('homeCodes').addEventListener('click', function () { setTab('codes'); });
+  $('homeNotices').addEventListener('click', function () { setTab('notices'); });
+  $('homeSpecial').addEventListener('click', function () { setTab('special'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.back-home'), function (b) {
+    b.addEventListener('click', function () { setTab('home'); });
+  });
 
   // Tap the contract alert: open 매장 정보, sorted by contract expiry, with no search filter.
   $('sumAlert').addEventListener('click', function () {
@@ -2765,6 +3339,8 @@
     renderResults();
     applyFilter();
     applyCodeFilter();
+    renderNotices();
+    renderSpecial();
   }
 
   function focusField(el) {
@@ -3771,11 +4347,881 @@
       modalStore = null;
       modalReturnFocus = null;
     }
+    if (!$('ntcBackdrop').hidden) { ntcForm.open = false; $('ntcBackdrop').hidden = true; }
+    if (!$('tplBackdrop').hidden) { tplMgr.open = false; $('tplBackdrop').hidden = true; }
     document.body.classList.remove('modal-open');
     applyTheme(savedTheme(), false);
     loadState();
     refreshStoreUi();
     renderDays();
+    loadNotices();
+    spLoadDraft();
+    renderNotices();
+    renderSpecial();
+  });
+
+
+  // ---- home screen live status subtitles ----
+  function renderHome() {
+    if (!$('homeStoresSub')) return;
+    var c = calc();
+    var totalDone = state.stores.reduce(function (a, s) { return a + s.d; }, 0);
+    var pct = c.targetSum > 0 ? Math.round(totalDone / c.targetSum * 100) : 0;
+    $('homeStoresSub').textContent = pct + '% · ' + state.stores.length + '곳';
+    $('homeCalcSub').textContent = '근무일 ' + c.workdays + '일 · 목표 ' + c.goalCount + '곳';
+    $('homeCodesSub').textContent = '등록 매장 ' + state.stores.length + '곳';
+    var tasks = ntc.tasks || [];
+    var openTasks = 0;
+    tasks.forEach(function (t) {
+      var allDone = t.stores.length > 0 && t.stores.every(function (s) { return s.done; });
+      if (!allDone) openTasks += 1;
+    });
+    $('homeNoticesSub').textContent = tasks.length === 0
+      ? '새 전달 건 만들기'
+      : (openTasks > 0 ? '진행 ' + openTasks + '건' : '모두 완료 ' + tasks.length + '건');
+    $('homeSpecialSub').textContent = '매장 ' + state.stores.length + '곳 · 문구 ' + (ntc.templates || []).length + '개';
+  }
+
+  // ---- section 4 & 5: storage keys ----
+  var NK = {
+    tasks: 'vg_notice_tasks',
+    templates: 'vg_shared_templates',   // ONE shared phrase list for 전달 · 체크 + 스페셜 요청
+    legacyNoticeTpl: 'vg_notice_templates',
+    legacySpecialTpl: 'vg_special_templates',
+    specialDraft: 'vg_special_draft'
+  };
+
+  // Saved values live in localStorage: in the Pickle mini-app that is its saved state
+  // (readable with `mini-app state get`), in the public GitHub Pages PWA it is the device.
+  function storageGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function storageSet(key, value) { try { window.localStorage.setItem(key, String(value)); } catch (e) {} }
+
+  var ntc = {
+    tasks: [],
+    templates: [],
+    openId: null,
+    filters: {}
+  };
+
+  function ntcEscAttr(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function ntcNewId(prefix) {
+    return prefix + '_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1e6).toString(36);
+  }
+  function ntcToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function ntcDateLabel(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일';
+  }
+
+  function findStoreById(id) {
+    var key = String(id);
+    for (var i = 0; i < state.stores.length; i++) {
+      if (String(state.stores[i].id) === key) return state.stores[i];
+    }
+    return null;
+  }
+
+  function normalizeNoticeTask(t) {
+    if (!t || typeof t !== 'object') return null;
+    var id = String(t.id == null ? '' : t.id).trim();
+    if (!id) return null;
+    var title = String(t.title == null ? '' : t.title).trim() || '제목 없는 전달';
+    var stores = [];
+    if (Array.isArray(t.stores)) {
+      var seen = {};
+      t.stores.forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        var sid = String(x.id == null ? '' : x.id);
+        if (!sid || seen[sid]) return;
+        seen[sid] = true;
+        var nm = String(x.name == null ? '' : x.name).trim();
+        if (!nm) { var cur = findStoreById(sid); nm = cur ? cur.name : sid; }
+        stores.push({ id: sid, name: nm, sent: !!x.sent, done: !!x.done });
+      });
+    }
+    return {
+      id: id,
+      title: title,
+      memo: String(t.memo == null ? '' : t.memo),
+      message: String(t.message == null ? '' : t.message),
+      created: String(t.created == null ? '' : t.created),
+      stores: stores
+    };
+  }
+
+  function normalizeTemplate(t) {
+    if (!t || typeof t !== 'object') return null;
+    var name = String(t.name == null ? '' : t.name).trim();
+    var text = String(t.text == null ? '' : t.text);
+    if (!name || !text.trim()) return null;
+    return { id: String(t.id == null ? '' : t.id).trim() || ntcNewId('tpl'), name: name, text: text };
+  }
+
+  // One shared phrase list (vg_shared_templates). On first run, pulls in anything saved
+  // in the older per-screen keys and copies it into the shared key.
+  function loadSharedTemplates() {
+    ntc.templates = [];
+    var raw = storageGet(NK.templates);
+    if (raw !== null && raw !== '') {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach(function (x) { var n = normalizeTemplate(x); if (n) ntc.templates.push(n); });
+          return;
+        }
+      } catch (e) {}
+    }
+    var legacy = [];
+    [NK.legacyNoticeTpl, NK.legacySpecialTpl].forEach(function (k) {
+      var r = storageGet(k);
+      if (!r) return;
+      try {
+        var a = JSON.parse(r);
+        if (Array.isArray(a)) a.forEach(function (x) { var n = normalizeTemplate(x); if (n) legacy.push(n); });
+      } catch (e) {}
+    });
+    if (legacy.length) {
+      var seen = {};
+      legacy.forEach(function (t) {
+        var key = t.name.toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        ntc.templates.push(t);
+      });
+      storageSet(NK.templates, JSON.stringify(ntc.templates));
+    }
+  }
+
+  function loadNotices() {
+    ntc.tasks = [];
+    var rawTasks = storageGet(NK.tasks);
+    if (rawTasks) {
+      try {
+        var arr = JSON.parse(rawTasks);
+        if (Array.isArray(arr)) {
+          arr.forEach(function (x) { var n = normalizeNoticeTask(x); if (n) ntc.tasks.push(n); });
+        }
+      } catch (e) {}
+    }
+    loadSharedTemplates();
+    if (ntc.openId && !findNotice(ntc.openId)) ntc.openId = null;
+  }
+
+  function saveNotices() { storageSet(NK.tasks, JSON.stringify(ntc.tasks)); }
+  function saveTemplates() { storageSet(NK.templates, JSON.stringify(ntc.templates)); }
+
+  function findNotice(id) {
+    for (var i = 0; i < ntc.tasks.length; i++) if (ntc.tasks[i].id === id) return ntc.tasks[i];
+    return null;
+  }
+
+  function ntcSummary(task) {
+    var n = task.stores.length;
+    var sent = 0, done = 0;
+    task.stores.forEach(function (s) { if (s.sent) sent++; if (s.done) done++; });
+    if (n > 0 && done === n) return { text: '모두 완료 ✓', cls: 'is-done' };
+    return { text: n + '곳 · 보냄 ' + sent + ' · 완료 ' + done, cls: '' };
+  }
+
+  // Shared phrase chips: [문구 이름][×] [+ 자주 쓰는 문구 등록] — same on 전달·체크 and 스페셜 요청.
+  function renderSharedPhrases(host, onPick) {
+    if (!host) return;
+    host.innerHTML = '';
+    ntc.templates.forEach(function (tpl) {
+      var wrap = document.createElement('span');
+      wrap.className = 'ph-chip-wrap';
+      var pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'ntc-preset ph-pick';
+      pick.textContent = tpl.name;
+      pick.setAttribute('data-tpl', tpl.id);
+      pick.addEventListener('click', function () { onPick(tpl); });
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'ph-del';
+      del.setAttribute('data-tpl', tpl.id);
+      del.setAttribute('aria-label', tpl.name + ' 문구 삭제');
+      del.innerHTML = icon('x');
+      var armed = false, timer = null;
+      del.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (!armed) {
+          armed = true;
+          del.classList.add('is-armed');
+          timer = setTimeout(function () { armed = false; del.classList.remove('is-armed'); }, 3000);
+          return;
+        }
+        if (timer) clearTimeout(timer);
+        ntc.templates = ntc.templates.filter(function (x) { return x.id !== tpl.id; });
+        saveTemplates();
+        renderNotices();
+        renderSpecial();
+        snack('문구를 삭제했어요');
+      });
+      wrap.appendChild(pick);
+      wrap.appendChild(del);
+      host.appendChild(wrap);
+    });
+    var add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'ntc-preset ntc-preset-add ph-add';
+    add.textContent = '+ 자주 쓰는 문구 등록';
+    add.addEventListener('click', function () { openTplMgr(add); });
+    host.appendChild(add);
+  }
+
+  function renderNotices() {
+    var list = $('ntcList');
+    if (!list) return;
+    list.innerHTML = '';
+    var empty = $('ntcEmpty');
+    if (empty) empty.hidden = ntc.tasks.length > 0;
+    ntc.tasks.forEach(function (task) {
+      list.appendChild(buildNoticeCard(task));
+    });
+    renderHome();
+  }
+
+  function buildNoticeCard(task) {
+    var open = ntc.openId === task.id;
+    var card = document.createElement('div');
+    card.className = 'ntc-card' + (open ? ' is-open' : '');
+    card.dataset.id = task.id;
+
+    var sum = ntcSummary(task);
+    var head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'ntc-head';
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    head.innerHTML =
+      '<span class="ntc-ico" aria-hidden="true">' + icon('clipboard') + '</span>' +
+      '<span class="ntc-head-main">' +
+        '<span class="ntc-title"></span>' +
+        '<span class="ntc-head-sub">' +
+          '<span class="ntc-badge' + (sum.cls ? ' ' + sum.cls : '') + '"></span>' +
+          '<span class="ntc-date"></span>' +
+        '</span>' +
+      '</span>' +
+      '<svg class="glyph ntc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>';
+    head.querySelector('.ntc-title').textContent = task.title;
+    head.querySelector('.ntc-badge').textContent = sum.text;
+    var meta = ntcDateLabel(task.created);
+    if (task.memo && task.memo.trim()) meta += (meta ? ' · ' : '') + task.memo.trim();
+    head.querySelector('.ntc-date').textContent = meta;
+    head.addEventListener('click', function () {
+      ntc.openId = (ntc.openId === task.id) ? null : task.id;
+      renderNotices();
+    });
+    card.appendChild(head);
+    if (!open) return card;
+
+    var body = document.createElement('div');
+    body.className = 'ntc-body';
+
+    // 전달 문구: 자주 쓰는 문구 칩 → 문구 입력칸 → 복사 / 공유 버튼
+    var msgLabel = document.createElement('div');
+    msgLabel.className = 'ntc-label';
+    msgLabel.innerHTML = icon('chat') + '<span>전달 문구</span>';
+    body.appendChild(msgLabel);
+
+    var presets = document.createElement('div');
+    presets.className = 'ntc-presets';
+    presets.setAttribute('role', 'group');
+    presets.setAttribute('aria-label', '자주 쓰는 문구');
+
+    var ta = document.createElement('textarea');
+    ta.className = 'ntc-msg';
+    ta.rows = 3;
+    ta.setAttribute('aria-label', '전달 문구');
+    ta.placeholder = '매장에 보낼 문구를 적어 주세요';
+    ta.value = task.message || '';
+
+    renderSharedPhrases(presets, function (tpl) {
+      ta.value = tpl.text;
+      task.message = tpl.text;
+      saveNotices();
+      snack('‘' + tpl.name + '’ 문구를 넣었어요');
+    });
+
+    body.appendChild(presets);
+    body.appendChild(ta);
+
+    var taTimer = null;
+    ta.addEventListener('input', function () {
+      task.message = ta.value;
+      if (taTimer) clearTimeout(taTimer);
+      taTimer = setTimeout(function () { taTimer = null; saveNotices(); }, 250);
+    });
+    ta.addEventListener('blur', function () {
+      if (taTimer) { clearTimeout(taTimer); taTimer = null; }
+      saveNotices();
+    });
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'ntc-copy';
+    copyBtn.innerHTML = '<span class="ntc-btn-ico" aria-hidden="true">' + icon('copy') + '</span><span>문구 복사 / 카톡 공유</span>';
+    copyBtn.addEventListener('click', function () {
+      var text = (ta.value || '').trim();
+      if (!text) { snack('문구가 비어 있어요'); focusField(ta); return; }
+      copyText(text).then(function (ok) {
+        snack(ok ? '복사했어요!' : '복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.');
+      });
+      if (typeof navigator.share === 'function') {
+        try {
+          var p = navigator.share({ text: text });
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+    });
+    body.appendChild(copyBtn);
+
+    // 대상 매장: 이름 + 보냄 + 사진완료
+    var flt = ntc.filters[task.id] || 'all';
+    var total = task.stores.length;
+    var notDone = [];
+    task.stores.forEach(function (s) { if (!s.done) notDone.push(s.name); });
+
+    var storeHead = document.createElement('div');
+    storeHead.className = 'ntc-stores-head';
+    storeHead.innerHTML =
+      '<div class="ntc-label">' + icon('camera') + '<span>대상 매장</span><b></b></div>' +
+      '<div class="ntc-filters" role="group" aria-label="매장 필터">' +
+        '<button class="ntc-filter" type="button" data-ntc-filter="all">전체 ' + total + '</button>' +
+        '<button class="ntc-filter" type="button" data-ntc-filter="open">미완료만 ' + notDone.length + '</button>' +
+      '</div>';
+    storeHead.querySelector('.ntc-label b').textContent = total + '곳';
+    Array.prototype.forEach.call(storeHead.querySelectorAll('.ntc-filter'), function (fb) {
+      var isOn = fb.getAttribute('data-ntc-filter') === flt;
+      fb.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      fb.addEventListener('click', function () {
+        ntc.filters[task.id] = fb.getAttribute('data-ntc-filter');
+        renderNotices();
+      });
+    });
+    body.appendChild(storeHead);
+
+    var storeHost = document.createElement('div');
+    storeHost.className = 'ntc-stores';
+    var shown = 0;
+    task.stores.forEach(function (entry) {
+      if (flt === 'open' && entry.done) return;
+      shown++;
+      var row = document.createElement('div');
+      row.className = 'ntc-store';
+      row.dataset.store = entry.id;
+      row.innerHTML =
+        '<span class="ntc-store-name"></span>' +
+        '<button class="ntc-tog ntc-tog-sent" type="button" aria-pressed="' + (entry.sent ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' 보냄">' +
+          '<span>보냄</span>' + icon('check') +
+        '</button>' +
+        '<button class="ntc-tog ntc-tog-done" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' 사진완료">' +
+          '<span>사진완료</span>' + icon('check') +
+        '</button>';
+      row.querySelector('.ntc-store-name').textContent = entry.name;
+      row.querySelector('.ntc-tog-sent').addEventListener('click', function () {
+        entry.sent = !entry.sent;
+        saveNotices();
+        renderNotices();
+      });
+      row.querySelector('.ntc-tog-done').addEventListener('click', function () {
+        entry.done = !entry.done;
+        if (entry.done) entry.sent = true;
+        saveNotices();
+        renderNotices();
+      });
+      storeHost.appendChild(row);
+    });
+    if (!shown) {
+      var emp = document.createElement('div');
+      emp.className = 'ntc-store-empty';
+      emp.textContent = flt === 'open' ? '모두 사진완료했어요!' : '대상 매장이 없어요. ‘수정’을 눌러 매장을 골라 주세요.';
+      storeHost.appendChild(emp);
+    }
+    body.appendChild(storeHost);
+
+    var namesBtn = document.createElement('button');
+    namesBtn.type = 'button';
+    namesBtn.className = 'ntc-names';
+    namesBtn.innerHTML = icon('copy') + '<span></span>';
+    namesBtn.querySelector('span').textContent = notDone.length
+      ? '미완료 매장명 복사 (' + notDone.length + '곳)'
+      : '미완료 매장명 복사';
+    namesBtn.addEventListener('click', function () {
+      if (!notDone.length) { snack('미완료 매장이 없어요'); return; }
+      copyText(notDone.join(' · ')).then(function (ok) {
+        snack(ok ? '미완료 매장명 ' + notDone.length + '곳을 복사했어요!' : '복사하지 못했어요.');
+      });
+    });
+    body.appendChild(namesBtn);
+
+    var foot = document.createElement('div');
+    foot.className = 'ntc-foot';
+    foot.innerHTML =
+      '<button class="ntc-tool" type="button" data-act="edit">수정</button>' +
+      '<button class="ntc-tool is-danger" type="button" data-act="del">삭제</button>';
+    var confirmBox = document.createElement('div');
+    confirmBox.className = 'ntc-confirm';
+    confirmBox.hidden = true;
+    confirmBox.innerHTML =
+      '<div class="ntc-confirm-q">이 전달 건을 삭제할까요?</div>' +
+      '<div class="ntc-confirm-acts">' +
+        '<button class="btn btn-fill" type="button" data-act="del-no">취소</button>' +
+        '<button class="btn btn-danger" type="button" data-act="del-yes">삭제</button>' +
+      '</div>';
+    foot.querySelector('[data-act="edit"]').addEventListener('click', function (ev) {
+      openNoticeForm({ mode: 'edit', task: task, returnFocus: ev.currentTarget });
+    });
+    foot.querySelector('[data-act="del"]').addEventListener('click', function () {
+      foot.hidden = true;
+      confirmBox.hidden = false;
+    });
+    confirmBox.querySelector('[data-act="del-no"]').addEventListener('click', function () {
+      confirmBox.hidden = true;
+      foot.hidden = false;
+    });
+    confirmBox.querySelector('[data-act="del-yes"]').addEventListener('click', function () {
+      ntc.tasks = ntc.tasks.filter(function (t) { return t.id !== task.id; });
+      if (ntc.openId === task.id) ntc.openId = null;
+      delete ntc.filters[task.id];
+      saveNotices();
+      renderNotices();
+      snack('전달 건을 삭제했어요');
+    });
+    body.appendChild(foot);
+    body.appendChild(confirmBox);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  // ---- new / edit notice task sheet ----
+  var ntcForm = { open: false, mode: 'new', taskId: null, picked: {}, returnFocus: null };
+
+  function showNtcErr(msg) {
+    var el = $('ntcErr');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function clearNtcErr() {
+    var el = $('ntcErr');
+    el.hidden = true;
+    el.textContent = '';
+  }
+
+  function updateNtcPickCount() {
+    $('ntcPickCount').textContent = Object.keys(ntcForm.picked).length + '곳 선택';
+  }
+
+  function renderNtcChips() {
+    var host = $('ntcStoreChips');
+    host.innerHTML = '';
+    var list = state.stores.slice();
+    var have = {};
+    list.forEach(function (s) { have[String(s.id)] = true; });
+    Object.keys(ntcForm.picked).forEach(function (id) {
+      if (!have[id]) list.push({ id: id, name: ntcForm.picked[id].name || id });
+    });
+    if (!list.length) {
+      var none = document.createElement('div');
+      none.className = 'ntc-store-empty';
+      none.textContent = '등록된 매장이 없어요. ‘매장 정보’에서 매장을 먼저 추가해 주세요.';
+      host.appendChild(none);
+    }
+    list.forEach(function (s) {
+      var id = String(s.id);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ntc-chip';
+      b.dataset.id = id;
+      b.setAttribute('aria-pressed', ntcForm.picked[id] ? 'true' : 'false');
+      b.innerHTML = icon('check') + '<span></span>';
+      b.querySelector('span').textContent = s.name;
+      b.addEventListener('click', function () {
+        if (ntcForm.picked[id]) delete ntcForm.picked[id];
+        else ntcForm.picked[id] = { name: s.name };
+        b.setAttribute('aria-pressed', ntcForm.picked[id] ? 'true' : 'false');
+        updateNtcPickCount();
+        clearNtcErr();
+      });
+      host.appendChild(b);
+    });
+    updateNtcPickCount();
+  }
+
+  function openNoticeForm(opts) {
+    opts = opts || {};
+    hideSnack();
+    ntcForm.open = true;
+    ntcForm.mode = opts.mode === 'edit' && opts.task ? 'edit' : 'new';
+    ntcForm.taskId = ntcForm.mode === 'edit' ? opts.task.id : null;
+    ntcForm.returnFocus = opts.returnFocus || null;
+    ntcForm.picked = {};
+    var task = ntcForm.mode === 'edit' ? opts.task : null;
+    $('ntcFormTitle').textContent = task ? '전달 건 수정' : '새 전달 건';
+    $('ntcFormSub').textContent = task ? '제목·대상 매장·문구를 바꿀 수 있어요.' : '제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.';
+    $('ntcTitleInput').value = task ? task.title : '';
+    $('ntcMemoInput').value = task ? (task.memo || '') : '';
+    $('ntcPaste').value = '';
+    $('ntcMatchMsg').textContent = '';
+    $('ntcMatchMsg').className = 'ntc-match';
+    $('ntcMsgInput').value = task ? (task.message || '') : '';
+    if (task) task.stores.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
+    clearNtcErr();
+    renderNtcChips();
+    $('ntcBackdrop').hidden = false;
+    document.body.classList.add('modal-open');
+    var sheet = $('ntcBackdrop').querySelector('.sheet-modal');
+    if (sheet) sheet.scrollTop = 0;
+    focusField($('ntcTitleInput'));
+  }
+
+  function closeNoticeForm() {
+    if (!ntcForm.open && $('ntcBackdrop').hidden) return;
+    ntcForm.open = false;
+    $('ntcBackdrop').hidden = true;
+    document.body.classList.remove('modal-open');
+    var ret = ntcForm.returnFocus;
+    ntcForm.returnFocus = null;
+    if (ret && ret.focus && document.body.contains(ret)) {
+      try { ret.focus({ preventScroll: true }); } catch (e) { try { ret.focus(); } catch (e2) {} }
+    }
+  }
+
+  function ntcNorm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+
+  function autoPickFromPaste() {
+    var text = $('ntcPaste').value || '';
+    var msg = $('ntcMatchMsg');
+    if (!text.replace(/\s+/g, '')) {
+      msg.textContent = '붙여넣은 텍스트가 없어요. 예: 방학, 수유, 코엑스';
+      msg.className = 'ntc-match is-warn';
+      return;
+    }
+    var hay = ntcNorm(text);
+    var matched = [];
+    state.stores.forEach(function (s) {
+      var keys = [ntcNorm(s.name), ntcNorm(s.full)];
+      var hit = false;
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i] && hay.indexOf(keys[i]) !== -1) { hit = true; break; }
+      }
+      if (hit) matched.push(s);
+    });
+    if (!matched.length) {
+      msg.textContent = '일치하는 매장이 없어요. 매장 이름을 확인해 주세요.';
+      msg.className = 'ntc-match is-warn';
+      return;
+    }
+    matched.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
+    renderNtcChips();
+    clearNtcErr();
+    msg.textContent = matched.length + '곳 자동 체크: ' + matched.map(function (s) { return s.name; }).join(' · ');
+    msg.className = 'ntc-match';
+  }
+
+  function saveNoticeForm() {
+    var title = ($('ntcTitleInput').value || '').trim();
+    if (!title) { showNtcErr('제목을 적어 주세요. 예: 가방 반품'); focusField($('ntcTitleInput')); return; }
+    var ids = Object.keys(ntcForm.picked);
+    if (!ids.length) { showNtcErr('대상 매장을 한 곳 이상 골라 주세요.'); return; }
+    var message = $('ntcMsgInput').value || '';
+    var memo = ($('ntcMemoInput').value || '').trim();
+
+    if (ntcForm.mode === 'edit') {
+      var task = findNotice(ntcForm.taskId);
+      if (!task) { closeNoticeForm(); return; }
+      task.title = title;
+      task.memo = memo;
+      task.message = message;
+      var old = {};
+      task.stores.forEach(function (s) { old[String(s.id)] = s; });
+      var next = [];
+      state.stores.forEach(function (s) {
+        var id = String(s.id);
+        if (!ntcForm.picked[id]) return;
+        var prev = old[id];
+        next.push({ id: id, name: s.name, sent: prev ? !!prev.sent : false, done: prev ? !!prev.done : false });
+      });
+      ids.forEach(function (id) {
+        if (next.some(function (x) { return x.id === id; })) return;
+        var prev = old[id];
+        next.push({
+          id: id,
+          name: (ntcForm.picked[id] && ntcForm.picked[id].name) || (prev && prev.name) || id,
+          sent: prev ? !!prev.sent : false, done: prev ? !!prev.done : false
+        });
+      });
+      task.stores = next;
+      saveNotices();
+      closeNoticeForm();
+      ntc.openId = task.id;
+      renderNotices();
+      snack('전달 건을 저장했어요');
+      return;
+    }
+
+    var t = {
+      id: ntcNewId('nt'), title: title, memo: memo, message: message,
+      created: ntcToday(), stores: []
+    };
+    state.stores.forEach(function (s) {
+      var id = String(s.id);
+      if (!ntcForm.picked[id]) return;
+      t.stores.push({ id: id, name: s.name, sent: false, done: false });
+    });
+    ids.forEach(function (id) {
+      if (t.stores.some(function (x) { return x.id === id; })) return;
+      t.stores.push({ id: id, name: (ntcForm.picked[id] && ntcForm.picked[id].name) || id, sent: false, done: false });
+    });
+    ntc.tasks.unshift(t);
+    saveNotices();
+    closeNoticeForm();
+    ntc.openId = null;
+    renderNotices();
+    snack('새 전달 건을 만들었어요');
+  }
+
+  // ---- 자주 쓰는 문구 등록 sheet (shared by 전달 · 체크 and 스페셜 요청) ----
+  var tplMgr = { open: false, returnFocus: null };
+
+  function showTplErr(msg) {
+    var el = $('tplErr');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function clearTplErr() {
+    var el = $('tplErr');
+    el.hidden = true;
+    el.textContent = '';
+  }
+
+  function renderTplList() {
+    var host = $('tplList');
+    host.innerHTML = '';
+    if (!ntc.templates.length) {
+      var none = document.createElement('div');
+      none.className = 'ntc-store-empty';
+      none.textContent = '아직 등록된 문구가 없어요. 아래에서 첫 문구를 추가해 보세요.';
+      host.appendChild(none);
+      return;
+    }
+    ntc.templates.forEach(function (tpl) {
+      var row = document.createElement('div');
+      row.className = 'tpl-row';
+      row.innerHTML =
+        '<div class="tpl-main"><div class="tpl-name"></div><div class="tpl-text-prev"></div></div>' +
+        '<button class="tpl-del" type="button">삭제</button>';
+      row.querySelector('.tpl-name').textContent = tpl.name;
+      row.querySelector('.tpl-text-prev').textContent = tpl.text;
+      var del = row.querySelector('.tpl-del');
+      var armed = false, timer = null;
+      del.addEventListener('click', function () {
+        if (!armed) {
+          armed = true;
+          del.textContent = '정말 삭제?';
+          del.classList.add('is-armed');
+          timer = setTimeout(function () { armed = false; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 3000);
+          return;
+        }
+        if (timer) clearTimeout(timer);
+        ntc.templates = ntc.templates.filter(function (x) { return x.id !== tpl.id; });
+        saveTemplates();
+        renderTplList();
+        renderNotices();
+        renderSpecial();
+        snack('문구를 삭제했어요');
+      });
+      host.appendChild(row);
+    });
+  }
+
+  function openTplMgr(fromEl) {
+    tplMgr.open = true;
+    tplMgr.returnFocus = fromEl || null;
+    $('tplName').value = '';
+    $('tplText').value = '';
+    clearTplErr();
+    renderTplList();
+    $('tplBackdrop').hidden = false;
+    document.body.classList.add('modal-open');
+    var sheet = $('tplBackdrop').querySelector('.sheet-modal');
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closeTplMgr() {
+    if (!tplMgr.open && $('tplBackdrop').hidden) return;
+    tplMgr.open = false;
+    $('tplBackdrop').hidden = true;
+    if ($('ntcBackdrop').hidden) document.body.classList.remove('modal-open');
+    var ret = tplMgr.returnFocus;
+    tplMgr.returnFocus = null;
+    renderNotices();
+    renderSpecial();
+    if (ret && ret.focus && document.body.contains(ret)) {
+      try { ret.focus({ preventScroll: true }); } catch (e) { try { ret.focus(); } catch (e2) {} }
+    }
+  }
+
+  function addTemplate() {
+    var name = ($('tplName').value || '').trim();
+    var text = ($('tplText').value || '').trim();
+    if (!name) { showTplErr('문구 이름을 적어 주세요. 예: 완료+사진 부탁'); focusField($('tplName')); return; }
+    if (!text) { showTplErr('문구 내용을 적어 주세요.'); focusField($('tplText')); return; }
+    ntc.templates.push({ id: ntcNewId('tpl'), name: name, text: text });
+    saveTemplates();
+    $('tplName').value = '';
+    $('tplText').value = '';
+    clearTplErr();
+    renderTplList();
+    renderNotices();
+    renderSpecial();
+    snack('문구를 저장했어요');
+  }
+
+  // ---- section 5: 스페셜 요청 (매장 선택 → 문구에 매장명 넣기 → 복사 / 공유) ----
+  var sp = { draft: '' };
+
+  function spLoadDraft() {
+    var d = storageGet(NK.specialDraft);
+    sp.draft = d == null ? '' : String(d);
+  }
+  function spSaveDraft() { storageSet(NK.specialDraft, sp.draft); }
+
+  function spStoreLabel(s) {
+    var m = String(s.full || '').match(/^(\d+호점)/);
+    if (m) return s.name + ' (' + m[1] + ')';
+    return s.name + (s.code ? ' (' + s.code + ')' : '');
+  }
+  function spStoreInsert(s) {
+    var full = String(s.full || s.name || '').replace(/\(C\)\s*$/, '').trim() || String(s.name || '');
+    return s.code ? full + ' (' + s.code + ')' : full;
+  }
+  function spAppendLine(text) {
+    var t = String(text == null ? '' : text).replace(/\s+$/, '');
+    if (!t) return;
+    var cur = sp.draft || '';
+    if (cur && !/\n$/.test(cur)) cur += '\n';
+    sp.draft = cur + t;
+    var ta = $('spMsg');
+    if (ta) ta.value = sp.draft;
+    spSaveDraft();
+  }
+
+  function renderSpecial() {
+    var host = $('spStores');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!state.stores.length) {
+      var none = document.createElement('div');
+      none.className = 'ntc-store-empty';
+      none.textContent = '등록된 매장이 없어요. ‘매장 정보’에서 매장을 먼저 추가해 주세요.';
+      host.appendChild(none);
+    }
+    state.stores.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sp-store';
+      b.dataset.id = String(s.id);
+      b.textContent = spStoreLabel(s);
+      b.addEventListener('click', function () {
+        spAppendLine(spStoreInsert(s));
+        snack('‘' + s.name + '’ 매장을 넣었어요');
+      });
+      host.appendChild(b);
+    });
+    renderSharedPhrases($('spPhrases'), function (tpl) {
+      spAppendLine(tpl.text);
+      snack('‘' + tpl.name + '’ 문구를 넣었어요');
+    });
+    var ta = $('spMsg');
+    if (ta && document.activeElement !== ta) ta.value = sp.draft || '';
+    renderHome();
+  }
+
+  // ---- 전달 · 체크 / 스페셜 요청 events ----
+  $('ntcAddBtn').addEventListener('click', function () {
+    openNoticeForm({ mode: 'new', returnFocus: $('ntcAddBtn') });
+  });
+  $('ntcClose').addEventListener('click', closeNoticeForm);
+  $('ntcCancel').addEventListener('click', closeNoticeForm);
+  $('ntcSave').addEventListener('click', saveNoticeForm);
+  $('ntcAutoPick').addEventListener('click', autoPickFromPaste);
+  $('ntcSelectAll').addEventListener('click', function () {
+    state.stores.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
+    renderNtcChips();
+    clearNtcErr();
+  });
+  $('ntcClearAll').addEventListener('click', function () {
+    ntcForm.picked = {};
+    renderNtcChips();
+  });
+  $('ntcBackdrop').addEventListener('click', function (ev) {
+    if (ev.target === $('ntcBackdrop')) closeNoticeForm();
+  });
+  $('ntcTitleInput').addEventListener('input', clearNtcErr);
+
+  $('tplClose').addEventListener('click', closeTplMgr);
+  $('tplDone').addEventListener('click', closeTplMgr);
+  $('tplAdd').addEventListener('click', addTemplate);
+  $('tplBackdrop').addEventListener('click', function (ev) {
+    if (ev.target === $('tplBackdrop')) closeTplMgr();
+  });
+  $('tplName').addEventListener('input', clearTplErr);
+  $('tplText').addEventListener('input', clearTplErr);
+
+  var spTimer = null;
+  $('spMsg').addEventListener('input', function () {
+    sp.draft = this.value;
+    if (spTimer) clearTimeout(spTimer);
+    spTimer = setTimeout(function () { spTimer = null; spSaveDraft(); }, 250);
+  });
+  $('spMsg').addEventListener('blur', function () {
+    if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+    spSaveDraft();
+  });
+  $('spCopy').addEventListener('click', function () {
+    var text = (sp.draft || '').trim();
+    if (!text) { snack('요청 문구가 비어 있어요'); focusField($('spMsg')); return; }
+    copyText(text).then(function (ok) {
+      snack(ok ? '복사했어요!' : '복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.');
+    });
+    if (typeof navigator.share === 'function') {
+      try {
+        var p = navigator.share({ text: text });
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+  });
+  var spClearArmed = false, spClearTimer = null;
+  $('spClear').addEventListener('click', function () {
+    var btn = $('spClear');
+    if (!sp.draft) { snack('지울 문구가 없어요'); return; }
+    if (!spClearArmed) {
+      spClearArmed = true;
+      btn.textContent = '정말 지울까요?';
+      btn.classList.add('is-armed');
+      spClearTimer = setTimeout(function () {
+        spClearArmed = false;
+        btn.textContent = '지우기';
+        btn.classList.remove('is-armed');
+      }, 3000);
+      return;
+    }
+    if (spClearTimer) clearTimeout(spClearTimer);
+    spClearArmed = false;
+    btn.textContent = '지우기';
+    btn.classList.remove('is-armed');
+    sp.draft = '';
+    $('spMsg').value = '';
+    spSaveDraft();
+    snack('문구를 지웠어요');
   });
 
   // ---- theme toggle (라이트 / 다크) ----
@@ -3824,9 +5270,13 @@
   loadState();
   buildDayRows();
   renderDays();
+  loadNotices();
+  spLoadDraft();
   refreshStoreUi();
+  renderNotices();
+  renderSpecial();
   // 처음 실행했을 때 등록된 매장이 없으면 매장 정보 탭에서 시작한다.
-  setTab(state.stores.length === 0 ? 'codes' : 'stores');
+  setTab(state.stores.length === 0 ? 'codes' : 'home');
 })();
 </script>
 </body>
