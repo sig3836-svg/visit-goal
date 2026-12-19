@@ -253,12 +253,12 @@
     --accent-strong: var(--amber-strong);
     --accent-bright: var(--amber-bright);
   }
-  body[data-tab="stores"] {
+  body[data-tab="stores"], body[data-tab="goal"] {
     --accent-fill: var(--amber-tab); --accent-ink: var(--amber-tab-ink);
     --accent-soft: var(--amber-off); --accent-soft-ink: var(--amber-off-ink);
     --accent-strong: var(--amber-strong); --accent-bright: var(--amber-bright);
   }
-  body[data-tab="calc"] {
+  body[data-tab="calc"], body[data-tab="bulk"] {
     --accent-fill: var(--blue-tab); --accent-ink: var(--blue-tab-ink);
     --accent-soft: var(--blue-off); --accent-soft-ink: var(--blue-off-ink);
     --accent-strong: var(--blue-strong); --accent-bright: var(--blue-bright);
@@ -359,34 +359,78 @@
   .theme-toggle:active { transform: scale(.96); background: rgb(255 255 255 / .24); }
   .theme-toggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 
-  /* ---- contract expiry alert inside the summary bar (shown on all tabs) ---- */
+  /* ---- important schedule board (중요 일정 · 알림) inside the summary bar ---- */
   .sum-alert {
-    display: flex; align-items: center; gap: 8px;
-    width: 100%; min-width: 0; min-height: 44px;
-    margin-top: 8px; padding: 8px 10px;
-    border: 1px solid rgba(253, 224, 71, 0.40); border-radius: 12px;
-    background: rgba(245, 158, 11, 0.18); color: #FEF3C7;
+    display: flex; flex-direction: column; gap: 8px;
+    width: 100%; min-width: 0;
+    margin-top: 12px; padding: 12px;
+    border: 2px solid #FBBF24; border-radius: 18px;
+    background: #FEF3C7; color: #1F1300;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .20);
+  }
+  .sum-alert.is-urgent { border-color: #FCA5A5; }
+  .sum-alert-head { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 2px; }
+  .sum-alert-head-ico {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 10px;
+    background: #B45309; color: #FEF3C7;
+  }
+  .sum-alert.is-urgent .sum-alert-head-ico { background: #B91C1C; color: #FFFFFF; }
+  .sum-alert-head-ico .glyph { width: 18px; height: 18px; }
+  .sum-alert-head-title { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #45260A; }
+  .sum-alert.is-urgent .sum-alert-head-title { color: #7F1D1D; }
+  .sum-alert-head-note { flex: none; font-size: 13px; font-weight: 700; color: #7C4A05; white-space: nowrap; }
+  .sum-alert.is-urgent .sum-alert-head-note { color: #991B1B; }
+  .sum-alert-rows { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .sum-alert-tasks { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .sum-alert-row {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; min-width: 0; min-height: 68px;
+    padding: 12px 12px 12px 14px;
+    border: 1.5px solid #F59E0B; border-radius: 14px;
+    background: #FFFFFF; color: #1F1300;
     text-align: left; cursor: pointer;
+    box-shadow: 0 2px 6px rgb(0 0 0 / .10);
     transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
   }
-  .sum-alert.is-urgent {
-    background: rgba(239, 68, 68, 0.18);
-    border-color: rgba(252, 165, 165, 0.45);
-    color: #FEE2E2;
-  }
-  .sum-alert:active { transform: scale(.985); }
-  .sum-alert:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
-  .sum-alert-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .sum-alert-row:active { transform: scale(.985); background: #FFFBEB; }
+  .sum-alert-row:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }
+  .sum-alert-contract { border-color: #F59E0B; background: #FFF7E0; }
+  .sum-alert-contract.is-urgent { border-color: #EF4444; background: #FEF2F2; }
+  .sum-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .sum-alert-tag {
     display: inline-flex; align-items: center;
-    padding: 2px 9px; border-radius: 999px;
-    background: #F59E0B; color: #111827;
-    font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em;
+    padding: 3px 11px; border-radius: 999px;
+    background: #B45309; color: #FFFFFF;
+    font-size: 13px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
   }
-  .sum-alert.is-urgent .sum-alert-tag { background: #DC2626; color: #FFFFFF; }
-  .sum-alert-list { font-size: 14.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: #FEF3C7; }
-  .sum-alert.is-urgent .sum-alert-list { color: #FFFFFF; }
-  .sum-alert-chev { width: 18px; height: 18px; transform: rotate(-90deg); opacity: .9; flex: none; }
+  .sum-alert-contract.is-urgent .sum-alert-tag { background: #DC2626; color: #FFFFFF; }
+  .sum-alert-tag.is-task { background: #6D28D9; }
+  .sum-alert-task.is-soon .sum-alert-tag.is-task { background: #DC2626; }
+  .sum-alert-list {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px;
+    font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: #1F1300;
+  }
+  .sum-alert-item { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+  .sum-alert-name { font-weight: 800; color: #111827; }
+  .sum-alert-date { font-size: 15px; font-weight: 700; color: #6B4A0B; }
+  .sum-alert-dday {
+    display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+    background: #FDE68A; color: #78350F; font-size: 14px; font-weight: 800; line-height: 1.45;
+  }
+  .sum-alert-contract.is-urgent .sum-alert-name { color: #7F1D1D; }
+  .sum-alert-contract.is-urgent .sum-alert-date { color: #991B1B; }
+  .sum-alert-contract.is-urgent .sum-alert-dday { background: #DC2626; color: #FFFFFF; }
+  .sum-alert-sep { color: #B45309; font-weight: 800; }
+  .sum-alert-more { font-size: 16px; font-weight: 800; color: #78350F; }
+  .sum-task-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+  .sum-task-title { font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; color: #111827; overflow-wrap: anywhere; }
+  .sum-task-meta { font-size: 15px; font-weight: 700; line-height: 1.35; color: #4B5563; }
+  .sum-alert-task.is-soon .sum-task-meta { color: #B91C1C; }
+  .sum-alert-chev { width: 26px; height: 26px; transform: rotate(-90deg); color: #B45309; flex: none; }
+  .sum-alert-contract.is-urgent .sum-alert-chev { color: #DC2626; }
+  .sum-alert-task .sum-alert-chev { color: #6D28D9; }
+  .sum-alert-more-row .sum-alert-chev { color: #4B5563; }
 
   /* ---- app header ---- */
   .app-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 5px; }
@@ -418,9 +462,9 @@
     box-shadow: inset 0 -3px 0 rgb(0 0 0 / .16), 0 4px 10px rgb(0 0 0 / .18);
   }
   .home-tile-ico .glyph { width: 34px; height: 34px; }
-  .home-tile-stores .home-tile-ico { background: linear-gradient(145deg, #FDE047 0%, #F59E0B 100%); color: #422006; }
-  .home-tile-calc .home-tile-ico { background: linear-gradient(145deg, #60A5FA 0%, #2563EB 100%); color: #FFFFFF; }
+  .home-tile-goal .home-tile-ico { background: linear-gradient(145deg, #FDE047 0%, #F59E0B 100%); color: #422006; }
   .home-tile-codes .home-tile-ico { background: linear-gradient(145deg, #34D399 0%, #047857 100%); color: #FFFFFF; }
+  .home-tile-bulk .home-tile-ico { background: linear-gradient(145deg, #38BDF8 0%, #0369A1 100%); color: #FFFFFF; }
   .home-tile-notices .home-tile-ico { background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%); color: #FFFFFF; }
   .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FB923C 0%, #E11D48 100%); color: #FFFFFF; }
   .home-tile-title {
@@ -428,6 +472,7 @@
     color: var(--text); word-break: keep-all;
   }
   .home-tile-sub { margin-top: 3px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--quiet); }
+  #homeGoalSub { white-space: pre-line; }
   .home-tile-wide {
     grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; min-height: 98px;
   }
@@ -450,6 +495,31 @@
   .back-home .glyph { width: 19px; height: 19px; color: var(--accent-strong); }
   .back-home:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
   .section-bar-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---- 방문목표 · 계산: 매장별 달성율 | 근무일 · 목표 계산 toggle ---- */
+  .goal-switch {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    margin: 0 0 10px; padding: 4px;
+    background: var(--track); border-radius: 16px;
+  }
+  .goal-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 48px; padding: 0 6px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--quiet);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .goal-pill .glyph { width: 17px; height: 17px; flex: none; }
+  .goal-pill:active { transform: scale(.97); }
+  .goal-pill.is-active {
+    background: var(--card); color: var(--text);
+    box-shadow: 0 1px 3px rgb(15 23 42 / .16), 0 0 0 1.5px var(--accent-fill);
+  }
+  .goal-pill.is-active .glyph { color: var(--accent-strong); }
+  .goal-pill:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .goal-view { min-width: 0; }
+  @media (max-width: 359px) { .goal-pill { font-size: 13.5px; } }
 
   .chip:focus-visible, .edit-toggle:focus-visible, .step:focus-visible, .btn:focus-visible, .btn-reset:focus-visible,
   .store-code-card:focus-visible, .modal-copy:focus-visible, .modal-done:focus-visible, .code-search:focus-visible {
@@ -859,30 +929,38 @@
   .add-store .glyph { width: 18px; height: 18px; }
   .add-store:active { transform: scale(.985); background: var(--accent-soft); border-color: var(--accent-fill); }
   .add-store:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
-  .add-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+  .add-row { display: block; margin-bottom: 8px; }
   .add-row .add-store { margin-top: 0; min-width: 0; }
-  .add-store.add-store-solid {
-    border-style: solid; border-color: var(--green-tab);
-    background: var(--green-tab); color: var(--green-tab-ink);
-  }
-  .add-store.add-store-solid:active { background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink); opacity: .9; }
-  .add-store.add-store-solid:focus-visible { outline-color: var(--green-strong); }
 
-  /* ---- bulk import sheet (일괄 등록) ---- */
-  .bulk-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  /* ---- bulk import screen (매장 일괄 등록) ---- */
+  .bulk-lead { padding: 14px 16px; }
+  .bulk-lead-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+  .bulk-lead-desc { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--quiet); }
+  .bulk-formats { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .bulk-formats li { font-size: 14px; line-height: 1.45; color: var(--quiet); padding-left: 2px; }
+  .bulk-formats b {
+    display: inline-block; min-width: 36px; margin-right: 5px; text-align: center;
+    padding: 1px 6px; border-radius: 7px; background: var(--blue-off); color: var(--blue-off-ink);
+    font-size: 13px; font-weight: 800;
+  }
+  .bulk-tag {
+    display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
+    background: var(--fill); color: var(--quiet); font-size: 12px; font-weight: 700;
+  }
+  .bulk-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
   .bulk-pill {
-    min-height: 48px; padding: 0 8px; border: 2px solid var(--rule); border-radius: 14px;
+    min-height: 52px; padding: 0 8px; border: 2px solid var(--rule); border-radius: 14px;
     background: var(--card); color: var(--quiet);
     font-size: 15px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
     transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
   }
   .bulk-pill:active { transform: scale(.97); }
-  .bulk-pill[aria-pressed="true"] { background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink); }
-  .bulk-pill:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
+  .bulk-pill[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+  .bulk-pill:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
   .bulk-hint { margin: 8px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
   .bulk-hint b { color: var(--text); font-weight: 700; }
   .bulk-input {
-    display: block; width: 100%; min-height: 180px; margin-top: 10px; padding: 12px 13px;
+    display: block; width: 100%; min-height: 180px; margin-top: 6px; padding: 12px 13px;
     border: 2px solid var(--rule); border-radius: 14px;
     background: var(--card); color: var(--text);
     font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -890,9 +968,27 @@
     tab-size: 8; resize: vertical;
   }
   .bulk-input::placeholder { color: var(--quiet); opacity: .85; }
-  .bulk-input:focus { outline: none; border-color: var(--green-tab); }
+  .bulk-input:focus { outline: none; border-color: var(--accent-strong); }
   .bulk-count { margin: 8px 2px 0; font-size: 14.5px; font-weight: 700; color: var(--quiet); }
-  .bulk-count.is-on { color: var(--green-strong); }
+  .bulk-count.is-on { color: var(--accent-strong); }
+  .bulk-preview { margin-top: 10px; padding: 10px 12px 8px; border-radius: 14px; background: var(--fill); }
+  .bulk-preview-cap { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .bulk-prev-row { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; min-width: 0; }
+  .bulk-prev-row + .bulk-prev-row { border-top: 1px solid var(--row-rule); }
+  .bulk-prev-kind {
+    flex: none; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap;
+    background: var(--green-soft); color: var(--green);
+  }
+  .bulk-prev-kind.is-update { background: var(--amber-soft); color: var(--amber); }
+  .bulk-prev-kind.is-skip { background: var(--track); color: var(--quiet); }
+  .bulk-prev-name { flex: none; max-width: 44%; font-size: 14.5px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bulk-prev-meta { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 500; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bulk-prev-more { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .bulk-result {
+    margin-top: 12px; padding: 13px 14px; border-radius: 14px;
+    background: var(--green-soft); color: var(--green);
+    font-size: 15px; font-weight: 800; line-height: 1.45;
+  }
 
   /* ---- store add / edit sheet ---- */
   .sheet-backdrop { z-index: 70; align-items: flex-end; padding: 0; }
@@ -1236,6 +1332,9 @@
     font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .ntc-mini:active { transform: scale(.97); }
+  .ntc-due-row { display: flex; gap: 8px; align-items: stretch; }
+  .ntc-due-row .f-input { flex: 1 1 auto; min-width: 0; }
+  .ntc-due-clear { flex: none; min-width: 68px; min-height: 52px; border-radius: 14px; }
   .ntc-chips {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; margin-top: 8px;
   }
@@ -1398,7 +1497,7 @@
   }
 </style>
 </head>
-<body data-tab="stores">
+<body data-tab="home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
@@ -1446,31 +1545,48 @@
       </div>
     </div>
     <div class="sum-bar" aria-hidden="true"><div class="sum-bar-fill" id="sumBarFill"></div></div>
-    <button type="button" class="sum-alert" id="sumAlert" hidden>
-      <span class="sum-alert-body">
-        <span class="sum-alert-tag" id="sumAlertTag">계약 임박</span>
-        <span class="sum-alert-list" id="sumAlertList"></span>
-      </span>
-      <svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
-    </button>
+    <section class="sum-alert" id="sumAlert" aria-label="중요 일정 · 알림" hidden>
+      <div class="sum-alert-head">
+        <span class="sum-alert-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-clipboard"></use></svg></span>
+        <span class="sum-alert-head-title">중요 일정 · 알림</span>
+        <span class="sum-alert-head-note" id="sumAlertNote"></span>
+      </div>
+      <div class="sum-alert-rows" id="sumAlertRows">
+        <button type="button" class="sum-alert-row sum-alert-contract" id="sumAlertContract" hidden>
+          <span class="sum-row-body">
+            <span class="sum-alert-tag" id="sumAlertTag">계약 임박</span>
+            <span class="sum-alert-list" id="sumAlertList"></span>
+          </span>
+          <svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div class="sum-alert-tasks" id="sumAlertTasks" hidden></div>
+        <button type="button" class="sum-alert-row sum-alert-more-row" id="sumAlertMore" hidden>
+          <span class="sum-row-body">
+            <span class="sum-alert-list"><span class="sum-alert-more" id="sumAlertMoreText"></span></span>
+          </span>
+          <svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+      </div>
+    </section>
   </section>
 
   <section class="panel" id="panelHome" role="region" aria-label="전체 메뉴">
     <div class="home-grid">
-      <button class="home-tile home-tile-stores" id="homeStores" type="button">
+      <button class="home-tile home-tile-goal" id="homeGoal" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart"></use></svg></span>
-        <span class="home-tile-title">매장별 달성율</span>
-        <span class="home-tile-sub" id="homeStoresSub">0% · 0곳</span>
-      </button>
-      <button class="home-tile home-tile-calc" id="homeCalc" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calc"></use></svg></span>
-        <span class="home-tile-title">근무일 · 목표 계산</span>
-        <span class="home-tile-sub" id="homeCalcSub">근무일 0일 · 목표 0곳</span>
+        <span class="home-tile-title">방문목표 · 계산</span>
+        <span class="home-tile-sub" id="homeGoalSub">0% · 0/0곳
+근무일 0일 · 목표 0곳</span>
       </button>
       <button class="home-tile home-tile-codes" id="homeCodes" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <span class="home-tile-title">매장 정보</span>
         <span class="home-tile-sub" id="homeCodesSub">등록 매장 0곳</span>
+      </button>
+      <button class="home-tile home-tile-bulk" id="homeBulk" type="button">
+        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg></span>
+        <span class="home-tile-title">매장 일괄 등록</span>
+        <span class="home-tile-sub" id="homeBulkSub">엑셀 · ERP 붙여넣기</span>
       </button>
       <button class="home-tile home-tile-notices" id="homeNotices" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
@@ -1487,11 +1603,23 @@
     </div>
   </section>
 
-  <section class="panel" id="panelStores" role="region" aria-label="매장별 달성율" hidden>
+  <section class="panel" id="panelGoal" role="region" aria-label="방문목표 · 계산" hidden>
     <div class="section-bar">
       <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
-      <span class="section-bar-title">매장별 달성율</span>
+      <span class="section-bar-title">방문목표 · 계산</span>
     </div>
+    <div class="goal-switch" id="goalSwitch" role="group" aria-label="방문목표 · 계산 보기">
+      <button class="goal-pill is-active" type="button" data-goal="stores" aria-pressed="true">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chart"></use></svg>
+        <span>매장별 달성율</span>
+      </button>
+      <button class="goal-pill" type="button" data-goal="calc" aria-pressed="false">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-calc"></use></svg>
+        <span>근무일 · 목표 계산</span>
+      </button>
+    </div>
+
+    <div class="goal-view" id="goalStoresView">
     <div class="toolbar" id="storesToolbar">
       <div class="chips" role="group" aria-label="매장 필터">
         <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="chip-n" id="allChipN">0</span></button>
@@ -1505,7 +1633,7 @@
 
     <div class="card empty-card" id="storesEmpty" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">‘매장 정보’ 탭에서 ‘일괄 등록’이나 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
+      <div class="empty-desc">홈의 <b>매장 일괄 등록</b>이나 ‘매장 정보’의 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
       <button class="empty-go" id="emptyGoCodes" type="button">매장 정보 탭으로 가기</button>
     </div>
     <div class="stores" id="storeList" aria-label="매장별 달성율 현황"></div>
@@ -1543,13 +1671,9 @@
         <button class="step step-md" type="button" id="otherPlus" aria-label="타 매장 방문 수 늘리기"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
       </div>
     </div>
-  </section>
-
-  <section class="panel" id="panelCalc" role="region" aria-label="근무일 · 목표 계산" hidden>
-    <div class="section-bar">
-      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
-      <span class="section-bar-title">근무일 · 목표 계산</span>
     </div>
+
+    <div class="goal-view" id="goalCalcView" hidden>
     <div class="calc-grid">
       <div class="calc-col">
         <div class="section-cap">기준 설정</div>
@@ -1638,6 +1762,7 @@
       </div>
       <div class="reset-done" id="resetDone" role="status" hidden>달성 수치를 0으로 초기화했어요.</div>
     </div>
+    </div>
   </section>
 
   <section class="panel" id="panelCodes" role="region" aria-label="매장 정보" hidden>
@@ -1657,20 +1782,55 @@
     <div class="add-row">
       <button class="add-store" id="addStoreCodes" type="button">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-        <span>매장 추가</span>
-      </button>
-      <button class="add-store add-store-solid" id="bulkOpenCodes" type="button">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg>
-        <span>일괄 등록</span>
+        <span>+ 매장 추가</span>
       </button>
     </div>
     <div class="card empty-card code-empty-card" id="codeEmptyState" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 <b>일괄 등록</b>을 누르면 한 번에 들어가요!</div>
+      <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 홈의 <b>매장 일괄 등록</b>에 붙여넣으면 한 번에 들어가요!</div>
     </div>
     <div class="code-list" id="codeList" aria-label="매장 코드·비밀번호·계약 정보"></div>
     <div class="empty" id="codeEmpty" hidden>검색 결과가 없어요</div>
     <div class="code-note" id="codeNote">매장을 탭하면 코드·비밀번호·계약 정보를 크게 볼 수 있어요.</div>
+  </section>
+
+  <section class="panel" id="panelBulk" role="region" aria-label="매장 일괄 등록" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg><span>전체 메뉴</span></button>
+      <span class="section-bar-title">매장 일괄 등록</span>
+    </div>
+
+    <div class="card bulk-lead">
+      <div class="bulk-lead-title">엑셀 · ERP · 카톡 목록을 그대로 붙여넣어요</div>
+      <div class="bulk-lead-desc">한 줄에 매장 하나씩. 칸 수에 맞는 형식을 자동으로 알아서 넣어요.</div>
+      <ul class="bulk-formats" id="bulkFormats">
+        <li><b>3칸</b>호점명 · 코드 · 비번</li>
+        <li><b>4칸</b>호점명 · 계약 시작일 · 계약 종료일 · 수수료</li>
+        <li><b>6칸</b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</li>
+        <li><b>8칸</b>매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일 <span class="bulk-tag">엑셀 실적표</span></li>
+        <li><b>9칸</b>NO. · 매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일 <span class="bulk-tag">엑셀 실적표</span></li>
+      </ul>
+    </div>
+
+    <div class="section-cap">1. 등록 방식</div>
+    <div class="bulk-modes" id="bulkModes" role="group" aria-label="등록 방식">
+      <button class="bulk-pill" type="button" data-mode="add" aria-pressed="true">기존 목록에 추가 · 병합</button>
+      <button class="bulk-pill" type="button" data-mode="replace" aria-pressed="false">새로 덮어쓰기</button>
+    </div>
+    <div class="bulk-hint" id="bulkHint"></div>
+
+    <div class="section-cap">2. 매장 목록 붙여넣기</div>
+    <label class="sr-only" for="bulkInput">매장 목록 붙여넣기</label>
+    <textarea class="bulk-input" id="bulkInput" rows="8" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" aria-describedby="bulkHint" placeholder="예:&#10;001호점(강남역점)(C)&#9;A123&#9;1234&#10;034호점(홍대입구점)(C)&#9;2026-03-01&#9;2027-02-28&#9;14%"></textarea>
+    <div class="bulk-count" id="bulkCount" aria-live="polite">0줄 인식됨</div>
+    <div class="bulk-preview" id="bulkPreview" hidden>
+      <div class="bulk-preview-cap">미리보기</div>
+      <div class="bulk-preview-list" id="bulkPreviewList"></div>
+    </div>
+    <div class="form-error" id="bulkError" role="alert" hidden></div>
+    <button class="form-save" id="bulkSubmit" type="button">기존 목록에 추가 · 병합하기</button>
+    <button class="form-cancel" id="bulkClear" type="button">입력 지우기</button>
+    <div class="bulk-result" id="bulkResult" role="status" hidden></div>
   </section>
 
   <section class="panel" id="panelNotices" role="region" aria-label="전달 · 체크" hidden>
@@ -1756,7 +1916,7 @@
         <div class="mc-val" id="modalComm"></div>
       </div>
     </div>
-    <div class="modal-sales" aria-label="월 매출과 본사 실적">
+    <div class="modal-sales" aria-label="월 매출 · 본사 · 매니저">
       <div class="ms-row">
         <span class="ms-cap">월 매출</span>
         <span class="ms-val" id="modalSales"></span>
@@ -1764,6 +1924,10 @@
       <div class="ms-row">
         <span class="ms-cap">본사</span>
         <span class="ms-val" id="modalProfit"></span>
+      </div>
+      <div class="ms-row">
+        <span class="ms-cap">매니저</span>
+        <span class="ms-val" id="modalManager"></span>
       </div>
     </div>
     <button class="modal-edit" type="button" id="modalEdit">정보 수정</button>
@@ -1839,7 +2003,7 @@
           </label>
         </div>
         <div class="f-group">
-          <span class="f-label">월 매출 · 본사 <span class="f-opt">선택</span></span>
+          <span class="f-label">월 매출 · 본사 · 매니저 <span class="f-opt">선택</span></span>
           <div class="f-two">
             <label>
               <span class="f-opt">월 매출 (원)</span>
@@ -1850,6 +2014,10 @@
               <input class="f-input" id="formHqProfit" type="text" maxlength="16" inputmode="text" autocomplete="off" placeholder="예: 3,456,789 / -1,234,567">
             </label>
           </div>
+          <label class="f-comm">
+            <span class="f-opt">매니저 (원)</span>
+            <input class="f-input" id="formManager" type="text" maxlength="16" inputmode="text" autocomplete="off" placeholder="예: 1,234,567">
+          </label>
         </div>
         <div class="form-error" id="formError" role="alert" hidden></div>
         <button class="form-save" id="formSave" type="submit">저장</button>
@@ -1875,29 +2043,6 @@
   </div>
 </div>
 
-<div class="modal-backdrop sheet-backdrop" id="bulkBackdrop" hidden>
-  <div class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
-    <div class="form-head">
-      <div class="form-title" id="bulkTitle">매장 일괄 등록</div>
-      <button class="form-close" id="bulkClose" type="button" aria-label="일괄 등록 창 닫기">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-      </button>
-    </div>
-    <div class="form-sub" id="bulkSub">엑셀이나 카톡에서 복사한 매장 목록을 그대로 붙여넣으세요.</div>
-    <div class="bulk-modes" id="bulkModes" role="group" aria-label="등록 방식">
-      <button class="bulk-pill" type="button" data-mode="add" aria-pressed="true">기존 목록에 추가</button>
-      <button class="bulk-pill" type="button" data-mode="replace" aria-pressed="false">새로 덮어쓰기</button>
-    </div>
-    <div class="bulk-hint" id="bulkHint"></div>
-    <label class="sr-only" for="bulkInput">매장 목록 붙여넣기</label>
-    <textarea class="bulk-input" id="bulkInput" rows="8" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" aria-describedby="bulkHint" placeholder="예:&#10;001호점(강남역점)(C)&#9;A123&#9;1234&#10;034호점(홍대입구점)(C)&#9;2026-03-01&#9;2027-02-28&#9;14%"></textarea>
-    <div class="bulk-count" id="bulkCount" aria-live="polite">0줄 인식됨</div>
-    <div class="form-error" id="bulkError" role="alert" hidden></div>
-    <button class="form-save" id="bulkSubmit" type="button">일괄 등록하기</button>
-    <button class="form-cancel" id="bulkCancel" type="button">취소</button>
-  </div>
-</div>
-
 <div class="modal-backdrop sheet-backdrop" id="ntcBackdrop" hidden>
   <div class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="ntcFormTitle">
     <div class="form-head">
@@ -1915,6 +2060,13 @@
       <span class="f-label">메모 <span class="f-opt">선택</span></span>
       <input class="f-input" id="ntcMemoInput" type="text" maxlength="60" autocomplete="off" placeholder="예: 12/20 오전까지">
     </label>
+    <div class="f-group">
+      <label class="f-label" for="ntcDueInput">마감일 <span class="f-opt">선택 · 상단 ‘중요 일정’ 보드에 표시돼요</span></label>
+      <div class="ntc-due-row">
+        <input class="f-input f-date" id="ntcDueInput" type="date" autocomplete="off">
+        <button class="ntc-mini ntc-due-clear" id="ntcDueClear" type="button">비우기</button>
+      </div>
+    </div>
     <div class="f-group">
       <div class="f-label">대상 매장 <span class="f-opt" id="ntcPickCount">0곳 선택</span></div>
       <textarea class="ntc-paste" id="ntcPaste" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 방학, 수유, 의정부, 야탑, 코엑스" aria-label="매장 이름 붙여넣기"></textarea>
@@ -1998,7 +2150,8 @@
     other: 0,
     stores: [],
     filter: 'all',
-    tab: 'stores',
+    tab: 'home',
+    goalView: 'stores',
     editTarget: false
   };
 
@@ -2123,12 +2276,13 @@
     var cm = normalizeCommission(def.commission); if (cm === null) cm = '';
     var ms = normalizeMoney(def.monthlySales); if (ms === null) ms = '';
     var hp = normalizeMoney(def.hqProfit); if (hp === null) hp = '';
+    var mp = normalizeMoney(def.managerPay); if (mp === null) mp = '';
     return {
       id: id, region: region, shortName: name, fullName: full, defaultGoal: goal,
       code: String(def.code == null ? '' : def.code).trim(),
       password: String(def.password == null ? '' : def.password).trim(),
       contractStart: cs, contractEnd: ce, commission: cm,
-      monthlySales: ms, hqProfit: hp
+      monthlySales: ms, hqProfit: hp, managerPay: mp
     };
   }
 
@@ -2196,7 +2350,7 @@
         name: def.shortName, full: def.fullName,
         t: def.defaultGoal, d: 0, code: def.code, pw: def.password,
         contractStart: def.contractStart, contractEnd: def.contractEnd, commission: def.commission,
-        monthlySales: def.monthlySales, hqProfit: def.hqProfit
+        monthlySales: def.monthlySales, hqProfit: def.hqProfit, managerPay: def.managerPay
       };
       var raw = read(K.store(s.id));
       if (raw === null || raw === '') return s;
@@ -2221,7 +2375,8 @@
         defaultGoal: s.t, code: s.code, password: s.pw,
         contractStart: s.contractStart || '', contractEnd: s.contractEnd || '', commission: s.commission || '',
         monthlySales: (s.monthlySales === '' || s.monthlySales == null) ? '' : s.monthlySales,
-        hqProfit: (s.hqProfit === '' || s.hqProfit == null) ? '' : s.hqProfit
+        hqProfit: (s.hqProfit === '' || s.hqProfit == null) ? '' : s.hqProfit,
+        managerPay: (s.managerPay === '' || s.managerPay == null) ? '' : s.managerPay
       };
     });
     write(K.list, JSON.stringify(list));
@@ -2417,26 +2572,148 @@
     return out;
   }
 
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function shortYmd(ymd) {
+    var n = normalizeDateStr(ymd);
+    if (!n) return '';
+    var p = n.split('-');
+    return parseInt(p[1], 10) + '/' + parseInt(p[2], 10);
+  }
+  // 전달 건 마감일(dueDate) → 보드에 쓸 표시 정보. 없으면 null.
+  function ntcDueInfo(task) {
+    var due = normalizeDateStr(task && task.dueDate);
+    if (!due) return null;
+    var dd = ddayInfo(due);
+    if (!dd) return null;
+    var short = shortYmd(due);
+    var text;
+    if (dd.days < 0) text = short + ' 기한 지남';
+    else if (dd.days === 0) text = '오늘 마감';
+    else text = short + '까지';
+    return { date: due, short: short, text: text, dday: dd.text, days: dd.days, cls: dd.cls };
+  }
+  function noticeTaskProgress(task) {
+    var n = (task.stores || []).length;
+    var done = 0;
+    (task.stores || []).forEach(function (s) { if (s.done) done += 1; });
+    return { total: n, done: done, incomplete: n - done };
+  }
+  // 진행 중인 전달·반품 일정: 아직 미완료 매장이 있거나 마감일이 있는 전달 건.
+  function activeNoticeTaskList() {
+    var out = [];
+    (ntc.tasks || []).forEach(function (task, idx) {
+      var prog = noticeTaskProgress(task);
+      var due = ntcDueInfo(task);
+      if (prog.incomplete > 0 || due) out.push({ task: task, prog: prog, due: due, idx: idx });
+    });
+    out.sort(function (a, b) {
+      var ad = a.due ? a.due.days : 99999;
+      var bd = b.due ? b.due.days : 99999;
+      if (ad !== bd) return ad - bd;
+      return a.idx - b.idx;
+    });
+    return out;
+  }
+
   function renderSumAlert() {
-    var el = $('sumAlert');
-    var list = expiringContractList();
-    if (!list.length) {
-      el.hidden = true;
-      el.classList.remove('is-urgent');
-      el.removeAttribute('aria-label');
-      return;
+    var board = $('sumAlert');
+    if (!board) return;
+    var contracts = expiringContractList();
+    var tasks = activeNoticeTaskList();
+    var hasExpired = contracts.some(function (x) { return x.dd.days < 0; });
+    var isUrgent = contracts.some(function (x) { return x.dd.days <= 30; });
+
+    var contractRow = $('sumAlertContract');
+    if (contracts.length) {
+      var label = hasExpired ? '계약 만료·임박' : '계약 만료 임박';
+      var itemsHtml = contracts.slice(0, 3).map(function (x) {
+        var short = shortYmd(x.store.contractEnd);
+        return '<span class="sum-alert-item"><b class="sum-alert-name">' + escHtml(x.store.name) + '</b>' +
+          (short ? '<span class="sum-alert-date">' + short + '</span>' : '') +
+          '<span class="sum-alert-dday">' + escHtml(x.dd.text) + '</span></span>';
+      }).join('<span class="sum-alert-sep">·</span>');
+      if (contracts.length > 3) {
+        itemsHtml += '<span class="sum-alert-sep">·</span><span class="sum-alert-item"><span class="sum-alert-more">외 ' + (contracts.length - 3) + '곳</span></span>';
+      }
+      $('sumAlertTag').textContent = label;
+      $('sumAlertList').innerHTML = itemsHtml;
+      contractRow.hidden = false;
+      contractRow.classList.toggle('is-urgent', isUrgent);
+      var plain = contracts.slice(0, 3).map(function (x) { return x.store.name + ' ' + shortYmd(x.store.contractEnd) + ' (' + x.dd.text + ')'; }).join(', ');
+      if (contracts.length > 3) plain += ' 외 ' + (contracts.length - 3) + '곳';
+      contractRow.setAttribute('aria-label', label + ': ' + plain + ' — 매장 정보에서 계약 만료순으로 보기');
+    } else {
+      contractRow.hidden = true;
+      contractRow.classList.remove('is-urgent');
+      contractRow.removeAttribute('aria-label');
     }
-    var hasExpired = list.some(function (x) { return x.dd.days < 0; });
-    var isUrgent = list.some(function (x) { return x.dd.days <= 30; });
-    var label = hasExpired ? '계약 만료·임박' : '계약 임박';
-    var names = list.slice(0, 3).map(function (x) { return x.store.name + '(' + x.dd.text + ')'; });
-    var text = names.join(' · ');
-    if (list.length > 3) text += ' 외 ' + (list.length - 3) + '곳';
-    $('sumAlertTag').textContent = label;
-    $('sumAlertList').textContent = text;
-    el.classList.toggle('is-urgent', isUrgent);
-    el.setAttribute('aria-label', label + ' ' + text + ' — 매장 정보 탭에서 계약 만료순으로 보기');
-    el.hidden = false;
+
+    var host = $('sumAlertTasks');
+    host.innerHTML = '';
+    var MAX_TASKS = 4;
+    tasks.slice(0, MAX_TASKS).forEach(function (row) {
+      var task = row.task, prog = row.prog, due = row.due;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sum-alert-row sum-alert-task' + ((due && due.days <= 7) ? ' is-soon' : '');
+      b.setAttribute('data-task', task.id);
+
+      var body = document.createElement('span');
+      body.className = 'sum-row-body';
+      var top = document.createElement('span');
+      top.className = 'sum-task-top';
+      var tag = document.createElement('span');
+      tag.className = 'sum-alert-tag is-task';
+      tag.textContent = (due && due.days < 0) ? '기한 지남' : '전달';
+      var title = document.createElement('span');
+      title.className = 'sum-task-title';
+      title.textContent = task.title;
+      top.appendChild(tag);
+      top.appendChild(title);
+
+      var meta = document.createElement('span');
+      meta.className = 'sum-task-meta';
+      var bits = [];
+      if (due) {
+        bits.push(due.text + ' (' + due.dday + ')');
+      } else if (task.memo && task.memo.trim()) {
+        bits.push(task.memo.trim());
+      }
+      if (prog.incomplete > 0) bits.push('미완료 ' + prog.incomplete + '곳');
+      else bits.push('모두 완료 ✓');
+      meta.textContent = bits.join(' · ');
+
+      body.appendChild(top);
+      body.appendChild(meta);
+      b.appendChild(body);
+      b.insertAdjacentHTML('beforeend', '<svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>');
+      b.setAttribute('aria-label', '전달 일정: ' + task.title + ' — ' + meta.textContent + ' — 전달·체크에서 보기');
+      b.addEventListener('click', function () {
+        ntc.openId = task.id;
+        setTab('notices');
+      });
+      host.appendChild(b);
+    });
+    host.hidden = tasks.length === 0;
+
+    var more = $('sumAlertMore');
+    if (tasks.length > MAX_TASKS) {
+      $('sumAlertMoreText').textContent = '전달 일정 ' + (tasks.length - MAX_TASKS) + '건 더 보기';
+      more.hidden = false;
+      more.setAttribute('aria-label', '전달 일정 ' + tasks.length + '건 — 전달·체크에서 모두 보기');
+    } else {
+      more.hidden = true;
+    }
+
+    var noteBits = [];
+    if (contracts.length) noteBits.push('계약 ' + contracts.length + '곳');
+    if (tasks.length) noteBits.push('전달 ' + tasks.length + '건');
+    $('sumAlertNote').textContent = noteBits.join(' · ');
+
+    board.classList.toggle('is-urgent', isUrgent || tasks.some(function (r) { return r.due && r.due.days < 0; }));
+    board.hidden = !(contracts.length || tasks.length);
   }
 
   function renderSummary() {
@@ -3058,7 +3335,7 @@
   }
 
   function fillModalMoney(s) {
-    var salesEl = $('modalSales'), profitEl = $('modalProfit');
+    var salesEl = $('modalSales'), profitEl = $('modalProfit'), managerEl = $('modalManager');
     var ms = normalizeMoney(s.monthlySales);
     if (ms === '' || ms === null) {
       salesEl.textContent = '미입력';
@@ -3074,6 +3351,16 @@
     } else {
       profitEl.textContent = (hp > 0 ? '+' : '') + formatMoney(hp) + '원';
       profitEl.className = 'ms-val' + (hp > 0 ? ' is-plus' : hp < 0 ? ' is-minus' : '');
+    }
+    if (managerEl) {
+      var mp = normalizeMoney(s.managerPay);
+      if (mp === '' || mp === null) {
+        managerEl.textContent = '미입력';
+        managerEl.className = 'ms-val is-empty';
+      } else {
+        managerEl.textContent = formatMoney(mp) + '원';
+        managerEl.className = 'ms-val';
+      }
     }
   }
 
@@ -3141,8 +3428,8 @@
   $('modalClose').addEventListener('click', closeModal);
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
-    if (!$('bulkBackdrop').hidden) {
-      closeBulk();
+    if (state.tab === 'bulk') {
+      setTab('home');
     } else if (!$('formBackdrop').hidden) {
       if (!$('formConfirm').hidden) cancelDelete(); else closeForm();
     } else if (!$('ntcBackdrop').hidden) {
@@ -3261,13 +3548,30 @@
     });
   });
 
+  function setGoalView(view) {
+    var v = view === 'calc' ? 'calc' : 'stores';
+    state.goalView = v;
+    var sv = $('goalStoresView'), cv = $('goalCalcView');
+    if (sv) sv.hidden = v !== 'stores';
+    if (cv) cv.hidden = v !== 'calc';
+    Array.prototype.forEach.call(document.querySelectorAll('#goalSwitch .goal-pill'), function (b) {
+      var on = b.getAttribute('data-goal') === v;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (v === 'calc') renderResults();
+  }
+
   function setTab(tab) {
-    var panels = { home: $('panelHome'), stores: $('panelStores'), calc: $('panelCalc'), codes: $('panelCodes'), notices: $('panelNotices'), special: $('panelSpecial') };
+    if (tab === 'stores') { setGoalView('stores'); tab = 'goal'; }
+    else if (tab === 'calc') { setGoalView('calc'); tab = 'goal'; }
+    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial') };
     if (!panels[tab]) tab = 'home';
     state.tab = tab;
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
-    var tiles = { stores: $('homeStores'), calc: $('homeCalc'), codes: $('homeCodes'), notices: $('homeNotices'), special: $('homeSpecial') };
+    var tiles = { goal: $('homeGoal'), codes: $('homeCodes'), bulk: $('homeBulk'), notices: $('homeNotices'), special: $('homeSpecial') };
     Object.keys(tiles).forEach(function (k) {
+      if (!tiles[k]) return;
       var on = k === tab;
       tiles[k].classList.toggle('is-active', on);
       if (on) tiles[k].setAttribute('aria-current', 'page'); else tiles[k].removeAttribute('aria-current');
@@ -3277,25 +3581,33 @@
     if (tab === 'notices') renderNotices();
     if (tab === 'special') renderSpecial();
     if (tab === 'home') renderHome();
+    if (tab === 'bulk' && $('bulkCount')) updateBulkCount();
+    if (tab === 'goal') setGoalView(state.goalView);
     window.scrollTo(0, 0);
   }
-  $('homeStores').addEventListener('click', function () { setTab('stores'); });
-  $('homeCalc').addEventListener('click', function () { setTab('calc'); });
+  $('homeGoal').addEventListener('click', function () { setTab('goal'); });
   $('homeCodes').addEventListener('click', function () { setTab('codes'); });
+  $('homeBulk').addEventListener('click', function () { openBulk(); });
   $('homeNotices').addEventListener('click', function () { setTab('notices'); });
   $('homeSpecial').addEventListener('click', function () { setTab('special'); });
+  $('goalSwitch').addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.goal-pill') : null;
+    if (!b) return;
+    setGoalView(b.getAttribute('data-goal'));
+  });
   Array.prototype.forEach.call(document.querySelectorAll('.back-home'), function (b) {
     b.addEventListener('click', function () { setTab('home'); });
   });
 
   // Tap the contract alert: open 매장 정보, sorted by contract expiry, with no search filter.
-  $('sumAlert').addEventListener('click', function () {
+  $('sumAlertContract').addEventListener('click', function () {
     $('codeSearch').value = '';
     codeQuery = '';
     setCodeSort('end');
     setTab('codes');
     window.scrollTo(0, 0);
   });
+  $('sumAlertMore').addEventListener('click', function () { setTab('notices'); });
   $('emptyGoCodes').addEventListener('click', function () { setTab('codes'); });
 
   // ---- store add / edit / delete / reorder ----
@@ -3407,6 +3719,7 @@
     $('formCommission').value = editing ? (s.commission || '') : '';
     $('formMonthlySales').value = editing ? formatMoney(s.monthlySales) : '';
     $('formHqProfit').value = editing ? formatMoney(s.hqProfit) : '';
+    $('formManager').value = editing ? formatMoney(s.managerPay) : '';
     $('formSave').textContent = editing ? '수정 저장' : '저장';
     clearFormError();
     $('formMain').hidden = false;
@@ -3509,6 +3822,12 @@
       focusField($('formHqProfit'));
       return null;
     }
+    var mp = normalizeMoney($('formManager').value || '');
+    if (mp === null) {
+      showFormError('매니저 금액은 숫자로 넣어 주세요. 예: 1,234,567');
+      focusField($('formManager'));
+      return null;
+    }
     return {
       region: form.region,
       name: name,
@@ -3520,7 +3839,8 @@
       contractEnd: ce,
       commission: cm,
       monthlySales: ms,
-      hqProfit: hp
+      hqProfit: hp,
+      managerPay: mp
     };
   }
 
@@ -3542,7 +3862,8 @@
       t: data.goal, d: 0, code: data.code, pw: data.pw,
       contractStart: data.contractStart || '', contractEnd: data.contractEnd || '', commission: data.commission || '',
       monthlySales: (data.monthlySales === '' || data.monthlySales == null) ? '' : data.monthlySales,
-      hqProfit: (data.hqProfit === '' || data.hqProfit == null) ? '' : data.hqProfit
+      hqProfit: (data.hqProfit === '' || data.hqProfit == null) ? '' : data.hqProfit,
+      managerPay: (data.managerPay === '' || data.managerPay == null) ? '' : data.managerPay
     };
     state.stores.push(s);
     saveStore(s);
@@ -3598,14 +3919,14 @@
     if (!b) return;
     setFormRegion(b.getAttribute('data-region'));
   });
-  ['formName', 'formFull', 'formCode', 'formPw', 'formContractStart', 'formContractEnd', 'formCommission', 'formMonthlySales', 'formHqProfit'].forEach(function (id) {
+  ['formName', 'formFull', 'formCode', 'formPw', 'formContractStart', 'formContractEnd', 'formCommission', 'formMonthlySales', 'formHqProfit', 'formManager'].forEach(function (id) {
     $(id).addEventListener('input', clearFormError);
   });
   $('formCommission').addEventListener('blur', function () {
     var cm = normalizeCommission(this.value || '');
     if (cm) this.value = cm;
   });
-  ['formMonthlySales', 'formHqProfit'].forEach(function (id) {
+  ['formMonthlySales', 'formHqProfit', 'formManager'].forEach(function (id) {
     $(id).addEventListener('blur', function () {
       var n = normalizeMoney(this.value || '');
       if (n !== null) this.value = formatMoney(n);
@@ -3647,6 +3968,7 @@
       s.commission = data.commission;
       s.monthlySales = data.monthlySales;
       s.hqProfit = data.hqProfit;
+      s.managerPay = data.managerPay;
       saveStore(s);
       saveStoreList();
       refreshStoreUi();
@@ -3692,7 +4014,7 @@
   });
 
   // ---- bulk import (일괄 등록) ----
-  var bulk = { open: false, mode: 'add', returnFocus: null };
+  var bulk = { mode: 'add' };
   var BULK_CODE_RE = /^[A-Za-z]{1,3}\d{2,5}$/;
   var BULK_PW_RE = /^[A-Za-z0-9]{3,8}$/;
   var BULK_SUFFIXES = ['홈플러스점', '이마트점', '롯데마트점', '스타필드점', '스타시티점', '역사점', '역점', '몰점', '점'];
@@ -3818,17 +4140,19 @@
     }
     if (!layout) return null;
 
-    var name, salesRaw, profitRaw, rateRaw, endRaw;
+    var name, salesRaw, profitRaw, managerRaw, rateRaw, endRaw;
     if (layout === 9) {
-      name = cell(1); salesRaw = cell(3); profitRaw = cell(5); rateRaw = cell(7); endRaw = cell(8);
+      name = cell(1); salesRaw = cell(3); profitRaw = cell(5); managerRaw = cell(6); rateRaw = cell(7); endRaw = cell(8);
     } else {
-      name = cell(0); salesRaw = cell(2); profitRaw = cell(4); rateRaw = cell(6); endRaw = cell(7);
+      name = cell(0); salesRaw = cell(2); profitRaw = cell(4); managerRaw = cell(5); rateRaw = cell(6); endRaw = cell(7);
     }
     name = trimStr(String(name).replace(/\s+/g, ' '));
     if (!name || name.length > 80 || !/[0-9A-Za-z가-힣]/.test(name)) return null;
     var sales = normalizeMoney(salesRaw);
     var profit = normalizeMoney(profitRaw);
     if (sales === null || profit === null) return null;
+    var managerPay = normalizeMoney(managerRaw);
+    if (managerPay === null) managerPay = '';
     return {
       kind: 'perf',
       fullName: name,
@@ -3836,6 +4160,7 @@
       region: inferRegion(name),
       monthlySales: sales,
       hqProfit: profit,
+      managerPay: managerPay,
       commission: normalizeRateCell(rateRaw),
       contractStart: '',
       contractEnd: normalizeDateStr(endRaw) || ''
@@ -3999,6 +4324,80 @@
     $('bulkError').textContent = '';
   }
 
+  function bulkRowPreview(r, mode) {
+    var kindText, meta = [];
+    var name = r.shortName || r.fullName || '';
+    if (r.kind === 'perf') {
+      if (mode === 'replace') {
+        kindText = '실적 반영';
+        meta.push('매출·본사·매니저·계약 갱신');
+      } else {
+        var hit = findStoreForContract(r);
+        kindText = hit ? '실적 수정' : '목록에 없음';
+        meta.push(hit ? '매출·본사·매니저 갱신' : '건너뜀');
+      }
+    } else if (r.kind === 'contract') {
+      kindText = '계약 정보';
+      meta.push(r.contractStart + ' ~ ' + r.contractEnd);
+      if (r.commission) meta.push(r.commission);
+    } else if (r.kind === 'full') {
+      kindText = '매장+계약';
+      if (r.code) meta.push(r.code);
+      if (r.password) meta.push(r.password);
+      meta.push(r.contractStart + ' ~ ' + r.contractEnd);
+      if (r.commission) meta.push(r.commission);
+    } else {
+      kindText = '코드·비번';
+      if (r.code) meta.push(r.code);
+      if (r.password) meta.push(r.password);
+      if (mode === 'add') {
+        var rkeys = dupKeys(r.shortName, r.fullName, r.code);
+        var dup = rkeys.some(function (k) {
+          return state.stores.some(function (s) { return dupKeys(s.name, s.full, s.code).indexOf(k) !== -1; });
+        });
+        if (dup) kindText = '이미 있음';
+      }
+    }
+    var cls = '';
+    if (kindText === '목록에 없음' || kindText === '이미 있음') cls = 'is-skip';
+    else if (r.kind === 'perf' || r.kind === 'contract' || r.kind === 'full') cls = 'is-update';
+    return { kind: kindText, cls: cls, name: name, meta: meta.join(' · ') };
+  }
+
+  function renderBulkPreview(parsed) {
+    var box = $('bulkPreview'), list = $('bulkPreviewList');
+    if (!box || !list) return;
+    list.innerHTML = '';
+    var rows = parsed.rows;
+    if (!rows.length) { box.hidden = true; return; }
+    var MAX = 6;
+    rows.slice(0, MAX).forEach(function (r) {
+      var pv = bulkRowPreview(r, bulk.mode);
+      var row = document.createElement('div');
+      row.className = 'bulk-prev-row';
+      var kind = document.createElement('span');
+      kind.className = 'bulk-prev-kind' + (pv.cls ? ' ' + pv.cls : '');
+      kind.textContent = pv.kind;
+      var nm = document.createElement('span');
+      nm.className = 'bulk-prev-name';
+      nm.textContent = pv.name;
+      var mt = document.createElement('span');
+      mt.className = 'bulk-prev-meta';
+      mt.textContent = pv.meta;
+      row.appendChild(kind);
+      row.appendChild(nm);
+      row.appendChild(mt);
+      list.appendChild(row);
+    });
+    if (rows.length > MAX) {
+      var more = document.createElement('div');
+      more.className = 'bulk-prev-more';
+      more.textContent = '… 외 ' + (rows.length - MAX) + '줄';
+      list.appendChild(more);
+    }
+    box.hidden = false;
+  }
+
   function updateBulkCount() {
     var parsed = parseBulkText($('bulkInput').value || '');
     var el = $('bulkCount');
@@ -4007,6 +4406,7 @@
     if (parsed.bad > 0) text += ' · ' + parsed.bad + '줄은 형식을 확인해 주세요';
     el.textContent = text;
     el.className = 'bulk-count' + (n > 0 ? ' is-on' : '');
+    renderBulkPreview(parsed);
   }
 
   function setBulkMode(mode) {
@@ -4016,37 +4416,25 @@
     });
     var hint = $('bulkHint');
     if (bulk.mode === 'replace') {
-      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸), <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸), <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸), <b>엑셀 실적표</b> 줄을 넣을 수 있어요.';
+      hint.innerHTML = '지금 목록 <b>' + state.stores.length + '곳</b>을 지우고, 붙여넣은 목록으로 새로 채워요. <b>호점명 · 코드 · 비번</b>(3칸), <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸), <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸), <b>엑셀 실적표</b>(8·9칸) 줄을 넣을 수 있어요.';
     } else {
-      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 계약 정보만 바꿔 넣어요. <b>엑셀 실적표</b>(NO. · 매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일) 줄은 목록에 있는 매장의 월 매출 · 본사 · 수수료 · 계약종료일을 바꿔 넣고, 목록에 없는 줄은 건너뛰어요.';
+      hint.innerHTML = '새 매장은 <b>호점명 · 코드 · 비번</b>(3칸) 또는 <b>호점명 · 코드 · 비번 · 시작일 · 종료일 · 수수료</b>(6칸)으로 추가해요. <b>호점명 · 시작일 · 종료일 · 수수료</b>(4칸) 줄은 계약 정보만 바꿔 넣어요. <b>엑셀 실적표</b>(NO. · 매장명 · 연매출 · 매출액 · 감가상각비 · 본사 · 매니저 · 수수료율 · 계약종료일) 줄은 목록에 있는 매장의 월 매출 · 본사 · 매니저 · 수수료 · 계약종료일을 바꿔 넣고, 목록에 없는 줄은 건너뛰어요.';
     }
+    $('bulkSubmit').textContent = bulk.mode === 'replace' ? '새로 덮어쓰기' : '기존 목록에 추가 · 병합하기';
+    $('bulkResult').hidden = true;
     clearBulkError();
+    if ($('bulkInput') && $('bulkInput').value) updateBulkCount();
   }
 
-  function openBulk(fromEl) {
+  function openBulk() {
     hideSnack();
-    bulk.open = true;
-    bulk.returnFocus = fromEl || document.activeElement;
+    bulk.mode = 'add';
     $('bulkInput').value = '';
+    $('bulkResult').hidden = true;
+    $('bulkResult').textContent = '';
     setBulkMode('add');
     updateBulkCount();
-    $('bulkBackdrop').hidden = false;
-    document.body.classList.add('modal-open');
-    var sheet = $('bulkBackdrop').querySelector('.sheet-modal');
-    if (sheet) sheet.scrollTop = 0;
-    focusField($('bulkInput'));
-  }
-
-  function closeBulk() {
-    if (!bulk.open) return;
-    bulk.open = false;
-    $('bulkBackdrop').hidden = true;
-    document.body.classList.remove('modal-open');
-    var ret = bulk.returnFocus;
-    bulk.returnFocus = null;
-    if (ret && ret.focus && document.body.contains(ret)) {
-      try { ret.focus({ preventScroll: true }); } catch (e) { try { ret.focus(); } catch (e2) {} }
-    }
+    setTab('bulk');
   }
 
   function normKey(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ''); }
@@ -4110,6 +4498,7 @@
           }
           if (pmatch) {
             pmatch.monthlySales = r.monthlySales; pmatch.hqProfit = r.hqProfit;
+            if (r.managerPay !== '' && r.managerPay != null) pmatch.managerPay = r.managerPay;
             if (r.commission) pmatch.commission = r.commission;
             if (r.contractEnd) pmatch.contractEnd = r.contractEnd;
             updated += 1;
@@ -4119,7 +4508,8 @@
               name: r.shortName, full: r.fullName, t: 2, d: 0,
               code: '', pw: '',
               contractStart: '', contractEnd: r.contractEnd || '', commission: r.commission || '',
-              monthlySales: r.monthlySales, hqProfit: r.hqProfit
+              monthlySales: r.monthlySales, hqProfit: r.hqProfit,
+              managerPay: (r.managerPay === '' || r.managerPay == null) ? '' : r.managerPay
             });
           }
           return;
@@ -4203,6 +4593,7 @@
           if (phit) {
             if (r.monthlySales !== '') phit.monthlySales = r.monthlySales;
             if (r.hqProfit !== '') phit.hqProfit = r.hqProfit;
+            if (r.managerPay !== '' && r.managerPay != null) phit.managerPay = r.managerPay;
             if (r.commission) phit.commission = r.commission;
             if (r.contractEnd) phit.contractEnd = r.contractEnd;
             excelUpdated += 1;
@@ -4222,7 +4613,8 @@
               id: nextId(idx), pos: state.stores.length + 1, region: r.region,
               name: r.shortName, full: r.fullName, t: 2, d: 0,
               code: '', pw: '',
-              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
+              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission,
+              managerPay: ''
             };
             state.stores.push(ns);
             dupKeys(ns.name, ns.full, ns.code).forEach(function (k) { seenAdd[k] = true; });
@@ -4253,7 +4645,8 @@
               id: nextId(idx), pos: state.stores.length + 1, region: r.region,
               name: r.shortName, full: r.fullName, t: 2, d: 0,
               code: r.code, pw: r.password,
-              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
+              contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission,
+              managerPay: ''
             };
             state.stores.push(fs2);
             saveStore(fs2);
@@ -4269,7 +4662,8 @@
           id: nextId(idx), pos: state.stores.length + 1, region: r.region,
           name: r.shortName, full: r.fullName, t: 2, d: 0,
           code: r.code, pw: r.password,
-          contractStart: '', contractEnd: '', commission: ''
+          contractStart: '', contractEnd: '', commission: '',
+          managerPay: ''
         };
         state.stores.push(s);
         saveStore(s);
@@ -4290,13 +4684,12 @@
     codeQuery = '';
     if (state.filter !== 'all') setFilter('all');
     refreshStoreUi();
-    closeBulk();
 
+    var resultMsg;
     if (mode === 'replace') {
-      var repMsg = '목록을 ' + added + '개 매장으로 새로 채웠어요.';
-      if (updated > 0) repMsg += ' 계약 정보 ' + updated + '곳을 넣었어요.';
-      if (skipped > 0) repMsg += ' 겹친 ' + skipped + '줄은 건너뛰었어요.';
-      snack(repMsg, 4600);
+      resultMsg = '목록을 ' + added + '개 매장으로 새로 채웠어요.';
+      if (updated > 0) resultMsg += ' 계약 정보 ' + updated + '곳을 넣었어요.';
+      if (skipped > 0) resultMsg += ' 겹친 ' + skipped + '줄은 건너뛰었어요.';
     } else {
       var parts = [];
       if (added > 0) parts.push(added + '개 추가');
@@ -4307,31 +4700,37 @@
         var un = unmatchedPerf.slice(0, 2).join(', ') + (unmatchedPerf.length > 2 ? ' 외' : '');
         parts.push('목록에 없는 ' + unmatchedPerf.length + '곳(' + un + ')은 건너뛰었어요');
       }
-      snack(parts.join(' · '), 4600);
+      resultMsg = parts.join(' · ');
     }
+    $('bulkInput').value = '';
+    updateBulkCount();
+    var resEl = $('bulkResult');
+    resEl.textContent = '✓ ' + resultMsg;
+    resEl.hidden = false;
+    snack(resultMsg, 4600);
   }
 
-  $('bulkOpenCodes').addEventListener('click', function () { openBulk($('bulkOpenCodes')); });
-  $('bulkClose').addEventListener('click', function () { closeBulk(); });
-  $('bulkCancel').addEventListener('click', function () { closeBulk(); });
   $('bulkSubmit').addEventListener('click', function () { applyBulk(); });
-  $('bulkInput').addEventListener('input', function () { clearBulkError(); updateBulkCount(); });
+  $('bulkInput').addEventListener('input', function () {
+    clearBulkError();
+    $('bulkResult').hidden = true;
+    updateBulkCount();
+  });
   $('bulkModes').addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('.bulk-pill') : null;
     if (!b) return;
     setBulkMode(b.getAttribute('data-mode'));
   });
-  $('bulkBackdrop').addEventListener('click', function (ev) {
-    if (ev.target === $('bulkBackdrop')) closeBulk();
+  $('bulkClear').addEventListener('click', function () {
+    $('bulkInput').value = '';
+    clearBulkError();
+    $('bulkResult').hidden = true;
+    updateBulkCount();
+    snack('입력을 지웠어요');
   });
 
   window.addEventListener('storage', function () {
     // Saved values changed from outside (another device or the assistant).
-    if (bulk.open) {
-      bulk.open = false;
-      bulk.returnFocus = null;
-      $('bulkBackdrop').hidden = true;
-    }
     if (form.open) {
       form.open = false;
       form.confirming = false;
@@ -4358,17 +4757,17 @@
     spLoadDraft();
     renderNotices();
     renderSpecial();
+    if (state.tab === 'bulk' && $('bulkCount')) updateBulkCount();
   });
 
 
   // ---- home screen live status subtitles ----
   function renderHome() {
-    if (!$('homeStoresSub')) return;
+    if (!$('homeGoalSub')) return;
     var c = calc();
     var totalDone = state.stores.reduce(function (a, s) { return a + s.d; }, 0);
     var pct = c.targetSum > 0 ? Math.round(totalDone / c.targetSum * 100) : 0;
-    $('homeStoresSub').textContent = pct + '% · ' + state.stores.length + '곳';
-    $('homeCalcSub').textContent = '근무일 ' + c.workdays + '일 · 목표 ' + c.goalCount + '곳';
+    $('homeGoalSub').textContent = pct + '% · ' + totalDone + '/' + c.targetSum + '곳\n근무일 ' + c.workdays + '일 · 목표 ' + c.goalCount + '곳';
     $('homeCodesSub').textContent = '등록 매장 ' + state.stores.length + '곳';
     var tasks = ntc.tasks || [];
     var openTasks = 0;
@@ -4445,10 +4844,13 @@
         stores.push({ id: sid, name: nm, sent: !!x.sent, done: !!x.done });
       });
     }
+    var dueDate = normalizeDateStr(t.dueDate);
+    if (!dueDate) dueDate = '';
     return {
       id: id,
       title: title,
       memo: String(t.memo == null ? '' : t.memo),
+      dueDate: dueDate,
       message: String(t.message == null ? '' : t.message),
       created: String(t.created == null ? '' : t.created),
       stores: stores
@@ -4586,6 +4988,7 @@
       list.appendChild(buildNoticeCard(task));
     });
     renderHome();
+    renderSumAlert();
   }
 
   function buildNoticeCard(task) {
@@ -4612,6 +5015,8 @@
     head.querySelector('.ntc-title').textContent = task.title;
     head.querySelector('.ntc-badge').textContent = sum.text;
     var meta = ntcDateLabel(task.created);
+    var dueInfo = ntcDueInfo(task);
+    if (dueInfo) meta += (meta ? ' · ' : '') + '마감 ' + dueInfo.short + ' (' + dueInfo.dday + ')';
     if (task.memo && task.memo.trim()) meta += (meta ? ' · ' : '') + task.memo.trim();
     head.querySelector('.ntc-date').textContent = meta;
     head.addEventListener('click', function () {
@@ -4868,6 +5273,7 @@
     $('ntcFormSub').textContent = task ? '제목·대상 매장·문구를 바꿀 수 있어요.' : '제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.';
     $('ntcTitleInput').value = task ? task.title : '';
     $('ntcMemoInput').value = task ? (task.memo || '') : '';
+    $('ntcDueInput').value = task ? (normalizeDateStr(task.dueDate) || '') : '';
     $('ntcPaste').value = '';
     $('ntcMatchMsg').textContent = '';
     $('ntcMatchMsg').className = 'ntc-match';
@@ -4933,12 +5339,15 @@
     if (!ids.length) { showNtcErr('대상 매장을 한 곳 이상 골라 주세요.'); return; }
     var message = $('ntcMsgInput').value || '';
     var memo = ($('ntcMemoInput').value || '').trim();
+    var dueDate = normalizeDateStr($('ntcDueInput').value || '');
+    if (!dueDate) dueDate = '';
 
     if (ntcForm.mode === 'edit') {
       var task = findNotice(ntcForm.taskId);
       if (!task) { closeNoticeForm(); return; }
       task.title = title;
       task.memo = memo;
+      task.dueDate = dueDate;
       task.message = message;
       var old = {};
       task.stores.forEach(function (s) { old[String(s.id)] = s; });
@@ -4968,7 +5377,7 @@
     }
 
     var t = {
-      id: ntcNewId('nt'), title: title, memo: memo, message: message,
+      id: ntcNewId('nt'), title: title, memo: memo, dueDate: dueDate, message: message,
       created: ntcToday(), stores: []
     };
     state.stores.forEach(function (s) {
@@ -5166,6 +5575,7 @@
     if (ev.target === $('ntcBackdrop')) closeNoticeForm();
   });
   $('ntcTitleInput').addEventListener('input', clearNtcErr);
+  $('ntcDueClear').addEventListener('click', function () { $('ntcDueInput').value = ''; });
 
   $('tplClose').addEventListener('click', closeTplMgr);
   $('tplDone').addEventListener('click', closeTplMgr);
