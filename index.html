@@ -4460,14 +4460,26 @@
   }
 
   // ---- Excel 실적표 한 줄 (월 매출 · 본사 · 수수료율 · 계약종료일) ----
-  // 9칸: NO. | 매장명 | 연매출 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
-  // 8칸: 매장명 | 연매출 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+  // 10칸 담당 가결산: NO. | 매장명 | 월 | 연 매출액 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+  // 9칸 담당 가결산(NO. 없음): 매장명 | 월 | 연 매출액 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+  // 9칸: NO. | 매장명 | 월 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+  // 8칸: 매장명 | 월 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
   function stripClock(v) {
     return trimStr(String(v == null ? '' : v).replace(/\s+\d{1,2}:\d{2}(:\d{2})?\s*$/, ''));
   }
   function looksPercentCell(v) {
     var s = trimStr(String(v == null ? '' : v)).replace(/％/g, '%');
     return s !== '' && /^\d+(\.\d+)?%?$/.test(s);
+  }
+  // '11월' · '11월분' · '2026-11' · '2026년 11월' · '2026-11-01' · '11' 처럼 월 칸인지 (금액 칸과 구분)
+  function looksMonthCell(v) {
+    var s = trimStr(String(v == null ? '' : v)).replace(/\s+/g, ' ');
+    if (!s) return false;
+    if (/^\d{1,2}\s*월(?:\s*분)?$/.test(s)) return true;
+    if (/^(?:19|20)\d{2}\s*[년.\-\/]\s*\d{1,2}\s*월?(?:\s*분)?$/.test(s)) return true;
+    if (/^(?:19|20)\d{2}\s*[년.\-\/]\s*\d{1,2}\s*[월.\-\/]\s*\d{1,2}\s*월?$/.test(s)) return true;
+    if (/^(?:0?[1-9]|1[0-2])$/.test(s)) return true;
+    return false;
   }
   function normalizeRateCell(v) {
     var s = trimStr(String(v == null ? '' : v)).replace(/\s+/g, '').replace(/％/g, '%');
@@ -4512,9 +4524,23 @@
       return { kind: 'skip' };
     }
     var cell = function (i) { return cells[i] == null ? '' : cells[i]; };
+    var isMoneyNum = function (v) { return typeof normalizeMoney(v) === 'number'; };
+    var firstIsNo = /^\d+\.?$/.test(first);
     var layout = null;
     // 계약종료일이 비어 있어도(칸 수가 하나 줄어도) 알아서 찾아요.
-    if ((cells.length >= 9 || (cells.length === 8 && /^\d+\.?$/.test(first))) && looksPercentCell(cell(7)) &&
+    // 10칸 담당 가결산 표: NO. | 매장명 | 월 | 연 매출액 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+    //   월 매출액은 '연 매출액'(cell 3)이 아니라 '매출액'(cell 4)이에요.
+    if (firstIsNo && looksPercentCell(cell(8)) && (looksMonthCell(cell(2)) || cell(2) === '') &&
+        isMoneyNum(cell(3)) && isMoneyNum(cell(4)) && isMoneyNum(cell(6)) &&
+        (cells.length >= 10 ? !!normalizeDateStr(stripClock(cell(9))) : cells.length === 9)) {
+      layout = 10;
+    // 9칸 담당 가결산 표(NO. 없음 · 연 매출액 포함): 매장명 | 월 | 연 매출액 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
+    //   기존 9칸(NO. 포함 · 연 매출액 없음)과 칸 수가 같아서, NO.가 없고 매장명 다음 칸이 '월'인지로 구분해요.
+    } else if (!firstIsNo && looksPercentCell(cell(7)) && looksMonthCell(cell(1)) &&
+        isMoneyNum(cell(2)) && isMoneyNum(cell(3)) && isMoneyNum(cell(5)) &&
+        (cells.length >= 9 ? !!normalizeDateStr(stripClock(cell(8))) : cells.length === 8)) {
+      layout = '9y';
+    } else if ((cells.length >= 9 || (cells.length === 8 && firstIsNo)) && looksPercentCell(cell(7)) &&
         (normalizeDateStr(stripClock(cell(8))) || (typeof normalizeMoney(cell(2)) === 'number' && typeof normalizeMoney(cell(3)) === 'number' && normalizeMoney(cell(5)) !== null))) {
       layout = 9;
     } else if (cells.length >= 7 && looksPercentCell(cell(6)) &&
@@ -4524,7 +4550,11 @@
     if (!layout) return null;
 
     var name, salesRaw, profitRaw, managerRaw, rateRaw, endRaw;
-    if (layout === 9) {
+    if (layout === 10) {
+      name = cell(1); salesRaw = cell(4); profitRaw = cell(6); managerRaw = cell(7); rateRaw = cell(8); endRaw = cell(9);
+    } else if (layout === '9y') {
+      name = cell(0); salesRaw = cell(3); profitRaw = cell(5); managerRaw = cell(6); rateRaw = cell(7); endRaw = cell(8);
+    } else if (layout === 9) {
       name = cell(1); salesRaw = cell(3); profitRaw = cell(5); managerRaw = cell(6); rateRaw = cell(7); endRaw = cell(8);
     } else {
       name = cell(0); salesRaw = cell(2); profitRaw = cell(4); managerRaw = cell(5); rateRaw = cell(6); endRaw = cell(7);
