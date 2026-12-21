@@ -13,7 +13,7 @@
   })();
 </script>
 <meta name="theme-color" content="#334155">
-<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보, 전달·체크, 스페셜 요청과 팀 일정 공유를 한 화면에서 관리하는 웹앱">
+<meta name="description" content="매장 방문 목표와 달성 현황, 매장 코드·비밀번호·계약 정보, 취합·반품·전달, 스페셜 요청과 팀 일정 공유를 한 화면에서 관리하는 웹앱">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -82,7 +82,7 @@
     --green-strong: #047857;
     --green-bright: #34D399;
 
-    /* section 4 전달 · 체크: violet */
+    /* section 4 취합 · 반품 · 전달: violet */
     --violet-tab: #6D28D9;
     --violet-tab-ink: #FFFFFF;
     --violet-off: #EDE9FE;
@@ -117,6 +117,21 @@
     /* top-bar '홈으로' nav: always deep slate, never the section accent */
     --home-nav-bg: #1E293B;
     --home-nav-ink: #FFFFFF;
+
+    /* goal tiles: 달성(완료) = 진한 핑크, 미달성 = 차분한 슬레이트 */
+    --tile-done-bg: #D81B60;
+    --tile-done-border: #9D174D;
+    --tile-done-ink: #FFFFFF;
+    --tile-done-sub: #FFF5F8;
+    --tile-done-step-bg: #FFFFFF;
+    --tile-done-step-border: #FFFFFF;
+    --tile-done-step-ink: #9D174D;
+    --tile-done-track: rgb(255 255 255 / .34);
+    --tile-miss-bg: #D2DDEB;
+    --tile-miss-border: #7C90AD;
+    --tile-miss-quiet: #3F4A5A;
+    --tile-progress-ink: #8A4B00;
+    --tile-progress-fill: #A85A00;
   }
   /* data-theme="light" keeps light even when the OS is dark */
   :root[data-theme="light"] { color-scheme: light; }
@@ -200,6 +215,20 @@
 
       --home-nav-bg: #E2E8F0;
       --home-nav-ink: #0F172A;
+
+      --tile-done-bg: #D81B60;
+      --tile-done-border: #F472B6;
+      --tile-done-ink: #FFFFFF;
+      --tile-done-sub: #FFF5F8;
+      --tile-done-step-bg: #FFFFFF;
+      --tile-done-step-border: #FFFFFF;
+      --tile-done-step-ink: #9D174D;
+      --tile-done-track: rgb(255 255 255 / .34);
+      --tile-miss-bg: #2A3447;
+      --tile-miss-border: #64748B;
+      --tile-miss-quiet: #C6CEDC;
+      --tile-progress-ink: #FBBF24;
+      --tile-progress-fill: #F59E0B;
     }
   }
   /* data-theme="dark" forces dark even when the OS is light */
@@ -282,6 +311,20 @@
 
     --home-nav-bg: #E2E8F0;
     --home-nav-ink: #0F172A;
+
+    --tile-done-bg: #D81B60;
+    --tile-done-border: #F472B6;
+    --tile-done-ink: #FFFFFF;
+    --tile-done-sub: #FFF5F8;
+    --tile-done-step-bg: #FFFFFF;
+    --tile-done-step-border: #FFFFFF;
+    --tile-done-step-ink: #9D174D;
+    --tile-done-track: rgb(255 255 255 / .34);
+    --tile-miss-bg: #2A3447;
+    --tile-miss-border: #64748B;
+    --tile-miss-quiet: #C6CEDC;
+    --tile-progress-ink: #FBBF24;
+    --tile-progress-fill: #F59E0B;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -697,42 +740,57 @@
   .code-empty-card { margin-top: 2px; }
 
   .tile {
-    background: var(--card); border: 1.5px solid var(--box-border); border-radius: 11px;
+    background: var(--tile-miss-bg); border: 1.5px solid var(--tile-miss-border); border-radius: 11px;
     padding: 4px 4px 5px 5px; min-width: 0; overflow: hidden;
     box-shadow: var(--tile-shadow);
     transition: background-color 140ms ease-out, border-color 140ms ease-out;
   }
-  .tile.is-done { background: var(--green-soft); }
+  /* 달성(완료) 매장 = 진한 핑크 채움 + 흰 글씨 · 미달성 = 차분한 슬레이트 → 한눈에 구분 */
+  .tile.is-done {
+    background: var(--tile-done-bg); border-color: var(--tile-done-border); color: var(--tile-done-ink);
+    box-shadow: 0 2px 7px rgb(216 27 96 / .30);
+  }
   .tile-top { display: flex; align-items: center; gap: 3px; min-width: 0; height: 18px; line-height: 1.1; }
   .tile-name {
     flex: 1 1 auto; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap;
     min-width: 0; overflow: hidden; text-overflow: ellipsis;
   }
-  .t-pct { flex: none; min-width: 0; text-align: right; font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--quiet); font-variant-numeric: tabular-nums; }
-  .t-pct.is-progress { color: var(--accent-strong); }
-  .t-pct.is-done { color: var(--green); }
+  .t-pct { flex: none; min-width: 0; text-align: right; font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--tile-miss-quiet); font-variant-numeric: tabular-nums; }
+  .t-pct.is-progress { color: var(--tile-progress-ink); }
+  .t-pct.is-done { color: var(--tile-done-ink); }
 
   .tile-row { display: flex; align-items: center; gap: 2px; margin-top: 2px; min-width: 0; }
   .tile-step { width: 26px; height: 26px; border-radius: 8px; }
   .tile-step .glyph { width: 12px; height: 12px; }
   .tile-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 2px; }
-  .t-count { display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; line-height: 1; font-variant-numeric: tabular-nums; }
+  .t-count { display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; font-size: 10.5px; font-weight: 600; color: var(--tile-miss-quiet); white-space: nowrap; line-height: 1; font-variant-numeric: tabular-nums; }
   .t-done { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-  .t-slash { margin: 0; font-size: 11px; font-weight: 700; color: var(--quiet); }
-  .t-target { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .t-slash { margin: 0; font-size: 11px; font-weight: 700; color: var(--tile-miss-quiet); }
+  .t-target { font-size: 12px; font-weight: 700; color: var(--tile-miss-quiet); }
   .tile.is-editing .t-target { font-size: 12px; font-weight: 800; color: var(--text); }
-  .tile.is-done .t-done { color: var(--green); }
   .tile-bar { display: block; width: 100%; height: 4px; border-radius: 999px; background: var(--track); overflow: hidden; }
   .tile-bar-fill {
-    display: block; height: 100%; width: 100%; border-radius: 999px; background: var(--accent-fill);
+    display: block; height: 100%; width: 100%; border-radius: 999px; background: var(--tile-progress-fill);
     transform-origin: left center; transform: scaleX(0);
     transition: transform 180ms ease-out;
   }
-  .tile-bar-fill.is-done { background: var(--green); }
-  .tile-target-edit { display: none; text-align: center; font-size: 10px; color: var(--quiet); white-space: nowrap; line-height: 1; }
+  .tile-bar-fill.is-done { background: #FFFFFF; }
+  .tile-target-edit { display: none; text-align: center; font-size: 10px; color: var(--tile-miss-quiet); white-space: nowrap; line-height: 1; }
   .tile-target-edit b { font-size: 12.5px; font-weight: 800; color: var(--text); }
   .tile.is-editing .tile-bar { display: none; }
   .tile.is-editing .tile-target-edit { display: block; }
+  /* 달성(핑크) 타일 안쪽 글씨·게이지·스텝 버튼은 밝은 색으로 */
+  .tile.is-done .t-done, .tile.is-done .tile-target-edit b { color: var(--tile-done-ink); }
+  .tile.is-done .t-slash, .tile.is-done .t-target, .tile.is-done .t-count,
+  .tile.is-done .tile-target-edit, .tile.is-done.is-editing .t-target { color: var(--tile-done-sub); }
+  .tile.is-done .tile-bar { background: var(--tile-done-track); }
+  .tile.is-done .tile-bar-fill { background: #FFFFFF; }
+  .tile.is-done .step {
+    --step-bg: var(--tile-done-step-bg); --step-border: var(--tile-done-step-border); --step-ink: var(--tile-done-step-ink);
+    --step-active-bg: var(--tile-done-sub); --step-disabled-bg: var(--tile-done-step-bg);
+    --step-disabled-border: var(--tile-done-step-border); --step-disabled-ink: var(--tile-done-step-ink);
+    --step-disabled-opacity: .45;
+  }
 
   /* ---- step buttons ---- */
   .stepper { display: flex; align-items: center; gap: 2px; }
@@ -942,43 +1000,52 @@
   .sort-chip[aria-pressed="true"] { background: var(--green-tab); color: var(--green-tab-ink); }
   .sort-chip:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
 
-  .code-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  /* 매장 정보: 좁은 화면도 좌우 2열 카드 (세로 스크롤 절반으로) */
+  .code-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
   .store-code-card {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%; min-width: 0; min-height: 68px;
-    padding: 10px 10px 10px 12px; border: 0; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 5px;
+    width: 100%; min-width: 0; min-height: 0;
+    padding: 8px 8px 9px; border: 0; border-radius: 14px;
     background: var(--card); color: var(--text); text-align: left;
     cursor: pointer;
+    box-shadow: var(--tile-shadow);
     transition: transform 120ms ease-out, background-color 140ms ease-out;
   }
   .store-code-card:active { transform: scale(.985); background: var(--green-off); }
+  .scc-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
   .scc-num {
-    flex: none; width: 30px; height: 30px; border-radius: 999px;
+    flex: none; width: 24px; height: 24px; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center;
     background: var(--green-tab); color: var(--green-tab-ink);
-    font-size: 13px; font-weight: 800;
+    font-size: 12px; font-weight: 800;
   }
   .scc-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
   .scc-top { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
   .region-badge {
     flex: none; display: inline-flex; align-items: center;
-    padding: 2px 8px; border-radius: 999px;
+    padding: 1px 7px; border-radius: 999px;
     background: var(--fill); color: var(--text);
-    font-size: 12.5px; font-weight: 700; line-height: 1.4;
+    font-size: 11.5px; font-weight: 700; line-height: 1.4;
   }
-  .scc-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
-  .scc-meta { font-size: 15px; color: var(--quiet); white-space: nowrap; }
-  .scc-meta b { color: var(--text); font-weight: 800; font-size: 16px; letter-spacing: .02em; }
-  .scc-chev { width: 18px; height: 18px; color: var(--quiet); flex: none; transform: rotate(-90deg); }
+  .scc-name {
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.28; min-width: 0;
+    overflow-wrap: anywhere; word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .scc-meta { font-size: 12.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scc-meta b { color: var(--text); font-weight: 800; font-size: 13.5px; letter-spacing: .01em; }
+  .scc-chev { width: 16px; height: 16px; margin-left: auto; color: var(--quiet); flex: none; transform: rotate(-90deg); }
   .scc-contract {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px;
-    margin-top: 1px; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--quiet);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 1px 6px;
+    margin-top: 1px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--quiet);
   }
-  .scc-contract b { color: var(--text); font-weight: 800; font-size: 16.5px; letter-spacing: -0.01em; }
+  .scc-contract b { color: var(--text); font-weight: 800; font-size: 13.5px; letter-spacing: -0.01em; }
   .scc-contract .scc-fee b { color: var(--green); }
   .scc-contract .scc-end b { font-variant-numeric: tabular-nums; }
-  .scc-contract.is-none { font-size: 14.5px; color: var(--quiet); }
-  .scc-end .dday { margin-left: 6px; }
+  .scc-contract.is-none { font-size: 12.5px; color: var(--quiet); }
+  .scc-end .dday { margin-left: 4px; }
+  .scc-contract .dday { padding: 1px 6px; font-size: 11.5px; }
+  .scc-contract .scc-fix-badge { margin-left: 4px; padding: 1px 6px; font-size: 11.5px; }
   .store-code-card.is-expired-need { background: var(--red-soft); box-shadow: inset 0 0 0 2px var(--red); }
   .store-code-card.is-expired-need:active { background: var(--red-soft); }
   .store-code-card.is-expired-need .scc-num { background: var(--danger-bg); color: var(--on-danger); }
@@ -1063,7 +1130,7 @@
   .add-row { display: block; margin-bottom: 8px; }
   .add-row .add-store { margin-top: 0; min-width: 0; }
 
-  /* ---- bulk import screen (매장 일괄 등록) ---- */
+  /* ---- bulk import screen (매장 정보 등록) ---- */
   .bulk-lead { padding: 14px 16px; }
   .bulk-lead-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
   .bulk-lead-desc { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--quiet); }
@@ -1208,7 +1275,7 @@
   .confirm-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
   .confirm-acts .btn { width: 100%; min-height: 54px; font-size: 17px; }
 
-  /* ---- section 4: 전달 · 체크 ---- */
+  /* ---- section 4: 취합 · 반품 · 전달 ---- */
   .ntc-add {
     display: flex; align-items: center; gap: 10px;
     width: 100%; min-height: 64px; padding: 8px 16px 8px 10px;
@@ -1280,7 +1347,7 @@
   .ntc-label b { color: var(--text); font-weight: 800; }
 
   /* shared phrase list: compact 2-column grid (left/right pairs) — slim 40px tiles, 1-line title + × (2-tap delete).
-     6 phrases = 3 rows; [+ 자주 쓰는 문구 등록] spans the full width below. Same on 전달·체크 and 스페셜 요청. */
+     6 phrases = 3 rows; [+ 자주 쓰는 문구 등록] spans the full width below. Same on 취합·반품·전달 and 스페셜 요청. */
   .ph-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; align-items: stretch; }
   .ph-row-item { position: relative; display: flex; min-width: 0; }
   .ph-pick {
@@ -1385,8 +1452,8 @@
   .ntc-filter:active { transform: scale(.96); }
   .ntc-filter[aria-pressed="true"] { background: var(--violet-tab); color: var(--violet-tab-ink); }
 
-  /* store checklist: clean 2-column tiles (left/right pairs) — store name on top, compact toggle buttons at the bottom.
-     photo/register: two side-by-side buttons (보냄 | 사진완료·등록완료); notice/pickup: one full-width 전달완료·회수완료 button. */
+  /* store checklist: clean 2-column tiles (left/right pairs) — store name on top, compact toggle button(s) at the bottom.
+     택배 도착 확인(register)만 도착 | 미도착 두 버튼(하나만 선택), 나머지 유형은 전체 너비 체크 버튼 하나 (취합 완료 · 회수 완료 · 전달). */
   .ntc-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; align-items: stretch; }
   .ntc-store {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto;
@@ -1411,14 +1478,14 @@
   }
   .ntc-tog:active { transform: scale(.95); }
   .ntc-tog .glyph { width: 11px; height: 11px; display: none; }
-  .ntc-tog-sent { grid-column: 1; grid-row: 2; }
-  .ntc-tog-done { grid-column: 2; grid-row: 2; }
+  .ntc-tog-done { grid-column: 1; grid-row: 2; }
+  .ntc-tog-miss { grid-column: 2; grid-row: 2; }
   .ntc-tog-only { grid-column: 1 / -1; grid-row: 2; }
-  .ntc-tog-sent[aria-pressed="true"] {
-    background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink);
-  }
   .ntc-tog-done[aria-pressed="true"] {
     background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink);
+  }
+  .ntc-tog-miss[aria-pressed="true"] {
+    background: var(--rose-tab); border-color: var(--rose-tab); color: var(--rose-tab-ink);
   }
   .ntc-tog[aria-pressed="true"] .glyph { display: block; }
 
@@ -1559,7 +1626,7 @@
     .tc-refresh span { display: none; }
   }
 
-  /* ---- 전달 건 입력 시트: 붙여넣기 · 매장 칩 · 문구 관리 ---- */
+  /* ---- 항목 입력 시트: 붙여넣기 · 매장 칩 · 문구 관리 ---- */
   .ntc-paste {
     display: block; width: 100%; min-height: 64px; padding: 10px 13px;
     border: 2px solid var(--rule); border-radius: 14px;
@@ -1608,7 +1675,7 @@
   }
   .ntc-chip[aria-pressed="true"] .glyph { display: block; }
 
-  /* ---- 📷 사진으로 매장 자동 인식 (전달 · 체크 전용) ---- */
+  /* ---- 📷 사진으로 매장 자동 인식 (취합 · 반품 · 전달 전용) ---- */
   .ocr-box {
     margin: 0 0 10px; padding: 10px; border-radius: 16px;
     border: 1.5px solid var(--box-border); background: var(--violet-off);
@@ -1860,7 +1927,7 @@
     .sheet { font-size: 13px; }
     .sheet th, .sheet td { padding: 5px 9px; }
     .code-search-wrap { max-width: 640px; }
-    .code-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .code-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .code-note { max-width: 640px; margin-left: auto; margin-right: auto; }
     .add-row { max-width: 640px; }
 
@@ -1904,6 +1971,7 @@
     body[data-tab="goal"] .stores .tile-top { height: 17px; }
   }
   @media (max-width: 359px) {
+    .code-list { grid-template-columns: minmax(0, 1fr); }
     .stores { gap: 3px; }
     .tile { padding: 4px 3px 5px 4px; border-radius: 10px; }
     .tile-name { font-size: 12px; }
@@ -2018,13 +2086,13 @@
       </button>
       <button class="home-tile home-tile-bulk" id="homeBulk" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg></span>
-        <span class="home-tile-title">매장 일괄 등록</span>
+        <span class="home-tile-title">매장 정보 등록</span>
         <span class="home-tile-sub" id="homeBulkSub">엑셀 · ERP 붙여넣기</span>
       </button>
       <button class="home-tile home-tile-notices" id="homeNotices" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
-        <span class="home-tile-title">전달 · 체크</span>
-        <span class="home-tile-sub" id="homeNoticesSub">새 전달 건 만들기</span>
+        <span class="home-tile-title">취합 · 반품 · 전달</span>
+        <span class="home-tile-sub" id="homeNoticesSub">새 항목 만들기</span>
       </button>
       <button class="home-tile home-tile-special" id="homeSpecial" type="button">
         <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></span>
@@ -2069,7 +2137,7 @@
 
     <div class="card empty-card" id="storesEmpty" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">홈의 <b>매장 일괄 등록</b>이나 ‘매장 정보’의 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
+      <div class="empty-desc">홈의 <b>매장 정보 등록</b>이나 ‘매장 정보’의 ‘+ 매장 추가’로<br>내 담당 매장을 넣어 보세요!</div>
       <button class="empty-go" id="emptyGoCodes" type="button">매장 정보 탭으로 가기</button>
     </div>
     <div class="stores" id="storeList" aria-label="매장별 달성율 현황"></div>
@@ -2223,17 +2291,17 @@
     </div>
     <div class="card empty-card code-empty-card" id="codeEmptyState" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 홈의 <b>매장 일괄 등록</b>에 붙여넣으면 한 번에 들어가요!</div>
+      <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 홈의 <b>매장 정보 등록</b>에 붙여넣으면 한 번에 들어가요!</div>
     </div>
     <div class="code-list" id="codeList" aria-label="매장 코드·비밀번호·계약 정보"></div>
     <div class="empty" id="codeEmpty" hidden>검색 결과가 없어요</div>
     <div class="code-note" id="codeNote">매장을 탭하면 코드·비밀번호·계약 정보를 크게 볼 수 있어요.</div>
   </section>
 
-  <section class="panel" id="panelBulk" role="region" aria-label="매장 일괄 등록" hidden>
+  <section class="panel" id="panelBulk" role="region" aria-label="매장 정보 등록" hidden>
     <div class="section-bar">
       <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
-      <span class="section-bar-title">매장 일괄 등록</span>
+      <span class="section-bar-title">매장 정보 등록</span>
     </div>
 
     <div class="card bulk-lead">
@@ -2269,21 +2337,21 @@
     <div class="bulk-result" id="bulkResult" role="status" hidden></div>
   </section>
 
-  <section class="panel" id="panelNotices" role="region" aria-label="전달 · 체크" hidden>
+  <section class="panel" id="panelNotices" role="region" aria-label="취합 · 반품 · 전달" hidden>
     <div class="section-bar">
       <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
-      <span class="section-bar-title">전달 · 체크</span>
+      <span class="section-bar-title">취합 · 반품 · 전달</span>
     </div>
     <button class="ntc-add" id="ntcAddBtn" type="button">
       <span class="ntc-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
-      <span>+ 새 전달 건 만들기</span>
+      <span>+ 새 항목 만들기</span>
     </button>
     <div class="card ntc-empty" id="ntcEmpty" hidden>
       <div class="ntc-empty-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></div>
-      <div class="ntc-empty-title">아직 전달한 건이 없어요</div>
-      <div class="ntc-empty-desc">위의 <b>+ 새 전달 건 만들기</b>를 눌러<br>매장에 보낼 내용과 대상을 골라 보세요.</div>
+      <div class="ntc-empty-title">아직 만든 항목이 없어요</div>
+      <div class="ntc-empty-desc">위의 <b>+ 새 항목 만들기</b>를 눌러<br>매장에 보낼 내용과 대상을 골라 보세요.</div>
     </div>
-    <div class="ntc-list" id="ntcList" aria-label="전달 · 체크 목록"></div>
+    <div class="ntc-list" id="ntcList" aria-label="취합 · 반품 · 전달 목록"></div>
   </section>
 
   <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 요청" hidden>
@@ -2517,30 +2585,30 @@
 <div class="modal-backdrop sheet-backdrop" id="ntcBackdrop" hidden>
   <div class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="ntcFormTitle">
     <div class="form-head">
-      <div class="form-title" id="ntcFormTitle">새 전달 건</div>
+      <div class="form-title" id="ntcFormTitle">새 항목</div>
       <button class="form-close" id="ntcClose" type="button" aria-label="입력 창 닫기">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
     <div class="form-sub" id="ntcFormSub">제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.</div>
     <div class="f-group">
-      <div class="f-label" id="ntcTypeLabel">유형 <span class="f-opt">매장별 체크 버튼이 달라져요</span></div>
+      <div class="f-label" id="ntcTypeLabel">유형 <span class="f-opt">유형마다 체크 방법이 달라요</span></div>
       <div class="ntc-types" id="ntcTypePick" role="group" aria-labelledby="ntcTypeLabel">
         <button class="ntc-type-btn" type="button" data-type="photo" aria-pressed="true">
-          <span class="ntc-type-name">사진 취합</span>
-          <span class="ntc-type-desc">보냄 · 사진완료</span>
+          <span class="ntc-type-name">취합</span>
+          <span class="ntc-type-desc">취합 완료</span>
         </button>
         <button class="ntc-type-btn" type="button" data-type="register" aria-pressed="false">
-          <span class="ntc-type-name">등록 확인</span>
-          <span class="ntc-type-desc">보냄 · 등록완료</span>
-        </button>
-        <button class="ntc-type-btn" type="button" data-type="notice" aria-pressed="false">
-          <span class="ntc-type-name">공지 전달</span>
-          <span class="ntc-type-desc">전달완료 하나만</span>
+          <span class="ntc-type-name">택배 도착 확인</span>
+          <span class="ntc-type-desc">도착 · 미도착</span>
         </button>
         <button class="ntc-type-btn" type="button" data-type="pickup" aria-pressed="false">
-          <span class="ntc-type-name">반품 회수</span>
-          <span class="ntc-type-desc">회수완료 하나만</span>
+          <span class="ntc-type-name">반품</span>
+          <span class="ntc-type-desc">회수 완료</span>
+        </button>
+        <button class="ntc-type-btn" type="button" data-type="notice" aria-pressed="false">
+          <span class="ntc-type-name">공지</span>
+          <span class="ntc-type-desc">전달</span>
         </button>
       </div>
     </div>
@@ -2608,7 +2676,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
-    <div class="form-sub">여기서 등록한 문구는 <b>전달 · 체크</b>와 <b>스페셜 요청</b> 어디서나 같이 써요. 누르면 바로 문구가 들어가요.</div>
+    <div class="form-sub">여기서 등록한 문구는 <b>취합 · 반품 · 전달</b>와 <b>스페셜 요청</b> 어디서나 같이 써요. 누르면 바로 문구가 들어가요.</div>
     <div class="tpl-list" id="tplList"></div>
     <div class="f-group">
       <span class="f-label">새 문구 추가</span>
@@ -3119,7 +3187,7 @@
     var p = n.split('-');
     return parseInt(p[1], 10) + '/' + parseInt(p[2], 10);
   }
-  // 전달 건 마감일(dueDate) → 보드에 쓸 표시 정보. 없으면 null.
+  // 항목 마감일(dueDate) → 보드에 쓸 표시 정보. 없으면 null.
   function ntcDueInfo(task) {
     var due = normalizeDateStr(task && task.dueDate);
     if (!due) return null;
@@ -3134,11 +3202,11 @@
   }
   function noticeTaskProgress(task) {
     var n = (task.stores || []).length;
-    var done = 0;
-    (task.stores || []).forEach(function (s) { if (s.done) done += 1; });
-    return { total: n, done: done, incomplete: n - done };
+    var done = 0, miss = 0;
+    (task.stores || []).forEach(function (s) { if (s.done) done += 1; if (s.miss) miss += 1; });
+    return { total: n, done: done, incomplete: n - done, miss: miss };
   }
-  // 진행 중인 전달·반품 일정: 아직 미완료 매장이 남아 있는 전달 건만.
+  // 진행 중인 전달·반품 일정: 아직 미완료 매장이 남아 있는 항목만.
   // 대상 매장이 모두 완료(doneCount >= totalCount)된 건은 마감일(dueDate)이 있어도 보드에 올리지 않는다.
   function activeNoticeTaskList() {
     var out = [];
@@ -3232,7 +3300,7 @@
       body.className = 'sum-row-body';
       var tag = document.createElement('span');
       tag.className = 'sum-alert-tag is-task is-' + T.key;
-      tag.textContent = (due && due.days < 0) ? '기한 지남' : T.label;
+      tag.textContent = (due && due.days < 0) ? '기한 지남' : (T.short || T.label);
       var title = document.createElement('span');
       title.className = 'sum-task-title';
       title.textContent = task.title;
@@ -3251,8 +3319,10 @@
       } else if (task.memo && task.memo.trim()) {
         bits.push(task.memo.trim());
       }
-      if (prog.incomplete > 0) bits.push(T.key === 'pickup' ? T.done + ' ' + prog.done + '/' + prog.total : prog.done + '/' + prog.total);
-      else bits.push(T.allDone);
+      if (prog.incomplete > 0) {
+        bits.push(T.done + ' ' + prog.done + '/' + prog.total);
+        if (T.two && prog.miss > 0) bits.push(T.miss + ' ' + prog.miss);
+      } else bits.push(T.allDone);
       meta.textContent = bits.join(' · ');
 
       body.appendChild(tag);
@@ -3261,7 +3331,7 @@
       body.appendChild(meta);
       b.appendChild(body);
       b.insertAdjacentHTML('beforeend', '<svg class="glyph sum-alert-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>');
-      b.setAttribute('aria-label', '전달 일정: ' + task.title + ' — ' + meta.textContent + ' — 전달·체크에서 보기');
+      b.setAttribute('aria-label', '취합·반품·전달: ' + task.title + ' — ' + meta.textContent + ' — 취합·반품·전달에서 보기');
       b.addEventListener('click', function () {
         ntc.openId = task.id;
         setTab('notices');
@@ -3272,9 +3342,9 @@
 
     var more = $('sumAlertMore');
     if (tasks.length > MAX_TASKS) {
-      $('sumAlertMoreText').textContent = '전달 일정 ' + (tasks.length - MAX_TASKS) + '건 더 보기';
+      $('sumAlertMoreText').textContent = '취합·반품·전달 ' + (tasks.length - MAX_TASKS) + '건 더 보기';
       more.hidden = false;
-      more.setAttribute('aria-label', '전달 일정 ' + tasks.length + '건 — 전달·체크에서 모두 보기');
+      more.setAttribute('aria-label', '취합·반품·전달 ' + tasks.length + '건 — 취합·반품·전달에서 모두 보기');
     } else {
       more.hidden = true;
     }
@@ -3282,7 +3352,7 @@
     var noteBits = [];
     var contractTotal = expired.length + contracts.length;
     if (contractTotal) noteBits.push('계약 ' + contractTotal + '곳');
-    if (tasks.length) noteBits.push('전달 ' + tasks.length + '건');
+    if (tasks.length) noteBits.push('할 일 ' + tasks.length + '건');
     $('sumAlertNote').textContent = noteBits.join(' · ');
 
     board.classList.toggle('is-urgent', isUrgent || tasks.some(function (r) { return r.due && r.due.days < 0; }));
@@ -3821,13 +3891,16 @@
       el.className = 'store-code-card';
       el.dataset.id = String(s.id);
       el.innerHTML =
-        '<span class="scc-num"></span>' +
+        '<span class="scc-head">' +
+          '<span class="scc-num"></span>' +
+          '<span class="region-badge"></span>' +
+          '<svg class="glyph scc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
+        '</span>' +
         '<span class="scc-main">' +
-          '<span class="scc-top"><span class="region-badge"></span><span class="scc-name"></span></span>' +
+          '<span class="scc-name"></span>' +
           '<span class="scc-meta">코드 <b class="scc-code"></b> · 비번 <b class="scc-pw"></b></span>' +
           '<span class="scc-contract"></span>' +
-        '</span>' +
-        '<svg class="glyph scc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>';
+        '</span>';
       el.querySelector('.scc-num').textContent = s.pos;
       var badgeEl = el.querySelector('.region-badge');
       badgeEl.textContent = s.region || '';
@@ -5470,7 +5543,7 @@
       if (!allDone) openTasks += 1;
     });
     $('homeNoticesSub').textContent = tasks.length === 0
-      ? '새 전달 건 만들기'
+      ? '새 항목 만들기'
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '모두 완료 ' + tasks.length + '건');
     $('homeSpecialSub').textContent = '매장 ' + state.stores.length + '곳 · 문구 ' + (ntc.templates || []).length + '개';
   }
@@ -5478,7 +5551,7 @@
   // ---- section 4 & 5: storage keys ----
   var NK = {
     tasks: 'vg_notice_tasks',
-    templates: 'vg_shared_templates',   // ONE shared phrase list for 전달 · 체크 + 스페셜 요청
+    templates: 'vg_shared_templates',   // ONE shared phrase list for 취합 · 반품 · 전달 + 스페셜 요청
     legacyNoticeTpl: 'vg_notice_templates',
     legacySpecialTpl: 'vg_special_templates',
     specialDraft: 'vg_special_draft'
@@ -5520,13 +5593,14 @@
     return null;
   }
 
-  // 전달 건 유형: 매장 행에서 무엇을 확인하는지가 다르다.
-  // photo(사진 취합) · register(등록 확인) · notice(공지 전달: 전달완료 하나만) · pickup(반품 회수: 회수완료 하나만). type이 없는 옛 건은 photo.
+  // 항목 유형: 취합(photo) · 택배 도착 확인(register) · 반품(pickup) · 공지(notice). type이 없는 옛 건은 photo.
+  //   취합 → 취합 완료 체크 하나 · 반품 → 회수 완료 체크 하나 · 공지 → 전달 체크 하나
+  //   택배 도착 확인만 도착 | 미도착 두 버튼(하나만 선택, 도착이면 완료로 셈)
   var NTC_TYPES = {
-    photo: { key: 'photo', label: '사진 취합', done: '사진완료', allDone: '모두 사진완료 ✓', emptyDone: '모두 사진완료했어요!', hasSent: true, icon: 'camera', openLabel: '사진 미완료' },
-    register: { key: 'register', label: '등록 확인', done: '등록완료', allDone: '모두 등록완료 ✓', emptyDone: '모두 등록완료했어요!', hasSent: true, icon: 'clipboard', openLabel: '등록 미완료' },
-    notice: { key: 'notice', label: '공지 전달', done: '전달완료', allDone: '모두 전달완료 ✓', emptyDone: '모두 전달완료했어요!', hasSent: false, icon: 'send', openLabel: '전달 미완료' },
-    pickup: { key: 'pickup', label: '반품 회수', done: '회수완료', allDone: '모두 회수완료 ✓', emptyDone: '모두 회수완료했어요!', hasSent: false, icon: 'refresh', openLabel: '회수 미완료' }
+    photo: { key: 'photo', label: '취합', done: '취합 완료', allDone: '모두 취합 완료 ✓', emptyDone: '모두 취합 완료했어요!', icon: 'camera', openLabel: '취합 미완료' },
+    register: { key: 'register', label: '택배 도착 확인', short: '택배 도착', done: '도착', miss: '미도착', two: true, allDone: '모두 도착 ✓', emptyDone: '모두 도착했어요!', icon: 'clipboard', openLabel: '도착 전' },
+    pickup: { key: 'pickup', label: '반품', done: '회수 완료', allDone: '모두 회수 완료 ✓', emptyDone: '모두 회수 완료했어요!', icon: 'refresh', openLabel: '회수 미완료' },
+    notice: { key: 'notice', label: '공지', done: '전달', allDone: '모두 전달 완료 ✓', emptyDone: '모두 전달했어요!', icon: 'send', openLabel: '전달 미완료' }
   };
   function ntcNormType(v) { return (v === 'register' || v === 'notice' || v === 'pickup') ? v : 'photo'; }
   function ntcType(task) { return NTC_TYPES[ntcNormType(task && task.type)]; }
@@ -5547,7 +5621,7 @@
         seen[sid] = true;
         var nm = String(x.name == null ? '' : x.name).trim();
         if (!nm) { var cur = findStoreById(sid); nm = cur ? cur.name : sid; }
-        stores.push({ id: sid, name: nm, sent: !!x.sent, done: !!x.done });
+        stores.push({ id: sid, name: nm, done: !!x.done, miss: !!x.miss });
       });
     }
     var dueDate = normalizeDateStr(t.dueDate);
@@ -5633,16 +5707,15 @@
   function ntcSummary(task) {
     var T = ntcType(task);
     var n = task.stores.length;
-    var sent = 0, done = 0;
-    task.stores.forEach(function (s) { if (s.sent) sent++; if (s.done) done++; });
+    var done = 0, miss = 0;
+    task.stores.forEach(function (s) { if (s.done) done++; if (s.miss) miss++; });
     if (n > 0 && done === n) return { text: T.allDone, cls: 'is-done' };
-    if (T.key === 'pickup') return { text: T.done + ' ' + done + '/' + n, cls: '' };
-    if (!T.hasSent) return { text: n + '곳 · ' + T.done + ' ' + done, cls: '' };
-    return { text: n + '곳 · 보냄 ' + sent + ' · ' + T.done + ' ' + done, cls: '' };
+    if (T.two) return { text: n + '곳 · ' + T.done + ' ' + done + '/' + n + (miss ? ' · ' + T.miss + ' ' + miss : ''), cls: '' };
+    return { text: n + '곳 · ' + T.done + ' ' + done + '/' + n, cls: '' };
   }
 
   // Shared phrase list: compact 2-column grid (left/right pairs) — slim 1-line title + × (2-tap delete) —
-  // [+ 자주 쓰는 문구 등록] spans the full width below. Same on 전달·체크 and 스페셜 요청.
+  // [+ 자주 쓰는 문구 등록] spans the full width below. Same on 취합·반품·전달 and 스페셜 요청.
   function renderSharedPhrases(host, onPick) {
     if (!host) return;
     host.innerHTML = '';
@@ -5816,7 +5889,7 @@
     });
     body.appendChild(copyBtn);
 
-    // 대상 매장: 유형별 체크 버튼 (사진 취합·등록 확인: 보냄 + 완료 / 공지 전달·반품 회수: 전달완료·회수완료 하나만)
+    // 대상 매장: 택배 도착 확인만 도착 | 미도착 두 버튼, 나머지는 한 줄 체크 버튼 하나 (취합 완료 · 회수 완료 · 전달)
     var flt = ntc.filters[task.id] || 'all';
     var total = task.stores.length;
     var notDone = [];
@@ -5852,33 +5925,33 @@
       row.dataset.store = entry.id;
       row.innerHTML =
         '<span class="ntc-store-name"></span>' +
-        (T.hasSent
-          ? '<button class="ntc-tog ntc-tog-sent" type="button" aria-pressed="' + (entry.sent ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' 보냄">' +
-              '<span>보냄</span>' + icon('check') +
-            '</button>' +
-            '<button class="ntc-tog ntc-tog-done" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.done + '">' +
+        (T.two
+          ? '<button class="ntc-tog ntc-tog-done" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.done + '">' +
               '<span>' + T.done + '</span>' + icon('check') +
+            '</button>' +
+            '<button class="ntc-tog ntc-tog-miss" type="button" aria-pressed="' + (entry.miss ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.miss + '">' +
+              '<span>' + T.miss + '</span>' + icon('check') +
             '</button>'
           : '<button class="ntc-tog ntc-tog-done ntc-tog-only" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.done + '">' +
               '<span>' + T.done + '</span>' + icon('check') +
             '</button>');
       row.querySelector('.ntc-store-name').textContent = entry.name;
-      if (T.hasSent) {
-        row.querySelector('.ntc-tog-sent').addEventListener('click', function () {
-          entry.sent = !entry.sent;
+      if (T.two) {
+        row.querySelector('.ntc-tog-done').addEventListener('click', function () {
+          if (entry.done) { entry.done = false; }
+          else { entry.done = true; entry.miss = false; }
           saveNotices();
           renderNotices();
         });
-        row.querySelector('.ntc-tog-done').addEventListener('click', function () {
-          entry.done = !entry.done;
-          if (entry.done) entry.sent = true;
+        row.querySelector('.ntc-tog-miss').addEventListener('click', function () {
+          if (entry.miss) { entry.miss = false; }
+          else { entry.miss = true; entry.done = false; }
           saveNotices();
           renderNotices();
         });
       } else {
         row.querySelector('.ntc-tog-done').addEventListener('click', function () {
           entry.done = !entry.done;
-          entry.sent = entry.done;
           saveNotices();
           renderNotices();
         });
@@ -5917,7 +5990,7 @@
     confirmBox.className = 'ntc-confirm';
     confirmBox.hidden = true;
     confirmBox.innerHTML =
-      '<div class="ntc-confirm-q">이 전달 건을 삭제할까요?</div>' +
+      '<div class="ntc-confirm-q">이 항목을 삭제할까요?</div>' +
       '<div class="ntc-confirm-acts">' +
         '<button class="btn btn-fill" type="button" data-act="del-no">취소</button>' +
         '<button class="btn btn-danger" type="button" data-act="del-yes">삭제</button>' +
@@ -5939,7 +6012,7 @@
       delete ntc.filters[task.id];
       saveNotices();
       renderNotices();
-      snack('전달 건을 삭제했어요');
+      snack('항목을 삭제했어요');
     });
     body.appendChild(foot);
     body.appendChild(confirmBox);
@@ -6020,7 +6093,7 @@
     ntcForm.returnFocus = opts.returnFocus || null;
     ntcForm.picked = {};
     var task = ntcForm.mode === 'edit' ? opts.task : null;
-    $('ntcFormTitle').textContent = task ? '전달 건 수정' : '새 전달 건';
+    $('ntcFormTitle').textContent = task ? '항목 수정' : '새 항목';
     $('ntcFormSub').textContent = task ? '제목·대상 매장·문구를 바꿀 수 있어요.' : '제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.';
     setNtcFormType(task ? task.type : 'photo');
     $('ntcTitleInput').value = task ? task.title : '';
@@ -6086,7 +6159,7 @@
   }
 
 
-  // ---- 📷 사진으로 매장 자동 인식 (OCR) — 전달 · 체크 메뉴 전용 ----
+  // ---- 📷 사진으로 매장 자동 인식 (OCR) — 취합 · 반품 · 전달 메뉴 전용 ----
   // 두 갈래로 읽는다.
   //  1) 피클 미니앱 백엔드(POST api/ocr): 서버에서 PaddleOCR(ONNX) 모델로 읽는다 — 보통 1~3초.
   //  2) 기기 안 Tesseract WASM: 백엔드가 없는 공개 웹(GitHub Pages)과, 서버가 안 될 때.
@@ -6643,7 +6716,7 @@
         var id = String(s.id);
         if (!ntcForm.picked[id]) return;
         var prev = old[id];
-        next.push({ id: id, name: s.name, sent: prev ? !!prev.sent : false, done: prev ? !!prev.done : false });
+        next.push({ id: id, name: s.name, done: prev ? !!prev.done : false, miss: prev ? !!prev.miss : false });
       });
       ids.forEach(function (id) {
         if (next.some(function (x) { return x.id === id; })) return;
@@ -6651,7 +6724,7 @@
         next.push({
           id: id,
           name: (ntcForm.picked[id] && ntcForm.picked[id].name) || (prev && prev.name) || id,
-          sent: prev ? !!prev.sent : false, done: prev ? !!prev.done : false
+          done: prev ? !!prev.done : false, miss: prev ? !!prev.miss : false
         });
       });
       task.stores = next;
@@ -6659,7 +6732,7 @@
       closeNoticeForm();
       ntc.openId = task.id;
       renderNotices();
-      snack('전달 건을 저장했어요');
+      snack('항목을 저장했어요');
       return;
     }
 
@@ -6670,21 +6743,21 @@
     state.stores.forEach(function (s) {
       var id = String(s.id);
       if (!ntcForm.picked[id]) return;
-      t.stores.push({ id: id, name: s.name, sent: false, done: false });
+      t.stores.push({ id: id, name: s.name, done: false, miss: false });
     });
     ids.forEach(function (id) {
       if (t.stores.some(function (x) { return x.id === id; })) return;
-      t.stores.push({ id: id, name: (ntcForm.picked[id] && ntcForm.picked[id].name) || id, sent: false, done: false });
+      t.stores.push({ id: id, name: (ntcForm.picked[id] && ntcForm.picked[id].name) || id, done: false, miss: false });
     });
     ntc.tasks.unshift(t);
     saveNotices();
     closeNoticeForm();
     ntc.openId = null;
     renderNotices();
-    snack('새 전달 건을 만들었어요');
+    snack('새 항목을 만들었어요');
   }
 
-  // ---- 자주 쓰는 문구 등록 sheet (shared by 전달 · 체크 and 스페셜 요청) ----
+  // ---- 자주 쓰는 문구 등록 sheet (shared by 취합 · 반품 · 전달 and 스페셜 요청) ----
   var tplMgr = { open: false, returnFocus: null };
 
   function showTplErr(msg) {
@@ -6875,7 +6948,7 @@
     renderHome();
   }
 
-  // ---- 전달 · 체크 / 스페셜 요청 events ----
+  // ---- 취합 · 반품 · 전달 / 스페셜 요청 events ----
   $('ntcAddBtn').addEventListener('click', function () {
     openNoticeForm({ mode: 'new', returnFocus: $('ntcAddBtn') });
   });
@@ -6884,7 +6957,7 @@
   $('ntcSave').addEventListener('click', saveNoticeForm);
   $('ntcAutoPick').addEventListener('click', autoPickFromPaste);
 
-  // ---- 📷 사진 OCR 이벤트 (전달 · 체크 메뉴 전용) ----
+  // ---- 📷 사진 OCR 이벤트 (취합 · 반품 · 전달 메뉴 전용) ----
   $('ocrFile').addEventListener('change', function () {
     var f = this.files && this.files[0];
     try { this.value = ''; } catch (e) {}
@@ -6915,7 +6988,7 @@
       if (f) ocrHandleFile(f);
     });
   })();
-  // Ctrl+V 사진 붙여넣기: 전달 · 체크 화면이거나 새 전달 건 창이 열려 있을 때만 가로챈다.
+  // Ctrl+V 사진 붙여넣기: 취합 · 반품 · 전달 화면이거나 새 항목 창이 열려 있을 때만 가로챈다.
   document.addEventListener('paste', function (ev) {
     var formOpen = !$('ntcBackdrop').hidden;
     var panelOn = state.tab === 'notices' && !$('panelNotices').hidden;
