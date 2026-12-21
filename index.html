@@ -1608,6 +1608,74 @@
   }
   .ntc-chip[aria-pressed="true"] .glyph { display: block; }
 
+  /* ---- 📷 사진으로 매장 자동 인식 (전달 · 체크 전용) ---- */
+  .ocr-box {
+    margin: 0 0 10px; padding: 10px; border-radius: 16px;
+    border: 1.5px solid var(--box-border); background: var(--violet-off);
+  }
+  .ocr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .ocr-title { display: inline-flex; align-items: center; gap: 5px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--violet-off-ink); }
+  .ocr-mode { display: inline-flex; gap: 4px; flex: none; }
+  .ocr-mode-btn {
+    min-height: 36px; padding: 0 10px; border: 1.5px solid var(--box-border); border-radius: 999px;
+    background: var(--card); color: var(--quiet); font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+  }
+  .ocr-mode-btn:active { transform: scale(.96); }
+  .ocr-mode-btn[aria-pressed="true"] { background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink); }
+  .ocr-drop {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 8px; padding: 8px 10px; border: 1.5px dashed var(--violet-bright); border-radius: 13px;
+    background: var(--card); color: var(--text);
+  }
+  .ocr-drop.is-over { border-color: var(--violet-tab); background: var(--violet-off); }
+  .ocr-drop-text { min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--quiet); }
+  .ocr-drop-text b { color: var(--violet-strong); font-weight: 800; }
+  .ocr-pick {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 12px;
+    background: var(--violet-tab); color: var(--violet-tab-ink);
+    font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .ocr-pick:active { filter: brightness(.95); }
+  .ocr-pick.is-busy { opacity: .55; pointer-events: none; }
+  .ocr-status { min-height: 18px; margin: 6px 2px 0; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--violet-off-ink); }
+  .ocr-status.is-warn { color: var(--red); }
+  .ocr-status.is-busy::before {
+    content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px;
+    border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+    animation: ocrSpin .8s linear infinite;
+  }
+  @keyframes ocrSpin { to { transform: rotate(360deg); } }
+  .ocr-preview { margin-top: 8px; }
+  .ocr-cap { margin: 2px 2px 5px; font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+  .ocr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ocr-chip {
+    display: inline-flex; align-items: center; gap: 3px; min-height: 38px; padding: 0 11px;
+    border: 1.5px solid var(--violet-tab); border-radius: 999px;
+    background: var(--violet-tab); color: var(--violet-tab-ink);
+    font-size: 13.5px; font-weight: 800; line-height: 1.2; cursor: pointer;
+  }
+  .ocr-chip .glyph { width: 13px; height: 13px; }
+  .ocr-chip[aria-pressed="false"] { background: var(--card); color: var(--violet-off-ink); border-style: dashed; }
+  .ocr-chip[aria-pressed="false"] .glyph { display: none; }
+  .ocr-other {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 10px;
+    border: 1.5px solid var(--box-border); border-radius: 999px;
+    background: var(--fill); color: var(--quiet);
+    font-size: 12.5px; font-weight: 700; line-height: 1.2;
+  }
+  .ocr-other b { font-weight: 800; color: var(--text); }
+  .ocr-acts { display: flex; gap: 6px; margin-top: 8px; }
+  .ocr-apply {
+    flex: 1 1 auto; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px;
+    background: var(--violet-tab); color: var(--violet-tab-ink);
+    font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .ocr-apply:active { filter: brightness(.95); }
+  .ocr-reset { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .ocr-mode-btn:focus-visible, .ocr-pick:focus-visible, .ocr-chip:focus-visible, .ocr-apply:focus-visible, .ocr-reset:focus-visible { outline: 2px solid var(--violet-strong); outline-offset: 2px; }
+
   .tpl-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .tpl-row {
     display: flex; align-items: center; gap: 10px;
@@ -2493,6 +2561,26 @@
     </div>
     <div class="f-group">
       <div class="f-label">대상 매장 <span class="f-opt" id="ntcPickCount">0곳 선택</span></div>
+      <div class="ocr-box" id="ocrBox">
+        <div class="ocr-top">
+          <span class="ocr-title" id="ocrTitle">📷 사진으로 매장 자동 인식</span>
+          <div class="ocr-mode" role="group" aria-label="사진 인식 범위">
+            <button class="ocr-mode-btn" type="button" data-ocr-mode="mine" aria-pressed="true">내 담당만</button>
+            <button class="ocr-mode-btn" type="button" data-ocr-mode="all" aria-pressed="false">전체 보기</button>
+          </div>
+        </div>
+        <div class="ocr-drop" id="ocrDrop">
+          <span class="ocr-drop-text">사진을 <b>Ctrl+V</b>로 붙여넣거나 여기에 끌어다 놓기</span>
+          <label class="ocr-pick" id="ocrPick" for="ocrFile">사진 선택</label>
+          <input id="ocrFile" type="file" accept="image/*" hidden>
+        </div>
+        <div class="ocr-status" id="ocrStatus" role="status" aria-live="polite"></div>
+        <div class="ocr-preview" id="ocrPreview" hidden></div>
+        <div class="ocr-acts" id="ocrActs" hidden>
+          <button class="ocr-apply" id="ocrApply" type="button">인식된 매장 체크 적용</button>
+          <button class="ocr-reset" id="ocrReset" type="button">사진 지우기</button>
+        </div>
+      </div>
       <textarea class="ntc-paste" id="ntcPaste" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 방학, 수유, 의정부, 야탑, 코엑스" aria-label="매장 이름 붙여넣기"></textarea>
       <button class="ntc-autopick" id="ntcAutoPick" type="button">텍스트로 매장 자동 체크</button>
       <div class="ntc-match" id="ntcMatchMsg" role="status" aria-live="polite"></div>
@@ -5941,6 +6029,7 @@
     $('ntcPaste').value = '';
     $('ntcMatchMsg').textContent = '';
     $('ntcMatchMsg').className = 'ntc-match';
+    ocrResetUi(true);
     $('ntcMsgInput').value = task ? (task.message || '') : '';
     if (task) task.stores.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
     clearNtcErr();
@@ -5994,6 +6083,366 @@
     clearNtcErr();
     msg.textContent = matched.length + '곳 자동 체크: ' + matched.map(function (s) { return s.name; }).join(' · ');
     msg.className = 'ntc-match';
+  }
+
+
+  // ---- 📷 사진으로 매장 자동 인식 (OCR) — 전달 · 체크 메뉴 전용 ----
+  // tesseract.js-core(wasm.js)와 한국어 학습데이터(kor)를 미니앱 폴더에 함께 동봉해
+  // 외부 네트워크 없이(피클 미니앱 오프라인 웹뷰에서도) 동작한다.
+  // 같은 폴더 파일: ocr-core-simd.js · ocr-core-plain.js · ocr-kor-data.js
+  var OCR_FILES = { simd: 'ocr-core-simd.js', plain: 'ocr-core-plain.js', lang: 'ocr-kor-data.js' };
+  var ocrEng = { mod: null, api: null, loading: null, coreLoaded: null };
+  var ocrState = { busy: false, mode: 'mine', matched: [], others: [], rows: 0, lastText: '' };
+
+  function ocrLoadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        reject(new Error('OCR 파일을 불러오지 못했어요'));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  function ocrSimdSupported() {
+    try {
+      return typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]));
+    } catch (e) { return false; }
+  }
+  function ocrB64ToBytes(b64) {
+    var bin = atob(b64);
+    var n = bin.length;
+    var out = new Uint8Array(n);
+    for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function ocrPaint() {
+    return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 30); }); });
+  }
+  function ocrLoadEngine(onNote) {
+    if (ocrEng.mod) return Promise.resolve(ocrEng.mod);
+    if (ocrEng.loading) return ocrEng.loading;
+    ocrEng.loading = (async function () {
+      if (onNote) { onNote('인식 엔진 준비 중… (처음 한 번만 불러와요)'); await ocrPaint(); }
+      if (!window.__VG_OCR_LANG || !window.__VG_OCR_LANG.kor) await ocrLoadScript(OCR_FILES.lang);
+      var order = ocrSimdSupported() ? [OCR_FILES.simd, OCR_FILES.plain] : [OCR_FILES.plain, OCR_FILES.simd];
+      var mod = null;
+      for (var i = 0; i < order.length && !mod; i++) {
+        try {
+          if (typeof TesseractCore !== 'function' || ocrEng.coreLoaded !== order[i]) {
+            await ocrLoadScript(order[i]);
+            ocrEng.coreLoaded = order[i];
+          }
+          if (typeof TesseractCore !== 'function') throw new Error('TesseractCore 없음');
+          mod = await TesseractCore({});
+        } catch (e) { mod = null; }
+      }
+      if (!mod) throw new Error('OCR 엔진을 불러오지 못했어요. 사진 선택 대신 매장 이름을 붙여넣어 주세요.');
+      if (onNote) { onNote('글자 인식 모델 준비 중…'); await ocrPaint(); }
+      mod.FS.writeFile('./kor.traineddata', ocrB64ToBytes(window.__VG_OCR_LANG.kor));
+      ocrEng.mod = mod;
+      return mod;
+    })();
+    ocrEng.loading.catch(function () { ocrEng.loading = null; });
+    return ocrEng.loading;
+  }
+  function ocrGetApi(mod) {
+    if (ocrEng.api) return ocrEng.api;
+    mod.FS.writeFile('/config', 'preserve_interword_spaces 1\n');
+    var api = new mod.TessBaseAPI();
+    var rc = api.Init(null, 'kor', 1, '/config');
+    if (rc !== 0) { try { api.End(); } catch (e) {} throw new Error('OCR 초기화에 실패했어요 (' + rc + ')'); }
+    ocrEng.api = api;
+    return api;
+  }
+  function ocrLoadBitmap(blob) {
+    if (typeof createImageBitmap === 'function') {
+      return createImageBitmap(blob).catch(function () { return ocrLoadImg(blob); });
+    }
+    return ocrLoadImg(blob);
+  }
+  function ocrLoadImg(blob) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var im = new Image();
+      im.onload = function () { resolve(im); setTimeout(function () { URL.revokeObjectURL(url); }, 1500); };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('사진을 열지 못했어요')); };
+      im.src = url;
+    });
+  }
+  // 표 이미지는 글자가 작으니 ~1400px 폭까지 키워서(2~3배) 색 그대로 OCR에 넣는다.
+  function ocrMakeCanvas(bmp) {
+    var sw = bmp.width || bmp.naturalWidth, sh = bmp.height || bmp.naturalHeight;
+    if (!sw || !sh) throw new Error('사진 크기를 읽지 못했어요');
+    var scale = Math.max(1, Math.min(4, 1400 / sw));
+    if (sw * scale > 3000) scale = 3000 / sw;
+    if (sh * scale > 4000) scale = Math.min(scale, 4000 / sh);
+    var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var cx = cv.getContext('2d');
+    cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, w, h);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+    cx.drawImage(bmp, 0, 0, w, h);
+    return cv;
+  }
+  function ocrCanvasBytes(cv) {
+    return new Promise(function (resolve, reject) {
+      cv.toBlob(function (b) {
+        if (!b) { reject(new Error('사진을 변환하지 못했어요')); return; }
+        b.arrayBuffer().then(function (ab) { resolve(new Uint8Array(ab)); }, reject);
+      }, 'image/png');
+    });
+  }
+
+  // ---- 매장 이름 대조: 호점 번호 + 상호 유사도(편집 거리) ----
+  function ocrNormKey(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); }
+  function ocrPadNum(n) { n = String(n || ''); if (n.length < 3) n = ('000' + n).slice(-3); return n; }
+  function ocrStoreNum(full) {
+    var m = String(full || '').match(/(\d{2,4})\s*호점/);
+    return m ? ocrPadNum(m[1]) : '';
+  }
+  function ocrStoreKeys(store) {
+    var keys = [], seen = {};
+    function add(v) { var k = ocrNormKey(v); if (k.length >= 2 && !seen[k]) { seen[k] = true; keys.push(k); } }
+    var full = String(store.full || '');
+    var pm = full.match(/\(([^()]+)\)/);
+    var core = pm ? pm[1] : full.replace(/^\d{2,4}\s*호점/, '');
+    core = core.replace(/점$/, '');
+    add(core);
+    add(String(store.name || '').replace(/점$/, ''));
+    return keys;
+  }
+  function ocrLev(a, b) {
+    var m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      var ai = a.charCodeAt(i - 1);
+      for (j = 1; j <= n; j++) {
+        var cost = ai === b.charCodeAt(j - 1) ? 0 : 1;
+        var v = prev[j] + 1;
+        if (cur[j - 1] + 1 < v) v = cur[j - 1] + 1;
+        if (prev[j - 1] + cost < v) v = prev[j - 1] + cost;
+        cur[j] = v;
+      }
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[n];
+  }
+  function ocrSim(key, hay) {
+    if (!key || !hay) return 0;
+    if (hay.indexOf(key) !== -1) return 1;
+    var L = key.length, best = 0;
+    for (var len = Math.max(2, L - 1); len <= L + 1; len++) {
+      if (len > hay.length) continue;
+      for (var i = 0; i + len <= hay.length; i++) {
+        var d = ocrLev(key, hay.substr(i, len));
+        var sim = 1 - d / Math.max(L, len);
+        if (sim > best) { best = sim; if (best >= 0.9) return best; }
+      }
+    }
+    return best;
+  }
+  function ocrNumTokens(line) {
+    var out = { ctx: [], bare: [] }, m;
+    var reCtx = /([0-9OoIl|]{2,4})\s*[호후토홋훈][점전접정짐]?/g;
+    while ((m = reCtx.exec(line))) {
+      var n = m[1].replace(/[Oo]/g, '0').replace(/[Il|]/g, '1');
+      if (/^\d{2,4}$/.test(n)) out.ctx.push(ocrPadNum(n));
+    }
+    var reBare = /(^|[^0-9])([0-9]{3})(?![0-9])/g;
+    while ((m = reBare.exec(line))) out.bare.push(m[2]);
+    return out;
+  }
+  function ocrMatchText(text) {
+    var lines = String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(function (l) { return !!l; });
+    var infos = state.stores.map(function (st) { return { store: st, num: ocrStoreNum(st.full), keys: ocrStoreKeys(st) }; });
+    var lineData = lines.map(function (line) { return { line: line, key: ocrNormKey(line), toks: ocrNumTokens(line) }; });
+    var matched = [];
+    infos.forEach(function (info) {
+      var best = null;
+      for (var li = 0; li < lineData.length; li++) {
+        var ld = lineData[li];
+        var numCtx = !!(info.num && ld.toks.ctx.indexOf(info.num) !== -1);
+        var numBare = !!(info.num && ld.toks.bare.indexOf(info.num) !== -1);
+        var sim = 0;
+        for (var k = 0; k < info.keys.length; k++) { var s2 = ocrSim(info.keys[k], ld.key); if (s2 > sim) sim = s2; }
+        var score = 0, via = '';
+        if (numCtx) { score = 1 + sim * 0.5; via = sim >= 0.55 ? '호점+상호' : '호점 번호'; }
+        else if (sim >= 0.72) { score = sim; via = '상호'; }
+        else if (numBare && sim >= 0.5) { score = 0.55 + sim * 0.5; via = '번호+상호'; }
+        if (score > 0 && (!best || score > best.score)) best = { id: String(info.store.id), name: info.store.name, score: score, sim: sim, via: via, line: ld.line };
+      }
+      if (best) matched.push(best);
+    });
+    // 사진 속 다른 담당 매장: "NNN호점"이 보이는데 내 담당 번호가 아닌 것
+    var mineNums = {};
+    infos.forEach(function (i) { if (i.num) mineNums[i.num] = true; });
+    var others = [], seenO = {};
+    var reO = /([0-9OoIl]{2,4})\s*[호후토홋훈][점전접정짐]\s*[\(\[]?\s*([가-힣A-Za-z0-9&]{1,18})?/g, mo;
+    var flat = String(text || '');
+    while ((mo = reO.exec(flat))) {
+      var on = mo[1].replace(/[Oo]/g, '0').replace(/[Il]/g, '1');
+      if (!/^\d{2,4}$/.test(on)) continue;
+      on = ocrPadNum(on);
+      if (mineNums[on] || seenO[on]) continue;
+      seenO[on] = true;
+      var nm = String(mo[2] || '').replace(/접$/, '점').replace(/\(.*$/, '');
+      others.push({ num: on, name: nm });
+    }
+    return { matched: matched, others: others, lines: lines.length };
+  }
+
+  // ---- OCR UI ----
+  function ocrSetStatus(msg, cls) {
+    var el = $('ocrStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'ocr-status' + (cls ? ' is-' + cls : '');
+  }
+  function ocrRenderPreview() {
+    var host = $('ocrPreview');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!ocrState.matched.length && !ocrState.others.length) {
+      host.hidden = true; $('ocrActs').hidden = true; return;
+    }
+    host.hidden = false;
+    if (ocrState.matched.length) {
+      var cap = document.createElement('div');
+      cap.className = 'ocr-cap';
+      cap.textContent = '인식된 내 담당 매장 ' + ocrState.matched.length + '곳 — 누르면 체크/해제';
+      host.appendChild(cap);
+      var chips = document.createElement('div');
+      chips.className = 'ocr-chips';
+      ocrState.matched.forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ocr-chip';
+        b.dataset.id = m.id;
+        b.setAttribute('aria-pressed', ntcForm.picked[m.id] ? 'true' : 'false');
+        b.innerHTML = icon('check') + '<span></span>';
+        b.querySelector('span').textContent = m.name;
+        b.addEventListener('click', function () {
+          if (ntcForm.picked[m.id]) delete ntcForm.picked[m.id];
+          else ntcForm.picked[m.id] = { name: m.name };
+          renderNtcChips();
+          ocrRenderPreview();
+          clearNtcErr();
+        });
+        chips.appendChild(b);
+      });
+      host.appendChild(chips);
+    }
+    if (ocrState.mode === 'all' && ocrState.others.length) {
+      var cap2 = document.createElement('div');
+      cap2.className = 'ocr-cap';
+      cap2.style.marginTop = '8px';
+      cap2.textContent = '사진 속 다른 매장 ' + ocrState.others.length + '곳 (내 담당 아님 · 체크 안 함)';
+      host.appendChild(cap2);
+      var chips2 = document.createElement('div');
+      chips2.className = 'ocr-chips';
+      ocrState.others.forEach(function (o) {
+        var sp = document.createElement('span');
+        sp.className = 'ocr-other';
+        sp.innerHTML = '<b></b><span></span>';
+        sp.querySelector('b').textContent = o.num;
+        sp.querySelector('span').textContent = o.name || '매장명 불명확';
+        chips2.appendChild(sp);
+      });
+      host.appendChild(chips2);
+    }
+    var acts = $('ocrActs');
+    acts.hidden = !ocrState.matched.length;
+    $('ocrApply').textContent = '인식된 ' + ocrState.matched.length + '곳 체크 적용';
+  }
+  function ocrApplyMatches() {
+    if (!ocrState.matched.length) return;
+    ocrState.matched.forEach(function (m) { ntcForm.picked[m.id] = { name: m.name }; });
+    renderNtcChips();
+    ocrRenderPreview();
+    clearNtcErr();
+    snack('인식된 매장 ' + ocrState.matched.length + '곳을 체크했어요');
+  }
+  function ocrResetUi(keepStatus) {
+    ocrState.matched = []; ocrState.others = []; ocrState.rows = 0; ocrState.lastText = '';
+    var host = $('ocrPreview'); if (host) { host.hidden = true; host.innerHTML = ''; }
+    var acts = $('ocrActs'); if (acts) acts.hidden = true;
+    var fi = $('ocrFile'); if (fi) { try { fi.value = ''; } catch (e) {} }
+    if (!keepStatus) ocrSetStatus('', '');
+  }
+  function ocrSetMode(mode) {
+    ocrState.mode = mode === 'all' ? 'all' : 'mine';
+    Array.prototype.forEach.call(document.querySelectorAll('.ocr-mode-btn'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ocr-mode') === ocrState.mode ? 'true' : 'false');
+    });
+    ocrRenderPreview();
+  }
+  async function ocrHandleFile(file) {
+    if (!file || ocrState.busy) return;
+    var isImg = /^image\//.test(file.type || '') || /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name || '');
+    if (!isImg) { ocrSetStatus('사진 파일(png·jpg)만 인식할 수 있어요.', 'warn'); return; }
+    ocrState.busy = true;
+    ocrResetUi(true);
+    $('ocrPick').classList.add('is-busy');
+    var t0 = Date.now();
+    try {
+      ocrSetStatus('사진 확인 중…', 'busy'); await ocrPaint();
+      var mod = await ocrLoadEngine(function (msg) { ocrSetStatus(msg, 'busy'); });
+      ocrSetStatus('사진을 읽기 좋게 키우는 중…', 'busy'); await ocrPaint();
+      var api = ocrGetApi(mod);
+      var bmp = await ocrLoadBitmap(file);
+      var cv = ocrMakeCanvas(bmp);
+      var bytes = await ocrCanvasBytes(cv);
+      ocrSetStatus('글자를 인식하는 중… (보통 2~5초)', 'busy'); await ocrPaint();
+      mod.FS.writeFile('/input', bytes);
+      try { api.Clear(); } catch (e) {}
+      api.SetVariable('tessedit_pageseg_mode', '4');
+      var sr = api.SetImageFile(1, 0);
+      if (sr === 1) throw new Error('사진을 글자 이미지로 읽지 못했어요');
+      var text = api.GetUTF8Text() || '';
+      var res = ocrMatchText(text);
+      if (!res.matched.length && !res.others.length) {
+        ocrSetStatus('글자를 다시 읽어 보는 중…', 'busy'); await ocrPaint();
+        try { api.Clear(); } catch (e2) {}
+        api.SetVariable('tessedit_pageseg_mode', '6');
+        api.SetImageFile(1, 0);
+        var text2 = api.GetUTF8Text() || '';
+        var res2 = ocrMatchText(text2);
+        if (res2.matched.length || res2.others.length) { text = text2; res = res2; }
+      }
+      ocrState.matched = res.matched;
+      ocrState.others = res.others;
+      ocrState.rows = res.lines;
+      ocrState.lastText = text;
+      if (res.matched.length) {
+        res.matched.forEach(function (m) { ntcForm.picked[m.id] = { name: m.name }; });
+        renderNtcChips();
+        clearNtcErr();
+      }
+      ocrRenderPreview();
+      var secs = Math.round((Date.now() - t0) / 100) / 10;
+      if (res.matched.length) {
+        var msg = '내 담당 매장 ' + res.matched.length + '곳을 찾아 체크했어요';
+        if (res.others.length) msg += ' · 담당 외 ' + res.others.length + '곳은 걸렀어요';
+        ocrSetStatus(msg + ' (' + secs + '초)', '');
+      } else if (res.others.length) {
+        ocrSetStatus('사진에서 내 담당 매장은 찾지 못했어요 · 담당 외 ' + res.others.length + '곳이 보여요 (전체 보기)', 'warn');
+      } else {
+        ocrSetStatus('사진에서 매장을 찾지 못했어요. 매장명이 크게 보이는 사진으로 다시 시도해 주세요.', 'warn');
+      }
+    } catch (err) {
+      ocrSetStatus((err && err.message) ? err.message : '사진을 인식하지 못했어요', 'warn');
+    } finally {
+      ocrState.busy = false;
+      $('ocrPick').classList.remove('is-busy');
+    }
   }
 
   function saveNoticeForm() {
@@ -6262,6 +6711,63 @@
   $('ntcCancel').addEventListener('click', closeNoticeForm);
   $('ntcSave').addEventListener('click', saveNoticeForm);
   $('ntcAutoPick').addEventListener('click', autoPickFromPaste);
+
+  // ---- 📷 사진 OCR 이벤트 (전달 · 체크 메뉴 전용) ----
+  $('ocrFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    try { this.value = ''; } catch (e) {}
+    if (f) ocrHandleFile(f);
+  });
+  $('ocrApply').addEventListener('click', ocrApplyMatches);
+  $('ocrReset').addEventListener('click', function () { ocrResetUi(false); });
+  Array.prototype.forEach.call(document.querySelectorAll('.ocr-mode-btn'), function (b) {
+    b.addEventListener('click', function () { ocrSetMode(b.getAttribute('data-ocr-mode')); });
+  });
+  (function () {
+    var drop = $('ocrDrop');
+    ['dragenter', 'dragover'].forEach(function (evt) {
+      drop.addEventListener(evt, function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (evt) {
+      drop.addEventListener(evt, function () { drop.classList.remove('is-over'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault(); drop.classList.remove('is-over');
+      var dt = e.dataTransfer; var f = null;
+      if (dt && dt.files && dt.files[0]) f = dt.files[0];
+      else if (dt && dt.items) {
+        for (var i = 0; i < dt.items.length; i++) {
+          if (dt.items[i].kind === 'file' && /^image\//.test(dt.items[i].type || '')) { f = dt.items[i].getAsFile(); if (f) break; }
+        }
+      }
+      if (f) ocrHandleFile(f);
+    });
+  })();
+  // Ctrl+V 사진 붙여넣기: 전달 · 체크 화면이거나 새 전달 건 창이 열려 있을 때만 가로챈다.
+  document.addEventListener('paste', function (ev) {
+    var formOpen = !$('ntcBackdrop').hidden;
+    var panelOn = state.tab === 'notices' && !$('panelNotices').hidden;
+    if (!formOpen && !panelOn) return;
+    if (ocrState.busy) return;
+    var cd = ev.clipboardData; var f = null;
+    if (cd) {
+      if (cd.items) {
+        for (var i = 0; i < cd.items.length; i++) {
+          var it = cd.items[i];
+          if (it && it.kind === 'file' && /^image\//.test(it.type || '')) { f = it.getAsFile(); if (f) break; }
+        }
+      }
+      if (!f && cd.files && cd.files.length) {
+        for (var j = 0; j < cd.files.length; j++) {
+          if (/^image\//.test(cd.files[j].type || '')) { f = cd.files[j]; break; }
+        }
+      }
+    }
+    if (!f) return; // 텍스트 붙여넣기는 그대로
+    ev.preventDefault();
+    if (formOpen) { ocrHandleFile(f); }
+    else { openNoticeForm({ mode: 'new', returnFocus: $('ntcAddBtn') }); ocrHandleFile(f); }
+  });
   $('ntcSelectAll').addEventListener('click', function () {
     state.stores.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
     renderNtcChips();
