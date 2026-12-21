@@ -2233,9 +2233,11 @@
     --sheet-region: rgb(148 163 184 / .06);
     --sheet-sub: rgb(148 163 184 / .12);
     --sheet-total: rgb(148 163 184 / .20);
+    --b3-hero-solid: #172440;
     --b3-hero-bg: linear-gradient(158deg, #1E2C49 0%, #141F36 58%, #121B30 100%);
     --b3-hero-border: rgb(255 255 255 / .14);
     --b3-hero-shadow: 0 14px 36px rgb(2 6 18 / .55), inset 0 1px 0 rgb(255 255 255 / .09);
+    --b3-tile-solid: #16223B;
     --b3-tile-bg: linear-gradient(160deg, #1B2842 0%, #131D32 100%);
     --b3-tile-border: rgb(148 163 184 / .22);
     --b3-tile-ink: #F8FAFC;
@@ -2280,9 +2282,11 @@
     --quiet: #4B5768;
     --faint: #7C8AA0;
     --box-border: #CBD5E1;
+    --b3-hero-solid: #FFFFFF;
     --b3-hero-bg: linear-gradient(158deg, #FFFFFF 0%, #F4F8FD 60%, #EDF3FB 100%);
     --b3-hero-border: #D7E0EC;
     --b3-hero-shadow: 0 10px 26px rgb(15 23 42 / .10), inset 0 1px 0 #FFFFFF;
+    --b3-tile-solid: #FFFFFF;
     --b3-tile-bg: linear-gradient(160deg, #FFFFFF 0%, #F6F9FD 100%);
     --b3-tile-border: #CFD9E6;
     --b3-tile-ink: #0F172A;
@@ -2352,7 +2356,8 @@
   /* ---- hero glass card ---- */
   body[data-tab] .summary {
     position: relative; color: var(--text);
-    background: var(--b3-hero-bg); border: 1px solid var(--b3-hero-border); border-radius: 20px;
+    background-color: var(--b3-hero-solid); background-image: var(--b3-hero-bg);
+    border: 1px solid var(--b3-hero-border); border-radius: 20px;
     box-shadow: var(--b3-hero-shadow);
     padding: 9px 11px; margin-bottom: 6px; overflow: hidden;
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -2508,10 +2513,11 @@
     position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
     min-width: 0; min-height: 0; padding: 7px 9px 8px; border-radius: 16px;
     border: 1px solid var(--b3-tile-border);
-    background: var(--b3-tile-bg); color: var(--b3-tile-ink); box-shadow: var(--b3-tile-shadow);
+    background-color: var(--b3-tile-solid); background-image: var(--b3-tile-bg);
+    color: var(--b3-tile-ink); box-shadow: var(--b3-tile-shadow);
     text-align: left; cursor: pointer; overflow: hidden;
   }
-  .home-tile:active { transform: scale(.975); background: var(--b3-tile-bg); }
+  .home-tile:active { transform: scale(.975); background-color: var(--b3-tile-solid); background-image: var(--b3-tile-bg); }
   .home-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; margin-bottom: 1px; }
   .home-tile-top .home-tile-title { flex: 1 1 auto; min-width: 0; }
   .home-tile-title {
