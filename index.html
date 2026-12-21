@@ -592,13 +592,32 @@
   .home-tile-notices .home-tile-ico { background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%); color: #FFFFFF; }
   .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FB923C 0%, #E11D48 100%); color: #FFFFFF; }
   .home-tile-teamcal .home-tile-ico { background: linear-gradient(145deg, #2DD4BF 0%, #0E7490 100%); color: #FFFFFF; }
+  .home-tile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; width: 100%; margin-bottom: 4px; }
+  .home-tile-top .home-tile-ico { margin-bottom: 0; }
+  .home-tile-badge {
+    flex: none; max-width: 86px; margin-top: 2px; padding: 3px 8px; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font-size: 11px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .home-tile-goal .home-tile-badge { background: var(--amber-off); color: var(--amber-off-ink); }
+  .home-tile-codes .home-tile-badge { background: var(--green-off); color: var(--green-off-ink); }
+  .home-tile-bulk .home-tile-badge { background: var(--blue-off); color: var(--blue-off-ink); }
+  .home-tile-notices .home-tile-badge { background: var(--violet-off); color: var(--violet-off-ink); }
+  .home-tile-special .home-tile-badge { background: var(--coral-off); color: var(--coral-off-ink); }
+  .home-tile-teamcal .home-tile-badge { background: var(--teal-off); color: var(--teal-off-ink); }
   .home-tile-title {
     margin-top: 0; font-size: 13.5px; font-weight: 800; line-height: 1.22; letter-spacing: -0.02em;
     color: var(--text); word-break: keep-all;
   }
   .home-tile-sub {
-    margin-top: 1px; font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--quiet);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    margin-top: 1px; font-size: 12.5px; font-weight: 700; line-height: 1.28; color: var(--quiet);
+    word-break: keep-all; max-width: 100%;
+  }
+  .home-tile-teamcal .home-tile-sub {
+    display: inline-block; align-self: flex-start; margin-top: 2px; padding: 2px 8px; border-radius: 8px;
+    background: var(--teal-off); color: var(--teal-off-ink);
+    font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap;
   }
   .home-tile:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 
@@ -1455,6 +1474,16 @@
   /* store checklist: clean 2-column tiles (left/right pairs) — store name on top, compact toggle button(s) at the bottom.
      택배 도착 확인(register)만 도착 | 미도착 두 버튼(하나만 선택), 나머지 유형은 전체 너비 체크 버튼 하나 (취합 완료 · 회수 완료 · 전달). */
   .ntc-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 8px; align-items: stretch; }
+  .ntc-stores.is-single { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ntc-stores.is-single .ntc-store { padding: 7px 6px 8px; gap: 5px; border-radius: 12px; }
+  .ntc-stores.is-single .ntc-store-name { font-size: 13px; line-height: 1.22; }
+  .ntc-stores.is-single .ntc-tog { height: 36px; min-height: 36px; font-size: 12px; border-radius: 9px; }
+  @media (max-width: 339.98px) {
+    .ntc-stores.is-single { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 640px) {
+    .ntc-stores.is-single { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   .ntc-store {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto;
     gap: 6px 4px; align-items: start; min-width: 0; padding: 8px 7px;
@@ -1763,6 +1792,201 @@
   .tpl-text { min-height: 88px; margin-top: 6px; }
   .tpl-add-btn { margin-top: 8px; }
 
+  /* ---- section 6-b: 주간 매장 동선 보고 ---- */
+  .tctabs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    margin: 0 0 8px; padding: 4px; border-radius: 16px; background: var(--track);
+  }
+  .tctab {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 0 8px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--quiet);
+    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: background-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .tctab .glyph { width: 18px; height: 18px; flex: none; }
+  .tctab:active { transform: scale(.97); }
+  .tctab.is-active { background: var(--card); color: var(--teal-strong); box-shadow: var(--tile-shadow); }
+  .tctab:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  #tcCalView, #tcRouteView { min-width: 0; }
+
+  .rt-card, .rt-editor, .rt-preview-card {
+    background: var(--card); border: 1.5px solid var(--box-border); border-radius: 18px;
+    box-shadow: var(--tile-shadow); padding: 10px 12px 12px; margin-bottom: 8px; min-width: 0;
+  }
+  .rt-week-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rt-week-label { font-size: 13.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; white-space: nowrap; }
+  .rt-week-ctl { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+  .rt-week-btn {
+    flex: none; width: 44px; height: 44px; border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--fill); color: var(--text); font-size: 14px; font-weight: 800; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .rt-week-btn:active { transform: scale(.95); }
+  .rt-week-btn:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-date {
+    width: 148px; min-width: 0; height: 44px; padding: 0 6px 0 10px; border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--card); color: var(--text); font-family: inherit;
+    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em;
+  }
+  .rt-title-wrap { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+  .rt-title-cap { flex: none; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+  .rt-title-input {
+    flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 10px; border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--card); color: var(--text); font-family: inherit;
+    font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+  }
+  .rt-title-input::placeholder, .rt-memo::placeholder, .rt-paste::placeholder { color: var(--quiet); opacity: 1; }
+  .rt-title-input:focus, .rt-date:focus, .rt-memo:focus, .rt-paste:focus { outline: none; border-color: var(--teal-strong); }
+
+  .rt-auto { margin-top: 8px; }
+  .rt-auto-sum {
+    display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
+    border: 1.5px solid var(--box-border); border-radius: 13px; background: var(--fill);
+    font-size: 14.5px; font-weight: 800; color: var(--text); cursor: pointer; list-style: none;
+  }
+  .rt-auto-sum::-webkit-details-marker { display: none; }
+  .rt-auto-sum::before { content: "\25B8"; font-size: 13px; color: var(--teal-strong); transition: transform 140ms ease-out; }
+  .rt-auto[open] .rt-auto-sum::before { transform: rotate(90deg); }
+  .rt-auto-body { padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .rt-auto-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 46px; padding: 0 12px;
+    border-radius: 13px; font-size: 15px; font-weight: 800; cursor: pointer; text-align: center;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .rt-auto-btn:active { transform: scale(.98); }
+  .rt-auto-btn .glyph { width: 18px; height: 18px; }
+  .rt-auto-photo { border: 1.5px solid var(--teal-tab); background: var(--teal-off); color: var(--teal-off-ink); }
+  .rt-auto-photo.is-busy { opacity: .55; pointer-events: none; }
+  .rt-auto-text { border: 0; background: var(--teal-tab); color: var(--teal-tab-ink); }
+  .rt-paste {
+    width: 100%; min-height: 74px; padding: 9px 11px; border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.45;
+    resize: vertical;
+  }
+  .rt-status { min-height: 18px; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--teal-strong); }
+  .rt-status:empty { display: none; }
+  .rt-status.is-warn { color: var(--red); }
+  .rt-status.is-busy::before {
+    content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px;
+    border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+    animation: ocrSpin .8s linear infinite;
+  }
+
+  .rt-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 8px; min-width: 0; }
+  .rt-day {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-width: 0; min-height: 64px; padding: 4px 1px; border: 1.5px solid var(--box-border); border-radius: 13px;
+    background: var(--card); color: var(--text); cursor: pointer; box-shadow: var(--tile-shadow);
+    transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, transform 120ms ease-out;
+  }
+  .rt-day:active { transform: scale(.96); }
+  .rt-day:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-day-name { font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+  .rt-day-date { font-size: 10.5px; font-weight: 700; line-height: 1.2; color: var(--quiet); white-space: nowrap; }
+  .rt-day-state {
+    max-width: 100%; margin-top: 1px; padding: 1px 5px; border-radius: 999px; background: var(--fill); color: var(--quiet);
+    font-size: 10px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .rt-day.is-active { background: var(--teal-tab); border-color: var(--teal-tab); color: var(--teal-tab-ink); }
+  .rt-day.is-active .rt-day-date { color: var(--teal-tab-ink); }
+  .rt-day.is-active .rt-day-state { background: rgb(0 0 0 / .24); color: #FFFFFF; }
+
+  .rt-editor { padding-bottom: 10px; }
+  .rt-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+  .rt-editor-day { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+  .rt-editor-hint { font-size: 11.5px; font-weight: 600; color: var(--quiet); text-align: right; line-height: 1.3; }
+  .rt-type-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+  .rt-type {
+    min-height: 48px; min-width: 0; padding: 0 2px; border: 1.5px solid var(--box-border); border-radius: 13px;
+    background: var(--card); color: var(--text); font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .rt-type:active { transform: scale(.96); }
+  .rt-type:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-type[data-rtype="직출"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
+  .rt-type[data-rtype="본사"][aria-pressed="true"] { background: var(--blue-tab); border-color: var(--blue-tab); color: var(--blue-tab-ink); }
+  .rt-type[data-rtype="정기휴무"][aria-pressed="true"] { background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink); }
+  .rt-type[data-rtype="기타"][aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--card); }
+
+  .rt-store-head { display: flex; align-items: baseline; gap: 6px; margin: 9px 1px 5px; min-width: 0; }
+  .rt-store-cap { font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; white-space: nowrap; }
+  .rt-store-note { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-stores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .rt-store {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    min-width: 0; height: 44px; padding: 0 3px; border: 1.5px solid var(--box-border); border-radius: 11px;
+    background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .rt-store:active { transform: scale(.95); }
+  .rt-store:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-store-label { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .rt-store-num { display: none; }
+  .rt-store.is-on { background: var(--teal-tab); border-color: var(--teal-tab); color: var(--teal-tab-ink); }
+  .rt-store.is-on .rt-store-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: absolute; top: -6px; right: -4px; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--amber-tab); color: var(--amber-tab-ink); border: 1.5px solid var(--card);
+    font-size: 10px; font-weight: 800; line-height: 1;
+  }
+  .rt-stores .ntc-store-empty { grid-column: 1 / -1; padding: 12px 4px; text-align: center; font-size: 13.5px; color: var(--quiet); }
+
+  .rt-memo-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
+  .rt-memo-cap { flex: none; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+  .rt-memo {
+    flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 10px; border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 700;
+  }
+
+  .rt-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rt-preview-cap { font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .rt-reset {
+    flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px;
+    background: var(--fill); color: var(--quiet); font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .rt-reset:active { transform: scale(.97); }
+  .rt-reset-confirm {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 4px; padding: 8px 10px; border-radius: 12px; background: var(--red-soft);
+    font-size: 13.5px; font-weight: 800; color: var(--text);
+  }
+  .rt-reset-acts { display: flex; gap: 6px; flex: none; }
+  .rt-reset-yes, .rt-reset-no {
+    min-height: 44px; padding: 0 12px; border: 0; border-radius: 11px;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .rt-reset-yes { background: var(--danger-bg); color: var(--on-danger); }
+  .rt-reset-no { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--box-border); }
+  .rt-preview {
+    margin: 6px 0 0; padding: 10px 12px; border-radius: 13px; background: var(--fill);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 15.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; color: var(--text);
+    white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .rt-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .rt-copy, .rt-share {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    flex: 1 1 0; min-width: 0; min-height: 50px; padding: 0 8px; border-radius: 14px;
+    font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .rt-copy { border: 0; background: var(--teal-tab); color: var(--teal-tab-ink); flex-grow: 1.4; }
+  .rt-share { border: 1.5px solid var(--teal-tab); background: var(--card); color: var(--teal-strong); }
+  .rt-copy:active, .rt-share:active { transform: scale(.98); filter: brightness(.95); }
+  .rt-copy .glyph, .rt-share .glyph { width: 18px; height: 18px; flex: none; }
+  .rt-copy:focus-visible, .rt-share:focus-visible, .rt-reset:focus-visible, .rt-auto-sum:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  @media (max-width: 359.98px) {
+    .rt-editor-hint { display: none; }
+    .rt-week-label { font-size: 12.5px; }
+    .rt-date { width: 132px; font-size: 14.5px; }
+    .rt-type { font-size: 13.5px; }
+    .rt-store { font-size: 12.5px; }
+  }
+
   /* ---- snackbar ---- */
   .snack {
     position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); z-index: 90;
@@ -1897,9 +2121,12 @@
     .home-tile-ico { width: 46px; height: 46px; border-radius: 13px; }
     .home-tile-ico .glyph { width: 25px; height: 25px; }
     .home-tile-title { font-size: 19px; }
-    .home-tile-sub { font-size: 13px; }
+    .home-tile-sub { font-size: 14px; }
+    .home-tile-badge { font-size: 12px; max-width: 110px; }
+    .home-tile-teamcal .home-tile-sub { font-size: 15px; }
     .section-bar, .ntc-add, .ntc-list, .ntc-empty, .sp-card, .tc-toolbar, .tc-frame-wrap, .tc-open, .tc-note { max-width: 640px; margin-left: auto; margin-right: auto; }
     .ntc-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ntc-stores.is-single { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .tc-frame-wrap { height: 640px; }
     .chip, .edit-toggle { min-height: 44px; font-size: 14px; padding: 0 14px; }
     .stores { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
@@ -1981,7 +2208,8 @@
     .chip { padding: 0 8px; }
     .edit-toggle { padding: 0 8px; }
     .home-tile-title { font-size: 13px; }
-    .home-tile-sub { font-size: 10.5px; }
+    .home-tile-sub { font-size: 11.5px; }
+    .home-tile-teamcal .home-tile-sub { font-size: 12px; }
     .back-home { min-width: 158px; min-height: 52px; padding: 0 14px 0 30px; gap: 5px; font-size: 16.5px; }
     .back-home .glyph { width: 20px; height: 20px; }
     .back-home .back-home-arrow .glyph { width: 22px; height: 22px; }
@@ -2075,34 +2303,52 @@
   <section class="panel" id="panelHome" role="region" aria-label="전체 메뉴">
     <div class="home-grid">
       <button class="home-tile home-tile-goal" id="homeGoal" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart"></use></svg></span>
+        <span class="home-tile-top">
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart"></use></svg></span>
+          <span class="home-tile-badge" id="homeGoalBadge">달성률 0%</span>
+        </span>
         <span class="home-tile-title">방문목표 · 계산</span>
         <span class="home-tile-sub" id="homeGoalSub">0% · 0/0곳 · 근무 0일</span>
       </button>
       <button class="home-tile home-tile-codes" id="homeCodes" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
+        <span class="home-tile-top">
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
+          <span class="home-tile-badge">코드 · 비번</span>
+        </span>
         <span class="home-tile-title">매장 정보</span>
         <span class="home-tile-sub" id="homeCodesSub">등록 매장 0곳</span>
       </button>
       <button class="home-tile home-tile-bulk" id="homeBulk" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg></span>
+        <span class="home-tile-top">
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg></span>
+          <span class="home-tile-badge">엑셀 · ERP</span>
+        </span>
         <span class="home-tile-title">매장 정보 등록</span>
-        <span class="home-tile-sub" id="homeBulkSub">엑셀 · ERP 붙여넣기</span>
+        <span class="home-tile-sub" id="homeBulkSub">최초 매장 정보 등록 · 추가</span>
       </button>
       <button class="home-tile home-tile-notices" id="homeNotices" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+        <span class="home-tile-top">
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+          <span class="home-tile-badge" id="homeNoticesBadge">새 항목</span>
+        </span>
         <span class="home-tile-title">취합 · 반품 · 전달</span>
-        <span class="home-tile-sub" id="homeNoticesSub">새 항목 만들기</span>
+        <span class="home-tile-sub" id="homeNoticesSub">새 항목 만들기 · 사진 자동 체크</span>
       </button>
       <button class="home-tile home-tile-special" id="homeSpecial" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></span>
+        <span class="home-tile-top">
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></span>
+          <span class="home-tile-badge">카톡 공유</span>
+        </span>
         <span class="home-tile-title">스페셜 요청</span>
-        <span class="home-tile-sub" id="homeSpecialSub">매장 선택 → 문구 복사</span>
+        <span class="home-tile-sub" id="homeSpecialSub">매장 0곳 · 문구 0개</span>
       </button>
       <button class="home-tile home-tile-teamcal" id="homeTeamCal" type="button">
-        <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></span>
-        <span class="home-tile-title">팀 일정</span>
-        <span class="home-tile-sub" id="homeTeamCalSub">오픈 · 폐점 · 실사 공유</span>
+        <span class="home-tile-top">
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></span>
+          <span class="home-tile-badge">팀 공유</span>
+        </span>
+        <span class="home-tile-title">팀 일정 · 동선</span>
+        <span class="home-tile-sub" id="homeTeamCalSub">동선 보고 · 달력</span>
       </button>
     </div>
   </section>
@@ -2386,11 +2632,22 @@
     </div>
   </section>
 
-  <section class="panel" id="panelTeamCal" role="region" aria-label="팀 일정" hidden>
+  <section class="panel" id="panelTeamCal" role="region" aria-label="팀 일정 · 동선" hidden>
     <div class="section-bar">
       <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
-      <span class="section-bar-title">팀 일정</span>
+      <span class="section-bar-title">팀 일정 · 동선</span>
     </div>
+    <div class="tctabs" id="tcTabs" role="tablist" aria-label="팀 일정 · 동선 보고">
+      <button class="tctab is-active" type="button" role="tab" aria-selected="true" data-tctab="cal" id="tcTabCal">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+        <span>팀 일정</span>
+      </button>
+      <button class="tctab" type="button" role="tab" aria-selected="false" data-tctab="route" id="tcTabRoute">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+        <span>동선 보고</span>
+      </button>
+    </div>
+    <div id="tcCalView">
     <div class="tc-toolbar">
       <div class="tc-switch" id="tcSwitch" role="group" aria-label="팀 일정 보기 방식">
         <button class="tc-pill is-active" type="button" data-tc="month" aria-pressed="true">
@@ -2419,6 +2676,88 @@
       <span>내 구글 캘린더에도 추가 / 크게 보기</span>
     </a>
     <div class="tc-note">오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 실시간으로 공유됩니다.</div>
+    </div>
+    <div id="tcRouteView" hidden>
+      <div class="rt-card">
+        <div class="rt-week-row">
+          <label class="rt-week-label" for="rtWeekDate">기준 주 (월요일)</label>
+          <div class="rt-week-ctl">
+            <button class="rt-week-btn" id="rtPrevWeek" type="button" aria-label="이전 주">◀</button>
+            <input class="rt-date f-date" id="rtWeekDate" type="date" autocomplete="off" aria-label="기준 주 월요일 날짜">
+            <button class="rt-week-btn" id="rtNextWeek" type="button" aria-label="다음 주">▶</button>
+          </div>
+        </div>
+        <label class="rt-title-wrap" for="rtTitle">
+          <span class="rt-title-cap">제목</span>
+          <input class="rt-title-input" id="rtTitle" type="text" maxlength="40" autocomplete="off" value="다음주 동선 일정 입니다" placeholder="다음주 동선 일정 입니다">
+        </label>
+        <details class="rt-auto" id="rtAuto">
+          <summary class="rt-auto-sum">📷 사진 · 📋 텍스트로 자동 불러오기</summary>
+          <div class="rt-auto-body">
+            <label class="rt-auto-btn rt-auto-photo" id="rtPhotoBtn" for="rtPhotoFile">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
+              <span>사진으로 불러오기</span>
+            </label>
+            <input id="rtPhotoFile" type="file" accept="image/*" hidden>
+            <div class="rt-status" id="rtStatus" role="status" aria-live="polite"></div>
+            <textarea class="rt-paste" id="rtPaste" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="카톡에서 복사한 동선을 붙여넣으세요.&#10;예) 월 - 직출)안산L 오픈세팅" aria-label="동선 텍스트 붙여넣기"></textarea>
+            <button class="rt-auto-btn rt-auto-text" id="rtPasteBtn" type="button">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+              <span>텍스트 자동 채우기</span>
+            </button>
+          </div>
+        </details>
+      </div>
+
+      <div class="rt-days" id="rtDayTabs" role="tablist" aria-label="요일 선택"></div>
+
+      <div class="rt-editor" id="rtEditor">
+        <div class="rt-editor-head">
+          <span class="rt-editor-day" id="rtEditorDay">월</span>
+          <span class="rt-editor-hint">요일 → 구분 → 매장 순서로 누르면 돼요</span>
+        </div>
+        <div class="rt-type-row" id="rtTypeRow" role="group" aria-label="구분">
+          <button class="rt-type" type="button" data-rtype="직출" aria-pressed="false">직출</button>
+          <button class="rt-type" type="button" data-rtype="본사" aria-pressed="false">본사</button>
+          <button class="rt-type" type="button" data-rtype="정기휴무" aria-pressed="false">정기휴무</button>
+          <button class="rt-type" type="button" data-rtype="기타" aria-pressed="false">기타</button>
+        </div>
+        <div class="rt-store-head" id="rtStoreHead">
+          <span class="rt-store-cap">매장명</span>
+          <span class="rt-store-note" id="rtStoreNote">누른 순서대로 1, 2, 3… 들어가요</span>
+        </div>
+        <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
+        <label class="rt-memo-wrap" for="rtMemo">
+          <span class="rt-memo-cap">메모</span>
+          <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예: 오픈세팅 · 목록에 없는 매장">
+        </label>
+      </div>
+
+      <div class="rt-preview-card">
+        <div class="rt-preview-head">
+          <span class="rt-preview-cap">완성 텍스트</span>
+          <button class="rt-reset" id="rtReset" type="button">초기화</button>
+        </div>
+        <div class="rt-reset-confirm" id="rtResetConfirm" hidden>
+          <span>작성한 동선을 모두 지울까요?</span>
+          <div class="rt-reset-acts">
+            <button class="rt-reset-yes" id="rtResetYes" type="button">지우기</button>
+            <button class="rt-reset-no" id="rtResetNo" type="button">취소</button>
+          </div>
+        </div>
+        <pre class="rt-preview" id="rtPreview" aria-live="polite"></pre>
+        <div class="rt-actions">
+          <button class="rt-copy" id="rtCopy" type="button">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+            <span>텍스트 복사</span>
+          </button>
+          <button class="rt-share" id="rtShare" type="button">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg>
+            <span>카톡 공유</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -4223,7 +4562,7 @@
     '&ctz=Asia%2FSeoul&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0';
   var TC_URL = { month: TC_BASE + '&mode=MONTH', agenda: TC_BASE + '&mode=AGENDA' };
   var TC_OPEN_URL = 'https://calendar.google.com/calendar/u/0/r?cid=' + TC_CAL_ID;
-  var tc = { view: 'month', loaded: false, timer: null };
+  var tc = { view: 'month', loaded: false, timer: null, sub: 'cal' };
 
   function tcShowLoading() {
     var l = $('tcLoading'), t = $('tcLoadingText');
@@ -4259,6 +4598,7 @@
     f.src = TC_URL[v];
   }
   function onTeamCalOpen() {
+    if (tc.sub === 'route') { rtRenderAll(); return; }
     var f = $('tcFrame');
     if (!f) return;
     if (!f.getAttribute('src') || !tc.loaded) tcShowLoading();
@@ -4282,6 +4622,31 @@
       setTeamCalView(tc.view);
       rb.classList.add('is-spinning');
       setTimeout(function () { rb.classList.remove('is-spinning'); }, 900);
+    });
+  })();
+
+  function setTeamCalSub(sub) {
+    var s = sub === 'route' ? 'route' : 'cal';
+    tc.sub = s;
+    Array.prototype.forEach.call(document.querySelectorAll('#tcTabs .tctab'), function (b) {
+      var on = b.getAttribute('data-tctab') === s;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var cal = $('tcCalView'), rv = $('tcRouteView');
+    if (cal) cal.hidden = s !== 'cal';
+    if (rv) rv.hidden = s !== 'route';
+    if (s === 'route') rtRenderAll();
+    else onTeamCalOpen();
+    window.scrollTo(0, 0);
+  }
+  (function initTeamCalTabs() {
+    var tabs = $('tcTabs');
+    if (!tabs) return;
+    tabs.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.tctab') : null;
+      if (!b) return;
+      setTeamCalSub(b.getAttribute('data-tctab'));
     });
   })();
 
@@ -4390,6 +4755,7 @@
     applyCodeFilter();
     renderNotices();
     renderSpecial();
+    if (rt.monday) rtRenderAll();
   }
 
   function focusField(el) {
@@ -5535,6 +5901,7 @@
     var totalDone = state.stores.reduce(function (a, s) { return a + s.d; }, 0);
     var pct = c.targetSum > 0 ? Math.round(totalDone / c.targetSum * 100) : 0;
     $('homeGoalSub').textContent = pct + '% · ' + totalDone + '/' + c.targetSum + '곳 · 근무 ' + c.workdays + '일';
+    if ($('homeGoalBadge')) $('homeGoalBadge').textContent = '달성률 ' + pct + '%';
     $('homeCodesSub').textContent = '등록 매장 ' + state.stores.length + '곳';
     var tasks = ntc.tasks || [];
     var openTasks = 0;
@@ -5543,8 +5910,9 @@
       if (!allDone) openTasks += 1;
     });
     $('homeNoticesSub').textContent = tasks.length === 0
-      ? '새 항목 만들기'
-      : (openTasks > 0 ? '진행 ' + openTasks + '건' : '모두 완료 ' + tasks.length + '건');
+      ? '새 항목 만들기 · 사진 자동 체크'
+      : (openTasks > 0 ? '진행 ' + openTasks + '건 · 사진 자동 체크' : '모두 완료 ' + tasks.length + '건');
+    if ($('homeNoticesBadge')) $('homeNoticesBadge').textContent = tasks.length === 0 ? '새 항목' : (openTasks > 0 ? '진행 ' + openTasks : '완료');
     $('homeSpecialSub').textContent = '매장 ' + state.stores.length + '곳 · 문구 ' + (ntc.templates || []).length + '개';
   }
 
@@ -5915,7 +6283,7 @@
     body.appendChild(storeHead);
 
     var storeHost = document.createElement('div');
-    storeHost.className = 'ntc-stores';
+    storeHost.className = 'ntc-stores' + (T.two ? '' : ' is-single');
     var shown = 0;
     task.stores.forEach(function (entry) {
       if (flt === 'open' && entry.done) return;
@@ -5935,7 +6303,8 @@
           : '<button class="ntc-tog ntc-tog-done ntc-tog-only" type="button" aria-pressed="' + (entry.done ? 'true' : 'false') + '" aria-label="' + ntcEscAttr(entry.name) + ' ' + T.done + '">' +
               '<span>' + T.done + '</span>' + icon('check') +
             '</button>');
-      row.querySelector('.ntc-store-name').textContent = entry.name;
+      row.querySelector('.ntc-store-name').textContent = T.two ? entry.name : shortStoreLabel(entry.name);
+      row.querySelector('.ntc-store-name').title = entry.name;
       if (T.two) {
         row.querySelector('.ntc-tog-done').addEventListener('click', function () {
           if (entry.done) { entry.done = false; }
@@ -7088,6 +7457,505 @@
     snack('문구를 지웠어요');
   });
 
+  // ---- 팀 일정 · 동선 : 주간 매장 동선 보고 ----
+  var RT_KEY = 'vg_route_report';
+  var RT_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+  var RT_TITLE_DEFAULT = '다음주 동선 일정 입니다';
+  var RT_TYPES = ['직출', '본사', '정기휴무', '기타'];
+
+  function rtPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function rtYmd(d) { return d.getFullYear() + '-' + rtPad2(d.getMonth() + 1) + '-' + rtPad2(d.getDate()); }
+  function rtParseYmd(s) {
+    var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function rtKstToday() {
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      var d = rtParseYmd(s);
+      if (d) return d;
+    } catch (e) {}
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function rtMondayOf(d) {
+    var dow = d.getDay();
+    var diff = dow === 1 ? 0 : (dow === 0 ? -6 : 1 - dow);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + diff);
+  }
+  function rtNextMonday() {
+    var t = rtKstToday();
+    var dow = t.getDay();
+    var add = ((8 - dow) % 7) || 7;
+    return new Date(t.getFullYear(), t.getMonth(), t.getDate() + add);
+  }
+  function rtEmptyDay() { return { type: '', stores: [], memo: '' }; }
+  function rtEmptyDays() { return RT_DAYS.map(function () { return rtEmptyDay(); }); }
+
+  var rt = { monday: '', title: RT_TITLE_DEFAULT, days: rtEmptyDays(), sel: 0, busy: false };
+
+  function rtLoad() {
+    var raw = read(RT_KEY);
+    var obj = null;
+    if (raw) { try { obj = JSON.parse(raw); } catch (e) {} }
+    var mon = (obj && rtParseYmd(obj.monday)) ? obj.monday : rtYmd(rtNextMonday());
+    var days = rtEmptyDays();
+    if (obj && Array.isArray(obj.days)) {
+      for (var i = 0; i < 7; i++) {
+        var d = obj.days[i] || {};
+        var type = String(d.type || '');
+        if (RT_TYPES.indexOf(type) === -1) type = '';
+        var stores = [];
+        if (Array.isArray(d.stores)) {
+          d.stores.forEach(function (id) { if (id != null && stores.indexOf(String(id)) === -1) stores.push(String(id)); });
+        }
+        days[i] = { type: type, stores: stores, memo: String(d.memo == null ? '' : d.memo).slice(0, 80) };
+      }
+    }
+    var title = (obj && typeof obj.title === 'string') ? obj.title.slice(0, 60) : RT_TITLE_DEFAULT;
+    if (!title.trim()) title = RT_TITLE_DEFAULT;
+    rt.monday = mon;
+    rt.title = title;
+    rt.days = days;
+    rt.sel = 0;
+  }
+  function rtSave() {
+    try { write(RT_KEY, JSON.stringify({ monday: rt.monday, title: rt.title, days: rt.days })); } catch (e) {}
+  }
+  function rtMondayDate() { return rtParseYmd(rt.monday) || rtMondayOf(rtKstToday()); }
+  function rtDayDate(i) {
+    var m = rtMondayDate();
+    var d = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i);
+    return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+  function rtStoreById(id) {
+    var key = String(id);
+    for (var i = 0; i < state.stores.length; i++) if (String(state.stores[i].id) === key) return state.stores[i];
+    return null;
+  }
+  // 동선 보고에 쓰는 짧은 매장 표기: 쥬네브 · 기흥 · 김량장 · 압구정 · 동탄영풍 · 중계L · 포천E · 진접E …
+  function rtStoreLabel(store) {
+    var base = shortStoreLabel(store.name || '');
+    if (/[A-Za-z]$/.test(base)) return base;
+    var full = String(store.full || '');
+    if (/롯데마트|롯데/.test(full)) return base + 'L';
+    if (/이마트/.test(full)) return base + 'E';
+    if (/홈플러스/.test(full)) return base + 'H';
+    if (/스타시티/.test(full)) return base + 'SC';
+    return base;
+  }
+  function rtDayLabels(day) {
+    var out = [];
+    (day.stores || []).forEach(function (id) {
+      var s = rtStoreById(id);
+      if (s) out.push(rtStoreLabel(s));
+    });
+    return out;
+  }
+  function rtDayLine(i, day) {
+    var wd = RT_DAYS[i];
+    var type = day.type || '';
+    var memo = String(day.memo || '').trim();
+    var labels = rtDayLabels(day);
+    if (type === '정기휴무') return wd + ' - 정기휴무' + (memo ? '(' + memo + ')' : '');
+    if (type === '본사' || type === '직출') {
+      var body = labels.concat(memo ? [memo] : []).join(' ');
+      return wd + ' - ' + type + ')' + (body ? ' ' + body : '');
+    }
+    var rest = labels.concat(memo ? [memo] : []).join(' ');
+    return wd + ' -' + (rest ? ' ' + rest : '');
+  }
+  function rtPreviewText() {
+    var title = String(rt.title || '').trim() || RT_TITLE_DEFAULT;
+    var lines = [];
+    for (var i = 0; i < 7; i++) lines.push(rtDayLine(i, rt.days[i]));
+    return title + '\n\n' + lines.join('\n');
+  }
+  function rtDayStateText(day) {
+    var n = (day.stores || []).length;
+    var memo = String(day.memo || '').trim();
+    if (day.type === '정기휴무') return '휴무';
+    if (day.type) return day.type + (n ? String(n) : '');
+    if (n || memo) return '기타';
+    return '–';
+  }
+
+  function rtRenderTabs() {
+    var host = $('rtDayTabs');
+    if (!host) return;
+    if (!host.children.length) {
+      RT_DAYS.forEach(function (wd) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'rt-day'; b.setAttribute('role', 'tab');
+        b.innerHTML = '<span class="rt-day-name"></span><span class="rt-day-date"></span><span class="rt-day-state"></span>';
+        b.querySelector('.rt-day-name').textContent = wd;
+        host.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(host.children, function (b, i) {
+      b.setAttribute('data-day', String(i));
+      b.querySelector('.rt-day-date').textContent = rtDayDate(i);
+      b.querySelector('.rt-day-state').textContent = rtDayStateText(rt.days[i]);
+      var on = i === rt.sel;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('aria-label', RT_DAYS[i] + ' ' + rtDayDate(i) + ' ' + rtDayStateText(rt.days[i]));
+    });
+  }
+
+  function rtRenderStores() {
+    var host = $('rtStores');
+    if (!host) return;
+    var day = rt.days[rt.sel];
+    host.innerHTML = '';
+    if (!state.stores.length) {
+      var emp = document.createElement('div');
+      emp.className = 'ntc-store-empty';
+      emp.textContent = '등록된 매장이 없어요. ‘매장 정보’에서 매장을 먼저 추가해 주세요.';
+      host.appendChild(emp);
+      return;
+    }
+    state.stores.forEach(function (s) {
+      var id = String(s.id);
+      var idx = day.stores.indexOf(id);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rt-store' + (idx >= 0 ? ' is-on' : '');
+      b.dataset.id = id;
+      b.setAttribute('aria-pressed', idx >= 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', s.name + ' 매장 선택' + (idx >= 0 ? ' (순서 ' + (idx + 1) + ')' : ''));
+      b.title = s.name;
+      b.innerHTML = '<span class="rt-store-label"></span><span class="rt-store-num" aria-hidden="true"></span>';
+      b.querySelector('.rt-store-label').textContent = rtStoreLabel(s);
+      b.querySelector('.rt-store-num').textContent = idx >= 0 ? String(idx + 1) : '';
+      host.appendChild(b);
+    });
+  }
+
+  function rtRenderEditor() {
+    var day = rt.days[rt.sel];
+    $('rtEditorDay').textContent = RT_DAYS[rt.sel] + ' ' + rtDayDate(rt.sel);
+    Array.prototype.forEach.call(document.querySelectorAll('#rtTypeRow .rt-type'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rtype') === day.type ? 'true' : 'false');
+    });
+    var isOff = day.type === '정기휴무';
+    $('rtStoreHead').hidden = isOff;
+    $('rtStores').hidden = isOff;
+    if (!isOff) rtRenderStores();
+    var memo = $('rtMemo');
+    if (document.activeElement !== memo) memo.value = day.memo || '';
+    memo.setAttribute('placeholder', isOff ? '예: 구미 이동' : '예: 오픈세팅 · 목록에 없는 매장');
+  }
+
+  function rtRenderPreview() {
+    var pre = $('rtPreview');
+    if (pre) pre.textContent = rtPreviewText();
+  }
+
+  function rtRenderAll() {
+    var wd = $('rtWeekDate');
+    if (wd) wd.value = rt.monday;
+    var ti = $('rtTitle');
+    if (ti && document.activeElement !== ti) ti.value = rt.title || RT_TITLE_DEFAULT;
+    rtRenderTabs();
+    rtRenderEditor();
+    rtRenderPreview();
+  }
+
+  // ---- 동선 텍스트 파서 ----
+  function rtNormKey(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[\s()\[\]{}.,·:;'"!?~\-_/]/g, '');
+  }
+  function rtStripBrand(k) { return k.replace(/(sc|[leh])$/i, ''); }
+  function rtStoreKeys(store) {
+    var keys = [];
+    function add(v) {
+      var k = rtNormKey(v);
+      if (k.length >= 2 && keys.indexOf(k) === -1) keys.push(k);
+      var k2 = rtStripBrand(k);
+      if (k2.length >= 2 && keys.indexOf(k2) === -1) keys.push(k2);
+    }
+    add(store.name);
+    add(shortStoreLabel(store.name));
+    add(rtStoreLabel(store));
+    var full = String(store.full || '');
+    var pm = full.match(/\(([^()]+)\)/);
+    var core = pm ? pm[1] : full.replace(/^\d{2,4}\s*호점/, '');
+    core = core.replace(/점$/, '');
+    add(core);
+    return keys;
+  }
+  function rtMatchStoreToken(tok, used) {
+    var k = rtNormKey(tok);
+    if (!k) return null;
+    var k2 = rtStripBrand(k);
+    var best = null, bestScore = 0;
+    state.stores.forEach(function (s) {
+      var id = String(s.id);
+      if (used && used.indexOf(id) !== -1) return;
+      var keys = rtStoreKeys(s);
+      var score = 0;
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (k === key || k2 === key) { score = Math.max(score, 100 + key.length * 2); continue; }
+        if ((k.length >= 2 && key.indexOf(k) === 0) || (k2.length >= 2 && key.indexOf(k2) === 0)) { score = Math.max(score, 70 + Math.min(key.length, k.length)); continue; }
+        if ((key.length >= 2 && k.indexOf(key) === 0) || (key.length >= 2 && k2.indexOf(key) === 0)) { score = Math.max(score, 65 + key.length); continue; }
+        if (key.length >= 2 && k.indexOf(key) >= 0) { score = Math.max(score, 50 + key.length); continue; }
+        if (k.length >= 2 && key.indexOf(k) >= 0) { score = Math.max(score, 45 + k.length); continue; }
+      }
+      if (score > bestScore) { bestScore = score; best = s; }
+    });
+    return bestScore >= 50 ? best : null;
+  }
+  function rtParseDayContent(rest) {
+    var s = String(rest || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    // OCR 전각 영문/숫자(예: Ｌ) → 반각, '안산L'의 L을 ㄴ으로 읽은 경우 보정
+    s = s.replace(/[\uFF21-\uFF3A\uFF41-\uFF5A\uFF10-\uFF19]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/([가-힣])ㄴ(?=\s|$)/g, '$1L');
+    var type = '', body = s, m;
+    m = s.match(/^(직출|본사)\s*[\)\]\}]?\s*(.*)$/);
+    if (m) { type = m[1]; body = m[2] || ''; }
+    else if ((m = s.match(/^기타\s*[\)\]\}]?\s*(.*)$/))) { type = '기타'; body = m[1] || ''; }
+    else if ((m = s.match(/^(정기\s*휴무|휴무)\s*(.*)$/))) {
+      var tail = (m[2] || '').trim();
+      var pm = tail.match(/^\(([^)]*)\)\s*(.*)$/);
+      var memo = pm ? (pm[1] + ' ' + pm[2]).trim() : tail;
+      return { type: '정기휴무', stores: [], memo: memo.replace(/^\(|\)$/g, '').trim() };
+    }
+    var tokens = body ? body.split(/\s+/) : [];
+    var stores = [], memoParts = [], used = [];
+    tokens.forEach(function (tok) {
+      var s2 = rtMatchStoreToken(tok, used);
+      if (s2) { used.push(String(s2.id)); stores.push(String(s2.id)); }
+      else memoParts.push(tok);
+    });
+    return { type: type, stores: stores, memo: memoParts.join(' ').trim() };
+  }
+  function rtParseText(text) {
+    var src = String(text || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+    var lines = src.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return !!l; });
+    var days = rtEmptyDays();
+    var title = '', count = 0;
+    lines.forEach(function (line) {
+      var m = line.match(/^(월|화|수|목|금|토|일)(?:\s*요일)?\s*[-–—:·.|]\s*(.*)$/);
+      if (!m) m = line.match(/^(월|화|수|목|금|토|일)(?:\s*요일)?\s+(.+)$/);
+      if (!m) m = line.match(/^(월|화|수|목|금|토|일)(?:\s*요일)?\s*$/);
+      if (m) {
+        var idx = RT_DAYS.indexOf(m[1]);
+        if (idx >= 0) {
+          days[idx] = rtParseDayContent(m[2] == null ? '' : m[2]);
+          count++;
+          return;
+        }
+      }
+      if (!count && !title && line.length <= 60) title = line;
+    });
+    return { title: title, days: days, count: count };
+  }
+  function rtApplyParsed(parsed) {
+    rt.days = parsed.days;
+    if (parsed.title) rt.title = parsed.title.slice(0, 60);
+    var first = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = parsed.days[i];
+      if (d.type || d.stores.length || d.memo) { first = i; break; }
+    }
+    rt.sel = first;
+    var ti = $('rtTitle');
+    if (ti) ti.value = rt.title || RT_TITLE_DEFAULT;
+    rtSave();
+    rtRenderAll();
+  }
+
+  // ---- 📷 사진 OCR (취합·반품·전달 OCR v2 인식 엔진 재사용) ----
+  function rtSetStatus(msg, cls) {
+    var el = $('rtStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'rt-status' + (cls ? ' is-' + cls : '');
+  }
+  async function rtHandlePhoto(file) {
+    if (!file || rt.busy) return;
+    rt.busy = true;
+    var btn = $('rtPhotoBtn'); if (btn) btn.classList.add('is-busy');
+    rtSetStatus('사진 확인 중…', 'busy');
+    var t0 = Date.now();
+    var diag = { v: 2, at: new Date().toISOString(), ok: false, path: '', steps: [], route: 1 };
+    try {
+      if (!ocrIsImageFile(file)) {
+        diag.steps.push('type:' + (file.type || '') + ' name:' + String(file.name || '').slice(0, 40));
+        throw new Error('사진 파일(png·jpg)만 인식할 수 있어요.');
+      }
+      diag.file = { t: String(file.type || '').slice(0, 30), sz: file.size || 0 };
+      rtSetStatus('사진을 읽기 좋게 줄이는 중…', 'busy'); await ocrPaint();
+      var img = await ocrPrepare(file);
+      diag.img = { sw: img.srcW, sh: img.srcH, w: img.w, h: img.h, bytes: img.bytes.length, plan: img.plan };
+      var text = null;
+      if (ocrBackendPossible()) {
+        rtSetStatus('글자를 인식하는 중…', 'busy'); await ocrPaint();
+        try {
+          var j = await ocrBackendCall(img.bytes);
+          text = j.text || '';
+          diag.path = 'server';
+          diag.steps.push('server ok ' + (j.total_ms || j.ms || '?') + 'ms');
+        } catch (be) {
+          diag.steps.push('server fail: ' + String((be && be.message) || be).slice(0, 90));
+          if (be && (be.status === 404 || be.status === 405 || be.status === 501)) ocrBackend.dead = true;
+          text = null;
+        }
+      } else {
+        diag.steps.push('server skip');
+      }
+      if (text === null) {
+        var wbad = ocrWasmBlocked();
+        if (wbad) {
+          diag.steps.push('wasm blocked: ' + wbad);
+          throw new Error('이 화면에서는 사진 글자 인식이 막혀 있어요. 아래 칸에 동선 텍스트를 붙여넣어 주세요.');
+        }
+        var lr = await ocrRunLocal(img.bytes, function (msg) { rtSetStatus(msg, 'busy'); });
+        text = lr.text || '';
+        diag.path = 'device';
+        diag.steps.push('device ok');
+      }
+      if (!String(text || '').trim()) throw new Error('사진에서 글자를 찾지 못했어요. 글자가 크게 보이는 사진으로 다시 시도해 주세요.');
+      diag.text = String(text).slice(0, 400);
+      var parsed = rtParseText(text);
+      diag.days = parsed.count;
+      if (!parsed.count) throw new Error('사진에서 요일(월~일) 동선 줄을 찾지 못했어요. 텍스트로 붙여넣어 보세요.');
+      rtApplyParsed(parsed);
+      diag.ok = true;
+      var secs = Math.round((Date.now() - t0) / 100) / 10;
+      rtSetStatus('사진에서 ' + parsed.count + '일 동선을 불러왔어요 (' + secs + '초)', '');
+      snack('사진에서 동선을 불러왔어요');
+    } catch (err) {
+      diag.err = String((err && err.message) || err).slice(0, 200);
+      rtSetStatus((err && err.message) ? err.message : '사진을 인식하지 못했어요', 'warn');
+    } finally {
+      diag.ms = Date.now() - t0;
+      try { diag.wb = ocrWasmBlocked(); } catch (e) {}
+      try { ocrSaveDiag(diag); } catch (e) {}
+      rt.busy = false;
+      if (btn) btn.classList.remove('is-busy');
+    }
+  }
+
+  function rtInit() {
+    rtLoad();
+    rtRenderAll();
+
+    $('rtDayTabs').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.rt-day') : null;
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-day'), 10);
+      if (!isFinite(i) || i < 0 || i > 6 || i === rt.sel) return;
+      rt.sel = i;
+      rtRenderTabs();
+      rtRenderEditor();
+    });
+    $('rtTypeRow').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.rt-type') : null;
+      if (!b) return;
+      var t = b.getAttribute('data-rtype');
+      var day = rt.days[rt.sel];
+      day.type = (day.type === t) ? '' : t;
+      rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
+    });
+    $('rtStores').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.rt-store') : null;
+      if (!b) return;
+      var id = String(b.dataset.id || '');
+      var day = rt.days[rt.sel];
+      var pos = day.stores.indexOf(id);
+      if (pos >= 0) day.stores.splice(pos, 1);
+      else day.stores.push(id);
+      rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
+    });
+    $('rtMemo').addEventListener('input', function () {
+      rt.days[rt.sel].memo = String(this.value || '').slice(0, 60);
+      rtSave(); rtRenderTabs(); rtRenderPreview();
+    });
+    $('rtMemo').addEventListener('blur', function () {
+      rt.days[rt.sel].memo = String(this.value || '').trim();
+      rtSave(); rtRenderTabs(); rtRenderPreview();
+    });
+    $('rtWeekDate').addEventListener('change', function () {
+      var d = rtParseYmd(this.value) || rtKstToday();
+      rt.monday = rtYmd(rtMondayOf(d));
+      rtSave(); rtRenderAll();
+    });
+    $('rtPrevWeek').addEventListener('click', function () {
+      var m = rtMondayDate();
+      rt.monday = rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() - 7));
+      rtSave(); rtRenderAll();
+    });
+    $('rtNextWeek').addEventListener('click', function () {
+      var m = rtMondayDate();
+      rt.monday = rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7));
+      rtSave(); rtRenderAll();
+    });
+    $('rtTitle').addEventListener('input', function () {
+      rt.title = String(this.value || '').slice(0, 60);
+      rtSave(); rtRenderPreview();
+    });
+    $('rtTitle').addEventListener('blur', function () {
+      var t = String(this.value || '').trim();
+      if (!t) { t = RT_TITLE_DEFAULT; this.value = t; }
+      rt.title = t;
+      rtSave(); rtRenderPreview();
+    });
+    $('rtPasteBtn').addEventListener('click', function () {
+      var text = String($('rtPaste').value || '');
+      if (!text.trim()) { snack('붙여넣을 동선 텍스트를 먼저 넣어 주세요'); focusField($('rtPaste')); return; }
+      var parsed = rtParseText(text);
+      if (!parsed.count) {
+        rtSetStatus('요일(월~일) 줄을 찾지 못했어요. 예) 월 - 직출)안산L 오픈세팅', 'warn');
+        snack('요일(월~일) 줄을 찾지 못했어요');
+        return;
+      }
+      rtApplyParsed(parsed);
+      rtSetStatus('텍스트에서 ' + parsed.count + '일 동선을 불러왔어요', '');
+      snack('텍스트에서 동선을 불러왔어요');
+    });
+    $('rtPhotoFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (f) rtHandlePhoto(f);
+    });
+    $('rtCopy').addEventListener('click', function () {
+      var text = rtPreviewText();
+      copyText(text).then(function (ok) {
+        snack(ok ? '동선 텍스트를 복사했어요!' : '복사하지 못했어요. 미리보기를 길게 눌러 복사해 주세요.');
+      });
+    });
+    $('rtShare').addEventListener('click', function () {
+      var text = rtPreviewText();
+      if (typeof navigator.share === 'function') {
+        try {
+          var p = navigator.share({ title: '주간 매장 동선', text: text });
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+        return;
+      }
+      copyText(text).then(function (ok) {
+        snack(ok ? '이 화면에서는 공유 대신 복사했어요. 카톡에 붙여넣어 주세요.' : '공유를 지원하지 않아요.');
+      });
+    });
+    $('rtReset').addEventListener('click', function () { $('rtResetConfirm').hidden = false; });
+    $('rtResetNo').addEventListener('click', function () { $('rtResetConfirm').hidden = true; });
+    $('rtResetYes').addEventListener('click', function () {
+      rt.days = rtEmptyDays();
+      rt.title = RT_TITLE_DEFAULT;
+      rt.sel = 0;
+      $('rtResetConfirm').hidden = true;
+      var ti = $('rtTitle'); if (ti) ti.value = RT_TITLE_DEFAULT;
+      rtSave(); rtRenderAll();
+      snack('동선 작성을 초기화했어요');
+    });
+  }
+
   // ---- theme toggle (라이트 / 다크) ----
   var themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -7139,6 +8007,7 @@
   refreshStoreUi();
   renderNotices();
   renderSpecial();
+  rtInit();
   // 처음 실행했을 때 등록된 매장이 없으면 매장 정보 탭에서 시작한다.
   setTab(state.stores.length === 0 ? 'codes' : 'home');
 })();
