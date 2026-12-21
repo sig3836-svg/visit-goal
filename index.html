@@ -7715,6 +7715,7 @@
     // OCR 전각 영문/숫자(예: Ｌ) → 반각, '안산L'의 L을 ㄴ으로 읽은 경우 보정
     s = s.replace(/[\uFF21-\uFF3A\uFF41-\uFF5A\uFF10-\uFF19]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
     s = s.replace(/([가-힣])ㄴ(?=\s|$)/g, '$1L');
+    s = s.replace(/([A-Za-z])(?=[가-힣])/g, '$1 ');
     var type = '', body = s, m;
     m = s.match(/^(직출|본사)\s*[\)\]\}]?\s*(.*)$/);
     if (m) { type = m[1]; body = m[2] || ''; }
