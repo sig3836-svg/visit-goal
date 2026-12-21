@@ -6588,6 +6588,9 @@
         res.matched.forEach(function (m) { ntcForm.picked[m.id] = { name: m.name }; });
         renderNtcChips();
         clearNtcErr();
+      } else if (res.others.length && ocrState.mode !== 'all') {
+        // 내 담당이 하나도 없고 남의 담당 매장만 보이면, 인식이 됐다는 걸 보여 주려고 전체 보기로 돌려 준다
+        ocrSetMode('all');
       }
       ocrRenderPreview();
       var secs = Math.round((Date.now() - t0) / 100) / 10;
@@ -6596,7 +6599,7 @@
         if (res.others.length) msg += ' · 담당 외 ' + res.others.length + '곳은 걸렀어요';
         ocrSetStatus(msg + ' (' + secs + '초)', '');
       } else if (res.others.length) {
-        ocrSetStatus('사진에서 내 담당 매장은 찾지 못했어요 · 담당 외 ' + res.others.length + '곳이 보여요 (전체 보기)', 'warn');
+        ocrSetStatus('사진에서 내 담당 매장은 찾지 못했어요 · 사진 속 담당 외 ' + res.others.length + '곳은 아래에 보여 드려요', 'warn');
       } else {
         ocrSetStatus('사진에서 매장을 찾지 못했어요. 매장명이 크게 보이는 사진으로 다시 시도해 주세요.', 'warn');
       }
