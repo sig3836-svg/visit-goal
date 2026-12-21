@@ -2570,7 +2570,7 @@
           </div>
         </div>
         <div class="ocr-drop" id="ocrDrop">
-          <span class="ocr-drop-text">사진을 <b>Ctrl+V</b>로 붙여넣거나 여기에 끌어다 놓기</span>
+          <span class="ocr-drop-text">사진을 고르면 <b>매장명을 자동으로 체크</b>해요</span>
           <label class="ocr-pick" id="ocrPick" for="ocrFile">사진 선택</label>
           <input id="ocrFile" type="file" accept="image/*" hidden>
         </div>
@@ -6087,13 +6087,50 @@
 
 
   // ---- 📷 사진으로 매장 자동 인식 (OCR) — 전달 · 체크 메뉴 전용 ----
-  // tesseract.js-core(wasm.js)와 한국어 학습데이터(kor)를 미니앱 폴더에 함께 동봉해
-  // 외부 네트워크 없이(피클 미니앱 오프라인 웹뷰에서도) 동작한다.
-  // 같은 폴더 파일: ocr-core-simd.js · ocr-core-plain.js · ocr-kor-data.js
+  // 두 갈래로 읽는다.
+  //  1) 피클 미니앱 백엔드(POST api/ocr): 서버에서 PaddleOCR(ONNX) 모델로 읽는다 — 보통 1~3초.
+  //  2) 기기 안 Tesseract WASM: 백엔드가 없는 공개 웹(GitHub Pages)과, 서버가 안 될 때.
+  //     같은 폴더 파일: ocr-core-simd.js · ocr-core-plain.js · ocr-kor-data.js
+  // 어느 쪽이든 사진은 먼저 1400px 안쪽 JPEG로 줄여서 넘긴다(휴대폰 원본 사진 메모리 보호 + 백엔드 192KB 한도).
   var OCR_FILES = { simd: 'ocr-core-simd.js', plain: 'ocr-core-plain.js', lang: 'ocr-kor-data.js' };
+  var OCR_API = 'api/ocr';
+  var OCR_UPLOAD_MAX = 160000;
+  var OCR_PLANS = [
+    { max: 1400, q: 0.82 }, { max: 1400, q: 0.66 }, { max: 1200, q: 0.60 },
+    { max: 1050, q: 0.55 }, { max: 900, q: 0.50 }
+  ];
   var ocrEng = { mod: null, api: null, loading: null, coreLoaded: null };
   var ocrState = { busy: false, mode: 'mine', matched: [], others: [], rows: 0, lastText: '' };
+  var ocrBackend = { dead: false };
 
+  function ocrPaint() {
+    return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 30); }); });
+  }
+  function ocrSaveDiag(d) {
+    try {
+      d.ua = (navigator.userAgent || '').slice(0, 140);
+      d.init = (typeof window.initialData !== 'undefined' && window.initialData !== null) ? 1 : 0;
+      localStorage.setItem('vg_ocr_diag', JSON.stringify(d));
+    } catch (e) {}
+  }
+  function ocrIsImageFile(file) {
+    var t = String((file && file.type) || '').toLowerCase();
+    var n = String((file && file.name) || '');
+    if (/^image\//.test(t)) return true;
+    if (/\.(png|jpe?g|webp|bmp|gif|heic|heif)$/i.test(n)) return true;
+    // 안드로이드 갤러리에서 형식이 비어 오거나 octet-stream 으로 오는 경우 — 열어 보고 판단한다
+    if (!t || t === 'application/octet-stream') return true;
+    return false;
+  }
+
+  // ---- WASM(기기 안 Tesseract) 엔진 ----
+  function ocrWasmBlocked() {
+    try {
+      if (typeof WebAssembly !== 'object' || !WebAssembly || typeof WebAssembly.Module !== 'function') return 'no-webassembly';
+      new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+      return '';
+    } catch (e) { return String((e && e.message) || e).slice(0, 90); }
+  }
   function ocrLoadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -6102,7 +6139,7 @@
       s.onload = function () { resolve(); };
       s.onerror = function () {
         if (s.parentNode) s.parentNode.removeChild(s);
-        reject(new Error('OCR 파일을 불러오지 못했어요'));
+        reject(new Error('OCR 파일을 불러오지 못했어요 (' + src + ')'));
       };
       document.head.appendChild(s);
     });
@@ -6119,17 +6156,21 @@
     for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
     return out;
   }
-  function ocrPaint() {
-    return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 30); }); });
-  }
   function ocrLoadEngine(onNote) {
     if (ocrEng.mod) return Promise.resolve(ocrEng.mod);
     if (ocrEng.loading) return ocrEng.loading;
     ocrEng.loading = (async function () {
+      var blocked = ocrWasmBlocked();
+      if (blocked) {
+        var ew = new Error('기기 안 글자 인식(WebAssembly)이 이 화면에서 막혀 있어요');
+        ew.wasmBlocked = blocked;
+        throw ew;
+      }
       if (onNote) { onNote('인식 엔진 준비 중… (처음 한 번만 불러와요)'); await ocrPaint(); }
       if (!window.__VG_OCR_LANG || !window.__VG_OCR_LANG.kor) await ocrLoadScript(OCR_FILES.lang);
       var order = ocrSimdSupported() ? [OCR_FILES.simd, OCR_FILES.plain] : [OCR_FILES.plain, OCR_FILES.simd];
       var mod = null;
+      var lastErr = '';
       for (var i = 0; i < order.length && !mod; i++) {
         try {
           if (typeof TesseractCore !== 'function' || ocrEng.coreLoaded !== order[i]) {
@@ -6138,9 +6179,13 @@
           }
           if (typeof TesseractCore !== 'function') throw new Error('TesseractCore 없음');
           mod = await TesseractCore({});
-        } catch (e) { mod = null; }
+        } catch (e) { mod = null; lastErr = String((e && e.message) || e).slice(0, 90); }
       }
-      if (!mod) throw new Error('OCR 엔진을 불러오지 못했어요. 사진 선택 대신 매장 이름을 붙여넣어 주세요.');
+      if (!mod) {
+        var em = new Error('OCR 엔진을 불러오지 못했어요. 사진 선택 대신 매장 이름을 붙여넣어 주세요.');
+        em.detail = lastErr;
+        throw em;
+      }
       if (onNote) { onNote('글자 인식 모델 준비 중…'); await ocrPaint(); }
       mod.FS.writeFile('./kor.traineddata', ocrB64ToBytes(window.__VG_OCR_LANG.kor));
       ocrEng.mod = mod;
@@ -6158,12 +6203,30 @@
     ocrEng.api = api;
     return api;
   }
-  function ocrLoadBitmap(blob) {
-    if (typeof createImageBitmap === 'function') {
-      return createImageBitmap(blob).catch(function () { return ocrLoadImg(blob); });
+  async function ocrRunLocal(bytes, onNote) {
+    var mod = await ocrLoadEngine(onNote);
+    if (onNote) { onNote('글자를 인식하는 중… (기기 안 인식)'); await ocrPaint(); }
+    var api = ocrGetApi(mod);
+    mod.FS.writeFile('/input', bytes);
+    try { api.Clear(); } catch (e) {}
+    api.SetVariable('tessedit_pageseg_mode', '4');
+    var sr = api.SetImageFile(1, 0);
+    if (sr === 1) throw new Error('사진을 글자 이미지로 읽지 못했어요');
+    var text = api.GetUTF8Text() || '';
+    var res = ocrMatchText(text);
+    if (!res.matched.length && !res.others.length) {
+      if (onNote) { onNote('글자를 다시 읽어 보는 중…'); await ocrPaint(); }
+      try { api.Clear(); } catch (e2) {}
+      api.SetVariable('tessedit_pageseg_mode', '6');
+      api.SetImageFile(1, 0);
+      var text2 = api.GetUTF8Text() || '';
+      var res2 = ocrMatchText(text2);
+      if (res2.matched.length || res2.others.length) { text = text2; res = res2; }
     }
-    return ocrLoadImg(blob);
+    return { text: text, res: res };
   }
+
+  // ---- 사진 → 작은 JPEG (휴대폰 대용량 사진도 안전하게) ----
   function ocrLoadImg(blob) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(blob);
@@ -6173,28 +6236,111 @@
       im.src = url;
     });
   }
-  // 표 이미지는 글자가 작으니 ~1400px 폭까지 키워서(2~3배) 색 그대로 OCR에 넣는다.
-  function ocrMakeCanvas(bmp) {
-    var sw = bmp.width || bmp.naturalWidth, sh = bmp.height || bmp.naturalHeight;
-    if (!sw || !sh) throw new Error('사진 크기를 읽지 못했어요');
-    var scale = Math.max(1, Math.min(4, 1400 / sw));
-    if (sw * scale > 3000) scale = 3000 / sw;
-    if (sh * scale > 4000) scale = Math.min(scale, 4000 / sh);
+  async function ocrDecode(file) {
+    var errs = [];
+    if (typeof createImageBitmap === 'function') {
+      try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+      catch (e1) { errs.push('bitmap:' + String((e1 && e1.message) || e1).slice(0, 60)); }
+      try { return await createImageBitmap(file); }
+      catch (e2) { errs.push('bitmap2:' + String((e2 && e2.message) || e2).slice(0, 60)); }
+    }
+    try { return await ocrLoadImg(file); }
+    catch (e3) { errs.push('img:' + String((e3 && e3.message) || e3).slice(0, 60)); }
+    var err = new Error('사진을 열지 못했어요. HEIC 같은 지원되지 않는 형식이면 갤러리에서 JPG·PNG·스크린샷으로 다시 시도해 주세요.');
+    err.detail = errs.join(' | ');
+    throw err;
+  }
+  function ocrDrawCanvas(src, sw, sh, maxSide) {
+    var longest = Math.max(sw, sh);
+    var scale = maxSide / longest;
+    if (scale > 3) scale = 3;      // 아주 작은 캡처(스크린샷)는 글자가 작으니 3배까지 키운다
+    if (!(scale > 0)) scale = 1;
     var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+    var px = w * h;
+    if (px > 2600000) { var k = Math.sqrt(2600000 / px); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k)); }
     var cv = document.createElement('canvas');
     cv.width = w; cv.height = h;
     var cx = cv.getContext('2d');
     cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, w, h);
     cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
-    cx.drawImage(bmp, 0, 0, w, h);
+    cx.drawImage(src, 0, 0, w, h);
     return cv;
   }
-  function ocrCanvasBytes(cv) {
+  function ocrCanvasToBlob(cv, type, q) {
+    return new Promise(function (resolve) {
+      if (cv.toBlob) {
+        try { cv.toBlob(function (b) { resolve(b || null); }, type, q); return; } catch (e) {}
+      }
+      try {
+        var durl = cv.toDataURL(type, q);
+        var bin = atob(durl.split(',')[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], { type: type }));
+      } catch (e2) { resolve(null); }
+    });
+  }
+  function ocrBlobBytes(blob) {
+    if (blob.arrayBuffer) return blob.arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
     return new Promise(function (resolve, reject) {
-      cv.toBlob(function (b) {
-        if (!b) { reject(new Error('사진을 변환하지 못했어요')); return; }
-        b.arrayBuffer().then(function (ab) { resolve(new Uint8Array(ab)); }, reject);
-      }, 'image/png');
+      var fr = new FileReader();
+      fr.onload = function () { resolve(new Uint8Array(fr.result)); };
+      fr.onerror = function () { reject(new Error('사진을 읽지 못했어요')); };
+      fr.readAsArrayBuffer(blob);
+    });
+  }
+  async function ocrPrepare(file) {
+    var src = await ocrDecode(file);
+    var sw = src.width || src.naturalWidth || 0, sh = src.height || src.naturalHeight || 0;
+    if (!sw || !sh) throw new Error('사진 크기를 읽지 못했어요');
+    var lastBlob = null, lastW = 0, lastH = 0, lastPlan = 0;
+    for (var i = 0; i < OCR_PLANS.length; i++) {
+      var pl = OCR_PLANS[i];
+      var cv = ocrDrawCanvas(src, sw, sh, pl.max);
+      var blob = await ocrCanvasToBlob(cv, 'image/jpeg', pl.q);
+      if (!blob) continue;
+      lastBlob = blob; lastW = cv.width; lastH = cv.height; lastPlan = i;
+      if (blob.size <= OCR_UPLOAD_MAX) break;
+    }
+    if (typeof src.close === 'function') { try { src.close(); } catch (e) {} }
+    if (!lastBlob) throw new Error('사진을 변환하지 못했어요');
+    var bytes = await ocrBlobBytes(lastBlob);
+    return { bytes: bytes, w: lastW, h: lastH, srcW: sw, srcH: sh, plan: lastPlan };
+  }
+
+  // ---- 피클 미니앱 백엔드 OCR ----
+  function ocrBackendPossible() {
+    if (ocrBackend.dead) return false;
+    // 피클 앱은 미니앱을 열 때 백엔드의 api/load 답을 window.initialData 로 넣어 준다.
+    // 백엔드가 없는 공개 웹(GitHub Pages)에는 이 값이 없다 → 기기 안 WASM 으로 간다.
+    try { return typeof window.initialData !== 'undefined' && window.initialData !== null; } catch (e) { return false; }
+  }
+  function ocrBackendCall(bytes) {
+    var ctrl = null, timer = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 9000);
+      }
+    } catch (e) {}
+    var opts = { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: bytes, credentials: 'same-origin' };
+    if (ctrl) opts.signal = ctrl.signal;
+    var p;
+    try { p = fetch(OCR_API, opts); } catch (e) { return Promise.reject(e); }
+    return p.then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) { var er = new Error('HTTP ' + r.status); er.status = r.status; throw er; }
+      return r.json();
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    }).then(function (j) {
+      if (!j || !j.ok || typeof j.text !== 'string') {
+        var e2 = new Error((j && j.error) || 'ocr_failed');
+        e2.status = 200;
+        throw e2;
+      }
+      return j;
     });
   }
 
@@ -6386,37 +6532,54 @@
   }
   async function ocrHandleFile(file) {
     if (!file || ocrState.busy) return;
-    var isImg = /^image\//.test(file.type || '') || /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name || '');
-    if (!isImg) { ocrSetStatus('사진 파일(png·jpg)만 인식할 수 있어요.', 'warn'); return; }
     ocrState.busy = true;
     ocrResetUi(true);
     $('ocrPick').classList.add('is-busy');
     var t0 = Date.now();
+    var diag = { v: 2, at: new Date().toISOString(), ok: false, path: '', steps: [] };
     try {
       ocrSetStatus('사진 확인 중…', 'busy'); await ocrPaint();
-      var mod = await ocrLoadEngine(function (msg) { ocrSetStatus(msg, 'busy'); });
-      ocrSetStatus('사진을 읽기 좋게 키우는 중…', 'busy'); await ocrPaint();
-      var api = ocrGetApi(mod);
-      var bmp = await ocrLoadBitmap(file);
-      var cv = ocrMakeCanvas(bmp);
-      var bytes = await ocrCanvasBytes(cv);
-      ocrSetStatus('글자를 인식하는 중… (보통 2~5초)', 'busy'); await ocrPaint();
-      mod.FS.writeFile('/input', bytes);
-      try { api.Clear(); } catch (e) {}
-      api.SetVariable('tessedit_pageseg_mode', '4');
-      var sr = api.SetImageFile(1, 0);
-      if (sr === 1) throw new Error('사진을 글자 이미지로 읽지 못했어요');
-      var text = api.GetUTF8Text() || '';
-      var res = ocrMatchText(text);
-      if (!res.matched.length && !res.others.length) {
-        ocrSetStatus('글자를 다시 읽어 보는 중…', 'busy'); await ocrPaint();
-        try { api.Clear(); } catch (e2) {}
-        api.SetVariable('tessedit_pageseg_mode', '6');
-        api.SetImageFile(1, 0);
-        var text2 = api.GetUTF8Text() || '';
-        var res2 = ocrMatchText(text2);
-        if (res2.matched.length || res2.others.length) { text = text2; res = res2; }
+      if (!ocrIsImageFile(file)) {
+        diag.steps.push('type:' + (file.type || '') + ' name:' + String(file.name || '').slice(0, 40));
+        throw new Error('사진 파일(png·jpg)만 인식할 수 있어요.');
       }
+      diag.file = { t: String(file.type || '').slice(0, 30), sz: file.size || 0 };
+      ocrSetStatus('사진을 읽기 좋게 줄이는 중…', 'busy'); await ocrPaint();
+      var img = await ocrPrepare(file);
+      diag.img = { sw: img.srcW, sh: img.srcH, w: img.w, h: img.h, bytes: img.bytes.length, plan: img.plan };
+      var text = null;
+      var res = null;
+      // 1) 서버(피클 미니앱 백엔드) OCR 먼저
+      if (ocrBackendPossible()) {
+        ocrSetStatus('글자를 인식하는 중…', 'busy'); await ocrPaint();
+        try {
+          var j = await ocrBackendCall(img.bytes);
+          text = j.text || '';
+          res = ocrMatchText(text);
+          diag.path = 'server';
+          diag.steps.push('server ok ' + (j.total_ms || j.ms || '?') + 'ms');
+        } catch (be) {
+          diag.steps.push('server fail: ' + String((be && be.message) || be).slice(0, 90));
+          if (be && (be.status === 404 || be.status === 405 || be.status === 501 || be.status === 403 || be.status === 400 || be.status === 413)) ocrBackend.dead = true;
+          text = null;
+        }
+      } else {
+        diag.steps.push('server skip');
+      }
+      // 2) 기기 안 WASM OCR (공개 웹이거나, 서버가 안 됐을 때)
+      if (text === null) {
+        var wbad = ocrWasmBlocked();
+        if (wbad) {
+          diag.steps.push('wasm blocked: ' + wbad);
+          throw new Error('이 화면에서는 사진 글자 인식이 막혀 있어요. 매장 이름을 아래 칸에 붙여넣어 ‘텍스트로 매장 자동 체크’를 눌러 주세요.');
+        }
+        var lr = await ocrRunLocal(img.bytes, function (msg) { ocrSetStatus(msg, 'busy'); });
+        text = lr.text; res = lr.res;
+        diag.path = 'device';
+        diag.steps.push('device ok');
+      }
+      diag.ok = true;
+      diag.text = String(text || '').slice(0, 300);
       ocrState.matched = res.matched;
       ocrState.others = res.others;
       ocrState.rows = res.lines;
@@ -6438,8 +6601,14 @@
         ocrSetStatus('사진에서 매장을 찾지 못했어요. 매장명이 크게 보이는 사진으로 다시 시도해 주세요.', 'warn');
       }
     } catch (err) {
+      diag.ok = false;
+      diag.err = String((err && err.message) || err).slice(0, 200);
+      if (err && err.detail) diag.detail = String(err.detail).slice(0, 200);
       ocrSetStatus((err && err.message) ? err.message : '사진을 인식하지 못했어요', 'warn');
     } finally {
+      diag.ms = Date.now() - t0;
+      try { diag.wb = ocrWasmBlocked(); } catch (e) {}
+      ocrSaveDiag(diag);
       ocrState.busy = false;
       $('ocrPick').classList.remove('is-busy');
     }
