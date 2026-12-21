@@ -6310,10 +6310,10 @@
 
   // ---- 피클 미니앱 백엔드 OCR ----
   function ocrBackendPossible() {
-    if (ocrBackend.dead) return false;
-    // 피클 앱은 미니앱을 열 때 백엔드의 api/load 답을 window.initialData 로 넣어 준다.
-    // 백엔드가 없는 공개 웹(GitHub Pages)에는 이 값이 없다 → 기기 안 WASM 으로 간다.
-    try { return typeof window.initialData !== 'undefined' && window.initialData !== null; } catch (e) { return false; }
+    // 백엔드는 한 번 실패(404/405/501)하면 이 화면을 새로 열기 전까지 다시 부르지 않는다.
+    // 피클 미니앱에는 백엔드가 늘 있고, 백엔드가 없는 공개 웹(GitHub Pages)에서는
+    // 첫 시도가 404 로 끝나 곧바로 기기 안 WASM 길로 간다.
+    return !ocrBackend.dead;
   }
   function ocrBackendCall(bytes) {
     var ctrl = null, timer = null;
@@ -6560,7 +6560,7 @@
           diag.steps.push('server ok ' + (j.total_ms || j.ms || '?') + 'ms');
         } catch (be) {
           diag.steps.push('server fail: ' + String((be && be.message) || be).slice(0, 90));
-          if (be && (be.status === 404 || be.status === 405 || be.status === 501 || be.status === 403 || be.status === 400 || be.status === 413)) ocrBackend.dead = true;
+          if (be && (be.status === 404 || be.status === 405 || be.status === 501)) ocrBackend.dead = true;
           text = null;
         }
       } else {
