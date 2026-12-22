@@ -1444,18 +1444,18 @@
     outline: 2px solid var(--accent-strong); outline-offset: 2px;
   }
 
-  /* type selector inside the new / edit delivery sheet */
-  .ntc-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* type selector inside the new / edit delivery sheet — v28: 유형 4칸 한 줄 (취합 · 택배 도착 · 반품 · 공지) */
+  .ntc-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .ntc-type-btn {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    min-height: 62px; min-width: 0; padding: 7px 4px;
-    border: 2px solid var(--rule); border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-height: 54px; min-width: 0; padding: 6px 2px;
+    border: 2px solid var(--rule); border-radius: 12px;
     background: var(--card); color: var(--text); text-align: center; cursor: pointer;
     transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
   }
   .ntc-type-btn:active { transform: scale(.96); }
-  .ntc-type-btn .ntc-type-name { font-size: 15.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
-  .ntc-type-btn .ntc-type-desc { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--quiet); white-space: nowrap; }
+  .ntc-type-btn .ntc-type-name { font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; white-space: nowrap; }
+  .ntc-type-btn .ntc-type-desc { font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; color: var(--quiet); white-space: nowrap; }
   .ntc-type-btn[data-type="photo"][aria-pressed="true"] { background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink); }
   .ntc-type-btn[data-type="register"][aria-pressed="true"] { background: var(--blue-tab); border-color: var(--blue-tab); color: var(--blue-tab-ink); }
   .ntc-type-btn[data-type="notice"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
@@ -2685,7 +2685,7 @@
   }
   .sub-back[hidden], .sub-back-home[hidden] { display: none !important; }
   body[data-tab="home"] .sub-back,
-  body.modal-open .sub-back { display: none !important; }
+  body.modal-open:not(.ntc-sheet-open) .sub-back { display: none !important; }
   /* 본문 맨 아래 여백: 하단 뒤로 버튼(44px) + 간격(8px) + 탭바(53px) + 여유(19px) — 홈 화면은 기존 1화면 고정 유지 */
   body:not([data-tab="home"]) .app { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
   html.bigtext body:not([data-tab="home"]) .app { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
@@ -3792,6 +3792,76 @@
   }
   .rt-day:not(.is-active) { background: var(--rt-day-bg); border-color: var(--rt-day-border); color: var(--text); }
   .rt-type:not([aria-pressed="true"]) { background: var(--rt-type-bg); border-color: var(--rt-type-border); color: var(--text); }
+  /* =========================================================================
+     v28 — 취합 · 반품 · 전달(전달 탭) 하단 ← 뒤로 · 🏠 홈 상시 표시 + 새 항목 시트 압축
+     ========================================================================= */
+  /* ① 전달 탭 목록: 하단 버튼을 항상 표시 (모달 전환·키보드 리사이즈 뒤 hidden 이 남아도 보이게) */
+  body[data-tab="notices"]:not(.modal-open) .sub-back { display: flex !important; }
+  /* ② 새 항목 시트가 열려 있으면: 시트(z-index 70) 위에 버튼을 띄운다 (← 뒤로 = 시트 닫기 · 🏠 홈 = 닫고 홈으로) */
+  body.ntc-sheet-open .sub-back { z-index: 85; display: flex !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+  body.ntc-sheet-open #ntcBackdrop .sheet-modal { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  /* ③ 새 항목 시트 — 제목 · 메모 · 마감일 간격 압축 (첫 화면에 대상 매장 · 사진 인식이 더 보이게) */
+  #ntcBackdrop .sheet-modal { padding-top: 10px; }
+  #ntcBackdrop .form-title { font-size: 19px; }
+  #ntcBackdrop .form-close { width: 40px; height: 40px; }
+  #ntcBackdrop .form-sub { margin: 0 2px 2px; font-size: 12.5px; line-height: 1.4; }
+  #ntcBackdrop .f-group { margin-top: 8px; }
+  #ntcBackdrop .f-label { margin: 0 2px 4px; font-size: 14px; gap: 5px; }
+  #ntcBackdrop .f-opt { font-size: 12px; }
+  #ntcBackdrop .f-input { min-height: 44px; padding: 6px 12px; font-size: 16.5px; border-radius: 12px; }
+  #ntcBackdrop .ntc-due-row { gap: 6px; }
+  #ntcBackdrop .ntc-due-clear { min-height: 44px; min-width: 62px; border-radius: 12px; }
+  #ntcBackdrop .ocr-box { margin-bottom: 6px; padding: 8px; border-radius: 14px; }
+  #ntcBackdrop .ocr-title { font-size: 14px; }
+  #ntcBackdrop .ocr-mode-btn { min-height: 32px; padding: 0 9px; font-size: 12px; }
+  #ntcBackdrop .ocr-drop { margin-top: 6px; padding: 6px 8px; }
+  #ntcBackdrop .ocr-pick { min-height: 40px; padding: 0 12px; font-size: 14px; }
+  #ntcBackdrop .form-save { min-height: 50px; margin-top: 12px; font-size: 17px; border-radius: 14px; }
+  #ntcBackdrop .form-cancel { min-height: 44px; margin-top: 6px; font-size: 15px; border-radius: 14px; }
+  html.compact-mode #ntcBackdrop .sheet-modal { padding-top: 8px; }
+  html.compact-mode #ntcBackdrop .form-title { font-size: 18px; }
+  html.compact-mode #ntcBackdrop .form-close { width: 36px; height: 36px; }
+  html.compact-mode #ntcBackdrop .form-sub { font-size: 12px; }
+  html.compact-mode #ntcBackdrop .f-group { margin-top: 6px; }
+  html.compact-mode #ntcBackdrop .f-label { margin: 0 2px 3px; font-size: 13px; }
+  html.compact-mode #ntcBackdrop .f-opt { font-size: 11.5px; }
+  html.compact-mode #ntcBackdrop .f-input { min-height: 40px; padding: 5px 10px; font-size: 16px; border-radius: 11px; }
+  html.compact-mode #ntcBackdrop .ntc-due-clear { min-height: 40px; min-width: 58px; }
+  html.compact-mode .ntc-type-btn { min-height: 48px; padding: 5px 2px; }
+  html.compact-mode .ntc-type-btn .ntc-type-name { font-size: 13px; }
+  html.compact-mode .ntc-type-btn .ntc-type-desc { font-size: 10px; }
+  html.compact-mode #ntcBackdrop .ocr-box { padding: 6px 8px; border-radius: 13px; }
+  html.compact-mode #ntcBackdrop .ocr-title { font-size: 13px; }
+  html.compact-mode #ntcBackdrop .ocr-mode-btn { min-height: 30px; font-size: 11.5px; }
+  html.compact-mode #ntcBackdrop .ocr-pick { min-height: 38px; font-size: 13.5px; }
+  html.compact-mode #ntcBackdrop .form-save { min-height: 46px; margin-top: 10px; font-size: 16px; }
+  html.compact-mode #ntcBackdrop .form-cancel { min-height: 42px; }
+
+  /* ④ 스페셜 → 자주 쓰는 문구: 한 화면에 매니저 이름 · 전화번호까지 (살짝씩만 조임) */
+  #spPhraseView .sp-card { padding-top: 0; padding-bottom: 8px; }
+  #spPhraseView .sp-label { margin: 6px 2px 4px; }
+  #spPhraseView .qf-tpl-desc { margin: 2px 2px 0; }
+  #spPhraseView .qf-preview { padding: 6px 10px; line-height: 1.42; }
+  #spPhraseView .qf-acts { margin-top: 4px; }
+  #spPhraseView .qf-acts .ntc-copy { min-height: 48px; }
+  #spPhraseView .qf-store-toggle { min-height: 42px; margin-top: 4px; }
+  #spPhraseView .qf-daterow .qf-field { margin-top: 5px; }
+  #spPhraseView .qf-cap { margin-bottom: 2px; }
+  #spPhraseView .qf-namerow { margin-top: 5px; }
+  html.compact-mode #spPhraseView .sp-card { padding-bottom: 6px; }
+  html.compact-mode #spPhraseView .sp-label { font-size: 11.5px; margin: 5px 2px 3px; }
+  html.compact-mode #spPhraseView .qf-tpl { min-height: 44px; }
+  html.compact-mode #spPhraseView .qf-tpl-desc { font-size: 11px; margin: 2px 2px 0; }
+  html.compact-mode #spPhraseView .qf-preview { padding: 4px 9px; font-size: 13px; line-height: 1.4; min-height: 0; }
+  html.compact-mode #spPhraseView .qf-acts { margin-top: 3px; }
+  html.compact-mode #spPhraseView .qf-acts .ntc-copy { min-height: 44px; }
+  html.compact-mode #spPhraseView .qf-store-toggle { min-height: 44px; margin-top: 3px; }
+  html.compact-mode #spPhraseView .qf-input { height: 36px; }
+  html.compact-mode #spPhraseView .qf-date-preview { min-height: 36px; }
+  html.compact-mode #spPhraseView .qf-daterow .qf-field { margin-top: 4px; }
+  html.compact-mode #spPhraseView .qf-cap { margin-bottom: 2px; }
+  html.compact-mode #spPhraseView .qf-namerow { margin-top: 4px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -4885,7 +4955,7 @@
           <span class="ntc-type-desc">취합 완료</span>
         </button>
         <button class="ntc-type-btn" type="button" data-type="register" aria-pressed="false">
-          <span class="ntc-type-name">택배 도착 확인</span>
+          <span class="ntc-type-name">택배 도착</span>
           <span class="ntc-type-desc">도착 · 미도착</span>
         </button>
         <button class="ntc-type-btn" type="button" data-type="pickup" aria-pressed="false">
@@ -7242,8 +7312,13 @@
   // ---- 하단 고정 버튼: ← 뒤로(흰색) · 🏠 홈(빨간색) — 모든 서브 화면 공통 ----
   // 상세(카드 열림·내부 서브화면)에서는 한 단계 뒤로, 아니면 이전 화면(없으면 홈)으로.
   var subBackState = { action: 'back' };
+  function ntcSheetOpen() {
+    var b = $('ntcBackdrop');
+    return !!(b && !b.hidden);
+  }
   function subBackGet() {
     var tab = (state && state.tab) || document.body.getAttribute('data-tab') || 'home';
+    if (ntcSheetOpen()) return { aria: '새 항목 창 닫기', action: 'ntc-close' };
     if (tab === 'home') return null;
     if (tab === 'notices' && ntc && ntc.openId) return { aria: '목록으로 돌아가기', action: 'list' };
     if (tab === 'goal' && state.goalView === 'calc') return { aria: '매장별 달성율로 뒤로 가기', action: 'goal-stores' };
@@ -7253,14 +7328,21 @@
   function updateSubBack() {
     var bar = $('subBack');
     if (!bar) return;
+    var sheetOpen = ntcSheetOpen();
     var modalOpen = document.body.classList.contains('modal-open');
     var st = subBackGet();
-    if (!st || modalOpen) { bar.hidden = true; return; }
+    if (!st || (modalOpen && !sheetOpen)) { bar.hidden = true; return; }
     bar.hidden = false;
-    var tb = $('homeTabbar');
-    if (tb) {
-      var th = tb.getBoundingClientRect().height;
-      if (th > 0) bar.style.bottom = (Math.round(th) + 8) + 'px';
+    if (sheetOpen) {
+      // v28: 새 항목 시트 위 — 시트(z-index 70) 위 z-index 85, 아래 여백은 CSS(body.ntc-sheet-open)가 맡는다
+      bar.style.bottom = '';
+    } else {
+      document.body.classList.remove('ntc-sheet-open');
+      var tb = $('homeTabbar');
+      if (tb) {
+        var th = tb.getBoundingClientRect().height;
+        if (th > 0) bar.style.bottom = (Math.round(th) + 8) + 'px';
+      }
     }
     subBackState = st;
     var btn = $('subBackBtn');
@@ -7281,6 +7363,7 @@
   }
   function subBackGo() {
     var st = subBackState || { action: 'back' };
+    if (st.action === 'ntc-close') { closeNoticeForm(); return; }
     if (st.action === 'list') {
       var openId = ntc.openId;
       ntc.openId = null;
@@ -7304,7 +7387,10 @@
   (function initSubBack() {
     var btn = $('subBackBtn'), home = $('subBackHome');
     if (btn) btn.addEventListener('click', subBackGo);
-    if (home) home.addEventListener('click', function () { setTab('home'); });
+    if (home) home.addEventListener('click', function () {
+      if (ntcSheetOpen()) closeNoticeForm();
+      setTab('home');
+    });
     window.addEventListener('resize', updateSubBack);
     updateSubBack();
   })();
@@ -8527,6 +8613,7 @@
       modalReturnFocus = null;
     }
     if (!$('ntcBackdrop').hidden) { ntcForm.open = false; $('ntcBackdrop').hidden = true; }
+    document.body.classList.remove('ntc-sheet-open');
     if (!$('tplBackdrop').hidden) { tplMgr.open = false; $('tplBackdrop').hidden = true; }
     document.body.classList.remove('modal-open');
     applyTheme(effectiveTheme(), false);
@@ -9205,9 +9292,13 @@
     renderNtcChips();
     $('ntcBackdrop').hidden = false;
     document.body.classList.add('modal-open');
+    document.body.classList.add('ntc-sheet-open');
     var sheet = $('ntcBackdrop').querySelector('.sheet-modal');
     if (sheet) sheet.scrollTop = 0;
-    focusField($('ntcTitleInput'));
+    // v28: 열 때 제목 칸으로 시트·본문을 스크롤하지 않는다(맨 위 제목·유형부터 보이게) — 커서만 넣는다
+    var ti = $('ntcTitleInput');
+    if (ti) { try { ti.focus({ preventScroll: true }); } catch (e) { try { ti.focus(); } catch (e2) {} } }
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
 
   function closeNoticeForm() {
@@ -9215,6 +9306,8 @@
     ntcForm.open = false;
     $('ntcBackdrop').hidden = true;
     document.body.classList.remove('modal-open');
+    document.body.classList.remove('ntc-sheet-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
     var ret = ntcForm.returnFocus;
     ntcForm.returnFocus = null;
     if (ret && ret.focus && document.body.contains(ret)) {
