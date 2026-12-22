@@ -9,6 +9,7 @@
     try {
       var t = window.localStorage.getItem('vg_theme');
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      if (window.localStorage.getItem('vg_density') === 'compact') document.documentElement.classList.add('compact-mode');
     } catch (e) {}
   })();
 </script>
@@ -2654,6 +2655,45 @@
   .htb:active { transform: scale(.96); }
   .htb:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
 
+  /* ---- bottom fixed back button (sub screens only, just above the 5-tab bar) ---- */
+  .sub-back {
+    position: fixed; z-index: 39;
+    right: max(12px, calc(50% - 360px + 10px));
+    bottom: calc(53px + env(safe-area-inset-bottom) + 8px);
+    display: flex; align-items: center; gap: 6px;
+    max-width: calc(100vw - 24px);
+  }
+  .sub-back[hidden], .sub-back-home[hidden] { display: none !important; }
+  body[data-tab="home"] .sub-back,
+  body.modal-open .sub-back { display: none !important; }
+  /* 본문 맨 아래 여백: 하단 뒤로 버튼(44px) + 간격(8px) + 탭바(53px) + 여유(19px) — 홈 화면은 기존 1화면 고정 유지 */
+  body:not([data-tab="home"]) .app { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+  html.bigtext body:not([data-tab="home"]) .app { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+  .sub-back-btn, .sub-back-home {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; border-radius: 999px;
+    font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, filter 140ms ease-out;
+  }
+  .sub-back-btn {
+    gap: 6px; padding: 0 16px 0 12px;
+    border: 2px solid var(--home-nav-bg); background: var(--home-nav-bg); color: var(--home-nav-ink);
+    font-size: 16px;
+    box-shadow: 0 0 0 2px var(--ground), 0 4px 14px rgb(0 0 0 / .32);
+  }
+  .sub-back-btn .glyph { width: 21px; height: 21px; }
+  .sub-back-home {
+    gap: 4px; padding: 0 12px 0 9px;
+    border: 2px solid var(--home-nav-bg); background: var(--card); color: var(--text);
+    font-size: 14.5px;
+    box-shadow: 0 0 0 2px var(--ground), 0 4px 14px rgb(0 0 0 / .22);
+  }
+  .sub-back-home .glyph { width: 17px; height: 17px; }
+  .sub-back-btn:active, .sub-back-home:active { transform: scale(.96); filter: brightness(.94); }
+  .sub-back-btn:focus-visible, .sub-back-home:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  html.bigtext .sub-back-btn { font-size: 14px; padding: 0 13px 0 10px; }
+  html.bigtext .sub-back-home { font-size: 12.5px; padding: 0 10px 0 8px; }
+
   /* ---- segmented tabs: strong active fill + white ink, muted gray inactive ---- */
   .goal-switch, .tctabs, .tc-switch { background: var(--seg-track); }
   .goal-pill, .tctab, .tc-pill { background: var(--seg-off-bg); color: var(--seg-off-ink); font-weight: 700; }
@@ -2910,7 +2950,321 @@
   .qf-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .qf-acts .ntc-copy { margin-top: 0; min-height: 54px; padding: 0 8px; gap: 6px; font-size: 16px; }
   .qf-share { background: var(--teal-tab); color: var(--teal-tab-ink); }
-  .qf-acts .ntc-copy:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  /* ---- v18: 상단 대시보드(.summary)는 홈 화면 전용 ---- */
+  body:not([data-tab="home"]) .summary { display: none !important; }
+
+  /* ---- v18: 화면 밀도 토글 [작게 | 크게] (라이트/다크 옆) ---- */
+  .density-toggle {
+    flex: none; display: inline-flex; align-items: stretch; gap: 2px;
+    padding: 3px; border-radius: 999px;
+    border: 1px solid var(--b3-hero-border); background: var(--b3-pill-bg);
+  }
+  .density-btn {
+    min-height: 36px; padding: 0 9px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--text);
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: background-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .density-btn.is-active { background: var(--text); color: var(--card); font-weight: 800; }
+  .density-btn:active { transform: scale(.96); }
+  .density-btn:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
+  html.bigtext .density-btn { font-size: 10px; padding: 0 6px; }
+
+  /* ---- v18: 동선 보고 상단 고정 실시간 미리보기 바 ---- */
+  .rt-live {
+    position: sticky; top: 0; z-index: 30;
+    margin: 0 0 8px; padding: 7px 10px 8px;
+    border: 2px solid var(--teal-tab); border-radius: 14px;
+    background: var(--card); color: var(--text);
+    box-shadow: 0 4px 14px rgb(0 0 0 / .22);
+  }
+  .rt-live-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .rt-live-cap {
+    flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--teal-strong); white-space: nowrap;
+  }
+  .rt-live-cap .glyph { width: 14px; height: 14px; }
+  .rt-live-toggle {
+    flex: none; min-height: 36px; padding: 0 10px; border-radius: 999px;
+    border: 1.5px solid var(--teal-tab); background: var(--teal-off); color: var(--teal-off-ink);
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .rt-live-toggle:active { transform: scale(.96); filter: brightness(.95); }
+  .rt-live-toggle:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-live-current {
+    margin-top: 1px; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rt-live-all { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rt-live-title {
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--teal-strong);
+    padding: 1px 2px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rt-live-rows { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .rt-live-row {
+    padding: 2px 6px; border-radius: 8px; font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rt-live-row.is-cur { background: var(--teal-off); color: var(--teal-off-ink); font-weight: 800; }
+
+  /* ================= 화면 밀도: 작게(html.compact-mode) ================= */
+  html.compact-mode .app { padding: 4px 8px calc(108px + env(safe-area-inset-bottom)); }
+  html.compact-mode body:not([data-tab="home"]) .app { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+  html.compact-mode body[data-tab="home"] .app { padding: 2px 8px calc(46px + env(safe-area-inset-bottom)); }
+  html.compact-mode .app-head { padding: 0 2px 2px; gap: 5px; }
+  html.compact-mode .app-name { font-size: 18px; }
+  html.compact-mode .theme-toggle { min-height: 36px; padding: 0 10px 0 8px; gap: 4px; font-size: 12px; }
+  html.compact-mode .theme-toggle .glyph { width: 15px; height: 15px; }
+  html.compact-mode .density-toggle { padding: 2px; }
+  html.compact-mode .density-btn { min-height: 32px; padding: 0 8px; font-size: 11.5px; }
+  html.compact-mode .section-bar { margin: 4px 0 4px; gap: 8px; }
+  html.compact-mode .back-home {
+    min-width: 148px; min-height: 44px; padding: 0 16px 0 30px; font-size: 16px; gap: 6px;
+    clip-path: polygon(0 50%, 20px 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 20px 100%);
+    -webkit-clip-path: polygon(0 50%, 20px 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 20px 100%);
+  }
+  html.compact-mode .back-home .glyph { width: 20px; height: 20px; }
+  html.compact-mode .back-home .back-home-arrow .glyph { width: 22px; height: 22px; }
+  html.compact-mode .section-bar-title { font-size: 15px; }
+
+  /* 하단 탭바 · 하단 뒤로 버튼 */
+  html.compact-mode .home-tabbar { padding: 2px 5px calc(2px + env(safe-area-inset-bottom)); }
+  html.compact-mode .htb { min-height: 38px; padding: 1px; font-size: 9.5px; }
+  html.compact-mode .htb .glyph { width: 18px; height: 18px; }
+  html.compact-mode .sub-back-btn { min-height: 36px; padding: 0 12px 0 9px; gap: 5px; font-size: 13.5px; }
+  html.compact-mode .sub-back-btn .glyph { width: 18px; height: 18px; }
+  html.compact-mode .sub-back-home { min-height: 36px; padding: 0 10px 0 7px; gap: 3px; font-size: 12px; }
+  html.compact-mode .sub-back-home .glyph { width: 15px; height: 15px; }
+
+  /* 홈 (1화면 고정 유지, 밀도만 축소) */
+  html.compact-mode body[data-tab="home"] .app-head { padding: 0 2px 2px; }
+  html.compact-mode body[data-tab="home"] .summary { padding: 6px 9px 7px; margin-bottom: 4px; border-radius: 16px; }
+  html.compact-mode .hero-top { gap: 8px; }
+  html.compact-mode .hero-gauge { width: 52px; height: 52px; }
+  html.compact-mode .hero-gauge-val { font-size: 14px; }
+  html.compact-mode .hero-gauge-val .sum-pct-u { font-size: 9.5px; }
+  html.compact-mode .hero-cap { font-size: 10.5px; }
+  html.compact-mode .hero-big { font-size: 17px; }
+  html.compact-mode .hero-big-unit { font-size: 11.5px; }
+  html.compact-mode .hero-sub { font-size: 10px; margin-top: 1px; }
+  html.compact-mode .hero-split { margin-top: 5px; padding-top: 5px; gap: 6px; }
+  html.compact-mode body[data-tab="home"] .summary .hero-split .sum-alert-rows { gap: 2px; }
+  html.compact-mode body[data-tab="home"] .summary .sum-alert-row,
+  html.compact-mode body[data-tab="home"] .summary .sum-alert-row.sum-alert-task { min-height: 28px; padding: 2px 6px 2px 8px; }
+  html.compact-mode body[data-tab="home"] .summary .sum-alert-head-title { font-size: 13px; }
+  html.compact-mode body[data-tab="home"] .summary .sum-alert-list { font-size: 13px; }
+  html.compact-mode .home-grid { gap: 4px; }
+  html.compact-mode body[data-tab="home"] .home-tile { padding: 4px 7px 5px; border-radius: 13px; }
+  html.compact-mode .home-tile-title { font-size: 12px; }
+  html.compact-mode .home-tile-ico { width: 25px; height: 25px; border-radius: 8px; }
+  html.compact-mode .home-tile-ico .glyph { width: 14px; height: 14px; }
+  html.compact-mode .home-tile-big { font-size: 17px; }
+  html.compact-mode .home-tile-unit { font-size: 11px; }
+  html.compact-mode .home-tile-sub,
+  html.compact-mode .home-tile-teamcal .home-tile-sub { font-size: 10.5px; }
+  html.compact-mode .home-tile-bar { height: 4px; }
+
+  /* 방문 목표 · 계산 */
+  html.compact-mode .goal-switch { padding: 3px; margin-bottom: 6px; border-radius: 13px; gap: 4px; }
+  html.compact-mode .goal-pill { min-height: 38px; font-size: 13px; border-radius: 10px; gap: 4px; }
+  html.compact-mode .goal-pill .glyph { width: 15px; height: 15px; }
+  html.compact-mode .toolbar { margin-bottom: 4px; gap: 4px; }
+  html.compact-mode .chip, html.compact-mode .edit-toggle { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+  html.compact-mode .stores { gap: 3px; }
+  html.compact-mode .tile { padding: 3px 4px 4px; border-radius: 9px; }
+  html.compact-mode .tile-top { height: 16px; }
+  html.compact-mode .tile-name { font-size: 11.5px; }
+  html.compact-mode .t-pct { font-size: 12.5px; }
+  html.compact-mode .tile-row { margin-top: 1px; }
+  html.compact-mode .tile-step { width: 24px; height: 24px; border-radius: 7px; }
+  html.compact-mode .t-done { font-size: 13.5px; }
+  html.compact-mode .t-slash, html.compact-mode .t-target { font-size: 10.5px; }
+  html.compact-mode .tile-bar { height: 3px; }
+  html.compact-mode .other-card { margin-top: 4px; padding: 4px 6px 4px 10px; }
+  html.compact-mode .other-val { font-size: 18px; }
+  html.compact-mode .stepper .step-md { width: 32px; height: 32px; }
+  html.compact-mode .total-card { margin-top: 4px; padding: 8px 10px; gap: 6px; border-radius: 13px; }
+  html.compact-mode .total-grid { gap: 8px; }
+  html.compact-mode .total-label { font-size: 12.5px; }
+  html.compact-mode .total-val { font-size: 24px; }
+  html.compact-mode .total-unit { font-size: 13px; }
+  html.compact-mode .total-basis { padding-top: 6px; }
+  html.compact-mode .section-cap { margin: 8px 4px 5px; font-size: 12px; }
+  html.compact-mode .calc-card { padding: 2px 12px; }
+  html.compact-mode .calc-row { padding: 5px 0; }
+  html.compact-mode .calc-label { font-size: 13.5px; }
+  html.compact-mode .calc-val { font-size: 17px; }
+  html.compact-mode .step-sm { width: 30px; height: 30px; }
+  html.compact-mode .res-card { padding: 8px 12px 10px; }
+  html.compact-mode .res-row { padding: 4px 0; }
+  html.compact-mode .res-label { font-size: 12.5px; }
+  html.compact-mode .res-val { font-size: 16px; }
+  html.compact-mode .res-hero { padding: 6px 0 4px; }
+  html.compact-mode .res-hero .res-val { font-size: 22px; }
+  html.compact-mode .res-note { margin-top: 4px; font-size: 11px; }
+  html.compact-mode .report-card { padding: 8px 10px 8px; }
+  html.compact-mode .report-title { font-size: 14px; }
+  html.compact-mode .report-meta { font-size: 11px; margin-top: 2px; }
+  html.compact-mode .sheet-wrap { margin-top: 6px; }
+  html.compact-mode .sheet { font-size: 11px; }
+  html.compact-mode .sheet th, html.compact-mode .sheet td { padding: 2px 5px; }
+  html.compact-mode .sheet th { font-size: 10.5px; }
+  html.compact-mode .report-acts { margin-top: 6px; gap: 6px; }
+  html.compact-mode .btn { min-height: 40px; font-size: 13.5px; }
+  html.compact-mode .report-acts .btn { font-size: 13px; }
+  html.compact-mode .kakao-box { margin-top: 6px; }
+  html.compact-mode .kakao-box summary { min-height: 40px; font-size: 13px; }
+  html.compact-mode .kakao-pre { font-size: 11px; line-height: 1.5; padding: 8px 10px; }
+  html.compact-mode .reset-cap { margin-top: 12px; }
+  html.compact-mode .reset-card { padding: 10px; }
+  html.compact-mode .btn-reset { min-height: 44px; font-size: 14px; }
+
+  /* 매장 정보 */
+  html.compact-mode .code-search-wrap { margin-bottom: 4px; }
+  html.compact-mode .code-search { min-height: 40px; font-size: 14.5px; border-radius: 11px; }
+  html.compact-mode .code-tools { margin-bottom: 4px; }
+  html.compact-mode .sort-chip { min-height: 36px; padding: 0 11px; font-size: 12.5px; }
+  html.compact-mode .add-row { margin-bottom: 4px; }
+  html.compact-mode .add-store { min-height: 40px; font-size: 13.5px; border-radius: 13px; }
+  html.compact-mode .code-list { gap: 4px; }
+  html.compact-mode .store-code-card { padding: 6px 7px 7px; gap: 3px; border-radius: 12px; }
+  html.compact-mode .scc-num { width: 20px; height: 20px; font-size: 11px; }
+  html.compact-mode .region-badge { font-size: 10.5px; padding: 0 6px; }
+  html.compact-mode .scc-name { font-size: 13px; line-height: 1.22; }
+  html.compact-mode .scc-meta { font-size: 11.5px; }
+  html.compact-mode .scc-meta b { font-size: 12.5px; }
+  html.compact-mode .scc-contract { font-size: 11.5px; line-height: 1.3; }
+  html.compact-mode .scc-contract b { font-size: 12.5px; }
+  html.compact-mode .dday { padding: 1px 6px; font-size: 11.5px; }
+  html.compact-mode .scc-contract .dday { padding: 0 5px; font-size: 10.5px; }
+  html.compact-mode .code-note { margin-top: 6px; font-size: 11.5px; }
+
+  /* 매장 정보 등록(bulk) */
+  html.compact-mode .bulk-lead { padding: 9px 11px; }
+  html.compact-mode .bulk-lead-title { font-size: 14.5px; }
+  html.compact-mode .bulk-lead-desc { font-size: 12.5px; }
+  html.compact-mode .bulk-lead-foot { margin-top: 5px; font-size: 11.5px; }
+  html.compact-mode .bulk-formats { margin-top: 6px; gap: 3px; }
+  html.compact-mode .bulk-formats li { font-size: 12px; }
+  html.compact-mode .bulk-pill { min-height: 40px; font-size: 13px; border-radius: 11px; }
+  html.compact-mode .bulk-hint { margin-top: 5px; font-size: 12px; }
+  html.compact-mode .bulk-input { min-height: 120px; margin-top: 4px; padding: 8px 10px; font-size: 13px; }
+  html.compact-mode .bulk-count { margin-top: 5px; font-size: 12.5px; }
+  html.compact-mode .form-save { min-height: 46px; margin-top: 10px; border-radius: 13px; font-size: 16px; }
+  html.compact-mode .form-cancel { min-height: 42px; margin-top: 6px; border-radius: 13px; font-size: 14px; }
+
+  /* 취합 · 반품 · 전달 */
+  html.compact-mode .ntc-add { min-height: 46px; padding: 5px 12px 5px 8px; border-radius: 14px; font-size: 15px; gap: 8px; }
+  html.compact-mode .ntc-add .ntc-ico { width: 34px; height: 34px; border-radius: 10px; }
+  html.compact-mode .ntc-add .ntc-ico .glyph { width: 18px; height: 18px; }
+  html.compact-mode .tctabs { padding: 3px; border-radius: 13px; gap: 4px; margin-bottom: 6px; }
+  html.compact-mode .tctab { min-height: 38px; font-size: 13.5px; border-radius: 10px; gap: 4px; }
+  html.compact-mode .tctab .glyph { width: 16px; height: 16px; }
+  html.compact-mode .ntc-tabs { margin: 6px 0 0; }
+  html.compact-mode .ntc-list { gap: 6px; margin-top: 6px; }
+  html.compact-mode .ntc-card { border-radius: 15px; }
+  html.compact-mode .ntc-head { min-height: 52px; padding: 6px 9px 6px 8px; gap: 8px; }
+  html.compact-mode .ntc-head .ntc-ico { width: 34px; height: 34px; border-radius: 10px; }
+  html.compact-mode .ntc-head .ntc-ico .glyph { width: 19px; height: 19px; }
+  html.compact-mode .ntc-head-main { gap: 2px; }
+  html.compact-mode .ntc-title { font-size: 15.5px; }
+  html.compact-mode .ntc-badge { padding: 1px 8px; font-size: 11.5px; }
+  html.compact-mode .ntc-done-tag { padding: 1px 8px; font-size: 11.5px; }
+  html.compact-mode .ntc-type { padding: 1px 7px; font-size: 11px; }
+  html.compact-mode .ntc-date { font-size: 11.5px; }
+  html.compact-mode .ntc-chev { width: 19px; height: 19px; }
+  html.compact-mode .ntc-body { padding: 2px 9px 10px; }
+  html.compact-mode .ntc-label { margin: 8px 2px 5px; font-size: 12.5px; }
+  html.compact-mode .ph-list { gap: 5px; margin-bottom: 5px; }
+  html.compact-mode .ph-pick { min-height: 36px; padding: 0 34px 0 10px; border-radius: 10px; }
+  html.compact-mode .ph-name { font-size: 13px; }
+  html.compact-mode .ph-add { min-height: 36px; font-size: 13px; }
+  html.compact-mode .ntc-msg { min-height: 72px; padding: 8px 10px; font-size: 14px; border-radius: 12px; line-height: 1.45; }
+  html.compact-mode .ntc-copy { min-height: 44px; font-size: 15px; border-radius: 13px; margin-top: 6px; }
+  html.compact-mode .ntc-btn-ico { width: 26px; height: 26px; border-radius: 8px; }
+  html.compact-mode .ntc-filter { min-height: 36px; padding: 0 10px; font-size: 12px; }
+  html.compact-mode .ntc-stores { gap: 5px; margin-top: 6px; }
+  html.compact-mode .ntc-stores.is-single { gap: 4px; }
+  html.compact-mode .ntc-stores.is-single .ntc-store { padding: 4px 5px 5px; gap: 3px; }
+  html.compact-mode .ntc-stores.is-single .ntc-store-name { font-size: 12px; }
+  html.compact-mode .ntc-stores.is-single .ntc-tog { height: 32px; min-height: 32px; font-size: 11.5px; }
+  html.compact-mode .ntc-store { padding: 6px 6px; gap: 4px; border-radius: 11px; }
+  html.compact-mode .ntc-store-name { font-size: 12.5px; }
+  html.compact-mode .ntc-tog { height: 32px; min-height: 32px; font-size: 11px; }
+  html.compact-mode .ntc-names { min-height: 40px; font-size: 13.5px; margin-top: 6px; }
+  html.compact-mode .ntc-foot { gap: 6px; margin-top: 6px; }
+  html.compact-mode .ntc-tool { min-height: 40px; font-size: 13.5px; }
+  html.compact-mode .ntc-empty { padding: 16px 12px 14px; margin-top: 6px; }
+
+  /* 스페셜 · 자주 쓰는 문구 */
+  html.compact-mode .sp-card { padding: 0 9px 10px; border-radius: 16px; }
+  html.compact-mode .sp-label { margin: 9px 2px 5px; font-size: 12.5px; }
+  html.compact-mode .sp-label .sp-hint { font-size: 11px; }
+  html.compact-mode .sp-chips { gap: 4px; }
+  html.compact-mode .sp-store { height: 32px; min-height: 32px; font-size: 12px; line-height: 29px; border-radius: 10px; }
+  html.compact-mode .qf-stores .sp-store { height: 34px; min-height: 34px; line-height: 31px; font-size: 12px; }
+  html.compact-mode .sp-clear { min-height: 42px; margin-top: 6px; font-size: 14.5px; border-radius: 13px; }
+  html.compact-mode .qf-tpls { gap: 4px; }
+  html.compact-mode .qf-tpl { min-height: 38px; font-size: 12.5px; border-radius: 10px; }
+  html.compact-mode .qf-tpl-desc { margin-top: 4px; font-size: 11.5px; }
+  html.compact-mode .qf-field { margin-top: 6px; }
+  html.compact-mode .qf-cap { margin-bottom: 4px; font-size: 12px; }
+  html.compact-mode .qf-input { height: 38px; font-size: 14px; border-radius: 10px; }
+  html.compact-mode .qf-date-preview { min-height: 38px; font-size: 13px; border-radius: 10px; }
+  html.compact-mode .qf-preview { padding: 8px 10px; min-height: 72px; max-height: 220px; font-size: 13.5px; line-height: 1.48; border-radius: 12px; }
+  html.compact-mode .qf-acts { gap: 6px; margin-top: 6px; }
+  html.compact-mode .qf-acts .ntc-copy { min-height: 44px; font-size: 14px; }
+
+  /* 팀 일정 · 동선 보고 */
+  html.compact-mode .tc-switch { padding: 3px; border-radius: 13px; }
+  html.compact-mode .tc-pill { min-height: 38px; font-size: 13px; border-radius: 10px; }
+  html.compact-mode .tc-refresh { min-height: 38px; font-size: 12.5px; border-radius: 11px; }
+  html.compact-mode .tc-frame-wrap { height: 460px; border-radius: 14px; }
+  html.compact-mode .tc-my-add { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+  html.compact-mode .tc-scope-chip { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+  html.compact-mode .rt-live { padding: 5px 8px 6px; border-radius: 12px; margin-bottom: 6px; }
+  html.compact-mode .rt-live-cap { font-size: 11px; }
+  html.compact-mode .rt-live-toggle { min-height: 32px; padding: 0 9px; font-size: 11.5px; }
+  html.compact-mode .rt-live-current { font-size: 14.5px; }
+  html.compact-mode .rt-live-title { font-size: 12px; }
+  html.compact-mode .rt-live-row { font-size: 12px; padding: 1px 5px; }
+  html.compact-mode .rt-card, html.compact-mode .rt-editor, html.compact-mode .rt-preview-card { padding: 7px 9px 9px; border-radius: 14px; margin-bottom: 6px; }
+  html.compact-mode .rt-week-btn { width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
+  html.compact-mode .rt-date { width: 136px; height: 36px; font-size: 13.5px; border-radius: 10px; }
+  html.compact-mode .rt-title-wrap { margin-top: 4px; }
+  html.compact-mode .rt-title-input { height: 36px; font-size: 14px; border-radius: 10px; }
+  html.compact-mode .rt-title-cap, html.compact-mode .rt-week-label { font-size: 12px; }
+  html.compact-mode .rt-auto { margin-top: 5px; }
+  html.compact-mode .rt-auto-sum { min-height: 38px; font-size: 13px; border-radius: 11px; }
+  html.compact-mode .rt-auto-btn { min-height: 40px; font-size: 13.5px; }
+  html.compact-mode .rt-paste { min-height: 56px; font-size: 13.5px; padding: 6px 9px; }
+  html.compact-mode .rt-days { gap: 3px; margin-bottom: 6px; }
+  html.compact-mode .rt-day { min-height: 50px; padding: 2px 1px; border-radius: 11px; }
+  html.compact-mode .rt-day-name { font-size: 15px; }
+  html.compact-mode .rt-day-date { font-size: 10px; }
+  html.compact-mode .rt-day-state { font-size: 9.5px; padding: 0 4px; }
+  html.compact-mode .rt-editor { padding-bottom: 6px; }
+  html.compact-mode .rt-editor-day { font-size: 16px; }
+  html.compact-mode .rt-type-row { gap: 4px; margin-top: 5px; }
+  html.compact-mode .rt-type { min-height: 38px; font-size: 13px; border-radius: 11px; }
+  html.compact-mode .rt-store-head { margin: 5px 1px 3px; }
+  html.compact-mode .rt-stores { gap: 4px; }
+  html.compact-mode .rt-store { height: 34px; font-size: 12px; border-radius: 9px; }
+  html.compact-mode .rt-memo-wrap { margin-top: 5px; }
+  html.compact-mode .rt-memo { height: 36px; font-size: 14px; border-radius: 10px; }
+  html.compact-mode .rt-preview-head { gap: 4px; }
+  html.compact-mode .rt-preview-cap { font-size: 12px; }
+  html.compact-mode .rt-preview-edit { padding: 0 8px; font-size: 11.5px; }
+  html.compact-mode .rt-reset { min-height: 38px; padding: 0 9px; font-size: 12px; }
+  html.compact-mode .rt-reset-yes, html.compact-mode .rt-reset-no { min-height: 36px; font-size: 12.5px; }
+  html.compact-mode .rt-preview { margin-top: 4px; padding: 7px 9px; font-size: 13.5px; line-height: 1.42; border-radius: 11px; }
+  html.compact-mode .rt-actions { gap: 5px; margin-top: 6px; }
+  html.compact-mode .rt-copy, html.compact-mode .rt-share { min-height: 42px; font-size: 14px; border-radius: 12px; }
+  html.compact-mode .rt-copy .glyph, html.compact-mode .rt-share .glyph { width: 16px; height: 16px; }
+  html.compact-mode .myev-form { padding: 8px 10px 10px; gap: 5px; border-radius: 13px; }
+  html.compact-mode .myev-input { min-height: 38px; font-size: 14px; border-radius: 10px; }
+  html.compact-mode .myev-save, html.compact-mode .myev-cancel2 { min-height: 42px; font-size: 14px; }
 </style>
 </head>
 <body data-tab="home">
@@ -2954,6 +3308,10 @@
       <svg class="glyph" aria-hidden="true"><use id="themeUse" href="#glyph-sun"></use></svg>
       <span id="themeToggleLabel">라이트</span>
     </button>
+    <div class="density-toggle" id="densityToggle" role="group" aria-label="화면 밀도 (작게 · 크게)">
+      <button class="density-btn" type="button" data-density="compact" aria-pressed="false">작게</button>
+      <button class="density-btn is-active" type="button" data-density="lg" aria-pressed="true">크게</button>
+    </div>
   </div>
 
   <section class="summary" aria-label="이번 달 방문 요약">
@@ -3515,6 +3873,17 @@
     </div>
 
     <div id="tcRouteView" hidden>
+      <div class="rt-live" id="rtLive" aria-label="동선 실시간 미리보기">
+        <div class="rt-live-head">
+          <span class="rt-live-cap"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg><span>실시간 미리보기</span></span>
+          <button class="rt-live-toggle" id="rtLiveToggle" type="button" aria-expanded="false" aria-controls="rtLiveAll">전체 보기 ▾</button>
+        </div>
+        <div class="rt-live-current" id="rtLiveCurrent" aria-live="polite"></div>
+        <div class="rt-live-all" id="rtLiveAll" hidden>
+          <div class="rt-live-title" id="rtLiveTitle"></div>
+          <div class="rt-live-rows" id="rtLiveRows"></div>
+        </div>
+      </div>
       <div class="rt-card">
         <div class="rt-week-row">
           <label class="rt-week-label" for="rtWeekDate">기준 주 (월요일)</label>
@@ -3611,6 +3980,17 @@
   </section>
 
 </main>
+
+<nav class="sub-back" id="subBack" aria-label="하단 뒤로 가기" hidden>
+  <button class="sub-back-btn" id="subBackBtn" type="button" aria-label="홈으로 가기">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg>
+    <span id="subBackLabel">홈으로</span>
+  </button>
+  <button class="sub-back-home" id="subBackHome" type="button" aria-label="홈으로 가기" hidden>
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>
+    <span>홈</span>
+  </button>
+</nav>
 
 <nav class="home-tabbar" id="homeTabbar" aria-label="빠른 이동">
   <button class="htb" type="button" data-nav="home" aria-current="page">
@@ -3928,6 +4308,7 @@
     other: 'vg_other',
     list: 'vg_store_list',
     theme: 'vg_theme',
+    density: 'vg_density',
     store: function (id) { return 'vg_store_' + id; }
   };
 
@@ -5433,6 +5814,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (v === 'calc') renderResults();
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
 
   // ---- section 6: 팀 일정 (팀 공유 구글 캘린더 + 내 일정) ----
@@ -5976,11 +6358,13 @@
     if ($('myEvMsg')) $('myEvMsg').textContent = '';
     if ($('myEvForm')) $('myEvForm').hidden = false;
     try { var dEl = $('myEvDate'); if (dEl) dEl.focus(); } catch (e) {}
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
   function myCloseForm() {
     if ($('myEvForm')) $('myEvForm').hidden = true;
     tc.myEditId = null;
     if ($('myEvMsg')) $('myEvMsg').textContent = '';
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
   function mySubmit() {
     var date = $('myEvDate') ? $('myEvDate').value : '';
@@ -6042,6 +6426,7 @@
     if (s === 'route') rtRenderAll();
     else onTeamCalOpen();
     window.scrollTo(0, 0);
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
   (function initTeamCalTabs() {
     var tabs = $('tcTabs');
@@ -6082,7 +6467,70 @@
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     window.scrollTo(0, 0);
+    updateSubBack();
   }
+
+  // ---- 하단 고정 뒤로가기 / 홈으로 버튼 (서브 화면 전용) ----
+  // 상세(카드 열림·내부 서브화면)에서는 한 단계 뒤로, 패널 최상위에서는 홈으로.
+  var subBackState = { label: '홈으로', action: 'home' };
+  function subBackGet() {
+    var tab = (state && state.tab) || document.body.getAttribute('data-tab') || 'home';
+    if (tab === 'home') return null;
+    if (tab === 'notices' && ntc && ntc.openId) return { label: '목록으로', aria: '목록으로 돌아가기', action: 'list' };
+    if (tab === 'goal' && state.goalView === 'calc') return { label: '뒤로', aria: '매장별 달성율로 뒤로 가기', action: 'goal-stores' };
+    if (tab === 'special' && spSub === 'phrase') return { label: '뒤로', aria: '스페셜 요청으로 뒤로 가기', action: 'sp-request' };
+    if (tab === 'teamcal' && tc && tc.sub === 'route') return { label: '뒤로', aria: '팀 일정으로 뒤로 가기', action: 'tc-cal' };
+    if (tab === 'teamcal' && $('myEvForm') && !$('myEvForm').hidden) return { label: '뒤로', aria: '내 일정 입력 닫기', action: 'myev-close' };
+    return { label: '홈으로', aria: '홈으로 가기', action: 'home' };
+  }
+  function updateSubBack() {
+    var bar = $('subBack');
+    if (!bar) return;
+    var st = subBackGet();
+    if (!st) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var tb = $('homeTabbar');
+    if (tb) {
+      var th = tb.getBoundingClientRect().height;
+      if (th > 0) bar.style.bottom = (Math.round(th) + 8) + 'px';
+    }
+    subBackState = st;
+    var lab = $('subBackLabel'), btn = $('subBackBtn'), home = $('subBackHome');
+    if (lab) lab.textContent = st.label;
+    if (btn) btn.setAttribute('aria-label', st.aria);
+    if (home) home.hidden = (st.action === 'home');
+  }
+  function subBackGo() {
+    var st = subBackState || { label: '홈으로', action: 'home' };
+    if (st.action === 'list') {
+      var openId = ntc.openId;
+      ntc.openId = null;
+      renderNotices();
+      if (openId) {
+        var cards = document.querySelectorAll('#ntcList .ntc-card');
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].dataset && cards[i].dataset.id === openId) {
+            try { cards[i].scrollIntoView({ block: 'center' }); } catch (e) {}
+            break;
+          }
+        }
+      }
+      updateSubBack();
+      return;
+    }
+    if (st.action === 'goal-stores') { setGoalView('stores'); window.scrollTo(0, 0); updateSubBack(); return; }
+    if (st.action === 'sp-request') { setSpecialSub('request'); updateSubBack(); return; }
+    if (st.action === 'tc-cal') { setTeamCalSub('cal'); updateSubBack(); return; }
+    if (st.action === 'myev-close') { myCloseForm(); updateSubBack(); return; }
+    setTab('home');
+  }
+  (function initSubBack() {
+    var btn = $('subBackBtn'), home = $('subBackHome');
+    if (btn) btn.addEventListener('click', subBackGo);
+    if (home) home.addEventListener('click', function () { setTab('home'); });
+    window.addEventListener('resize', updateSubBack);
+    updateSubBack();
+  })();
   $('homeGoal').addEventListener('click', function () { setTab('goal'); });
   $('homeCodes').addEventListener('click', function () { setTab('codes'); });
   $('homeBulk').addEventListener('click', function () { openBulk(); });
@@ -7632,6 +8080,7 @@
     });
     renderHome();
     renderSumAlert();
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
 
   // 매장 체크 변경 뒤 탭 자동 이동:
@@ -9162,6 +9611,7 @@
     if (phr) phr.hidden = s !== 'phrase';
     if (s === 'phrase') { qpRenderStores(); qpRender(); }
     window.scrollTo(0, 0);
+    if (typeof updateSubBack === 'function') updateSubBack();
   }
   (function initSpecialTabs() {
     var tabs = $('spTabs');
@@ -9330,6 +9780,7 @@
     var pb = $('rtPreviewEditToggle'), plab = $('rtPreviewEditToggleLabel');
     if (pb) pb.setAttribute('aria-pressed', rt.isEdit ? 'true' : 'false');
     if (plab) plab.textContent = rt.isEdit ? '✓ (수정)' : '수정';
+    if (typeof rtRenderLive === 'function') rtRenderLive();
   }
   function rtMondayDate() { return rtParseYmd(rt.monday) || rtMondayOf(rtKstToday()); }
   function rtDayDate(i) {
@@ -9374,6 +9825,24 @@
     var rest = labels.concat(memo ? [memo] : []).join(' ');
     return wd + ' -' + (rest ? ' ' + rest : '');
   }
+  // 실시간 미리보기 바(접힘) 한 줄: 예) '월 - 직출 · 신림, 압구정'
+  function rtDayBrief(i, day) {
+    var wd = RT_DAYS[i];
+    var type = day.type || '';
+    var memo = String(day.memo || '').trim();
+    var labels = rtDayLabels(day);
+    var parts = [];
+    if (type === '정기휴무') {
+      parts.push('정기휴무');
+      if (memo) parts.push(memo);
+      return wd + ' - ' + parts.join(' · ');
+    }
+    if (type) parts.push(type);
+    if (labels.length) parts.push(labels.join(', '));
+    if (memo) parts.push(memo);
+    if (!parts.length) return wd + ' - 아직 입력 없음';
+    return wd + ' - ' + parts.join(' · ');
+  }
   function rtPreviewText() {
     var title = String(rt.title || '').trim() || RT_TITLE_DEFAULT;
     var lines = [];
@@ -9410,6 +9879,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.setAttribute('aria-label', RT_DAYS[i] + ' ' + rtDayDate(i) + ' ' + rtDayStateText(rt.days[i]));
     });
+    if (typeof rtRenderLive === 'function') rtRenderLive();
   }
 
   function rtRenderStores() {
@@ -9459,6 +9929,33 @@
   function rtRenderPreview() {
     var pre = $('rtPreview');
     if (pre) pre.textContent = rtPreviewText();
+    if (typeof rtRenderLive === 'function') rtRenderLive();
+  }
+  // ---- 동선 보고 상단 고정 실시간 미리보기 바 ----
+  var rtLiveOpen = false;
+  function rtRenderLive() {
+    var cur = $('rtLiveCurrent'), rows = $('rtLiveRows'), all = $('rtLiveAll'), titleEl = $('rtLiveTitle'), tg = $('rtLiveToggle');
+    if (!cur || !rows) return;
+    var day = rt.days[rt.sel] || rtEmptyDay();
+    cur.textContent = rtDayBrief(rt.sel, day);
+    rows.innerHTML = '';
+    for (var i = 0; i < 7; i++) {
+      var row = document.createElement('div');
+      row.className = 'rt-live-row' + (i === rt.sel ? ' is-cur' : '');
+      row.textContent = rtDayLine(i, rt.days[i] || rtEmptyDay());
+      rows.appendChild(row);
+    }
+    if (titleEl) titleEl.textContent = rt.isEdit ? rtWithEditMark(rt.title) : (String(rt.title || '').trim() || RT_TITLE_DEFAULT);
+    all.hidden = !rtLiveOpen;
+    cur.hidden = rtLiveOpen;
+    if (tg) {
+      tg.textContent = rtLiveOpen ? '접기 ▴' : '전체 보기 ▾';
+      tg.setAttribute('aria-expanded', rtLiveOpen ? 'true' : 'false');
+    }
+  }
+  function rtToggleLive() {
+    rtLiveOpen = !rtLiveOpen;
+    rtRenderLive();
   }
 
   function rtRenderAll() {
@@ -9656,6 +10153,8 @@
     rtLoad();
     rtRenderAll();
 
+    var lvTg = $('rtLiveToggle');
+    if (lvTg) lvTg.addEventListener('click', rtToggleLive);
     $('rtDayTabs').addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.rt-day') : null;
       if (!b) return;
@@ -9822,6 +10321,36 @@
     if (themeMedia.addEventListener) themeMedia.addEventListener('change', onSchemeChange);
     else if (themeMedia.addListener) themeMedia.addListener(onSchemeChange);
   }
+
+  // ---- v18: 화면 밀도 토글 (작게 = html.compact-mode / 크게 = lg 기본) ----
+  function savedDensity() { return read(K.density) === 'compact' ? 'compact' : 'lg'; }
+  function applyDensity(mode, persist) {
+    var compact = mode === 'compact';
+    document.documentElement.classList.toggle('compact-mode', compact);
+    if (persist) write(K.density, compact ? 'compact' : 'lg');
+    renderDensityToggle();
+    // 하단 탭바 높이가 바뀌므로 하단 뒤로 버튼 위치를 다시 계산
+    if (typeof updateSubBack === 'function') updateSubBack();
+  }
+  function renderDensityToggle() {
+    var host = $('densityToggle');
+    if (!host) return;
+    var compact = document.documentElement.classList.contains('compact-mode');
+    Array.prototype.forEach.call(host.querySelectorAll('.density-btn'), function (b) {
+      var on = (b.getAttribute('data-density') === 'compact') === compact;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  (function initDensity() {
+    var host = $('densityToggle');
+    if (host) host.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.density-btn') : null;
+      if (!b) return;
+      applyDensity(b.getAttribute('data-density') === 'compact' ? 'compact' : 'lg', true);
+    });
+    applyDensity(savedDensity(), false);
+  })();
 
   // ---- init ----
   (function detectBigText() {
