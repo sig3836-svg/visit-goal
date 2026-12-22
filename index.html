@@ -3647,7 +3647,7 @@
       height: clamp(280px, calc((100dvh - 249px - env(safe-area-inset-bottom)) * .75), 560px);
     }
 
-    /* ---- 동선 보고 단독 화면 (작게): 펼친 미리보기 → 자동 불러오기 → 기준 주 → 구분 → 매장 칩까지 첫 화면에 ---- */
+    /* ---- 동선 보고 단독 화면 (작게): 펼친 미리보기 → 기준 주 → 직접 입력 → 요일 → 구분 → 매장 칩 → 자동 불러오기까지 첫 화면에 ---- */
     html.compact-mode body[data-tab="route"] .app-head { padding-bottom: 0; }
     html.compact-mode body[data-tab="route"] .rt-live { padding: 4px 8px 5px; border-radius: 12px; margin-bottom: 5px; border-width: 1.5px; }
     html.compact-mode body[data-tab="route"] .rt-live-head { gap: 4px; }
@@ -3771,6 +3771,27 @@
   :root[data-theme="light"] .rt-memo,
   :root[data-theme="light"] .rt-paste,
   :root[data-theme="light"] .rt-date { border-color: #C4B7A0; }
+
+  /* =========================================================================
+     v27: 동선 보고 — 요일 줄과 구분 칸을 은은한 색으로 구분 (다크 / 라이트 소프트 아이보리)
+     · 요일 7칸(비선택): 시원한 슬레이트·블루 틴트 + 또렷한 테두리
+     · 구분 칸(비선택): 요일과 대비되는 은은한 웜 틴트 + 테두리
+     · 선택된 요일(.is-active) · 선택된 구분([aria-pressed="true"])은 기존 선명한 색 그대로
+     ========================================================================= */
+  :root {
+    --rt-day-bg: #1B335A;
+    --rt-day-border: #5E8AD2;
+    --rt-type-bg: #3A342B;
+    --rt-type-border: #B08A48;
+  }
+  :root[data-theme="light"] {
+    --rt-day-bg: #E7D9BD;
+    --rt-day-border: #B5966A;
+    --rt-type-bg: #DEE5EC;
+    --rt-type-border: #8FA3B8;
+  }
+  .rt-day:not(.is-active) { background: var(--rt-day-bg); border-color: var(--rt-day-border); color: var(--text); }
+  .rt-type:not([aria-pressed="true"]) { background: var(--rt-type-bg); border-color: var(--rt-type-border); color: var(--text); }
 </style>
 </head>
 <body data-tab="home">
@@ -4581,22 +4602,10 @@
             <button class="rt-week-btn" id="rtNextWeek" type="button" aria-label="다음 주">▶</button>
           </div>
         </div>
-        <details class="rt-auto" id="rtAuto">
-          <summary class="rt-auto-sum">📷 사진 · 📋 텍스트로 자동 불러오기</summary>
-          <div class="rt-auto-body">
-            <label class="rt-auto-btn rt-auto-photo" id="rtPhotoBtn" for="rtPhotoFile">
-              <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
-              <span>사진으로 불러오기</span>
-            </label>
-            <input id="rtPhotoFile" type="file" accept="image/*" hidden>
-            <div class="rt-status" id="rtStatus" role="status" aria-live="polite"></div>
-            <textarea class="rt-paste" id="rtPaste" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="카톡에서 복사한 동선을 붙여넣으세요.&#10;예) 월 - 직출)안산L 오픈세팅" aria-label="동선 텍스트 붙여넣기"></textarea>
-            <button class="rt-auto-btn rt-auto-text" id="rtPasteBtn" type="button">
-              <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
-              <span>텍스트 자동 채우기</span>
-            </button>
-          </div>
-        </details>
+        <label class="rt-memo-wrap" for="rtMemo">
+          <span class="rt-memo-cap">직접 입력</span>
+          <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예) 재고실사, 오픈세팅, 폐점실사 등">
+        </label>
       </div>
 
       <div class="rt-days" id="rtDayTabs" role="tablist" aria-label="요일 선택"></div>
@@ -4620,10 +4629,22 @@
           <span class="rt-store-note" id="rtStoreNote">누른 순서대로 1, 2, 3… 들어가요</span>
         </div>
         <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
-        <label class="rt-memo-wrap" for="rtMemo">
-          <span class="rt-memo-cap">직접 입력</span>
-          <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예) 재고실사, 오픈세팅, 폐점실사 등">
-        </label>
+        <details class="rt-auto" id="rtAuto">
+          <summary class="rt-auto-sum">📷 사진 · 📋 텍스트로 자동 불러오기</summary>
+          <div class="rt-auto-body">
+            <label class="rt-auto-btn rt-auto-photo" id="rtPhotoBtn" for="rtPhotoFile">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
+              <span>사진으로 불러오기</span>
+            </label>
+            <input id="rtPhotoFile" type="file" accept="image/*" hidden>
+            <div class="rt-status" id="rtStatus" role="status" aria-live="polite"></div>
+            <textarea class="rt-paste" id="rtPaste" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="카톡에서 복사한 동선을 붙여넣으세요.&#10;예) 월 - 직출)안산L 오픈세팅" aria-label="동선 텍스트 붙여넣기"></textarea>
+            <button class="rt-auto-btn rt-auto-text" id="rtPasteBtn" type="button">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+              <span>텍스트 자동 채우기</span>
+            </button>
+          </div>
+        </details>
       </div>
 
       <div class="rt-preview-card">
