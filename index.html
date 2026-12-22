@@ -2944,6 +2944,43 @@
   .qf-tpl-desc { margin: 6px 2px 0; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); letter-spacing: -0.01em; }
   /* v20: 5번째 템플릿 '매니저 계약'은 한 줄 전체 폭 */
   .qf-tpls .qf-tpl-contract { grid-column: 1 / -1; }
+  /* v22: 자주 쓰는 문구 — 매장 선택 1줄 접기·펼치기 (평소 접힘 · 탭하면 20개 칩 + 직접 입력 펼침) */
+  .qf-store-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-width: 0; min-height: 46px; margin-top: 6px; padding: 0 8px 0 12px;
+    border: 1.5px solid var(--box-border); border-radius: 14px;
+    background: var(--fill); color: var(--text); text-align: left; font-family: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out;
+  }
+  .qf-store-toggle[hidden] { display: none; }
+  .qf-store-toggle:active { transform: scale(.99); }
+  .qf-store-toggle:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .qf-store-cur { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
+  .qf-store-cur-ico { flex: none; font-size: 18px; line-height: 1; }
+  .qf-store-cur-name {
+    min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; color: var(--text);
+  }
+  .qf-store-cur-name.is-empty { color: var(--quiet); font-weight: 700; }
+  .qf-store-toggle-badge {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 10px;
+    border: 1.5px solid var(--coral-strong); border-radius: 999px;
+    background: var(--coral-off); color: var(--coral-off-ink);
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap;
+  }
+  #qfStoreHome.is-collapsed #qfStoreBlock { display: none; }
+  #qfStoreHome.is-open .qf-store-toggle { border-color: var(--coral-strong); }
+  #qfStoreHome.is-open .qf-store-block > .sp-label { margin-top: 10px; }
+  /* v22: 접힌 상태에서 390×844 첫 화면에 미리보기·복사 버튼까지 들어오도록 자주 쓰는 문구 화면만 살짝 조밀하게 */
+  #spPhraseView .sp-label { margin: 8px 2px 6px; }
+  #spPhraseView .qf-tpl-desc { margin: 4px 2px 0; }
+  #spPhraseView .qf-daterow .qf-field { margin-top: 8px; }
+  #spPhraseView .qf-cap { margin-bottom: 4px; }
+  #spPhraseView .qf-namerow { margin-top: 8px; }
+  #spPhraseView .qf-preview { padding: 8px 12px; line-height: 1.5; }
+  #spPhraseView .qf-acts { margin-top: 5px; }
+  #spPhraseView .qf-acts .ntc-copy { min-height: 50px; }
   .qf-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qf-stores .sp-store { height: 44px; min-height: 44px; line-height: 41px; font-size: 13.5px; }
   .qf-stores .sp-store.is-active { background: var(--coral-tab); border-color: var(--coral-tab); color: var(--coral-tab-ink); font-weight: 800; }
@@ -3326,6 +3363,12 @@
   html.compact-mode .sp-chips { gap: 4px; }
   html.compact-mode .sp-store { height: 32px; min-height: 32px; font-size: 12px; line-height: 29px; border-radius: 10px; }
   html.compact-mode .qf-stores .sp-store { height: 34px; min-height: 34px; line-height: 31px; font-size: 12px; }
+  html.compact-mode .qf-store-toggle { min-height: 44px; margin-top: 6px; padding: 0 6px 0 9px; gap: 6px; border-radius: 11px; }
+  html.compact-mode .qf-store-cur { gap: 4px; }
+  html.compact-mode .qf-store-cur-ico { font-size: 15px; }
+  html.compact-mode .qf-store-cur-name { font-size: 13px; }
+  html.compact-mode .qf-store-toggle-badge { min-height: 30px; padding: 0 8px; font-size: 12.5px; }
+  html.compact-mode #qfStoreHome.is-open .qf-store-block > .sp-label { margin-top: 8px; }
   html.compact-mode .sp-clear { min-height: 42px; margin-top: 6px; font-size: 14.5px; border-radius: 13px; }
   html.compact-mode .qf-tpls { gap: 4px; }
   html.compact-mode .qf-tpl { min-height: 46px; padding: 0 5px; font-size: 14px; border-radius: 11px; gap: 5px; }
@@ -3910,7 +3953,11 @@
         </div>
         <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
 
-        <div id="qfStoreHome">
+        <div id="qfStoreHome" class="is-collapsed">
+        <button class="qf-store-toggle" id="qfStoreToggle" type="button" aria-expanded="false" aria-controls="qfStoreBlock">
+          <span class="qf-store-cur"><span class="qf-store-cur-ico" aria-hidden="true">🏪</span><span class="qf-store-cur-name is-empty" id="qfStoreCurName">매장 선택</span></span>
+          <span class="qf-store-toggle-badge" id="qfStoreToggleBadge">변경 ▾</span>
+        </button>
         <div class="qf-store-block" id="qfStoreBlock">
         <div class="sp-label">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
@@ -6865,7 +6912,7 @@
     document.body.setAttribute('data-tab', tab);
     hideSnack();
     if (tab === 'notices') renderNotices();
-    if (tab === 'special') renderSpecial();
+    if (tab === 'special') { if (spSub === 'phrase') qpStoreResetFold(); renderSpecial(); }
     if (tab === 'contract') { qpRenderStores(); qpMcFillSv(); qpRender(); }
     if (tab === 'teamcal') onTeamCalOpen();
     if (tab === 'home') renderHome();
@@ -10051,6 +10098,27 @@
   function qpOnContract() { return !!(state && state.tab === 'contract'); }
   function qpText() { return qpFindTpl(qpOnContract() ? 'contract' : qp.tpl).text(qpValues()); }
 
+  // v22: 자주 쓰는 문구 — '매장 선택' 1줄 접기·펼치기 (기본 접힘 · 등록 매장 0곳이면 입력칸이 바로 보이게 펼침)
+  var qpStoreOpen = false;
+  function qpStoreUiSync() {
+    var home = $('qfStoreHome'), tog = $('qfStoreToggle'), badge = $('qfStoreToggleBadge'), cur = $('qfStoreCurName');
+    if (home) {
+      home.classList.toggle('is-collapsed', !qpStoreOpen);
+      home.classList.toggle('is-open', !!qpStoreOpen);
+    }
+    if (tog) tog.setAttribute('aria-expanded', qpStoreOpen ? 'true' : 'false');
+    if (badge) badge.textContent = qpStoreOpen ? '닫기 ▴' : '변경 ▾';
+    if (cur) {
+      var lbl = String(qp.store || '').replace(/\s+/g, ' ').trim() || '매장 선택';
+      if (cur.textContent !== lbl) cur.textContent = lbl;
+      cur.classList.toggle('is-empty', lbl === '매장 선택');
+    }
+  }
+  function qpStoreResetFold() {
+    qpStoreOpen = !(state && state.stores && state.stores.length);
+    qpStoreUiSync();
+  }
+
   function qpRenderStores() {
     var host = $('qfStores');
     if (!host) return;
@@ -10082,6 +10150,7 @@
         if (inp) inp.value = qp.store;
         storageSet(NK.quickStore, qp.store);
         if (qpOnContract()) qpMcFillSv();
+        else { qpStoreOpen = false; qpStoreUiSync(); }
         qpRenderStores();
         qpRender();
       });
@@ -10132,6 +10201,8 @@
     if (inp && document.activeElement !== inp) inp.value = qp.store || '';
     var sblk = $('qfStoreBlock');
     if (sblk) sblk.hidden = t.store === false;
+    var stog = $('qfStoreToggle');
+    if (stog) stog.hidden = t.store === false;
     var drow = $('qfDateRow'), phrow = $('qfPhoneRow');
     if (drow) drow.hidden = !t.date;
     if (phrow) phrow.hidden = !t.phone;
@@ -10159,6 +10230,7 @@
     if (prev) prev.textContent = qpText();
     var mprev = $('qfMcPreview');
     if (mprev) mprev.textContent = qpText();
+    qpStoreUiSync();
   }
 
   function qpReadyText() {
@@ -10182,7 +10254,7 @@
     var req = $('spReqView'), phr = $('spPhraseView');
     if (req) req.hidden = s !== 'request';
     if (phr) phr.hidden = s !== 'phrase';
-    if (s === 'phrase') { qpRenderStores(); qpRender(); }
+    if (s === 'phrase') { qpStoreResetFold(); qpRenderStores(); qpRender(); }
     window.scrollTo(0, 0);
     if (typeof updateSubBack === 'function') updateSubBack();
   }
@@ -10204,6 +10276,7 @@
       if (!b) return;
       qp.tpl = b.getAttribute('data-qtpl') || 'manager';
       qpTplSave();
+      qpStoreResetFold();
       qpRender();
     });
     $('qfStore').addEventListener('input', function () {
@@ -10213,6 +10286,12 @@
       qpRender();
     });
     $('qfStore').addEventListener('blur', qpFlushSave);
+    var stogBtn = $('qfStoreToggle');
+    if (stogBtn) stogBtn.addEventListener('click', function () {
+      qpStoreOpen = !qpStoreOpen;
+      qpStoreUiSync();
+      if (qpStoreOpen) qpRenderStores();
+    });
     $('qfName').addEventListener('input', function () {
       qp.name = this.value.replace(/\s+/g, ' ').slice(0, 20);
       qpSaveSoon();
