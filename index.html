@@ -2335,6 +2335,13 @@
     --seg-on-violet: #7C3AED;
     --seg-on-coral: #C2410C;
     --seg-on-teal: #0E7490;
+    /* v21: 자주 쓰는 문구 선택 버튼 — 비선택도 한 톤 밝은 배경 + 또렷한 테두리, 선택은 진한 주황 */
+    --qf-tpl-bg: #2B406B;
+    --qf-tpl-border: #8FA9D6;
+    --qf-tpl-ink: #FFFFFF;
+    --qf-tpl-on-bg: #C2410C;
+    --qf-tpl-on-border: #FFD2A8;
+    --qf-tpl-on-ink: #FFFFFF;
   }
   :root[data-theme="light"] {
     --ground: #EEF2F7;
@@ -2384,6 +2391,13 @@
     --seg-on-violet: #6D28D9;
     --seg-on-coral: #C2410C;
     --seg-on-teal: #0E7490;
+    /* v21: 자주 쓰는 문구 선택 버튼 (라이트) */
+    --qf-tpl-bg: #E8EEF8;
+    --qf-tpl-border: #64789A;
+    --qf-tpl-ink: #111214;
+    --qf-tpl-on-bg: #C2410C;
+    --qf-tpl-on-border: #FDBA74;
+    --qf-tpl-on-ink: #FFFFFF;
   }
 
   body { background: var(--ground); }
@@ -2570,7 +2584,7 @@
   .home-grid { gap: 6px; min-width: 0; }
   .home-tile {
     position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
-    min-width: 0; min-height: 0; padding: 7px 9px 8px; border-radius: 16px;
+    min-width: 0; min-height: 0; padding: 5px 8px 6px; border-radius: 15px;
     border: 1px solid var(--b3-tile-border);
     background-color: var(--b3-tile-solid); background-image: var(--b3-tile-bg);
     color: var(--b3-tile-ink); box-shadow: var(--b3-tile-shadow);
@@ -2584,36 +2598,38 @@
     color: var(--b3-tile-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .home-tile-ico {
-    flex: none; width: 30px; height: 30px; border-radius: 9px; margin: 0;
+    flex: none; width: 26px; height: 26px; border-radius: 8px; margin: 0;
     display: flex; align-items: center; justify-content: center;
     color: #FFFFFF; box-shadow: 0 3px 9px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .30);
   }
-  .home-tile-ico .glyph { width: 17px; height: 17px; }
+  .home-tile-ico .glyph { width: 15px; height: 15px; }
   .home-tile-goal .home-tile-ico { background: linear-gradient(145deg, #FB7185 0%, #E11D48 100%); }
   .home-tile-codes .home-tile-ico { background: linear-gradient(145deg, #34D399 0%, #059669 100%); }
   .home-tile-bulk .home-tile-ico { background: linear-gradient(145deg, #60A5FA 0%, #2563EB 100%); }
   .home-tile-notices .home-tile-ico { background: linear-gradient(145deg, #A78BFA 0%, #7C3AED 100%); }
   .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FDBA74 0%, #F97316 100%); }
   .home-tile-teamcal .home-tile-ico { background: linear-gradient(145deg, #2DD4BF 0%, #0891B2 100%); }
+  .home-tile-route .home-tile-ico { background: linear-gradient(145deg, #A3E635 0%, #4D7C0F 100%); }
+  .home-tile-contract .home-tile-ico { background: linear-gradient(145deg, #818CF8 0%, #4338CA 100%); }
   .home-tile-big {
     display: block; max-width: 100%; margin-top: 1px;
-    font-size: 20px; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em;
+    font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
     color: var(--b3-tile-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     font-variant-numeric: tabular-nums;
   }
-  .home-tile-unit { font-size: 13px; font-weight: 800; margin-left: 1px; }
+  .home-tile-unit { font-size: 12px; font-weight: 800; margin-left: 1px; }
   .home-tile-sub {
     display: block; max-width: 100%; margin-top: 1px;
-    font-size: 11.5px; font-weight: 700; line-height: 1.22; color: var(--b3-tile-sub);
+    font-size: 10.5px; font-weight: 700; line-height: 1.18; color: var(--b3-tile-sub);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em;
   }
   .home-tile-teamcal .home-tile-sub {
     display: block; align-self: auto; margin-top: 1px; padding: 0; border-radius: 0;
     background: transparent; color: var(--b3-tile-sub);
-    font-size: 11.5px; font-weight: 700; line-height: 1.22; letter-spacing: -0.01em;
+    font-size: 10.5px; font-weight: 700; line-height: 1.18; letter-spacing: -0.01em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .home-tile-bar { display: block; width: 100%; height: 5px; margin-top: auto; border-radius: 999px; background: var(--b3-track); overflow: hidden; }
+  .home-tile-bar { display: block; width: 100%; height: 4px; margin-top: auto; border-radius: 999px; background: var(--b3-track); overflow: hidden; }
   .home-tile-bar-fill { display: block; width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FB7185 0%, var(--b3-pink) 100%); transform-origin: left center; transform: scaleX(0); transition: transform .3s ease-out; }
   .home-tile:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
 
@@ -2629,9 +2645,9 @@
     body[data-tab="home"] #panelHome { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
     body[data-tab="home"] .home-grid {
       flex: 1 1 auto; min-height: 0; width: 100%;
-      grid-template-rows: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 5px;
+      grid-template-rows: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 5px;
     }
-    body[data-tab="home"] .home-tile { padding: 5px 8px 6px; }
+    body[data-tab="home"] .home-tile { padding: 4px 8px 5px; }
   }
 
   /* ---- bottom quick tab bar ---- */
@@ -2894,15 +2910,15 @@
   html.bigtext .hero-next-empty { font-size: 9.5px; }
   html.bigtext .hero-next-more { font-size: 9.5px; }
   html.bigtext .ev-badge { font-size: 8.5px; min-width: 15px; padding: 0 4px; }
-  html.bigtext .home-tile { padding: 4px 8px 5px; }
-  html.bigtext .home-tile-title { font-size: 11.5px; }
-  html.bigtext .home-tile-ico { width: 26px; height: 26px; border-radius: 8px; }
-  html.bigtext .home-tile-ico .glyph { width: 14px; height: 14px; }
-  html.bigtext .home-tile-big { font-size: 17px; }
-  html.bigtext .home-tile-unit { font-size: 11px; }
+  html.bigtext body[data-tab="home"] .home-tile { padding: 3px 7px 4px; }
+  html.bigtext .home-tile-title { font-size: 10.5px; }
+  html.bigtext .home-tile-ico { width: 24px; height: 24px; border-radius: 7px; }
+  html.bigtext .home-tile-ico .glyph { width: 13px; height: 13px; }
+  html.bigtext .home-tile-big { font-size: 13px; line-height: 1.05; }
+  html.bigtext .home-tile-unit { font-size: 9px; }
   html.bigtext .home-tile-sub,
-  html.bigtext .home-tile-teamcal .home-tile-sub { font-size: 10px; }
-  html.bigtext .home-tile-bar { height: 4px; }
+  html.bigtext .home-tile-teamcal .home-tile-sub { font-size: 8.5px; line-height: 1.1; }
+  html.bigtext .home-tile-bar { height: 3px; }
   html.bigtext .home-tabbar { padding: 2px 6px calc(2px + env(safe-area-inset-bottom)); }
   html.bigtext .htb { font-size: 9px; }
   html.bigtext .htb .glyph { width: 19px; height: 19px; }
@@ -2912,8 +2928,18 @@
   .qf-card { padding-top: 2px; }
   .qf-tpls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .qf-tpl {
-    width: 100%; min-height: 46px; padding: 0 4px; border-radius: 12px;
-    justify-content: center; font-size: 14px; letter-spacing: -0.02em;
+    width: 100%; min-height: 52px; padding: 0 8px; border-radius: 14px;
+    justify-content: center; gap: 7px;
+    border: 1.5px solid var(--qf-tpl-border);
+    background: var(--qf-tpl-bg); color: var(--qf-tpl-ink);
+    font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+  }
+  .qf-tpl .qf-tpl-ico { flex: none; font-size: 18px; line-height: 1; }
+  .qf-tpl.is-active {
+    background: var(--qf-tpl-on-bg); color: var(--qf-tpl-on-ink);
+    border-color: var(--qf-tpl-on-border);
+    box-shadow: 0 3px 10px rgb(194 65 12 / .32);
   }
   .qf-tpl-desc { margin: 6px 2px 0; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); letter-spacing: -0.01em; }
   /* v20: 5번째 템플릿 '매니저 계약'은 한 줄 전체 폭 */
@@ -2983,6 +3009,20 @@
   .qf-mc-pair .qf-mc-item { padding: 9px 9px 10px; }
   .qf-mc-pair .qf-mc-title { font-size: 14px; }
   .qf-mc-pair .qf-input { padding: 0 9px; font-size: 15.5px; }
+  /* v21: 4번 매니저 이메일 주소 — [아이디] @ [도메인 선택 ▾] 한 줄 + 직접 입력 도메인 칸 */
+  .qf-mc-email { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.08fr); align-items: center; gap: 6px; min-width: 0; }
+  .qf-mc-email .qf-field { margin-top: 0; min-width: 0; }
+  .qf-mc-email .qf-input { height: 46px; font-size: 15.5px; padding: 0 9px; }
+  .qf-mc-at { font-size: 17px; font-weight: 800; color: var(--quiet); line-height: 1; }
+  .qf-mc-domwrap { position: relative; display: block; min-width: 0; }
+  .qf-mc-domwrap .qf-mc-email-domain {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    padding: 0 24px 0 9px; cursor: pointer; text-overflow: ellipsis;
+  }
+  .qf-mc-domarrow { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 12px; font-weight: 800; color: var(--text); line-height: 1; }
+  .qf-mc-email-customwrap { display: block; margin-top: 6px; }
+  .qf-mc-email-customwrap .qf-input { height: 46px; font-size: 15.5px; padding: 0 9px; }
+  #qfMcPos .qf-opt { font-size: 13.5px; letter-spacing: -0.03em; padding: 0 2px; }
   .qf-mc-period { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; min-width: 0; }
   .qf-mc-period label { display: block; min-width: 0; }
   .qf-mc-period .qf-input { padding: 0 4px 0 9px; font-size: 15px; }
@@ -3139,13 +3179,13 @@
   html.compact-mode .home-grid { gap: 4px; }
   html.compact-mode body[data-tab="home"] .home-tile { padding: 4px 7px 5px; border-radius: 13px; }
   html.compact-mode .home-tile-title { font-size: 12px; }
-  html.compact-mode .home-tile-ico { width: 25px; height: 25px; border-radius: 8px; }
-  html.compact-mode .home-tile-ico .glyph { width: 14px; height: 14px; }
-  html.compact-mode .home-tile-big { font-size: 17px; }
-  html.compact-mode .home-tile-unit { font-size: 11px; }
+  html.compact-mode .home-tile-ico { width: 24px; height: 24px; border-radius: 8px; }
+  html.compact-mode .home-tile-ico .glyph { width: 13px; height: 13px; }
+  html.compact-mode .home-tile-big { font-size: 15px; }
+  html.compact-mode .home-tile-unit { font-size: 10.5px; }
   html.compact-mode .home-tile-sub,
-  html.compact-mode .home-tile-teamcal .home-tile-sub { font-size: 10.5px; }
-  html.compact-mode .home-tile-bar { height: 4px; }
+  html.compact-mode .home-tile-teamcal .home-tile-sub { font-size: 10px; }
+  html.compact-mode .home-tile-bar { height: 3px; }
 
   /* 방문 목표 · 계산 */
   html.compact-mode .goal-switch { padding: 3px; margin-bottom: 6px; border-radius: 13px; gap: 4px; }
@@ -3288,8 +3328,18 @@
   html.compact-mode .qf-stores .sp-store { height: 34px; min-height: 34px; line-height: 31px; font-size: 12px; }
   html.compact-mode .sp-clear { min-height: 42px; margin-top: 6px; font-size: 14.5px; border-radius: 13px; }
   html.compact-mode .qf-tpls { gap: 4px; }
-  html.compact-mode .qf-tpl { min-height: 38px; font-size: 12.5px; border-radius: 10px; }
+  html.compact-mode .qf-tpl { min-height: 46px; padding: 0 5px; font-size: 14px; border-radius: 11px; gap: 5px; }
+  html.compact-mode .qf-tpl .qf-tpl-ico { font-size: 16px; }
   html.compact-mode .qf-tpl-desc { margin-top: 4px; font-size: 11.5px; }
+  html.compact-mode .qf-mc-email { gap: 4px; }
+  html.compact-mode .qf-mc-email .qf-field { margin-top: 0; }
+  html.compact-mode .qf-mc-email .qf-input { height: 38px; font-size: 13.5px; padding: 0 6px; }
+  html.compact-mode .qf-mc-at { font-size: 15px; }
+  html.compact-mode .qf-mc-domwrap .qf-mc-email-domain { padding: 0 20px 0 6px; }
+  html.compact-mode .qf-mc-domarrow { right: 6px; font-size: 11px; }
+  html.compact-mode .qf-mc-email-customwrap { margin-top: 5px; }
+  html.compact-mode .qf-mc-email-customwrap .qf-input { height: 38px; font-size: 13.5px; padding: 0 6px; }
+  html.compact-mode #qfMcPos .qf-opt { font-size: 12px; padding: 0 1px; }
   html.compact-mode .qf-field { margin-top: 6px; }
   html.compact-mode .qf-cap { margin-bottom: 4px; font-size: 12px; }
   html.compact-mode .qf-input { height: 38px; font-size: 14px; border-radius: 10px; }
@@ -3483,6 +3533,46 @@
         <span class="home-tile-sub" id="homeGoalSub">0/0곳</span>
         <span class="home-tile-bar" aria-hidden="true"><span class="home-tile-bar-fill" id="homeGoalBar"></span></span>
       </button>
+      <button class="home-tile home-tile-route" id="homeRoute" type="button">
+        <span class="home-tile-top">
+          <span class="home-tile-title">동선 보고</span>
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg></span>
+        </span>
+        <span class="home-tile-big">주간 동선</span>
+        <span class="home-tile-sub" id="homeRouteSub">동선 작성 · 미리보기</span>
+      </button>
+      <button class="home-tile home-tile-notices" id="homeNotices" type="button">
+        <span class="home-tile-top">
+          <span class="home-tile-title">취합 · 반품</span>
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-box"></use></svg></span>
+        </span>
+        <span class="home-tile-big" id="homeNoticesBig">진행 0건</span>
+        <span class="home-tile-sub" id="homeNoticesSub">사진 자동 체크</span>
+      </button>
+      <button class="home-tile home-tile-special" id="homeSpecial" type="button">
+        <span class="home-tile-top">
+          <span class="home-tile-title">스페셜 · 문구</span>
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg></span>
+        </span>
+        <span class="home-tile-big">카톡 공유</span>
+        <span class="home-tile-sub" id="homeSpecialSub">자주 쓰는 문구 4종</span>
+      </button>
+      <button class="home-tile home-tile-contract" id="homeContract" type="button">
+        <span class="home-tile-top">
+          <span class="home-tile-title">매니저 계약</span>
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg></span>
+        </span>
+        <span class="home-tile-big">1~15번</span>
+        <span class="home-tile-sub" id="homeContractSub">계약서 · POS · 이메일</span>
+      </button>
+      <button class="home-tile home-tile-teamcal" id="homeTeamCal" type="button">
+        <span class="home-tile-top">
+          <span class="home-tile-title">캘린더</span>
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></span>
+        </span>
+        <span class="home-tile-big">월간 달력</span>
+        <span class="home-tile-sub" id="homeTeamCalSub">팀 일정 · 내 일정</span>
+      </button>
       <button class="home-tile home-tile-codes" id="homeCodes" type="button">
         <span class="home-tile-top">
           <span class="home-tile-title">매장 정보</span>
@@ -3498,30 +3588,6 @@
         </span>
         <span class="home-tile-big">엑셀 · ERP</span>
         <span class="home-tile-sub" id="homeBulkSub">최초 등록 · 추가</span>
-      </button>
-      <button class="home-tile home-tile-notices" id="homeNotices" type="button">
-        <span class="home-tile-top">
-          <span class="home-tile-title">취합 · 반품</span>
-          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-box"></use></svg></span>
-        </span>
-        <span class="home-tile-big" id="homeNoticesBig">진행 0건</span>
-        <span class="home-tile-sub" id="homeNoticesSub">사진 자동 체크</span>
-      </button>
-      <button class="home-tile home-tile-special" id="homeSpecial" type="button">
-        <span class="home-tile-top">
-          <span class="home-tile-title">스페셜</span>
-          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg></span>
-        </span>
-        <span class="home-tile-big">카톡 공유</span>
-        <span class="home-tile-sub" id="homeSpecialSub">자주 쓰는 문구 5종</span>
-      </button>
-      <button class="home-tile home-tile-teamcal" id="homeTeamCal" type="button">
-        <span class="home-tile-top">
-          <span class="home-tile-title">일정 · 동선</span>
-          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></span>
-        </span>
-        <span class="home-tile-big">동선 보고</span>
-        <span class="home-tile-sub" id="homeTeamCalSub">팀 달력 · 일정</span>
       </button>
     </div>
   </section>
@@ -3837,11 +3903,10 @@
           <span class="sp-hint">누르면 미리보기가 바로 바뀌어요</span>
         </div>
         <div class="qf-tpls" id="qfTpls" role="group" aria-label="자주 쓰는 문구 선택">
-          <button class="chip qf-tpl is-active" type="button" data-qtpl="manager" aria-pressed="true">택배 변경</button>
-          <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false">미과착 찾음</button>
-          <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false">재고실사 확인</button>
-          <button class="chip qf-tpl" type="button" data-qtpl="hq" aria-pressed="false">본사 택배주소</button>
-          <button class="chip qf-tpl qf-tpl-contract" type="button" data-qtpl="contract" aria-pressed="false">매니저 계약</button>
+          <button class="chip qf-tpl is-active" type="button" data-qtpl="manager" aria-pressed="true"><span class="qf-tpl-ico" aria-hidden="true">🚚</span> 택배 변경</button>
+          <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false"><span class="qf-tpl-ico" aria-hidden="true">📦</span> 미과착 찾음</button>
+          <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false"><span class="qf-tpl-ico" aria-hidden="true">📋</span> 재고실사 확인</button>
+          <button class="chip qf-tpl" type="button" data-qtpl="hq" aria-pressed="false"><span class="qf-tpl-ico" aria-hidden="true">📍</span> 본사 택배주소</button>
         </div>
         <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
 
@@ -3879,7 +3944,38 @@
           </label>
         </div>
 
-        <div class="qf-contract" id="qfContractBlock" hidden>
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
+          <span>완성 문구 미리보기</span>
+          <span class="sp-hint">길게 눌러 복사할 수도 있어요</span>
+        </div>
+        <pre class="qf-preview" id="qfPreview" aria-live="polite" tabindex="0"></pre>
+        <div class="qf-acts">
+          <button class="ntc-copy qf-copy" id="qfCopy" type="button">
+            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
+            <span>복사하기</span>
+          </button>
+          <button class="ntc-copy qf-share" id="qfShare" type="button">
+            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+            <span>카톡 공유</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panelContract" role="region" aria-label="매니저 계약" hidden>
+    <div class="section-bar">
+      <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
+      <span class="section-bar-title">매니저 계약</span>
+    </div>
+    <div class="sp-card qf-card" id="qfMcCard">
+      <div class="sp-label">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+        <span>매니저 계약서</span>
+        <span class="sp-hint">1~15번 항목을 채우면 완성 문구가 바로 바뀌어요</span>
+      </div>
+        <div class="qf-contract" id="qfContractBlock">
           <div class="qf-mc-item" id="qfMcStoreItem">
             <div class="qf-mc-head">
               <span class="qf-mc-num">1.</span>
@@ -3904,7 +4000,7 @@
                 <span class="qf-mc-title">매니저 연락처</span>
               </div>
               <label class="qf-field" for="qfMcPhone">
-                <input class="qf-input qf-phone" id="qfMcPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="off" enterkeyhint="next" placeholder="010-0000-0000" aria-label="매니저 연락처">
+                <input class="qf-input qf-phone" id="qfMcPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="off" enterkeyhint="next" placeholder="010-0000-0000" value="010-" aria-label="매니저 연락처">
               </label>
             </div>
           </div>
@@ -3912,9 +4008,28 @@
             <div class="qf-mc-head">
               <span class="qf-mc-num">4.</span>
               <span class="qf-mc-title">매니저 이메일 주소</span>
+              <span class="qf-mc-hint">아이디 + 도메인 선택</span>
             </div>
-            <label class="qf-field" for="qfMcEmail">
-              <input class="qf-input" id="qfMcEmail" type="email" inputmode="email" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="example@naver.com" aria-label="매니저 이메일 주소">
+            <div class="qf-mc-email" role="group" aria-label="매니저 이메일 주소">
+              <label class="qf-field qf-mc-email-idwrap" for="qfMcEmailId">
+                <input class="qf-input qf-mc-email-id" id="qfMcEmailId" type="text" inputmode="email" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="아이디" aria-label="이메일 아이디">
+              </label>
+              <span class="qf-mc-at" aria-hidden="true">@</span>
+              <span class="qf-mc-domwrap">
+                <select class="qf-input qf-mc-email-domain" id="qfMcEmailDomain" aria-label="이메일 도메인 선택">
+                  <option value="">직접 입력</option>
+                  <option value="naver.com" selected>naver.com</option>
+                  <option value="hanmail.net">hanmail.net</option>
+                  <option value="daum.net">daum.net</option>
+                  <option value="gmail.com">gmail.com</option>
+                  <option value="nate.com">nate.com</option>
+                  <option value="kakao.com">kakao.com</option>
+                </select>
+                <span class="qf-mc-domarrow" aria-hidden="true">▾</span>
+              </span>
+            </div>
+            <label class="qf-field qf-mc-email-customwrap" id="qfMcEmailCustomWrap" for="qfMcEmailCustom" hidden>
+              <input class="qf-input qf-mc-email-custom" id="qfMcEmailCustom" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="도메인 직접 입력 (예: example.com)" aria-label="이메일 도메인 직접 입력">
             </label>
           </div>
           <div class="qf-mc-item" id="qfMcPeriodItem">
@@ -4037,29 +4152,28 @@
               <span class="qf-mc-title">POS 사용료</span>
             </div>
             <div class="qf-opts" id="qfMcPos" role="group" aria-label="POS 사용료 선택">
-              <button class="qf-opt" type="button" data-mc-key="pos" data-mc-val="22,000" aria-pressed="false">22,000</button>
+              <button class="qf-opt" type="button" data-mc-key="pos" data-mc-val="22,000(VAT포함)" aria-pressed="false">22,000(VAT포함)</button>
               <button class="qf-opt" type="button" data-mc-key="pos" data-mc-val="27,500(VAT포함)" aria-pressed="false">27,500(VAT포함)</button>
             </div>
           </div>
           <div class="qf-mc-foot" id="qfMcFoot">*신용평가점수 이미지 파일 첨부</div>
         </div>
 
-        <div class="sp-label">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
-          <span>완성 문구 미리보기</span>
-          <span class="sp-hint">길게 눌러 복사할 수도 있어요</span>
-        </div>
-        <pre class="qf-preview" id="qfPreview" aria-live="polite" tabindex="0"></pre>
-        <div class="qf-acts">
-          <button class="ntc-copy qf-copy" id="qfCopy" type="button">
-            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
-            <span>복사하기</span>
-          </button>
-          <button class="ntc-copy qf-share" id="qfShare" type="button">
-            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
-            <span>카톡 공유</span>
-          </button>
-        </div>
+      <div class="sp-label">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
+        <span>완성 문구 미리보기</span>
+        <span class="sp-hint">길게 눌러 복사할 수도 있어요</span>
+      </div>
+      <pre class="qf-preview" id="qfMcPreview" aria-live="polite" tabindex="0"></pre>
+      <div class="qf-acts">
+        <button class="ntc-copy qf-copy" id="qfMcCopy" type="button">
+          <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
+          <span>복사하기</span>
+        </button>
+        <button class="ntc-copy qf-share" id="qfMcShare" type="button">
+          <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+          <span>카톡 공유</span>
+        </button>
       </div>
     </div>
   </section>
@@ -6622,7 +6736,7 @@
     if (mp) mp.addEventListener('click', function () { shiftMonth(-1); });
     if (mn) mn.addEventListener('click', function () { shiftMonth(1); });
     var nx = $('heroNext');
-    if (nx) nx.addEventListener('click', function () { setTab('teamcal'); });
+    if (nx) nx.addEventListener('click', function () { openCalendar(); });
   })();
 
   function myOpenForm(id) {
@@ -6707,6 +6821,16 @@
     window.scrollTo(0, 0);
     if (typeof updateSubBack === 'function') updateSubBack();
   }
+  // v21: 홈 8칸 독립 타일 — '동선 보고'는 바로 동선 화면, '캘린더'는 바로 월간 달력 화면
+  function openCalendar() {
+    setTeamCalView('month');
+    setTeamCalSub('cal');
+    setTab('teamcal');
+  }
+  function openRoute() {
+    setTeamCalSub('route');
+    setTab('teamcal');
+  }
   (function initTeamCalTabs() {
     var tabs = $('tcTabs');
     if (!tabs) return;
@@ -6720,21 +6844,29 @@
   function setTab(tab) {
     if (tab === 'stores') { setGoalView('stores'); tab = 'goal'; }
     else if (tab === 'calc') { setGoalView('calc'); tab = 'goal'; }
-    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial'), teamcal: $('panelTeamCal') };
+    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial'), contract: $('panelContract'), teamcal: $('panelTeamCal') };
     if (!panels[tab]) tab = 'home';
     state.tab = tab;
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
-    var tiles = { goal: $('homeGoal'), codes: $('homeCodes'), bulk: $('homeBulk'), notices: $('homeNotices'), special: $('homeSpecial'), teamcal: $('homeTeamCal') };
+    var tiles = { goal: $('homeGoal'), route: $('homeRoute'), codes: $('homeCodes'), bulk: $('homeBulk'), notices: $('homeNotices'), special: $('homeSpecial'), contract: $('homeContract'), teamcal: $('homeTeamCal') };
     Object.keys(tiles).forEach(function (k) {
       if (!tiles[k]) return;
       var on = k === tab;
       tiles[k].classList.toggle('is-active', on);
       if (on) tiles[k].setAttribute('aria-current', 'page'); else tiles[k].removeAttribute('aria-current');
     });
+    var routeOn = tab === 'teamcal' && tc && tc.sub === 'route';
+    var routeTile = $('homeRoute');
+    if (routeTile) {
+      routeTile.classList.toggle('is-active', routeOn);
+      if (routeOn) routeTile.setAttribute('aria-current', 'page'); else routeTile.removeAttribute('aria-current');
+    }
+    if (routeOn && $('homeTeamCal')) { $('homeTeamCal').classList.remove('is-active'); $('homeTeamCal').removeAttribute('aria-current'); }
     document.body.setAttribute('data-tab', tab);
     hideSnack();
     if (tab === 'notices') renderNotices();
     if (tab === 'special') renderSpecial();
+    if (tab === 'contract') { qpRenderStores(); qpMcFillSv(); qpRender(); }
     if (tab === 'teamcal') onTeamCalOpen();
     if (tab === 'home') renderHome();
     if (tab === 'bulk' && $('bulkCount')) updateBulkCount();
@@ -6811,11 +6943,13 @@
     updateSubBack();
   })();
   $('homeGoal').addEventListener('click', function () { setTab('goal'); });
+  $('homeRoute').addEventListener('click', function () { openRoute(); });
   $('homeCodes').addEventListener('click', function () { setTab('codes'); });
   $('homeBulk').addEventListener('click', function () { openBulk(); });
   $('homeNotices').addEventListener('click', function () { setTab('notices'); });
   $('homeSpecial').addEventListener('click', function () { setTab('special'); });
-  $('homeTeamCal').addEventListener('click', function () { setTab('teamcal'); });
+  $('homeContract').addEventListener('click', function () { setTab('contract'); });
+  $('homeTeamCal').addEventListener('click', function () { openCalendar(); });
   (function initHomeTabbar() {
     var bar = $('homeTabbar');
     if (!bar) return;
@@ -8060,8 +8194,8 @@
       ? '새 항목'
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '완료 ' + tasks.length + '건');
     if ($('homeNoticesSub')) $('homeNoticesSub').textContent = '사진 자동 체크';
-    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 5종';
-    if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '팀 달력 · 일정';
+    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 4종';
+    if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '팀 일정 · 내 일정';
   }
 
   // ---- section 4 & 5: storage keys ----
@@ -9760,7 +9894,11 @@
   // v20: 매니저 계약 전용 상태 — 택배 변경의 vg_qp_name · vg_qp_phone 과 완전히 분리.
   //   저장하지 않는다: 계약 화면을 열 때마다 빈 칸으로 시작한다(담당 SV 이름만 vg_sv_name 에 기억).
   var QP_MC_FEE_DEFAULT = 21;
-  var mcp = { name: '', phone: '', email: '', start: '', end: '', fee: QP_MC_FEE_DEFAULT, cost: 1,
+  var QP_MC_PHONE_DEFAULT = '010-';
+  var QP_MC_EMAIL_DOMAINS = ['naver.com', 'hanmail.net', 'daum.net', 'gmail.com', 'nate.com', 'kakao.com'];
+  var QP_MC_EMAIL_DOMAIN_DEFAULT = 'naver.com';
+  var mcp = { name: '', phone: QP_MC_PHONE_DEFAULT, emailId: '', emailDomain: QP_MC_EMAIL_DOMAIN_DEFAULT, emailCustom: '',
+              start: '', end: '', fee: QP_MC_FEE_DEFAULT, cost: 1,
               source: '', training: '', sv: '', kind: '', deposit: '', medium: '', memo: '', pos: '' };
   var mcpSvTimer = null;
   var spSub = 'request';
@@ -9803,7 +9941,7 @@
     var p = storageGet(NK.quickPhone);
     var n = storageGet(NK.quickName);
     var sv = storageGet(NK.svName);
-    qp.tpl = (t === 'missing' || t === 'audit' || t === 'hq' || t === 'contract') ? t : 'manager';
+    qp.tpl = (t === 'manager' || t === 'missing' || t === 'audit' || t === 'hq') ? t : 'manager';
     qp.store = s == null ? '' : String(s);
     qp.phone = (p == null || p === '') ? QP_PHONE_DEFAULT : (qpPhoneFormat(String(p)) || QP_PHONE_DEFAULT);
     qp.name = n == null ? '' : String(n).replace(/\s+/g, ' ').trim().slice(0, 20);
@@ -9830,6 +9968,35 @@
   }
   // 담당 SV 이름만 저장(한 번 입력하면 다음부터 자동으로 채움). 비우면 빈 값으로 저장.
   function qpSvSave() { storageSet(NK.svName, String(mcp.sv || '').trim()); }
+  // v21: 저장된 담당 SV 이름 다시 읽기 · 매니저 계약을 열거나 담당 매장 칩을 누를 때 빈 칸이면 자동 채움
+  function qpSavedSv() {
+    var sv = storageGet(NK.svName);
+    return sv == null ? '' : String(sv).replace(/\s+/g, ' ').trim().slice(0, 20);
+  }
+  function qpMcFillSv() {
+    if (String(mcp.sv || '').trim()) return;
+    var sv = qpSavedSv();
+    if (sv) mcp.sv = sv;
+  }
+  // v21: 이메일 — 아이디 + 도메인(선택/직접 입력) 분리. 아이디가 비면 빈 값.
+  function qpMcEmailText() {
+    var id = String(mcp.emailId || '').trim();
+    var dom = String(mcp.emailDomain || '').trim() || String(mcp.emailCustom || '').trim();
+    if (!id) return '';
+    return id + '@' + dom;
+  }
+  function qpMcEmailIsPreset(dom) { return QP_MC_EMAIL_DOMAINS.indexOf(String(dom || '').toLowerCase()) !== -1; }
+  function qpMcEmailSplit(raw) {
+    var s = String(raw == null ? '' : raw).replace(/\s+/g, '');
+    var at = s.indexOf('@');
+    if (at === -1) { mcp.emailId = s.slice(0, 64); return false; }
+    var id = s.slice(0, at);
+    var dom = s.slice(at + 1).toLowerCase();
+    mcp.emailId = id.slice(0, 64);
+    if (dom && qpMcEmailIsPreset(dom)) { mcp.emailDomain = dom; mcp.emailCustom = ''; }
+    else { mcp.emailDomain = ''; mcp.emailCustom = dom.slice(0, 40); }
+    return true;
+  }
   function qpSvSaveSoon() {
     if (mcpSvTimer) clearTimeout(mcpSvTimer);
     mcpSvTimer = setTimeout(function () { mcpSvTimer = null; qpSvSave(); }, 250);
@@ -9867,7 +10034,7 @@
       contact: name ? (name + ' ' + phone) : phone,
       mcName: String(mcp.name || '').trim(),
       mcPhone: String(mcp.phone || '').trim(),
-      mcEmail: String(mcp.email || '').trim(),
+      mcEmail: qpMcEmailText(),
       mcPeriod: qpMcPeriodText(),
       mcFee: String(mcp.fee),
       mcCost: String(mcp.cost),
@@ -9881,7 +10048,8 @@
       mcPos: mcp.pos || ''
     };
   }
-  function qpText() { return qpFindTpl(qp.tpl).text(qpValues()); }
+  function qpOnContract() { return !!(state && state.tab === 'contract'); }
+  function qpText() { return qpFindTpl(qpOnContract() ? 'contract' : qp.tpl).text(qpValues()); }
 
   function qpRenderStores() {
     var host = $('qfStores');
@@ -9913,6 +10081,7 @@
         var inp = $('qfStore');
         if (inp) inp.value = qp.store;
         storageSet(NK.quickStore, qp.store);
+        if (qpOnContract()) qpMcFillSv();
         qpRenderStores();
         qpRender();
       });
@@ -9922,12 +10091,18 @@
 
   // v20: 매니저 계약 입력칸 동기화 — 지금 입력 중인 칸은 건드리지 않는다.
   function qpMcSync() {
-    var vals = [['qfMcName', mcp.name], ['qfMcEmail', mcp.email], ['qfMcStart', mcp.start], ['qfMcEnd', mcp.end],
+    var vals = [['qfMcName', mcp.name], ['qfMcStart', mcp.start], ['qfMcEnd', mcp.end],
                 ['qfMcSource', mcp.source], ['qfMcTraining', mcp.training], ['qfMcSv', mcp.sv], ['qfMcMemo', mcp.memo]];
     vals.forEach(function (p) {
       var el = $(p[0]);
       if (el && document.activeElement !== el) el.value = p[1] == null ? '' : String(p[1]);
     });
+    // v21: 이메일 — 아이디 + 도메인 선택(또는 직접 입력) 동기화
+    var eid = $('qfMcEmailId'), edom = $('qfMcEmailDomain'), ecus = $('qfMcEmailCustom'), ecw = $('qfMcEmailCustomWrap');
+    if (eid && document.activeElement !== eid) eid.value = mcp.emailId || '';
+    if (edom && document.activeElement !== edom) edom.value = mcp.emailDomain || '';
+    if (ecus && document.activeElement !== ecus) ecus.value = mcp.emailCustom || '';
+    if (ecw) ecw.hidden = !!mcp.emailDomain;
     var ph = $('qfMcPhone');
     if (ph && document.activeElement !== ph) ph.value = mcp.phone || '';
     var fee = $('qfMcFee');
@@ -9944,7 +10119,8 @@
 
   function qpRender() {
     if (!qp.loaded) qpLoad();
-    var t = qpFindTpl(qp.tpl);
+    var onContract = qpOnContract();
+    var t = qpFindTpl(onContract ? 'contract' : qp.tpl);
     Array.prototype.forEach.call(document.querySelectorAll('#qfTpls .qf-tpl'), function (b) {
       var on = b.getAttribute('data-qtpl') === t.key;
       b.classList.toggle('is-active', on);
@@ -9970,21 +10146,23 @@
     if (ph && document.activeElement !== ph) ph.value = qp.phone || QP_PHONE_DEFAULT;
     var nm = $('qfName');
     if (nm && document.activeElement !== nm) nm.value = qp.name || '';
-    // v20: 매니저 계약 — 매장 선택 블록을 1번 '매장명' 자리(#qfMcStoreSlot)로 옮긴다(다른 템플릿은 원래 자리 #qfStoreHome).
+    // v21: 매니저 계약은 독립 화면(#panelContract). 매장 선택 블록을 1번 '매장명' 자리(#qfMcStoreSlot)로 옮긴다(다른 화면은 원래 자리 #qfStoreHome).
     var sblock = $('qfStoreBlock'), slot = $('qfMcStoreSlot'), home = $('qfStoreHome');
     if (sblock && slot && home) {
-      if (t.contract) { if (sblock.parentNode !== slot) slot.appendChild(sblock); }
+      if (onContract) { if (sblock.parentNode !== slot) slot.appendChild(sblock); }
       else if (sblock.parentNode !== home) home.appendChild(sblock);
     }
     var cblk = $('qfContractBlock');
-    if (cblk) cblk.hidden = !t.contract;
-    if (t.contract) qpMcSync();
+    if (cblk) cblk.hidden = !onContract;
+    if (onContract) qpMcSync();
     var prev = $('qfPreview');
     if (prev) prev.textContent = qpText();
+    var mprev = $('qfMcPreview');
+    if (mprev) mprev.textContent = qpText();
   }
 
   function qpReadyText() {
-    var t = qpFindTpl(qp.tpl);
+    var t = qpFindTpl(qpOnContract() ? 'contract' : qp.tpl);
     if (t.store !== false && !String(qp.store || '').trim()) {
       snack('매장명을 먼저 선택하거나 입력해 주세요');
       focusField($('qfStore'));
@@ -10076,10 +10254,40 @@
       el.addEventListener('input', function () { mcp[key] = this.value; qpRender(); });
     }
     mcpOn('qfMcName', 'name');
-    mcpOn('qfMcEmail', 'email');
     mcpOn('qfMcSource', 'source');
     mcpOn('qfMcTraining', 'training');
     mcpOn('qfMcMemo', 'memo');
+    // v21: 이메일 — 아이디(전체 주소 붙여넣기 시 자동 분리) + 도메인 선택/직접 입력
+    $('qfMcEmailId').addEventListener('input', function () {
+      var v = String(this.value || '');
+      if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+        qpMcEmailSplit(v);
+        if (this.value !== mcp.emailId) this.value = mcp.emailId;
+      } else {
+        mcp.emailId = v.replace(/\s+/g, '').slice(0, 64);
+      }
+      qpRender();
+    });
+    $('qfMcEmailId').addEventListener('blur', function () {
+      if (String(this.value || '').indexOf('@') !== -1) qpMcEmailSplit(this.value);
+      else mcp.emailId = String(this.value || '').replace(/\s+/g, '').trim().slice(0, 64);
+      this.value = mcp.emailId;
+      qpRender();
+    });
+    $('qfMcEmailDomain').addEventListener('change', function () {
+      mcp.emailDomain = this.value || '';
+      qpRender();
+      if (!mcp.emailDomain) { var cu = $('qfMcEmailCustom'); if (cu) cu.focus(); }
+    });
+    $('qfMcEmailCustom').addEventListener('input', function () {
+      mcp.emailCustom = String(this.value || '').replace(/\s+/g, '').toLowerCase().slice(0, 40);
+      qpRender();
+    });
+    $('qfMcEmailCustom').addEventListener('blur', function () {
+      mcp.emailCustom = String(this.value || '').replace(/\s+/g, '').toLowerCase().trim().slice(0, 40);
+      this.value = mcp.emailCustom;
+      qpRender();
+    });
     $('qfMcPhone').addEventListener('input', function () {
       var formatted = qpPhoneFormat(this.value);
       if (this.value !== formatted) this.value = formatted;
@@ -10087,7 +10295,9 @@
       qpRender();
     });
     $('qfMcPhone').addEventListener('blur', function () {
-      mcp.phone = qpPhoneFormat(this.value);
+      var f = qpPhoneFormat(this.value);
+      if (!f) f = QP_MC_PHONE_DEFAULT;
+      mcp.phone = f;
       if (this.value !== mcp.phone) this.value = mcp.phone;
       qpRender();
     });
@@ -10130,14 +10340,14 @@
       else mcp[key] = val;
       qpRender();
     });
-    $('qfCopy').addEventListener('click', function () {
+    function qpDoCopy() {
       var text = qpReadyText();
       if (!text) return;
       copyText(text).then(function (ok) {
         snack(ok ? '복사했어요!' : '복사하지 못했어요. 미리보기를 길게 눌러 복사해 주세요.');
       });
-    });
-    $('qfShare').addEventListener('click', function () {
+    }
+    function qpDoShare() {
       var text = qpReadyText();
       if (!text) return;
       if (typeof navigator.share === 'function') {
@@ -10152,7 +10362,11 @@
           snack(ok ? '공유 기능이 없어 복사했어요. 카톡에 붙여넣어 보내 주세요.' : '공유하지 못했어요');
         });
       }
-    });
+    }
+    $('qfCopy').addEventListener('click', qpDoCopy);
+    $('qfMcCopy').addEventListener('click', qpDoCopy);
+    $('qfShare').addEventListener('click', qpDoShare);
+    $('qfMcShare').addEventListener('click', qpDoShare);
   })();
 
   // ---- 팀 일정 · 동선 : 주간 매장 동선 보고 ----
