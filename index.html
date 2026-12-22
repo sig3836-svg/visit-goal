@@ -51,6 +51,15 @@
     --sp-clear-armed-border: #FCA5A5;
     --sp-clear-glow: rgb(220 38 38 / .32);
     --sp-clear-ink: #FFFFFF;
+    /* 취합 · 반품 · 전달: 완료 항목 카드(에메랄드 초록) */
+    --ntc-done-border: #059669;
+    --ntc-done-bg: #ECFDF5;
+    --ntc-done-bg-press: #D1FAE5;
+    --ntc-done-badge-bg: #047857;
+    --ntc-done-badge-ink: #FFFFFF;
+    --ntc-done-ico-bg: #047857;
+    --ntc-done-ico-ink: #FFFFFF;
+    --ntc-done-ring: rgb(5 150 105 / .28);
     --rule: #D7DBE2;
     --sheet-head: #EDEFF3;
     --sheet-region: #F8F9FB;
@@ -164,6 +173,14 @@
       --profit-red: #F87171;
       --danger-bg: #FF8A80;
       --on-danger: #1A0C0B;
+      --ntc-done-border: #10B981;
+      --ntc-done-bg: rgb(16 185 129 / .16);
+      --ntc-done-bg-press: rgb(16 185 129 / .26);
+      --ntc-done-badge-bg: #047857;
+      --ntc-done-badge-ink: #FFFFFF;
+      --ntc-done-ico-bg: #047857;
+      --ntc-done-ico-ink: #FFFFFF;
+      --ntc-done-ring: rgb(16 185 129 / .38);
       --rule: rgb(255 255 255 / .22);
       --sheet-head: rgb(255 255 255 / .12);
       --sheet-region: rgb(255 255 255 / .04);
@@ -260,6 +277,14 @@
     --profit-red: #F87171;
     --danger-bg: #FF8A80;
     --on-danger: #1A0C0B;
+    --ntc-done-border: #10B981;
+    --ntc-done-bg: rgb(16 185 129 / .16);
+    --ntc-done-bg-press: rgb(16 185 129 / .26);
+    --ntc-done-badge-bg: #047857;
+    --ntc-done-badge-ink: #FFFFFF;
+    --ntc-done-ico-bg: #047857;
+    --ntc-done-ico-ink: #FFFFFF;
+    --ntc-done-ring: rgb(16 185 129 / .38);
     --rule: rgb(255 255 255 / .22);
     --sheet-head: rgb(255 255 255 / .12);
     --sheet-region: rgb(255 255 255 / .04);
@@ -1350,6 +1375,22 @@
     font-size: 13px; font-weight: 800; line-height: 1.4; white-space: nowrap;
   }
   .ntc-badge.is-done { background: var(--green-soft); color: var(--green); }
+  /* 완료 항목 카드: 다크·라이트 모두 에메랄드 초록 테두리 + 은은한 초록 틴트 배경 + 진한 초록 '✓ 완료' 배지 */
+  .ntc-card.is-complete {
+    border-color: var(--ntc-done-border);
+    border-width: 2px;
+    background: var(--ntc-done-bg);
+    box-shadow: 0 0 0 1px var(--ntc-done-ring), var(--tile-shadow);
+  }
+  .ntc-card.is-complete.is-open { border-color: var(--ntc-done-border); }
+  .ntc-card.is-complete .ntc-head:active { background: var(--ntc-done-bg-press); }
+  .ntc-card.is-complete .ntc-head .ntc-ico { background: var(--ntc-done-ico-bg); color: var(--ntc-done-ico-ink); }
+  .ntc-card.is-complete .ntc-chev { color: var(--ntc-done-border); }
+  .ntc-done-tag {
+    display: inline-flex; align-items: center; gap: 3px; padding: 3px 10px; border-radius: 999px;
+    background: var(--ntc-done-badge-bg); color: var(--ntc-done-badge-ink);
+    font-size: 13px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap;
+  }
   .ntc-type {
     display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
     font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
@@ -1822,6 +1863,9 @@
   .tctab:active { transform: scale(.97); }
   .tctab.is-active { background: var(--card); color: var(--teal-strong); box-shadow: var(--tile-shadow); }
   .tctab:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  /* 취합 · 반품 · 전달: 진행 중 / 완료 탭 — 기존 고대비 탭(.tctabs/.tctab) 스타일을 그대로 쓴다 */
+  .ntc-tabs { margin: 10px 0 0; }
+  .ntc-tab .ntc-tab-n { font-variant-numeric: tabular-nums; }
   #tcCalView, #tcRouteView { min-width: 0; }
 
   .rt-card, .rt-editor, .rt-preview-card {
@@ -1956,8 +2000,8 @@
     background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 700;
   }
 
-  .rt-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .rt-preview-cap { font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .rt-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+  .rt-preview-cap { flex: 0 1 auto; min-width: 0; font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rt-reset {
     flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px;
     background: var(--fill); color: var(--quiet); font-size: 13.5px; font-weight: 800; cursor: pointer;
@@ -2138,7 +2182,7 @@
     .home-tile-sub { font-size: 14px; }
     .home-tile-badge { font-size: 12px; max-width: 110px; }
     .home-tile-teamcal .home-tile-sub { font-size: 15px; }
-    .section-bar, .ntc-add, .ntc-list, .ntc-empty, .sp-card, .tc-toolbar, .tc-frame-wrap, .tc-open, .tc-note { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .section-bar, .ntc-add, .ntc-tabs, .ntc-list, .ntc-empty, .sp-card, .tc-toolbar, .tc-frame-wrap, .tc-open, .tc-note { max-width: 640px; margin-left: auto; margin-right: auto; }
     .ntc-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ntc-stores.is-single { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .tc-frame-wrap { height: 640px; }
@@ -2751,9 +2795,28 @@
   .rt-edit-toggle[aria-pressed="true"] .rt-edit-ico-on { display: block; }
   .rt-edit-toggle:focus-visible { outline: 2px solid var(--seg-on-teal); outline-offset: 2px; }
   .rt-edit-toggle:active { transform: scale(.97); }
+  /* 완성 텍스트 헤더의 (수정) 토글: 초기화 왼쪽에 나란히, 상단 (수정) 표시 토글과 같은 모양·같은 상태 */
+  .rt-preview-tools { display: flex; align-items: center; gap: 6px; flex: none; }
+  .rt-preview-edit { width: auto; padding: 0 12px; border-radius: 12px; }
+  @media (max-width: 399.98px) {
+    .rt-preview-head { gap: 4px; }
+    .rt-preview-tools { gap: 4px; }
+    .rt-preview-edit { padding: 0 9px; }
+    .rt-reset { padding: 0 9px; }
+  }
+  @media (max-width: 359.98px) {
+    .rt-preview-tools { gap: 4px; }
+    .rt-preview-edit { padding: 0 9px; font-size: 12.5px; }
+  }
   @media (max-width: 359.98px) {
     .rt-edit-toggle { padding: 0 8px; font-size: 12.5px; }
   }
+  /* 큰 글씨 모드에서도 완성 텍스트 · (수정) · 초기화가 한 줄에 들어가게 컴팩트 보정 */
+  html.bigtext .rt-preview-head { gap: 4px; }
+  html.bigtext .rt-preview-cap { font-size: 12px; }
+  html.bigtext .rt-preview-tools { gap: 4px; }
+  html.bigtext .rt-preview-edit { padding: 0 8px; font-size: 11.5px; }
+  html.bigtext .rt-reset { padding: 0 9px; font-size: 12px; }
 
   /* ---- 큰 글씨(피클 앱 WebView text zoom)일 때 홈 한 화면 유지용 컴팩트 보정 ---- */
   html.bigtext .app-name { font-size: 18px; }
@@ -3239,10 +3302,22 @@
       <span class="ntc-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
       <span>+ 새 항목 만들기</span>
     </button>
+    <div class="tctabs ntc-tabs" id="ntcTabs" role="tablist" aria-label="취합 · 반품 · 전달 보기">
+      <button class="tctab ntc-tab is-active" type="button" role="tab" id="ntcTabOpen" aria-selected="true" aria-controls="ntcList" data-ntctab="open">
+        <span>진행 중 <span class="ntc-tab-n" id="ntcTabOpenN">(0)</span></span>
+      </button>
+      <button class="tctab ntc-tab" type="button" role="tab" id="ntcTabDone" aria-selected="false" aria-controls="ntcList" data-ntctab="done">
+        <span>완료 <span class="ntc-tab-n" id="ntcTabDoneN">(0)</span></span>
+      </button>
+    </div>
     <div class="card ntc-empty" id="ntcEmpty" hidden>
       <div class="ntc-empty-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></div>
       <div class="ntc-empty-title">아직 만든 항목이 없어요</div>
       <div class="ntc-empty-desc">위의 <b>+ 새 항목 만들기</b>를 눌러<br>매장에 보낼 내용과 대상을 골라 보세요.</div>
+    </div>
+    <div class="card ntc-empty ntc-view-empty" id="ntcViewEmpty" role="status" hidden>
+      <div class="ntc-empty-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></div>
+      <div class="ntc-empty-title" id="ntcViewEmptyText"></div>
     </div>
     <div class="ntc-list" id="ntcList" aria-label="취합 · 반품 · 전달 목록"></div>
   </section>
@@ -3505,7 +3580,13 @@
       <div class="rt-preview-card">
         <div class="rt-preview-head">
           <span class="rt-preview-cap">완성 텍스트</span>
-          <button class="rt-reset" id="rtReset" type="button">초기화</button>
+          <div class="rt-preview-tools">
+            <button class="rt-edit-toggle rt-preview-edit" id="rtPreviewEditToggle" type="button" aria-pressed="false" title="제목 끝에 (수정) 붙이기" aria-label="완성 텍스트 제목에 (수정) 표시">
+              <svg class="glyph rt-edit-ico-off" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+              <span id="rtPreviewEditToggleLabel">수정</span>
+            </button>
+            <button class="rt-reset" id="rtReset" type="button">초기화</button>
+          </div>
         </div>
         <div class="rt-reset-confirm" id="rtResetConfirm" hidden>
           <span>작성한 동선을 모두 지울까요?</span>
@@ -4460,6 +4541,7 @@
       b.setAttribute('aria-label', '취합·반품·전달: ' + task.title + ' — ' + meta.textContent + ' — 취합·반품·전달에서 보기');
       b.addEventListener('click', function () {
         ntc.openId = task.id;
+        ntc.view = 'open';   // 보드에는 진행 중 항목만 올라오므로 진행 중 탭에서 연다
         setTab('notices');
       });
       host.appendChild(b);
@@ -6047,7 +6129,7 @@
     setTab('codes');
     window.scrollTo(0, 0);
   });
-  $('sumAlertMore').addEventListener('click', function () { setTab('notices'); });
+  $('sumAlertMore').addEventListener('click', function () { ntc.view = 'open'; setTab('notices'); });
   $('emptyGoCodes').addEventListener('click', function () { setTab('codes'); });
 
   // ---- store add / edit / delete / reorder ----
@@ -7246,11 +7328,7 @@
     if ($('homeCodesSub')) $('homeCodesSub').textContent = '코드 · 비번 · 계약';
     if ($('homeBulkSub')) $('homeBulkSub').textContent = '최초 등록 · 추가';
     var tasks = ntc.tasks || [];
-    var openTasks = 0;
-    tasks.forEach(function (t) {
-      var allDone = t.stores.length > 0 && t.stores.every(function (s) { return s.done; });
-      if (!allDone) openTasks += 1;
-    });
+    var openTasks = ntcTaskBuckets().open.length;   // '진행 중' 탭 카운트와 같은 기준
     if ($('homeNoticesBig')) $('homeNoticesBig').textContent = tasks.length === 0
       ? '새 항목'
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '완료 ' + tasks.length + '건');
@@ -7280,7 +7358,8 @@
     tasks: [],
     templates: [],
     openId: null,
-    filters: {}
+    filters: {},
+    view: 'open'   // 'open' = 진행 중 탭(기본), 'done' = 완료 탭
   };
 
   function ntcEscAttr(s) {
@@ -7319,6 +7398,25 @@
   function ntcNormType(v) { return (v === 'register' || v === 'notice' || v === 'pickup') ? v : 'photo'; }
   function ntcType(task) { return NTC_TYPES[ntcNormType(task && task.type)]; }
   function ntcFilterLabel(T) { return T.openLabel || '미완료'; }
+
+  // 완료 판정: 대상 매장이 한 곳 이상 있고 모든 매장이 완료(done)된 경우 (done === total && total > 0)
+  // 기존 '모두 취합 완료 ✓' 배지(ntcSummary is-done)와 정확히 같은 조건이다.
+  function ntcIsComplete(task) {
+    var stores = (task && task.stores) || [];
+    if (!stores.length) return false;
+    for (var i = 0; i < stores.length; i++) {
+      if (!stores[i].done) return false;
+    }
+    return true;
+  }
+  // 진행 중 / 완료 탭 나누기 — 홈 '진행 N건' 카운트도 같은 함수를 쓴다.
+  function ntcTaskBuckets() {
+    var open = [], done = [];
+    (ntc.tasks || []).forEach(function (t) {
+      if (ntcIsComplete(t)) done.push(t); else open.push(t);
+    });
+    return { open: open, done: done };
+  }
 
   function normalizeNoticeTask(t) {
     if (!t || typeof t !== 'object') return null;
@@ -7495,19 +7593,74 @@
     var list = $('ntcList');
     if (!list) return;
     list.innerHTML = '';
+    var tasks = ntc.tasks || [];
+    var buckets = ntcTaskBuckets();
+    var view = ntc.view === 'done' ? 'done' : 'open';
+    // 탭 표시: 진행 중 (N) / 완료 (N)
+    var tabOpen = $('ntcTabOpen'), tabDone = $('ntcTabDone');
+    if (tabOpen) {
+      var onOpen = view === 'open';
+      tabOpen.classList.toggle('is-active', onOpen);
+      tabOpen.setAttribute('aria-selected', onOpen ? 'true' : 'false');
+    }
+    if (tabDone) {
+      var onDone = view === 'done';
+      tabDone.classList.toggle('is-active', onDone);
+      tabDone.setAttribute('aria-selected', onDone ? 'true' : 'false');
+    }
+    if ($('ntcTabOpenN')) $('ntcTabOpenN').textContent = '(' + buckets.open.length + ')';
+    if ($('ntcTabDoneN')) $('ntcTabDoneN').textContent = '(' + buckets.done.length + ')';
+
+    var shown = view === 'done' ? buckets.done : buckets.open;
+    // 항목을 하나도 만든 적 없는 첫 실행에는 기존 안내를 그대로 보여 준다.
+    var firstRun = tasks.length === 0 && view === 'open';
     var empty = $('ntcEmpty');
-    if (empty) empty.hidden = ntc.tasks.length > 0;
-    ntc.tasks.forEach(function (task) {
+    if (empty) empty.hidden = !firstRun;
+    // 탭별 빈 상태 안내
+    var viewEmpty = $('ntcViewEmpty');
+    var viewMsg = '';
+    if (!firstRun && shown.length === 0) {
+      viewMsg = view === 'done'
+        ? '아직 완료된 항목이 없어요.'
+        : '진행 중인 항목이 없어요. 완료 탭에서 이전 내역을 볼 수 있어요.';
+    }
+    if (viewEmpty) viewEmpty.hidden = !viewMsg;
+    if ($('ntcViewEmptyText')) $('ntcViewEmptyText').textContent = viewMsg;
+
+    shown.forEach(function (task) {
       list.appendChild(buildNoticeCard(task));
     });
     renderHome();
     renderSumAlert();
   }
 
+  // 매장 체크 변경 뒤 탭 자동 이동:
+  //  - 마지막 남은 매장까지 모두 완료되면 완료 탭으로 이동(토스트)
+  //  - 완료 탭에 있던 항목의 체크를 하나라도 해제하면 진행 중 탭으로 복귀
+  function afterNtcToggle(task, wasComplete) {
+    var isComplete = ntcIsComplete(task);
+    if (!wasComplete && isComplete) {
+      ntc.view = 'done';
+      renderNotices();
+      window.scrollTo(0, 0);
+      snack('모두 완료되어 완료 탭으로 이동했어요');
+      return;
+    }
+    if (wasComplete && !isComplete && ntc.view === 'done') {
+      ntc.view = 'open';
+      renderNotices();
+      window.scrollTo(0, 0);
+      snack('체크를 해제해 진행 중 탭으로 돌아왔어요');
+      return;
+    }
+    renderNotices();
+  }
+
   function buildNoticeCard(task) {
     var open = ntc.openId === task.id;
+    var complete = ntcIsComplete(task);
     var card = document.createElement('div');
-    card.className = 'ntc-card' + (open ? ' is-open' : '');
+    card.className = 'ntc-card' + (open ? ' is-open' : '') + (complete ? ' is-complete' : '');
     card.dataset.id = task.id;
 
     var sum = ntcSummary(task);
@@ -7522,6 +7675,7 @@
         '<span class="ntc-title"></span>' +
         '<span class="ntc-head-sub">' +
           '<span class="ntc-type is-' + T.key + '"></span>' +
+          (complete ? '<span class="ntc-done-tag">✓ 완료</span>' : '') +
           '<span class="ntc-badge' + (sum.cls ? ' ' + sum.cls : '') + '"></span>' +
           '<span class="ntc-date"></span>' +
         '</span>' +
@@ -7653,22 +7807,25 @@
       row.querySelector('.ntc-store-name').title = entry.name;
       if (T.two) {
         row.querySelector('.ntc-tog-done').addEventListener('click', function () {
+          var was = ntcIsComplete(task);
           if (entry.done) { entry.done = false; }
           else { entry.done = true; entry.miss = false; }
           saveNotices();
-          renderNotices();
+          afterNtcToggle(task, was);
         });
         row.querySelector('.ntc-tog-miss').addEventListener('click', function () {
+          var was = ntcIsComplete(task);
           if (entry.miss) { entry.miss = false; }
           else { entry.miss = true; entry.done = false; }
           saveNotices();
-          renderNotices();
+          afterNtcToggle(task, was);
         });
       } else {
         row.querySelector('.ntc-tog-done').addEventListener('click', function () {
+          var was = ntcIsComplete(task);
           entry.done = !entry.done;
           saveNotices();
-          renderNotices();
+          afterNtcToggle(task, was);
         });
       }
       storeHost.appendChild(row);
@@ -8446,6 +8603,7 @@
       saveNotices();
       closeNoticeForm();
       ntc.openId = task.id;
+      ntc.view = ntcIsComplete(task) ? 'done' : 'open';
       renderNotices();
       snack('항목을 저장했어요');
       return;
@@ -8468,6 +8626,7 @@
     saveNotices();
     closeNoticeForm();
     ntc.openId = null;
+    ntc.view = 'open';
     renderNotices();
     snack('새 항목을 만들었어요');
   }
@@ -8669,6 +8828,19 @@
   $('ntcAddBtn').addEventListener('click', function () {
     openNoticeForm({ mode: 'new', returnFocus: $('ntcAddBtn') });
   });
+  (function initNtcTabs() {
+    var tabs = $('ntcTabs');
+    if (!tabs) return;
+    tabs.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.tctab') : null;
+      if (!b) return;
+      var v = b.getAttribute('data-ntctab') === 'done' ? 'done' : 'open';
+      if (ntc.view === v) return;
+      ntc.view = v;
+      renderNotices();
+      window.scrollTo(0, 0);
+    });
+  })();
   $('ntcClose').addEventListener('click', closeNoticeForm);
   $('ntcCancel').addEventListener('click', closeNoticeForm);
   $('ntcSave').addEventListener('click', saveNoticeForm);
@@ -9152,9 +9324,12 @@
   }
   function rtRenderEditToggle() {
     var b = $('rtEditToggle'), lab = $('rtEditToggleLabel');
-    if (!b) return;
-    b.setAttribute('aria-pressed', rt.isEdit ? 'true' : 'false');
+    if (b) b.setAttribute('aria-pressed', rt.isEdit ? 'true' : 'false');
     if (lab) lab.textContent = rt.isEdit ? '(수정) 표시' : '수정';
+    // 완성 텍스트 헤더의 (수정) 토글 — 상단 (수정) 표시 토글과 같은 rt.isEdit 상태를 그대로 표시
+    var pb = $('rtPreviewEditToggle'), plab = $('rtPreviewEditToggleLabel');
+    if (pb) pb.setAttribute('aria-pressed', rt.isEdit ? 'true' : 'false');
+    if (plab) plab.textContent = rt.isEdit ? '✓ (수정)' : '수정';
   }
   function rtMondayDate() { return rtParseYmd(rt.monday) || rtMondayOf(rtKstToday()); }
   function rtDayDate(i) {
@@ -9544,15 +9719,18 @@
       rt.title = t;
       rtSave(); rtRenderPreview();
     });
-    var editBtn = $('rtEditToggle');
-    if (editBtn) editBtn.addEventListener('click', function () {
+    function rtToggleEdit() {
       rt.isEdit = !rt.isEdit;
       rt.title = rt.isEdit ? rtWithEditMark(rt.title) : rtWithoutEditMark(rt.title);
       var ti = $('rtTitle');
       if (ti) ti.value = rt.title;
       rtSave(); rtRenderEditToggle(); rtRenderPreview();
       snack(rt.isEdit ? '제목 끝에 (수정)을 붙였어요' : '(수정) 표시를 뗐어요');
-    });
+    }
+    var editBtn = $('rtEditToggle');
+    if (editBtn) editBtn.addEventListener('click', rtToggleEdit);
+    var pvEditBtn = $('rtPreviewEditToggle');
+    if (pvEditBtn) pvEditBtn.addEventListener('click', rtToggleEdit);
     $('rtPasteBtn').addEventListener('click', function () {
       var text = String($('rtPaste').value || '');
       if (!text.trim()) { snack('붙여넣을 동선 텍스트를 먼저 넣어 주세요'); focusField($('rtPaste')); return; }
