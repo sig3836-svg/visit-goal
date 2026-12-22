@@ -2790,6 +2790,50 @@
   html.bigtext .htb { font-size: 9px; }
   html.bigtext .htb .glyph { width: 19px; height: 19px; }
 
+
+  /* ---- section 5-b: 자주 쓰는 문구 (3종 정형 업무 요청 문구) ---- */
+  .qf-card { padding-top: 2px; }
+  .qf-tpls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .qf-tpl {
+    width: 100%; min-height: 46px; padding: 0 4px; border-radius: 12px;
+    justify-content: center; font-size: 14px; letter-spacing: -0.02em;
+  }
+  .qf-tpl-desc { margin: 6px 2px 0; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); letter-spacing: -0.01em; }
+  .qf-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qf-stores .sp-store { height: 44px; min-height: 44px; line-height: 41px; font-size: 13.5px; }
+  .qf-stores .sp-store.is-active { background: var(--coral-tab); border-color: var(--coral-tab); color: var(--coral-tab-ink); font-weight: 800; }
+  .qf-field { display: block; margin-top: 10px; min-width: 0; }
+  .qf-field[hidden], .qf-daterow[hidden] { display: none; }
+  .qf-cap { display: flex; align-items: baseline; gap: 6px; margin: 0 2px 6px; font-size: 13.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
+  .qf-cap b { font-size: 12px; font-weight: 700; color: var(--accent-strong); }
+  .qf-input {
+    display: block; width: 100%; height: 46px; padding: 0 12px; min-width: 0;
+    border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--card); color: var(--text); font-family: inherit;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .qf-input::placeholder { color: var(--quiet); opacity: .85; font-weight: 600; }
+  .qf-input:focus { outline: none; border-color: var(--coral-strong); }
+  .qf-input:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+  .qf-phone { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .qf-daterow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+  .qf-date-preview {
+    display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px;
+    border-radius: 12px; background: var(--coral-off); color: var(--coral-off-ink);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .qf-preview {
+    margin: 0; padding: 12px 14px; min-height: 96px; max-height: 260px; overflow: auto;
+    border: 1.5px solid var(--box-border); border-radius: 14px; background: var(--fill);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 15.5px; font-weight: 500; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+    -webkit-user-select: text; user-select: text;
+  }
+  .qf-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .qf-acts .ntc-copy { margin-top: 0; min-height: 54px; padding: 0 8px; gap: 6px; font-size: 16px; }
+  .qf-share { background: var(--teal-tab); color: var(--teal-tab-ink); }
+  .qf-acts .ntc-copy:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 </style>
 </head>
 <body data-tab="home">
@@ -2929,7 +2973,7 @@
           <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg></span>
         </span>
         <span class="home-tile-big">카톡 공유</span>
-        <span class="home-tile-sub" id="homeSpecialSub">매장 0곳 · 문구 0개</span>
+        <span class="home-tile-sub" id="homeSpecialSub">자주 쓰는 문구 3종</span>
       </button>
       <button class="home-tile home-tile-teamcal" id="homeTeamCal" type="button">
         <span class="home-tile-top">
@@ -3189,11 +3233,23 @@
     <div class="ntc-list" id="ntcList" aria-label="취합 · 반품 · 전달 목록"></div>
   </section>
 
-  <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 요청" hidden>
+  <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 · 요청문구" hidden>
     <div class="section-bar">
       <button class="back-home" type="button" data-back-home aria-label="홈으로 가기"><span class="back-home-arrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg></span><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈으로</span></button>
-      <span class="section-bar-title">스페셜 요청</span>
+      <span class="section-bar-title">스페셜 · 요청문구</span>
     </div>
+    <div class="tctabs" id="spTabs" role="tablist" aria-label="스페셜 메뉴">
+      <button class="tctab is-active" type="button" role="tab" aria-selected="true" aria-controls="spReqView" data-sptab="request" id="spTabRequest">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
+        <span>스페셜 요청</span>
+      </button>
+      <button class="tctab" type="button" role="tab" aria-selected="false" aria-controls="spPhraseView" data-sptab="phrase" id="spTabPhrase">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+        <span>자주 쓰는 문구</span>
+      </button>
+    </div>
+
+    <div id="spReqView" role="tabpanel" aria-labelledby="spTabRequest">
     <div class="sp-card">
       <div class="sp-label">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
@@ -3218,6 +3274,64 @@
         <span>문구 복사 / 카톡 공유</span>
       </button>
       <button class="sp-clear" id="spClear" type="button">지우기</button>
+    </div>
+    </div>
+
+    <div id="spPhraseView" role="tabpanel" aria-labelledby="spTabPhrase" hidden>
+      <div class="sp-card qf-card">
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+          <span>문구 선택</span>
+          <span class="sp-hint">누르면 미리보기가 바로 바뀌어요</span>
+        </div>
+        <div class="qf-tpls" id="qfTpls" role="group" aria-label="자주 쓰는 문구 선택">
+          <button class="chip qf-tpl is-active" type="button" data-qtpl="manager" aria-pressed="true">매니저 교체</button>
+          <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false">미과착 찾음</button>
+          <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false">재고실사 확인</button>
+        </div>
+        <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
+
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
+          <span>매장 선택</span>
+          <span class="sp-hint">등록 매장을 누르거나 직접 입력</span>
+        </div>
+        <div class="sp-chips qf-stores" id="qfStores" role="group" aria-label="매장 선택"></div>
+        <label class="qf-field" for="qfStore">
+          <span class="qf-cap">매장명 <b>직접 입력 · 수정 가능</b></span>
+          <input class="qf-input" id="qfStore" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="목록에 없으면 직접 입력 (예: 화명롯데마트점)">
+        </label>
+
+        <div class="qf-daterow" id="qfDateRow">
+          <label class="qf-field" for="qfDate">
+            <span class="qf-cap">날짜</span>
+            <input class="qf-input qf-date f-date" id="qfDate" type="date" autocomplete="off">
+          </label>
+          <div class="qf-date-preview" id="qfDatePreview" aria-live="polite"></div>
+        </div>
+
+        <label class="qf-field" id="qfPhoneRow" for="qfPhone">
+          <span class="qf-cap">전화번호</span>
+          <input class="qf-input qf-phone" id="qfPhone" type="tel" inputmode="tel" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="010-" value="010-">
+        </label>
+
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
+          <span>완성 문구 미리보기</span>
+          <span class="sp-hint">길게 눌러 복사할 수도 있어요</span>
+        </div>
+        <pre class="qf-preview" id="qfPreview" aria-live="polite" tabindex="0"></pre>
+        <div class="qf-acts">
+          <button class="ntc-copy qf-copy" id="qfCopy" type="button">
+            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
+            <span>복사하기</span>
+          </button>
+          <button class="ntc-copy qf-share" id="qfShare" type="button">
+            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg></span>
+            <span>카톡 공유</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -7095,6 +7209,7 @@
     renderDays();
     loadNotices();
     spLoadDraft();
+    qpReload();
     renderNotices();
     renderSpecial();
     if (state.tab === 'bulk' && $('bulkCount')) updateBulkCount();
@@ -7123,7 +7238,7 @@
       ? '새 항목'
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '완료 ' + tasks.length + '건');
     if ($('homeNoticesSub')) $('homeNoticesSub').textContent = '사진 자동 체크';
-    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '매장 ' + state.stores.length + '곳 · 문구 ' + (ntc.templates || []).length + '개';
+    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 3종';
     if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '팀 달력 · 일정';
   }
 
@@ -7133,7 +7248,10 @@
     templates: 'vg_shared_templates',   // ONE shared phrase list for 취합 · 반품 · 전달 + 스페셜 요청
     legacyNoticeTpl: 'vg_notice_templates',
     legacySpecialTpl: 'vg_special_templates',
-    specialDraft: 'vg_special_draft'
+    specialDraft: 'vg_special_draft',
+    quickTpl: 'vg_qp_tpl',        // 자주 쓰는 문구 탭: 마지막 선택한 템플릿
+    quickStore: 'vg_qp_store',    // 자주 쓰는 문구 탭: 마지막 매장명 (직접 입력 포함)
+    quickPhone: 'vg_qp_phone'     // 자주 쓰는 문구 탭: 마지막 전화번호 (010- 로 시작)
   };
 
   // Saved values live in localStorage: in the Pickle mini-app that is its saved state
@@ -8525,6 +8643,8 @@
     });
     var ta = $('spMsg');
     if (ta && document.activeElement !== ta) ta.value = sp.draft || '';
+    qpRenderStores();
+    qpRender();
     renderHome();
   }
 
@@ -8667,6 +8787,257 @@
     spSaveDraft();
     snack('문구를 지웠어요');
   });
+
+  // ---- section 5-b: 자주 쓰는 문구 탭 (3종 정형 업무 요청 문구) ----
+  // 1) 매니저 교체(택배 연락처 변경) · 2) 미과착 찾음(내역 삭제) · 3) 재고실사 확인(미과착 · AS)
+  // 사용자가 준 문구 원문 그대로 — 문구 내용은 임의로 고치지 않는다.
+  var QP_TPLS = [
+    { key: 'manager', label: '매니저 교체', desc: '택배 연락처 변경', date: true, phone: true,
+      text: function (v) {
+        return '안녕하세요\n' + v.store + ' ' + v.md + '자로\n매니져 교체되었습니다\n택배 연락처 변경부탁드립니다\n' + v.phone;
+      } },
+    { key: 'missing', label: '미과착 찾음', desc: '내역 삭제', date: false, phone: false,
+      text: function (v) {
+        return '안녕하세요.\n\n' + v.store + ' 미과착 상품\n찾았습니다\n내역 삭제 부탁드립니다.';
+      } },
+    { key: 'audit', label: '재고실사 확인', desc: '미과착 · AS', date: true, phone: false,
+      text: function (v) {
+        return '안녕하세요.\n\n' + v.md + ' ' + v.weekday + '\n' + v.store + ' 재고실사 입니다.\n\n미과착, AS미처리건 확인 부탁드리겠습니다.';
+      } }
+  ];
+  var QP_DOW = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var QP_PHONE_DEFAULT = '010-';
+  var qp = { tpl: 'manager', store: '', date: '', phone: QP_PHONE_DEFAULT, loaded: false, timer: null };
+  var spSub = 'request';
+
+  function qpFindTpl(key) {
+    for (var i = 0; i < QP_TPLS.length; i++) if (QP_TPLS[i].key === key) return QP_TPLS[i];
+    return QP_TPLS[0];
+  }
+  // '코엑스' → '코엑스점', '동탄영풍문고' → '동탄영풍문고점' (이미 '점'으로 끝나면 그대로)
+  function qpStoreName(name) {
+    var s = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (/점$/.test(s)) return s;
+    return s + '점';
+  }
+  // 010-XXXX-XXXX 자동 하이픈. 숫자만 이어 적어도 붙고, '010-' 부분은 지워지지 않는다.
+  // 다른 번호(02·031·1588 등)는 적은 모양(하이픈 포함) 그대로 받는다.
+  function qpPhoneFormat(raw) {
+    var v = String(raw == null ? '' : raw);
+    var digits = v.replace(/\D/g, '');
+    if (!digits) return '';                       // 다 지우면 빈칸 (blur 때 010- 로 복원)
+    if (digits.indexOf('010') === 0) {
+      var d = digits.slice(0, 11);
+      if (d.length <= 3) return '010-';
+      if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+      return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    }
+    return v.replace(/[^\d-]/g, '').slice(0, 14);
+  }
+  function qpTodayIso() { return rtYmd(rtKstToday()); }
+  function qpDateInfo() {
+    var d = rtParseYmd(qp.date) || rtKstToday();
+    return { md: (d.getMonth() + 1) + '월' + d.getDate() + '일', weekday: QP_DOW[d.getDay()] };
+  }
+  function qpLoad() {
+    var t = storageGet(NK.quickTpl);
+    var s = storageGet(NK.quickStore);
+    var p = storageGet(NK.quickPhone);
+    qp.tpl = (t === 'missing' || t === 'audit') ? t : 'manager';
+    qp.store = s == null ? '' : String(s);
+    qp.phone = (p == null || p === '') ? QP_PHONE_DEFAULT : (qpPhoneFormat(String(p)) || QP_PHONE_DEFAULT);
+    qp.date = qpTodayIso();
+    qp.loaded = true;
+  }
+  function qpReload() { qp.loaded = false; qpLoad(); }
+  function qpTplSave() { storageSet(NK.quickTpl, qp.tpl); }
+  function qpSaveSoon() {
+    if (qp.timer) clearTimeout(qp.timer);
+    qp.timer = setTimeout(function () {
+      qp.timer = null;
+      storageSet(NK.quickStore, qp.store);
+      storageSet(NK.quickPhone, qp.phone);
+    }, 250);
+  }
+  function qpFlushSave() {
+    if (qp.timer) { clearTimeout(qp.timer); qp.timer = null; }
+    storageSet(NK.quickStore, qp.store);
+    storageSet(NK.quickPhone, qp.phone);
+  }
+  function qpValues() {
+    var dd = qpDateInfo();
+    return {
+      store: String(qp.store || '').trim() || '(매장명)',
+      md: dd.md,
+      weekday: dd.weekday,
+      phone: qp.phone || QP_PHONE_DEFAULT
+    };
+  }
+  function qpText() { return qpFindTpl(qp.tpl).text(qpValues()); }
+
+  function qpRenderStores() {
+    var host = $('qfStores');
+    if (!host) return;
+    if (!qp.loaded) qpLoad();
+    host.innerHTML = '';
+    if (!state.stores.length) {
+      var none = document.createElement('div');
+      none.className = 'ntc-store-empty';
+      none.textContent = '등록된 매장이 없어요. 아래 직접 입력칸에 매장명을 적어 주세요.';
+      host.appendChild(none);
+      return;
+    }
+    var cur = String(qp.store || '').trim();
+    state.stores.forEach(function (s) {
+      var nm = String(s.name || '').trim();
+      var full = qpStoreName(nm);
+      var on = !!full && full === cur;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sp-store qf-store' + (on ? ' is-active' : '');
+      b.setAttribute('data-store', nm);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', full);
+      b.title = full;
+      b.textContent = nm;
+      b.addEventListener('click', function () {
+        qp.store = full;
+        var inp = $('qfStore');
+        if (inp) inp.value = qp.store;
+        storageSet(NK.quickStore, qp.store);
+        qpRenderStores();
+        qpRender();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function qpRender() {
+    if (!qp.loaded) qpLoad();
+    var t = qpFindTpl(qp.tpl);
+    Array.prototype.forEach.call(document.querySelectorAll('#qfTpls .qf-tpl'), function (b) {
+      var on = b.getAttribute('data-qtpl') === t.key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var desc = $('qfTplDesc');
+    if (desc) desc.textContent = t.desc;
+    var inp = $('qfStore');
+    if (inp && document.activeElement !== inp) inp.value = qp.store || '';
+    var drow = $('qfDateRow'), phrow = $('qfPhoneRow');
+    if (drow) drow.hidden = !t.date;
+    if (phrow) phrow.hidden = !t.phone;
+    var dinp = $('qfDate');
+    if (dinp && document.activeElement !== dinp) dinp.value = qp.date || qpTodayIso();
+    var dp = $('qfDatePreview');
+    if (dp) {
+      var dd = qpDateInfo();
+      dp.textContent = t.key === 'audit' ? (dd.md + ' ' + dd.weekday) : dd.md;
+    }
+    var ph = $('qfPhone');
+    if (ph && document.activeElement !== ph) ph.value = qp.phone || QP_PHONE_DEFAULT;
+    var prev = $('qfPreview');
+    if (prev) prev.textContent = qpText();
+  }
+
+  function qpReadyText() {
+    if (!String(qp.store || '').trim()) {
+      snack('매장명을 먼저 선택하거나 입력해 주세요');
+      focusField($('qfStore'));
+      return '';
+    }
+    return qpText().trim();
+  }
+
+  function setSpecialSub(sub) {
+    var s = sub === 'phrase' ? 'phrase' : 'request';
+    spSub = s;
+    Array.prototype.forEach.call(document.querySelectorAll('#spTabs .tctab'), function (b) {
+      var on = b.getAttribute('data-sptab') === s;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var req = $('spReqView'), phr = $('spPhraseView');
+    if (req) req.hidden = s !== 'request';
+    if (phr) phr.hidden = s !== 'phrase';
+    if (s === 'phrase') { qpRenderStores(); qpRender(); }
+    window.scrollTo(0, 0);
+  }
+  (function initSpecialTabs() {
+    var tabs = $('spTabs');
+    if (!tabs) return;
+    tabs.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.tctab') : null;
+      if (!b) return;
+      setSpecialSub(b.getAttribute('data-sptab'));
+    });
+  })();
+
+  (function initQuickPhrase() {
+    var tpls = $('qfTpls');
+    if (!tpls) return;
+    tpls.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-tpl') : null;
+      if (!b) return;
+      qp.tpl = b.getAttribute('data-qtpl') || 'manager';
+      qpTplSave();
+      qpRender();
+    });
+    $('qfStore').addEventListener('input', function () {
+      qp.store = this.value;
+      qpSaveSoon();
+      qpRenderStores();
+      qpRender();
+    });
+    $('qfStore').addEventListener('blur', qpFlushSave);
+    $('qfDate').addEventListener('change', function () {
+      qp.date = this.value || qpTodayIso();
+      if (!this.value) this.value = qp.date;
+      qpRender();
+    });
+    $('qfDate').addEventListener('input', function () {
+      if (this.value) { qp.date = this.value; qpRender(); }
+    });
+    $('qfPhone').addEventListener('input', function () {
+      var formatted = qpPhoneFormat(this.value);
+      if (this.value !== formatted) this.value = formatted;
+      qp.phone = formatted;
+      qpSaveSoon();
+      qpRender();
+    });
+    $('qfPhone').addEventListener('blur', function () {
+      if (!String(this.value || '').replace(/\D/g, '')) {
+        qp.phone = QP_PHONE_DEFAULT;
+        this.value = qp.phone;
+        qpRender();
+      }
+      qpFlushSave();
+    });
+    $('qfCopy').addEventListener('click', function () {
+      var text = qpReadyText();
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        snack(ok ? '복사했어요!' : '복사하지 못했어요. 미리보기를 길게 눌러 복사해 주세요.');
+      });
+    });
+    $('qfShare').addEventListener('click', function () {
+      var text = qpReadyText();
+      if (!text) return;
+      if (typeof navigator.share === 'function') {
+        try {
+          var p = navigator.share({ text: text });
+          if (p && p.then) p.then(function () { snack('공유했어요!'); }, function () {});
+        } catch (e) {
+          copyText(text).then(function (ok) { snack(ok ? '공유를 열 수 없어 문구를 복사했어요' : '공유하지 못했어요'); });
+        }
+      } else {
+        copyText(text).then(function (ok) {
+          snack(ok ? '공유 기능이 없어 복사했어요. 카톡에 붙여넣어 보내 주세요.' : '공유하지 못했어요');
+        });
+      }
+    });
+  })();
 
   // ---- 팀 일정 · 동선 : 주간 매장 동선 보고 ----
   var RT_KEY = 'vg_route_report';
@@ -9262,6 +9633,7 @@
   renderDays();
   loadNotices();
   spLoadDraft();
+  qpLoad();
   refreshStoreUi();
   renderNotices();
   renderSpecial();
