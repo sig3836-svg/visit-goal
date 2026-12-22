@@ -3908,6 +3908,41 @@
   /* ⑤ 홈 8칸 '스페셜 및 반복 업무' 타일 — 자연스러운 2줄 (스페셜 및 / 반복 업무) */
   body[data-tab="home"] .home-tile-special .home-tile-title { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; }
 
+  /* =========================================================================
+     v30 — 스페셜 주문: 끝 문구 3종(출고 | 스페셜 | 고객 주문) · 매장명 아래 줄바꿈 · 매장 코드 제거
+     ========================================================================= */
+  #spTail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; min-width: 0; }
+  .sp-tail-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 13px;
+    border: 1.5px solid var(--qf-tpl-border);
+    background: var(--qf-tpl-bg); color: var(--qf-tpl-ink);
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+  }
+  .sp-tail-btn:active { transform: scale(.97); }
+  .sp-tail-btn.is-active {
+    background: var(--qf-tpl-on-bg); color: var(--qf-tpl-on-ink);
+    border-color: var(--qf-tpl-on-border);
+    box-shadow: 0 3px 10px rgb(194 65 12 / .32);
+  }
+  .sp-tail-btn:focus-visible { outline: 2px solid var(--accent-seg, var(--seg-on-coral)); outline-offset: 2px; }
+  html.compact-mode #spTail { gap: 4px; margin-top: 4px; }
+  html.compact-mode #spReqView .sp-label { margin: 4px 2px 3px; }
+  html.compact-mode .sp-tail-btn { min-height: 44px; font-size: 13.5px; border-radius: 10px; }
+  .sp-ocr-btn {
+    margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 36px; padding: 0 10px; border-radius: 999px;
+    border: 1.5px solid var(--coral-tab); background: var(--coral-off); color: var(--coral-off-ink);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .sp-ocr-btn:active { transform: scale(.96); }
+  .sp-ocr-btn:focus-within, .sp-ocr-btn:focus-visible { outline: 2px solid var(--coral-tab); outline-offset: 2px; }
+  .sp-ocr-btn.is-busy { opacity: .6; pointer-events: none; }
+  .sp-ocr-btn .sp-ocr-ico { font-size: 14px; line-height: 1; }
+  html.compact-mode .sp-ocr-btn { min-height: 34px; padding: 0 9px; font-size: 12px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -4400,12 +4435,21 @@
         </div>
         <pre class="qf-preview" id="spPreview" aria-live="polite" tabindex="0"></pre>
 
-        <div class="sp-label">
+        <div class="sp-label" id="spMsgLabel">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
           <span>상품 입력</span>
           <span class="sp-hint">상품 코드 · 색상 · 수량을 한 줄씩</span>
+          <label class="sp-ocr-btn" id="spOcrBtn" for="spOcrFile" title="사진 속 글자를 읽어 상품 입력에 넣어요">
+            <span class="sp-ocr-ico" aria-hidden="true">📷</span><span id="spOcrLabel">사진</span>
+          </label>
+          <input id="spOcrFile" type="file" accept="image/*" hidden>
         </div>
         <textarea class="ntc-msg" id="spMsg" rows="3" autocomplete="off" autocapitalize="off" placeholder="예) A1234 보라 2개&#10;B5678 블랙 3개" aria-label="상품 입력"></textarea>
+        <div class="sp-tail" id="spTail" role="group" aria-label="끝 문구 선택">
+          <button class="sp-tail-btn is-active" type="button" data-sptail="ship" aria-pressed="true">출고</button>
+          <button class="sp-tail-btn" type="button" data-sptail="special" aria-pressed="false">스페셜</button>
+          <button class="sp-tail-btn" type="button" data-sptail="customer" aria-pressed="false">고객 주문</button>
+        </div>
         <div class="sp-acts">
           <button class="ntc-copy" id="spCopy" type="button">
             <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
@@ -8706,6 +8750,7 @@
     legacySpecialTpl: 'vg_special_templates',
     specialDraft: 'vg_special_draft',
     specialStores: 'vg_special_stores',   // v29: 스페셜 주문 — 선택한 매장(칩) 목록
+    specialTail: 'vg_special_tail',       // v30: 스페셜 주문 — 끝 문구 선택 ('ship' 출고 · 'special' 스페셜 · 'customer' 고객 주문)
     quickTpl: 'vg_qp_tpl',        // 자주 쓰는 문구 탭: 마지막 선택한 템플릿
     quickStore: 'vg_qp_store',    // 자주 쓰는 문구 탭: 마지막 매장명 (직접 입력 포함)
     quickPhone: 'vg_qp_phone',    // 자주 쓰는 문구 탭: 마지막 전화번호 (010- 로 시작)
@@ -10094,7 +10139,35 @@
   }
 
   // ---- section 5: 스페셜 주문 (안녕하세요 → 상품 입력 → 매장 출고 가능할까요?) ----
-  var sp = { draft: '', stores: [] };
+  var sp = { draft: '', stores: [], tail: 'ship' };
+  // v30: 스페셜 주문 끝 문구 3종 — 매장명 아래 줄에 들어간다
+  var SP_TAILS = [
+    { key: 'ship', label: '출고', text: '출고 가능할까요?' },
+    { key: 'special', label: '스페셜', text: '스페셜 출고 가능할까요?' },
+    { key: 'customer', label: '고객 주문', text: '고객 주문 건인데 출고 가능할까요?' }
+  ];
+  function spTailValid(k) {
+    for (var i = 0; i < SP_TAILS.length; i++) if (SP_TAILS[i].key === k) return true;
+    return false;
+  }
+  function spTailText() {
+    for (var i = 0; i < SP_TAILS.length; i++) if (SP_TAILS[i].key === sp.tail) return SP_TAILS[i].text;
+    return SP_TAILS[0].text;
+  }
+  function spRenderTail() {
+    Array.prototype.forEach.call(document.querySelectorAll('#spTail .sp-tail-btn'), function (b) {
+      var on = b.getAttribute('data-sptail') === sp.tail;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function spSetTail(k) {
+    if (!spTailValid(k)) return;
+    sp.tail = k;
+    storageSet(NK.specialTail, k);
+    spRenderTail();
+    spRenderPreview();
+  }
 
   function spLoadDraft() {
     var d = storageGet(NK.specialDraft);
@@ -10104,6 +10177,8 @@
       var arr = JSON.parse(storageGet(NK.specialStores) || '[]');
       if (Object.prototype.toString.call(arr) === '[object Array]') sp.stores = arr.map(function (x) { return String(x); });
     } catch (e) { sp.stores = []; }
+    var tl = storageGet(NK.specialTail);
+    sp.tail = spTailValid(tl) ? tl : 'ship';
   }
   function spSaveDraft() { storageSet(NK.specialDraft, sp.draft); }
   function spSaveStores() { storageSet(NK.specialStores, JSON.stringify(sp.stores || [])); }
@@ -10123,7 +10198,7 @@
   function spCompose() {
     var prod = String(sp.draft == null ? '' : sp.draft).replace(/^\s+|\s+$/g, '');
     var names = spStoreNames();
-    return ['안녕하세요', '', (prod || '[상품 입력]'), '', (names.length ? names.join(', ') : '[매장 선택]') + ' 출고 가능할까요?'].join('\n');
+    return ['안녕하세요', '', (prod || '[상품 입력]'), '', (names.length ? names.join(', ') : '[매장 선택]') + '\n' + spTailText()].join('\n');
   }
   function spRenderPreview() {
     var p = $('spPreview');
@@ -10172,8 +10247,9 @@
     return s;
   }
   function spStoreInsert(s) {
+    // v30: 스페셜 주문 문구에는 호수 + 매장명만 — 매장 코드 '(N245)' 는 넣지 않는다
     var full = String(s.full || s.name || '').replace(/\(C\)\s*$/, '').trim() || String(s.name || '');
-    return s.code ? full + ' (' + s.code + ')' : full;
+    return full;
   }
   function spAppendLine(text) {
     var t = String(text == null ? '' : text).replace(/\s+$/, '');
@@ -10185,6 +10261,68 @@
     if (ta) ta.value = sp.draft;
     spSaveDraft();
     spRenderPreview();
+  }
+
+  // ---- v30: 스페셜 주문 — 📷 사진 글자 인식(OCR)으로 상품 입력 채우기 ----
+  // 기존 OCR(전달·동선 보고)와 같은 엔진을 그대로 쓴다: 서버(api/ocr) 먼저 → 안 되면 기기 안 WASM.
+  var spOcr = { busy: false };
+  function spOcrSetBusy(on) {
+    spOcr.busy = !!on;
+    var btn = $('spOcrBtn'), lbl = $('spOcrLabel');
+    if (btn) btn.classList.toggle('is-busy', !!on);
+    if (lbl) lbl.textContent = on ? '읽는 중...' : '사진';
+  }
+  function spOcrClean(text) {
+    return String(text == null ? '' : text)
+      .replace(/\r\n?/g, '\n')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{2,}/g, '\n')
+      .replace(/^\s+|\s+$/g, '');
+  }
+  function spOcrAppendText(text) {
+    var t = spOcrClean(text);
+    if (!t) return false;
+    var cur = String(sp.draft || '').replace(/\s+$/, '');
+    sp.draft = cur ? (cur + '\n' + t) : t;
+    var ta = $('spMsg');
+    if (ta) ta.value = sp.draft;
+    spSaveDraft();
+    spRenderPreview();
+    return true;
+  }
+  async function spHandlePhoto(file) {
+    if (!file || spOcr.busy) return;
+    spOcrSetBusy(true);
+    try {
+      if (!ocrIsImageFile(file)) throw new Error('사진 파일(png·jpg)만 인식할 수 있어요.');
+      var img = await ocrPrepare(file);
+      var text = null;
+      // 1) 서버(피클 미니앱 백엔드) OCR 먼저
+      if (ocrBackendPossible()) {
+        try {
+          var j = await ocrBackendCall(img.bytes);
+          text = j.text || '';
+        } catch (be) {
+          if (be && (be.status === 404 || be.status === 405 || be.status === 501)) ocrBackend.dead = true;
+          text = null;
+        }
+      }
+      // 2) 기기 안 WASM OCR (공개 웹이거나 서버가 안 됐을 때)
+      if (text === null) {
+        var wbad = ocrWasmBlocked();
+        if (wbad) throw new Error('이 화면에서는 사진 글자 인식이 막혀 있어요. 상품을 직접 입력해 주세요.');
+        var lr = await ocrRunLocal(img.bytes, function () {});
+        text = (lr && lr.text) || '';
+      }
+      if (!spOcrClean(text)) throw new Error('사진에서 글자를 찾지 못했어요. 글자가 크게 보이는 사진으로 다시 시도해 주세요.');
+      spOcrAppendText(text);
+      snack('인식 완료! 손글씨는 오타가 있을 수 있으니 확인해 주세요.', 3600);
+    } catch (err) {
+      snack((err && err.message) ? err.message : '사진을 인식하지 못했어요', 3200);
+    } finally {
+      spOcrSetBusy(false);
+      var fi = $('spOcrFile'); if (fi) { try { fi.value = ''; } catch (e) {} }
+    }
   }
 
   function renderSpecial() {
@@ -10220,6 +10358,7 @@
     });
     var ta = $('spMsg');
     if (ta && document.activeElement !== ta) ta.value = sp.draft || '';
+    spRenderTail();
     spRenderPreview();
     qpRenderStores();
     qpRender();
@@ -10341,6 +10480,18 @@
   $('spMsg').addEventListener('blur', function () {
     if (spTimer) { clearTimeout(spTimer); spTimer = null; }
     spSaveDraft();
+  });
+  $('spTail').addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.sp-tail-btn') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-sptail');
+    if (k === sp.tail) return;
+    spSetTail(k);
+  });
+  $('spOcrFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    try { this.value = ''; } catch (e) {}
+    if (f) spHandlePhoto(f);
   });
   $('spCopy').addEventListener('click', function () {
     if (!sp.stores.length) { snack('매장을 먼저 선택해 주세요'); return; }
