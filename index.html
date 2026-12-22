@@ -3862,6 +3862,52 @@
   html.compact-mode #spPhraseView .qf-cap { margin-bottom: 2px; }
   html.compact-mode #spPhraseView .qf-namerow { margin-top: 4px; }
 
+  /* =========================================================================
+     v29 — 스페셜 및 반복 업무 통합(7:3 상단 · 4버튼 + 스페셜 주문 전용 틀)
+     ========================================================================= */
+  /* ① 상단 7:3 바 — 왼쪽 70% 제목 헤더 · 오른쪽 30% 택배주소 버튼 */
+  .sp-toprow { display: grid; grid-template-columns: 7fr 3fr; gap: 6px; min-width: 0; margin: 0 0 8px; padding: 3px; border-radius: 16px; background: var(--seg-track); }
+  .sp-top-title { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 46px; padding: 0 8px; border-radius: 12px; background: var(--accent-seg, var(--seg-on-coral)); color: var(--accent-seg-ink, #FFFFFF); font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; }
+  .sp-top-title .glyph { width: 18px; height: 18px; flex: none; }
+  .sp-hq-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 46px; padding: 0 4px; border: 0; border-radius: 12px; background: var(--seg-off-bg); color: var(--seg-off-ink); font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out; }
+  .sp-hq-btn:active { transform: scale(.97); }
+  .sp-hq-btn.is-active { background: var(--qf-tpl-on-bg); color: var(--qf-tpl-on-ink); box-shadow: inset 0 0 0 1.5px var(--qf-tpl-on-border), 0 3px 10px rgb(194 65 12 / .32); }
+  .sp-hq-btn:focus-visible { outline: 2px solid var(--accent-seg, var(--seg-on-coral)); outline-offset: 2px; }
+  html.compact-mode .sp-toprow { gap: 4px; margin-bottom: 5px; padding: 2px; border-radius: 13px; }
+  html.compact-mode .sp-top-title { min-height: 36px; padding: 0 6px; border-radius: 10px; gap: 4px; font-size: 13.5px; }
+  html.compact-mode .sp-top-title .glyph { width: 15px; height: 15px; }
+  html.compact-mode .sp-hq-btn { min-height: 36px; border-radius: 10px; font-size: 13.5px; }
+
+  /* ② 통합 카드 — 문구 선택 4칸 아래에 '반복 문구' / '스페셜 주문' 화면이 이어진다 */
+  #spUnifiedCard { padding-top: 0; padding-bottom: 8px; }
+  html.compact-mode #spUnifiedCard { padding-bottom: 6px; }
+  #spUnifiedCard > .sp-label:first-child { margin: 6px 2px 4px; }
+  html.compact-mode #spUnifiedCard > .sp-label:first-child { margin: 3px 2px 2px; font-size: 11.5px; }
+  #spUnifiedCard .qf-tpl-desc { margin: 2px 2px 0; }
+  html.compact-mode #spUnifiedCard .qf-tpl-desc { margin: 1px 2px 0; font-size: 11px; }
+
+  /* ③ 작게 모드 — 390×623에서도 매니저 이름·전화번호 칸이 ← 뒤로·🏠 홈 위로 완전히 (bottom ≤ 버튼 top - 4) */
+  html.compact-mode #spPhraseView .sp-label { margin: 3px 2px 2px; }
+  html.compact-mode #spPhraseView .qf-tpl-desc { margin: 1px 2px 0; }
+  html.compact-mode #spPhraseView .qf-preview { padding: 3px 9px; }
+  html.compact-mode #spPhraseView .qf-acts { margin-top: 2px; }
+  html.compact-mode #spPhraseView .qf-acts .ntc-copy { min-height: 42px; }
+  html.compact-mode #spPhraseView .qf-store-toggle { min-height: 42px; margin-top: 2px; }
+  html.compact-mode #spPhraseView .qf-daterow .qf-field { margin-top: 2px; }
+  html.compact-mode #spPhraseView .qf-cap { margin-bottom: 1px; }
+  html.compact-mode #spPhraseView .qf-namerow { margin-top: 2px; }
+
+  /* ④ 스페셜 주문 — 완성 미리보기 · 상품 입력 · 매장 선택 칩(선택 표시) */
+  #spStores .sp-store.is-active { background: var(--coral-tab); border-color: var(--coral-tab); color: var(--coral-tab-ink); font-weight: 800; }
+  #spPreview { min-height: 96px; }
+  html.compact-mode #spPreview { min-height: 72px; }
+  #spMsg { min-height: 104px; }
+  html.compact-mode #spMsg { min-height: 78px; }
+  html.compact-mode #spReqView .sp-label { margin: 7px 2px 4px; }
+
+  /* ⑤ 홈 8칸 '스페셜 및 반복 업무' 타일 — 자연스러운 2줄 (스페셜 및 / 반복 업무) */
+  body[data-tab="home"] .home-tile-special .home-tile-title { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -3993,9 +4039,9 @@
           <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-box"></use></svg></span>
         </span>
       </button>
-      <button class="home-tile home-tile-special" id="homeSpecial" type="button">
+      <button class="home-tile home-tile-special" id="homeSpecial" type="button" aria-label="스페셜 및 반복 업무">
         <span class="home-tile-top">
-          <span class="home-tile-title">스페셜 · 문구</span>
+          <span class="home-tile-title">스페셜 및<br>반복 업무</span>
           <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg></span>
         </span>
       </button>
@@ -4271,63 +4317,30 @@
     <div class="ntc-list" id="ntcList" aria-label="취합 · 반품 · 전달 목록"></div>
   </section>
 
-  <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 · 요청문구" hidden>
-    <div class="tctabs" id="spTabs" role="tablist" aria-label="스페셜 메뉴">
-      <button class="tctab is-active" type="button" role="tab" aria-selected="true" aria-controls="spReqView" data-sptab="request" id="spTabRequest">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
-        <span>스페셜 요청</span>
-      </button>
-      <button class="tctab" type="button" role="tab" aria-selected="false" aria-controls="spPhraseView" data-sptab="phrase" id="spTabPhrase">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
-        <span>자주 쓰는 문구</span>
-      </button>
+  <section class="panel" id="panelSpecial" role="region" aria-label="스페셜 및 반복 업무" hidden>
+    <div class="sp-toprow" id="spTopRow">
+      <div class="sp-top-title" id="spTopTitle">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+        <span>스페셜 및 반복 업무</span>
+      </div>
+      <button class="sp-hq-btn" id="spHqBtn" type="button" data-qtpl="hq" aria-pressed="false">택배주소</button>
     </div>
 
-    <div id="spReqView" role="tabpanel" aria-labelledby="spTabRequest">
-    <div class="sp-card">
+    <div class="sp-card qf-card" id="spUnifiedCard">
       <div class="sp-label">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
-        <span>자주 쓰는 문구</span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+        <span>문구 선택</span>
+        <span class="sp-hint">누르면 미리보기가 바로 바뀌어요</span>
       </div>
-      <div class="ph-list" id="spPhrases" role="group" aria-label="자주 쓰는 문구"></div>
-
-      <div class="sp-label">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg>
-        <span>요청 문구</span>
+      <div class="qf-tpls" id="qfTpls" role="group" aria-label="문구 선택">
+        <button class="chip qf-tpl is-active" type="button" data-qtpl="manager" aria-pressed="true">택배 변경</button>
+        <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false">미과착</button>
+        <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false">재고실사</button>
+        <button class="chip qf-tpl" type="button" data-qtpl="special" aria-pressed="false">스페셜 주문</button>
       </div>
-      <textarea class="ntc-msg" id="spMsg" rows="5" autocomplete="off" autocapitalize="off" placeholder="매장을 누르면 여기에 매장명이 들어가요. 문구를 고르고 품목·수량을 적어 주세요." aria-label="요청 문구"></textarea>
-      <div class="sp-acts">
-        <button class="ntc-copy" id="spCopy" type="button">
-          <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
-          <span>복사하기</span>
-        </button>
-        <button class="sp-clear" id="spClear" type="button">텍스트 전체 삭제</button>
-      </div>
+      <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
 
-      <div class="sp-label">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
-        <span>매장 선택</span>
-        <span class="sp-hint">누르면 요청 문구에 매장명이 들어가요</span>
-      </div>
-      <div class="sp-chips" id="spStores" role="group" aria-label="매장 선택"></div>
-    </div>
-    </div>
-
-    <div id="spPhraseView" role="tabpanel" aria-labelledby="spTabPhrase" hidden>
-      <div class="sp-card qf-card">
-        <div class="sp-label">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
-          <span>문구 선택</span>
-          <span class="sp-hint">누르면 미리보기가 바로 바뀌어요</span>
-        </div>
-        <div class="qf-tpls" id="qfTpls" role="group" aria-label="자주 쓰는 문구 선택">
-          <button class="chip qf-tpl is-active" type="button" data-qtpl="manager" aria-pressed="true">택배 변경</button>
-          <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false">미과착</button>
-          <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false">재고실사</button>
-          <button class="chip qf-tpl" type="button" data-qtpl="hq" aria-pressed="false">택배주소</button>
-        </div>
-        <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
-
+      <div id="spPhraseView" role="region" aria-label="반복 업무 문구">
         <div class="sp-label">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
           <span>완성 문구 미리보기</span>
@@ -4377,7 +4390,43 @@
             <input class="qf-input qf-phone" id="qfPhone" type="tel" inputmode="tel" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="010-" value="010-">
           </label>
         </div>
+      </div>
 
+      <div id="spReqView" role="region" aria-label="스페셜 주문" hidden>
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
+          <span>완성 문구 미리보기</span>
+          <span class="sp-hint">길게 눌러 복사할 수도 있어요</span>
+        </div>
+        <pre class="qf-preview" id="spPreview" aria-live="polite" tabindex="0"></pre>
+
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+          <span>상품 입력</span>
+          <span class="sp-hint">상품 코드 · 색상 · 수량을 한 줄씩</span>
+        </div>
+        <textarea class="ntc-msg" id="spMsg" rows="3" autocomplete="off" autocapitalize="off" placeholder="예) A1234 보라 2개&#10;B5678 블랙 3개" aria-label="상품 입력"></textarea>
+        <div class="sp-acts">
+          <button class="ntc-copy" id="spCopy" type="button">
+            <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
+            <span>복사하기</span>
+          </button>
+          <button class="sp-clear" id="spClear" type="button">텍스트 전체 삭제</button>
+        </div>
+
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
+          <span>매장 선택</span>
+          <span class="sp-hint">누르면 완성 문구에 매장명이 들어가요</span>
+        </div>
+        <div class="sp-chips" id="spStores" role="group" aria-label="매장 선택"></div>
+
+        <div class="sp-label">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+          <span>자주 쓰는 문구</span>
+          <span class="sp-hint">누르면 상품 입력에 들어가요</span>
+        </div>
+        <div class="ph-list" id="spPhrases" role="group" aria-label="자주 쓰는 문구"></div>
       </div>
     </div>
   </section>
@@ -7292,7 +7341,7 @@
     hideSnack();
     if (tab === 'notices') renderNotices();
     if (tab === 'codes') fitCodeNames();
-    if (tab === 'special') { if (spSub === 'phrase') qpStoreResetFold(); renderSpecial(); }
+    if (tab === 'special') { spModeFromStored(); if (spSub === 'phrase') qpStoreResetFold(); renderSpecial(); }
     if (tab === 'contract') { qpStoreResetFold(); qpRenderStores(); qpMcFillSv(); qpRender(); }
     if (tab === 'route') rtRenderAll();
     if (tab === 'teamcal') onTeamCalOpen();
@@ -7322,7 +7371,6 @@
     if (tab === 'home') return null;
     if (tab === 'notices' && ntc && ntc.openId) return { aria: '목록으로 돌아가기', action: 'list' };
     if (tab === 'goal' && state.goalView === 'calc') return { aria: '매장별 달성율로 뒤로 가기', action: 'goal-stores' };
-    if (tab === 'special' && spSub === 'phrase') return { aria: '스페셜 요청으로 뒤로 가기', action: 'sp-request' };
     return { aria: '이전 화면으로 돌아가기', action: 'back' };
   }
   function updateSubBack() {
@@ -7381,7 +7429,6 @@
       return;
     }
     if (st.action === 'goal-stores') { setGoalView('stores'); window.scrollTo(0, 0); updateSubBack(); return; }
-    if (st.action === 'sp-request') { setSpecialSub('request'); updateSubBack(); return; }
     navGoBack();
   }
   (function initSubBack() {
@@ -8658,6 +8705,7 @@
     legacyNoticeTpl: 'vg_notice_templates',
     legacySpecialTpl: 'vg_special_templates',
     specialDraft: 'vg_special_draft',
+    specialStores: 'vg_special_stores',   // v29: 스페셜 주문 — 선택한 매장(칩) 목록
     quickTpl: 'vg_qp_tpl',        // 자주 쓰는 문구 탭: 마지막 선택한 템플릿
     quickStore: 'vg_qp_store',    // 자주 쓰는 문구 탭: 마지막 매장명 (직접 입력 포함)
     quickPhone: 'vg_qp_phone',    // 자주 쓰는 문구 탭: 마지막 전화번호 (010- 로 시작)
@@ -10045,14 +10093,50 @@
     snack('문구를 저장했어요');
   }
 
-  // ---- section 5: 스페셜 요청 (매장 선택 → 문구에 매장명 넣기 → 복사 / 공유) ----
-  var sp = { draft: '' };
+  // ---- section 5: 스페셜 주문 (안녕하세요 → 상품 입력 → 매장 출고 가능할까요?) ----
+  var sp = { draft: '', stores: [] };
 
   function spLoadDraft() {
     var d = storageGet(NK.specialDraft);
     sp.draft = d == null ? '' : String(d);
+    sp.stores = [];
+    try {
+      var arr = JSON.parse(storageGet(NK.specialStores) || '[]');
+      if (Object.prototype.toString.call(arr) === '[object Array]') sp.stores = arr.map(function (x) { return String(x); });
+    } catch (e) { sp.stores = []; }
   }
   function spSaveDraft() { storageSet(NK.specialDraft, sp.draft); }
+  function spSaveStores() { storageSet(NK.specialStores, JSON.stringify(sp.stores || [])); }
+  function spStoreOn(s) {
+    var id = String(s && s.id != null ? s.id : '');
+    return sp.stores.indexOf(id) >= 0;
+  }
+  function spStoreNames() {
+    var out = [];
+    (sp.stores || []).forEach(function (id) {
+      for (var i = 0; i < state.stores.length; i++) {
+        if (String(state.stores[i].id) === String(id)) { out.push(spStoreInsert(state.stores[i])); break; }
+      }
+    });
+    return out;
+  }
+  function spCompose() {
+    var prod = String(sp.draft == null ? '' : sp.draft).replace(/^\s+|\s+$/g, '');
+    var names = spStoreNames();
+    return ['안녕하세요', '', (prod || '[상품 입력]'), '', (names.length ? names.join(', ') : '[매장 선택]') + ' 출고 가능할까요?'].join('\n');
+  }
+  function spRenderPreview() {
+    var p = $('spPreview');
+    if (p) p.textContent = spCompose();
+  }
+  function spToggleStore(s) {
+    var id = String(s.id);
+    var i = sp.stores.indexOf(id);
+    if (i >= 0) sp.stores.splice(i, 1); else sp.stores.push(id);
+    spSaveStores();
+    renderSpecial();
+    snack(i >= 0 ? ('‘' + s.name + '’ 매장을 뺐어요') : ('‘' + s.name + '’ 매장을 선택했어요'));
+  }
 
   function spStoreLabel(s) {
     var m = String(s.full || '').match(/^(\d+호점)/);
@@ -10100,6 +10184,7 @@
     var ta = $('spMsg');
     if (ta) ta.value = sp.draft;
     spSaveDraft();
+    spRenderPreview();
   }
 
   function renderSpecial() {
@@ -10118,16 +10203,15 @@
     state.stores.forEach(function (s, idx) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'sp-store';
+      var on = spStoreOn(s);
+      b.className = 'sp-store' + (on ? ' is-active' : '');
       b.dataset.id = String(s.id);
       // 칩에는 짧은 이름만 보이고, 전체 이름은 보조기기·title에 남긴다. (짧은 이름이 겹치면 원래 이름 사용)
       b.textContent = shortCount[shortLabels[idx]] > 1 ? String(s.name || '').trim() : shortLabels[idx];
       b.setAttribute('aria-label', spStoreLabel(s));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.title = spStoreLabel(s);
-      b.addEventListener('click', function () {
-        spAppendLine(spStoreInsert(s));
-        snack('‘' + s.name + '’ 매장을 넣었어요');
-      });
+      b.addEventListener('click', function () { spToggleStore(s); });
       host.appendChild(b);
     });
     renderSharedPhrases($('spPhrases'), function (tpl) {
@@ -10136,6 +10220,7 @@
     });
     var ta = $('spMsg');
     if (ta && document.activeElement !== ta) ta.value = sp.draft || '';
+    spRenderPreview();
     qpRenderStores();
     qpRender();
     renderHome();
@@ -10249,6 +10334,7 @@
   var spTimer = null;
   $('spMsg').addEventListener('input', function () {
     sp.draft = this.value;
+    spRenderPreview();
     if (spTimer) clearTimeout(spTimer);
     spTimer = setTimeout(function () { spTimer = null; spSaveDraft(); }, 250);
   });
@@ -10257,9 +10343,9 @@
     spSaveDraft();
   });
   $('spCopy').addEventListener('click', function () {
-    var text = (sp.draft || '').trim();
-    if (!text) { snack('요청 문구가 비어 있어요'); focusField($('spMsg')); return; }
-    copyText(text).then(function (ok) {
+    if (!sp.stores.length) { snack('매장을 먼저 선택해 주세요'); return; }
+    if (!String(sp.draft || '').trim()) { snack('상품을 먼저 입력해 주세요'); focusField($('spMsg')); return; }
+    copyText(spCompose()).then(function (ok) {
       snack(ok ? '복사했어요!' : '복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.');
     });
   });
@@ -10267,7 +10353,7 @@
   var spClearArmed = false, spClearTimer = null;
   $('spClear').addEventListener('click', function () {
     var btn = $('spClear');
-    if (!sp.draft) { snack('지울 문구가 없어요'); return; }
+    if (!sp.draft && !sp.stores.length) { snack('지울 문구가 없어요'); return; }
     if (!spClearArmed) {
       spClearArmed = true;
       btn.textContent = '정말 지울까요?';
@@ -10284,8 +10370,11 @@
     btn.textContent = SP_CLEAR_LABEL;
     btn.classList.remove('is-armed');
     sp.draft = '';
+    sp.stores = [];
     $('spMsg').value = '';
     spSaveDraft();
+    spSaveStores();
+    renderSpecial();
     snack('문구를 지웠어요');
   });
 
@@ -10348,7 +10437,7 @@
               start: '', end: '', fee: QP_MC_FEE_DEFAULT, cost: 1,
               source: '', training: '', sv: '', kind: '', deposit: '', medium: '', memo: '', pos: '' };
   var mcpSvTimer = null;
-  var spSub = 'request';
+  var spSub = 'phrase';
 
   function qpFindTpl(key) {
     for (var i = 0; i < QP_TPLS.length; i++) if (QP_TPLS[i].key === key) return QP_TPLS[i];
@@ -10590,13 +10679,25 @@
     if (!qp.loaded) qpLoad();
     var onContract = qpOnContract();
     var t = qpFindTpl(onContract ? 'contract' : qp.tpl);
+    var inSpecial = !onContract;
+    var reqMode = inSpecial && spSub === 'request';
     Array.prototype.forEach.call(document.querySelectorAll('#qfTpls .qf-tpl'), function (b) {
-      var on = b.getAttribute('data-qtpl') === t.key;
+      var k = b.getAttribute('data-qtpl');
+      var on = k === 'special' ? reqMode : (inSpecial && !reqMode && k === t.key);
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var hqBtn = $('spHqBtn');
+    if (hqBtn) {
+      var hqOn = inSpecial && !reqMode && t.key === 'hq';
+      hqBtn.classList.toggle('is-active', hqOn);
+      hqBtn.setAttribute('aria-pressed', hqOn ? 'true' : 'false');
+    }
+    var reqV = $('spReqView'), phrV = $('spPhraseView');
+    if (reqV) reqV.hidden = !reqMode;
+    if (phrV) phrV.hidden = reqMode;
     var desc = $('qfTplDesc');
-    if (desc) desc.textContent = t.desc;
+    if (desc) desc.textContent = reqMode ? '스페셜 요청 문구' : t.desc;
     var inp = $('qfStore');
     if (inp && document.activeElement !== inp) inp.value = qp.store || '';
     var sblk = $('qfStoreBlock');
@@ -10643,28 +10744,28 @@
     return qpText().trim();
   }
 
+  function spModeFromStored() {
+    spSub = storageGet(NK.quickTpl) === 'special' ? 'request' : 'phrase';
+  }
   function setSpecialSub(sub) {
     var s = sub === 'phrase' ? 'phrase' : 'request';
     spSub = s;
-    Array.prototype.forEach.call(document.querySelectorAll('#spTabs .tctab'), function (b) {
-      var on = b.getAttribute('data-sptab') === s;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    var req = $('spReqView'), phr = $('spPhraseView');
-    if (req) req.hidden = s !== 'request';
-    if (phr) phr.hidden = s !== 'phrase';
-    if (s === 'phrase') { qpStoreResetFold(); qpRenderStores(); qpRender(); }
+    if (s === 'phrase') { qpStoreResetFold(); qpRenderStores(); }
+    qpRender();
     window.scrollTo(0, 0);
     if (typeof updateSubBack === 'function') updateSubBack();
   }
-  (function initSpecialTabs() {
-    var tabs = $('spTabs');
-    if (!tabs) return;
-    tabs.addEventListener('click', function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest('.tctab') : null;
-      if (!b) return;
-      setSpecialSub(b.getAttribute('data-sptab'));
+  (function initSpecialModes() {
+    var hq = $('spHqBtn');
+    if (hq) hq.addEventListener('click', function () {
+      var wasReq = spSub === 'request';
+      spSub = 'phrase';
+      qp.tpl = 'hq';
+      qpTplSave();
+      qpStoreResetFold();
+      qpRender();
+      if (wasReq) window.scrollTo(0, 0);
+      if (typeof updateSubBack === 'function') updateSubBack();
     });
   })();
 
@@ -10674,10 +10775,23 @@
     tpls.addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.qf-tpl') : null;
       if (!b) return;
-      qp.tpl = b.getAttribute('data-qtpl') || 'manager';
+      var k = b.getAttribute('data-qtpl') || 'manager';
+      if (k === 'special') {
+        spSub = 'request';
+        storageSet(NK.quickTpl, 'special');   // v29: 직전 선택 유지 (vg_qp_tpl)
+        qpRender();
+        window.scrollTo(0, 0);
+        if (typeof updateSubBack === 'function') updateSubBack();
+        return;
+      }
+      var wasReq = spSub === 'request';
+      spSub = 'phrase';
+      qp.tpl = k;
       qpTplSave();
       qpStoreResetFold();
       qpRender();
+      if (wasReq) window.scrollTo(0, 0);
+      if (typeof updateSubBack === 'function') updateSubBack();
     });
     $('qfStore').addEventListener('input', function () {
       qp.store = this.value;
