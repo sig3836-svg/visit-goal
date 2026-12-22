@@ -3691,51 +3691,86 @@
     html body .code-list .store-code-card { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   }
 
-  /* v25: 라이트 모드 테두리·구분선 시인성 강화 (다크 모드는 건드리지 않음) */
+  /* v26: 라이트 모드 A안 · 소프트 아이보리 (살짝 밝고 따뜻한 크림) — 다크 모드는 건드리지 않음 */
   :root[data-theme="light"] {
-    --ground: #E6ECF3;
-    --rule: #94A3B8;
-    --row-rule: #94A3B8;
-    --box-border: #8A9BB2;
-    --sheet-head: #E2E8F0;
-    --sheet-region: #F1F5F9;
-    --b3-hero-border: #7C8FA8;
-    --b3-hero-shadow: 0 4px 14px rgb(15 23 42 / .14), inset 0 1px 0 #FFFFFF;
-    --b3-tile-border: #8496AE;
-    --b3-tile-shadow: 0 1px 2px rgb(15 23 42 / .10), 0 3px 10px rgb(15 23 42 / .09);
-    --b3-divider: #94A3B8;
-    --b3-nav-border: #8A9BB2;
-    --b3-input-border: #8A9BB2;
-    --b3-track: #C3D0DF;
-    --seg-track: #C3D0DF;
-    --tile-miss-border: #7C90AD;
+    --ground: #EFE9DE;
+    --card: #FAF6EE;
+    --fill: #F1EADF;
+    --track: #E7DDCA;
+    --rule: #CFC3AE;
+    --row-rule: #D6CBB8;
+    --box-border: #C4B7A0;
+    --sheet-head: #F1EADF;
+    --sheet-region: #F6F0E4;
+    --sheet-sub: #F1EADF;
+    --sheet-total: #E9DFCD;
+    --b3-hero-solid: #FAF6EE;
+    --b3-hero-bg: none;
+    --b3-hero-border: #B8A990;
+    --b3-hero-shadow: 0 4px 12px rgb(72 58 38 / .08);
+    --b3-tile-solid: #FAF6EE;
+    --b3-tile-bg: none;
+    --b3-tile-border: #C4B7A0;
+    --b3-tile-shadow: 0 3px 8px rgb(72 58 38 / .06);
+    --b3-divider: #CFC3AE;
+    --b3-pill-bg: #EDE4D3;
+    --b3-track: #E3D8C4;
+    --b3-nav-bg: #FAF6EE;
+    --b3-nav-border: #CFC3AE;
+    --b3-input-bg: #FFFCF5;
+    --b3-input-border: #C4B7A0;
+    --tile-shadow: 0 2px 6px rgb(72 58 38 / .07), 0 1px 2px rgb(72 58 38 / .05);
+    --seg-track: #E0D5C1;
+    --seg-off-bg: #F1EADF;
+    --tile-miss-bg: #EAE1CE;
+    --tile-miss-border: #B8A990;
+    --tile-miss-quiet: #55493A;
+    --step-bg: #F1EADF;
+    --step-border: #B8A990;
+    --step-ink: #1B1712;
+    --step-active-bg: #E3D7C1;
+    --step-disabled-bg: #F4EFE4;
+    --step-disabled-border: #D6CBB8;
+    --step-disabled-ink: #8A7D68;
+    --qf-tpl-bg: #F1E8D8;
+    --qf-tpl-border: #A8977C;
   }
-  /* 라이트 모드: 주요 카드·홈 타일·상단 대시보드 테두리 1.75~2px 선명한 슬레이트 */
-  :root[data-theme="light"] body[data-tab] .summary { border-width: 2px; border-color: #7C8FA8; }
-  :root[data-theme="light"] .home-tile { border-width: 2px; border-color: #8496AE; }
-  :root[data-theme="light"] .card { border-width: 2px; border-color: #8A9BB2; }
+  /* 라이트 모드: 상단 대시보드(.summary) #FAF6EE · 1.5px #B8A990 · 부드러운 그림자 */
+  :root[data-theme="light"] body[data-tab] .summary {
+    background-color: #FAF6EE; background-image: none;
+    border: 1.5px solid #B8A990; box-shadow: 0 4px 12px rgb(72 58 38 / .08);
+  }
+  /* 라이트 모드: 홈 8칸 타일 #FAF6EE · 1.5px #C4B7A0 · 부드러운 그림자 */
+  :root[data-theme="light"] .home-tile {
+    background-color: #FAF6EE; background-image: none;
+    border: 1.5px solid #C4B7A0; box-shadow: 0 3px 8px rgb(72 58 38 / .06);
+  }
+  /* 라이트 모드: 서브 화면 카드·모달·시트·매장 카드 #FAF6EE · 1.5px #C4B7A0 */
+  :root[data-theme="light"] .card { background: #FAF6EE; border: 1.5px solid #C4B7A0; box-shadow: 0 2px 6px rgb(72 58 38 / .05); }
   :root[data-theme="light"] .rt-card,
   :root[data-theme="light"] .rt-editor,
   :root[data-theme="light"] .rt-preview-card,
   :root[data-theme="light"] .sp-card,
   :root[data-theme="light"] .ntc-card,
   :root[data-theme="light"] .modal,
-  :root[data-theme="light"] .sheet-modal { border: 2px solid #8496AE; }
-  :root[data-theme="light"] .store-code-card { border: 2px solid #8496AE; }
-  :root[data-theme="light"] .tile { border-width: 2px; }
-  :root[data-theme="light"] .hero-split { border-top-width: 2px; border-top-color: #94A3B8; }
-  :root[data-theme="light"] .hero-next { border-left-width: 2px; border-left-color: #94A3B8; }
+  :root[data-theme="light"] .sheet-modal { background: #FAF6EE; border: 1.5px solid #C4B7A0; }
+  :root[data-theme="light"] .modal { box-shadow: 0 18px 50px rgb(72 58 38 / .18); }
+  :root[data-theme="light"] .sheet-modal { box-shadow: 0 -12px 50px rgb(72 58 38 / .18); }
+  :root[data-theme="light"] .store-code-card { background: #FAF6EE; border: 1.5px solid #C4B7A0; box-shadow: 0 3px 8px rgb(72 58 38 / .06); }
+  :root[data-theme="light"] .hero-split { border-top-color: #CFC3AE; }
+  :root[data-theme="light"] .hero-next { border-left-color: #CFC3AE; }
+  :root[data-theme="light"] .home-tabbar { background: #FAF6EE; border-top-color: #CFC3AE; }
   :root[data-theme="light"] .ms-row + .ms-row,
   :root[data-theme="light"] .ntc-body,
   :root[data-theme="light"] .calc-row + .calc-row,
   :root[data-theme="light"] .res-row + .res-row,
-  :root[data-theme="light"] .bulk-prev-row + .bulk-prev-row { border-top-width: 2px; border-top-color: #94A3B8; }
+  :root[data-theme="light"] .bulk-prev-row + .bulk-prev-row { border-top-color: #D6CBB8; }
   :root[data-theme="light"] .code-search,
   :root[data-theme="light"] .bulk-input,
   :root[data-theme="light"] .f-input,
   :root[data-theme="light"] .rt-memo,
   :root[data-theme="light"] .rt-paste,
-  :root[data-theme="light"] .rt-date { border-color: #8A9BB2; }
+  :root[data-theme="light"] .rt-date { border-color: #C4B7A0; }
 </style>
 </head>
 <body data-tab="home">
