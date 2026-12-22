@@ -739,7 +739,7 @@
   @media (max-width: 359px) { .goal-pill { font-size: 13.5px; } }
 
   .chip:focus-visible, .edit-toggle:focus-visible, .step:focus-visible, .btn:focus-visible, .btn-reset:focus-visible,
-  .store-code-card:focus-visible, .modal-copy:focus-visible, .modal-done:focus-visible, .code-search:focus-visible {
+  .store-code-card:focus-visible, .modal-done:focus-visible, .code-search:focus-visible {
     outline: 2px solid var(--accent-strong); outline-offset: 2px;
   }
 
@@ -1039,8 +1039,13 @@
   .code-search:focus { outline: none; border-color: var(--green-tab); }
   .code-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
-  .code-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; }
-  .sort-chips { display: flex; gap: 4px; min-width: 0; }
+  .code-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; flex-wrap: nowrap; }
+  .sort-chips { display: flex; flex: 1 1 auto; gap: 4px; min-width: 0; flex-wrap: nowrap; }
+  .code-tools .add-store {
+    flex: none; width: auto; min-height: 44px; margin-top: 0; padding: 0 12px; gap: 3px;
+    border-radius: 999px; font-size: 14px; letter-spacing: -0.01em;
+  }
+  .code-tools .add-store .glyph { width: 14px; height: 14px; }
   .sort-chip {
     flex: 0 0 auto; min-height: 44px; padding: 0 13px;
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -1053,56 +1058,31 @@
   .sort-chip[aria-pressed="true"] { background: var(--green-tab); color: var(--green-tab-ink); }
   .sort-chip:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
 
-  /* 매장 정보: 좁은 화면도 좌우 2열 카드 (세로 스크롤 절반으로) */
-  .code-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+  /* v25: 위탁매장 정보(매장 정보) 목록 — 호점 + 매장명만 보이는 초미니멀 3열 (수수료·코드·비번·계약 정보는 상세에서만) */
+  .code-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
   .store-code-card {
-    display: flex; flex-direction: column; align-items: stretch; gap: 5px;
-    width: 100%; min-width: 0; min-height: 0;
-    padding: 8px 8px 9px; border: 0; border-radius: 14px;
-    background: var(--card); color: var(--text); text-align: left;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 100%; min-width: 0; min-height: 54px;
+    padding: 8px 4px 9px; border: 0; border-radius: 14px;
+    background: var(--card); color: var(--text); text-align: center;
     cursor: pointer;
     box-shadow: var(--tile-shadow);
     transition: transform 120ms ease-out, background-color 140ms ease-out;
   }
   .store-code-card:active { transform: scale(.985); background: var(--green-off); }
-  .scc-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
-  .scc-num {
-    flex: none; width: 24px; height: 24px; border-radius: 999px;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--green-tab); color: var(--green-tab-ink);
-    font-size: 12px; font-weight: 800;
+  .scc-top { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; max-width: 100%; }
+  .scc-branch { font-size: 11.5px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--quiet); white-space: nowrap; }
+  .scc-name {
+    display: block; max-width: 100%; min-width: 0;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25;
+    color: var(--text); white-space: nowrap; overflow: hidden;
   }
-  .scc-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .scc-top { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
   .region-badge {
     flex: none; display: inline-flex; align-items: center;
     padding: 1px 7px; border-radius: 999px;
     background: var(--fill); color: var(--text);
     font-size: 11.5px; font-weight: 700; line-height: 1.4;
   }
-  .scc-name {
-    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.28; min-width: 0;
-    overflow-wrap: anywhere; word-break: keep-all;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .scc-meta { font-size: 12.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .scc-meta b { color: var(--text); font-weight: 800; font-size: 13.5px; letter-spacing: .01em; }
-  .scc-chev { width: 16px; height: 16px; margin-left: auto; color: var(--quiet); flex: none; transform: rotate(-90deg); }
-  .scc-contract {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 1px 6px;
-    margin-top: 1px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--quiet);
-  }
-  .scc-contract b { color: var(--text); font-weight: 800; font-size: 13.5px; letter-spacing: -0.01em; }
-  .scc-contract .scc-fee b { color: var(--green); }
-  .scc-contract .scc-end b { font-variant-numeric: tabular-nums; }
-  .scc-contract.is-none { font-size: 12.5px; color: var(--quiet); }
-  .scc-end .dday { margin-left: 4px; }
-  .scc-contract .dday { padding: 1px 6px; font-size: 11.5px; }
-  .scc-contract .scc-fix-badge { margin-left: 4px; padding: 1px 6px; font-size: 11.5px; }
-  .store-code-card.is-expired-need { background: var(--red-soft); box-shadow: inset 0 0 0 2px var(--red); }
-  .store-code-card.is-expired-need:active { background: var(--red-soft); }
-  .store-code-card.is-expired-need .scc-num { background: var(--danger-bg); color: var(--on-danger); }
-  .store-code-card.is-expired-need .scc-name { color: var(--red); }
   .scc-fix-badge {
     display: inline-flex; align-items: center; margin-left: 5px; padding: 2px 9px; border-radius: 999px;
     background: var(--danger-bg); color: var(--on-danger);
@@ -1116,6 +1096,7 @@
   }
   .dday.is-warn { background: var(--amber-soft); color: var(--amber); }
   .dday.is-urgent, .dday.is-expired { background: var(--danger-bg); color: var(--on-danger); }
+  .scc-top .scc-dday { padding: 1px 5px; font-size: 10px; line-height: 1.3; }
   .code-note { margin-top: 10px; text-align: center; font-size: 13px; color: var(--quiet); }
 
   /* ---- store detail modal (big, standalone, only one store) ---- */
@@ -1128,42 +1109,35 @@
   .modal {
     width: 100%; max-width: 420px; max-height: calc(100vh - 28px); overflow-y: auto;
     background: var(--card); color: var(--text);
-    border-radius: 24px; padding: 14px 18px 12px;
+    border-radius: 24px; padding: 12px 16px 12px;
     box-shadow: 0 18px 50px rgb(0 0 0 / .35);
   }
   .modal-head { display: flex; align-items: center; gap: 8px; }
   .modal-num { font-size: 13.5px; font-weight: 700; color: var(--quiet); }
   .modal-name {
-    margin-top: 8px; font-size: 23px; font-weight: 800; line-height: 1.3;
+    margin-top: 5px; font-size: 21px; font-weight: 800; line-height: 1.3;
     letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: anywhere;
   }
+  /* v25: [매장코드 | 비밀번호] 한 줄 2열 · 복사 버튼 제거로 한 화면에 다 보이게 */
+  .modal-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .modal-field {
-    margin-top: 10px; padding: 10px 12px 10px; border-radius: 18px;
+    margin-top: 0; padding: 7px 6px 8px; border-radius: 16px; min-width: 0;
     background: var(--green-off);
   }
-  .modal-cap { font-size: 15px; font-weight: 700; color: var(--green-off-ink); text-align: center; }
+  .modal-cap { font-size: 13.5px; font-weight: 700; color: var(--green-off-ink); text-align: center; }
   .modal-val {
-    margin-top: 2px; text-align: center;
+    margin-top: 1px; text-align: center;
     font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace;
-    font-size: 44px; font-weight: 800; line-height: 1.15; letter-spacing: .08em;
-    color: var(--text);
+    font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: .06em;
+    color: var(--text); white-space: nowrap;
     user-select: text; -webkit-user-select: text;
   }
-  .modal-copy {
-    display: flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 54px; margin-top: 8px; border: 0; border-radius: 14px;
-    background: var(--green-tab); color: var(--green-tab-ink);
-    font-size: 18px; font-weight: 800; cursor: pointer;
-    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
-  }
-  .modal-copy:active { transform: scale(.98); }
-  .modal-copy.is-copied { background: var(--text); color: var(--card); }
   .modal-done {
     display: flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 50px; margin-top: 10px; border: 0; border-radius: 14px;
+    min-height: 48px; margin-top: 0; border: 0; border-radius: 14px;
     background: var(--fill); color: var(--text);
     box-shadow: inset 0 0 0 2px var(--rule);
-    font-size: 19px; font-weight: 800; cursor: pointer;
+    font-size: 17px; font-weight: 800; cursor: pointer;
     transition: transform 120ms ease-out;
   }
   .modal-done:active { transform: scale(.98); }
@@ -1967,12 +1941,14 @@
   .rt-day.is-active .rt-day-state { background: rgb(0 0 0 / .24); color: #FFFFFF; }
 
   .rt-editor { padding-bottom: 10px; }
-  .rt-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+  .rt-editor-head { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; min-width: 0; }
   .rt-editor-day { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
   .rt-editor-hint { font-size: 11.5px; font-weight: 600; color: var(--quiet); text-align: right; line-height: 1.3; }
-  .rt-type-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+  .rt-type-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 7px; align-items: stretch; }
+  /* v25: 두 줄 4열 — 1행 왼쪽 칸엔 요일 날짜(월 12/21), 그 오른쪽 연차·오전반차·오후반차 / 2행 직출·본사·정기휴무·대체휴무 */
+  .rt-type-date { display: flex; align-items: center; min-width: 0; height: 100%; padding: 0 2px; }
   .rt-type {
-    min-height: 48px; min-width: 0; padding: 0 2px; border: 1.5px solid var(--box-border); border-radius: 13px;
+    min-height: 42px; min-width: 0; padding: 0 2px; border: 1.5px solid var(--box-border); border-radius: 13px;
     background: var(--card); color: var(--text); font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
     white-space: nowrap; cursor: pointer;
     transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
@@ -1982,7 +1958,10 @@
   .rt-type[data-rtype="직출"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
   .rt-type[data-rtype="본사"][aria-pressed="true"] { background: var(--blue-tab); border-color: var(--blue-tab); color: var(--blue-tab-ink); }
   .rt-type[data-rtype="정기휴무"][aria-pressed="true"] { background: var(--green-tab); border-color: var(--green-tab); color: var(--green-tab-ink); }
-  .rt-type[data-rtype="기타"][aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--card); }
+  .rt-type[data-rtype="연차"][aria-pressed="true"],
+  .rt-type[data-rtype="오전반차"][aria-pressed="true"],
+  .rt-type[data-rtype="오후반차"][aria-pressed="true"],
+  .rt-type[data-rtype="대체휴무"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
 
   .rt-store-head { display: flex; align-items: baseline; gap: 6px; margin: 9px 1px 5px; min-width: 0; }
   .rt-store-cap { font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; white-space: nowrap; }
@@ -2074,54 +2053,63 @@
 
   /* ---- store detail modal additions ---- */
   .modal-val.is-empty { font-size: 28px; letter-spacing: .02em; color: var(--quiet); }
-  .modal-copy:disabled { opacity: .38; cursor: default; }
+  .modal-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .modal-copyall {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+    min-height: 48px; margin-top: 10px; border: 0; border-radius: 14px;
+    background: var(--green-tab); color: var(--green-tab-ink);
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .modal-copyall:active { transform: scale(.98); }
+  .modal-copyall:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
+  .modal-copyall .glyph { width: 18px; height: 18px; flex: none; }
+  .modal-copyall.is-copied { background: var(--text); color: var(--card); }
   .modal-edit {
     display: flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 50px; margin-top: 10px; border: 0; border-radius: 14px;
+    min-height: 48px; margin-top: 0; border: 0; border-radius: 14px;
     background: var(--card); color: var(--green-strong);
     box-shadow: inset 0 0 0 2px var(--green-strong);
-    font-size: 18px; font-weight: 800; cursor: pointer;
+    font-size: 17px; font-weight: 800; cursor: pointer;
     transition: transform 120ms ease-out, background-color 140ms ease-out;
   }
   .modal-edit:active { transform: scale(.98); background: var(--green-off); }
   .modal-edit:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
-  .modal-edit + .modal-done { margin-top: 8px; }
-  .scc-meta b.is-none { color: var(--quiet); font-weight: 700; font-size: 14.5px; letter-spacing: 0; }
 
   /* ---- contract info (tab 3 cards & detail modal) ---- */
   .modal-contract {
-    margin-top: 10px; padding: 10px 12px 10px; border-radius: 18px;
+    margin-top: 8px; padding: 8px 10px 9px; border-radius: 16px;
     background: var(--green-off);
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px;
   }
   .mc-cell { min-width: 0; text-align: center; }
-  .mc-cell.mc-fee { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid rgb(4 120 87 / .18); }
-  .mc-cap { font-size: 14.5px; font-weight: 700; color: var(--green-off-ink); }
+  .mc-cell.mc-fee { grid-column: 1 / -1; padding-top: 6px; border-top: 1px solid rgb(4 120 87 / .18); }
+  .mc-cap { font-size: 13.5px; font-weight: 700; color: var(--green-off-ink); }
   .mc-val {
-    margin-top: 1px; font-size: 19px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em;
+    margin-top: 1px; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em;
     color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .mc-val.is-none { font-size: 17px; font-weight: 700; color: var(--quiet); }
-  .mc-cell.mc-fee .mc-val { font-size: 22px; color: var(--green); }
-  .mc-cell .dday { margin-top: 4px; font-size: 14px; padding: 2px 10px; }
+  .mc-val.is-none { font-size: 16px; font-weight: 700; color: var(--quiet); }
+  .mc-cell.mc-fee .mc-val { font-size: 21px; color: var(--green); }
+  .mc-cell .dday { margin-top: 2px; font-size: 13px; padding: 1px 8px; }
 
   /* ---- monthly sales & HQ profit (detail modal) ---- */
   .modal-sales {
-    margin-top: 10px; padding: 2px 14px; border-radius: 18px;
+    margin-top: 8px; padding: 0 12px; border-radius: 16px;
     background: var(--card);
     box-shadow: inset 0 0 0 1.5px var(--box-border);
   }
   .ms-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    min-height: 44px; padding: 6px 0;
+    min-height: 38px; padding: 3px 0;
   }
   .ms-row + .ms-row { border-top: 1px solid var(--row-rule); }
-  .ms-cap { flex: none; font-size: 15px; font-weight: 700; color: var(--quiet); }
+  .ms-cap { flex: none; font-size: 14px; font-weight: 700; color: var(--quiet); }
   .ms-val {
-    min-width: 0; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
+    min-width: 0; font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--text);
   }
-  .ms-val.is-empty { font-size: 17px; font-weight: 700; color: var(--quiet); }
+  .ms-val.is-empty { font-size: 16px; font-weight: 700; color: var(--quiet); }
   .ms-val.is-plus { color: var(--green); }
   .ms-val.is-minus { color: var(--profit-red); }
 
@@ -2271,7 +2259,6 @@
     body[data-tab="goal"] .stores .tile-top { height: 17px; }
   }
   @media (max-width: 359px) {
-    .code-list { grid-template-columns: minmax(0, 1fr); }
     .stores { gap: 3px; }
     .tile { padding: 4px 3px 5px 4px; border-radius: 10px; }
     .tile-name { font-size: 12px; }
@@ -2454,12 +2441,15 @@
   .hero-ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
   .hero-ring-track { fill: none; stroke: var(--b3-track); stroke-width: 7; }
   .hero-ring-fill { fill: none; stroke: var(--b3-pink); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .45s ease-out; }
+  /* v25: 20%씩 5구간 달성률 게이지 — 구간 사이 2.5° 틈, 단계별 색(빨강→주황→앰버→연두→에메랄드) */
+  .hero-seg-track { stroke-linecap: butt; }
+  .hero-seg-fill { fill: none; stroke-width: 7; stroke-linecap: butt; transition: stroke-dasharray .45s ease-out; }
   .hero-gauge-val {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--b3-pink);
+    font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--text);
     font-variant-numeric: tabular-nums;
   }
-  .hero-gauge-val .sum-pct-u { font-size: 11px; font-weight: 800; color: var(--b3-pink); margin-left: 1px; }
+  .hero-gauge-val .sum-pct-u { font-size: 11px; font-weight: 800; color: var(--text); margin-left: 1px; }
   .hero-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .hero-cap { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.25; letter-spacing: -0.01em; }
   .hero-big {
@@ -3304,19 +3294,16 @@
   html.compact-mode .code-search { min-height: 40px; font-size: 14.5px; border-radius: 11px; }
   html.compact-mode .code-tools { margin-bottom: 4px; }
   html.compact-mode .sort-chip { min-height: 36px; padding: 0 11px; font-size: 12.5px; }
+  html.compact-mode .code-tools .add-store { min-height: 36px; padding: 0 10px; font-size: 12.5px; border-radius: 999px; }
   html.compact-mode .add-row { margin-bottom: 4px; }
   html.compact-mode .add-store { min-height: 40px; font-size: 13.5px; border-radius: 13px; }
   html.compact-mode .code-list { gap: 4px; }
-  html.compact-mode .store-code-card { padding: 6px 7px 7px; gap: 3px; border-radius: 12px; }
-  html.compact-mode .scc-num { width: 20px; height: 20px; font-size: 11px; }
+  html.compact-mode .store-code-card { min-height: 48px; padding: 6px 3px 7px; gap: 0; border-radius: 12px; }
   html.compact-mode .region-badge { font-size: 10.5px; padding: 0 6px; }
+  html.compact-mode .scc-branch { font-size: 10.5px; }
   html.compact-mode .scc-name { font-size: 13px; line-height: 1.22; }
-  html.compact-mode .scc-meta { font-size: 11.5px; }
-  html.compact-mode .scc-meta b { font-size: 12.5px; }
-  html.compact-mode .scc-contract { font-size: 11.5px; line-height: 1.3; }
-  html.compact-mode .scc-contract b { font-size: 12.5px; }
   html.compact-mode .dday { padding: 1px 6px; font-size: 11.5px; }
-  html.compact-mode .scc-contract .dday { padding: 0 5px; font-size: 10.5px; }
+  html.compact-mode .scc-top .scc-dday { padding: 0 4px; font-size: 9.5px; }
   html.compact-mode .code-note { margin-top: 6px; font-size: 11.5px; }
 
   /* 매장 정보 등록(bulk) */
@@ -3688,7 +3675,7 @@
     html.compact-mode body[data-tab="route"] .rt-editor-day { font-size: 14.5px; }
     html.compact-mode body[data-tab="route"] .rt-editor-hint { font-size: 10px; }
     html.compact-mode body[data-tab="route"] .rt-type-row { gap: 4px; margin-top: 4px; }
-    html.compact-mode body[data-tab="route"] .rt-type { min-height: 34px; font-size: 12.5px; border-radius: 10px; }
+    html.compact-mode body[data-tab="route"] .rt-type { min-height: 38px; font-size: 12.5px; border-radius: 10px; }
     html.compact-mode body[data-tab="route"] .rt-store-head { margin: 4px 1px 3px; }
     html.compact-mode body[data-tab="route"] .rt-store-cap { font-size: 12px; }
     html.compact-mode body[data-tab="route"] .rt-store-note { font-size: 10.5px; }
@@ -3697,6 +3684,58 @@
     html.compact-mode body[data-tab="route"] .rt-memo-wrap { margin-top: 4px; }
     html.compact-mode body[data-tab="route"] .rt-memo { height: 32px; font-size: 13px; border-radius: 9px; }
   }
+
+  /* v25: 위탁매장 정보 목록 — 360px 미만 좁은 폰·큰 글씨·작게/크게 어느 모드든 항상 3열 (1열로 떨어지지 않게) */
+  @media (max-width: 799.98px) {
+    html body .code-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; width: 100%; }
+    html body .code-list .store-code-card { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  }
+
+  /* v25: 라이트 모드 테두리·구분선 시인성 강화 (다크 모드는 건드리지 않음) */
+  :root[data-theme="light"] {
+    --ground: #E6ECF3;
+    --rule: #94A3B8;
+    --row-rule: #94A3B8;
+    --box-border: #8A9BB2;
+    --sheet-head: #E2E8F0;
+    --sheet-region: #F1F5F9;
+    --b3-hero-border: #7C8FA8;
+    --b3-hero-shadow: 0 4px 14px rgb(15 23 42 / .14), inset 0 1px 0 #FFFFFF;
+    --b3-tile-border: #8496AE;
+    --b3-tile-shadow: 0 1px 2px rgb(15 23 42 / .10), 0 3px 10px rgb(15 23 42 / .09);
+    --b3-divider: #94A3B8;
+    --b3-nav-border: #8A9BB2;
+    --b3-input-border: #8A9BB2;
+    --b3-track: #C3D0DF;
+    --seg-track: #C3D0DF;
+    --tile-miss-border: #7C90AD;
+  }
+  /* 라이트 모드: 주요 카드·홈 타일·상단 대시보드 테두리 1.75~2px 선명한 슬레이트 */
+  :root[data-theme="light"] body[data-tab] .summary { border-width: 2px; border-color: #7C8FA8; }
+  :root[data-theme="light"] .home-tile { border-width: 2px; border-color: #8496AE; }
+  :root[data-theme="light"] .card { border-width: 2px; border-color: #8A9BB2; }
+  :root[data-theme="light"] .rt-card,
+  :root[data-theme="light"] .rt-editor,
+  :root[data-theme="light"] .rt-preview-card,
+  :root[data-theme="light"] .sp-card,
+  :root[data-theme="light"] .ntc-card,
+  :root[data-theme="light"] .modal,
+  :root[data-theme="light"] .sheet-modal { border: 2px solid #8496AE; }
+  :root[data-theme="light"] .store-code-card { border: 2px solid #8496AE; }
+  :root[data-theme="light"] .tile { border-width: 2px; }
+  :root[data-theme="light"] .hero-split { border-top-width: 2px; border-top-color: #94A3B8; }
+  :root[data-theme="light"] .hero-next { border-left-width: 2px; border-left-color: #94A3B8; }
+  :root[data-theme="light"] .ms-row + .ms-row,
+  :root[data-theme="light"] .ntc-body,
+  :root[data-theme="light"] .calc-row + .calc-row,
+  :root[data-theme="light"] .res-row + .res-row,
+  :root[data-theme="light"] .bulk-prev-row + .bulk-prev-row { border-top-width: 2px; border-top-color: #94A3B8; }
+  :root[data-theme="light"] .code-search,
+  :root[data-theme="light"] .bulk-input,
+  :root[data-theme="light"] .f-input,
+  :root[data-theme="light"] .rt-memo,
+  :root[data-theme="light"] .rt-paste,
+  :root[data-theme="light"] .rt-date { border-color: #8A9BB2; }
 </style>
 </head>
 <body data-tab="home">
@@ -3750,8 +3789,16 @@
     <div class="hero-top">
       <div class="hero-gauge" aria-hidden="true">
         <svg class="hero-ring" viewBox="0 0 64 64">
-          <circle class="hero-ring-track" cx="32" cy="32" r="26"></circle>
-          <circle class="hero-ring-fill" id="heroRingFill" cx="32" cy="32" r="26"></circle>
+          <circle class="hero-ring-track hero-seg-track" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="19.31 100" stroke-dashoffset="-0.35"></circle>
+          <circle class="hero-ring-track hero-seg-track" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="19.31 100" stroke-dashoffset="-20.35"></circle>
+          <circle class="hero-ring-track hero-seg-track" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="19.31 100" stroke-dashoffset="-40.35"></circle>
+          <circle class="hero-ring-track hero-seg-track" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="19.31 100" stroke-dashoffset="-60.35"></circle>
+          <circle class="hero-ring-track hero-seg-track" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="19.31 100" stroke-dashoffset="-80.35"></circle>
+          <circle class="hero-seg-fill" data-seg="0" cx="32" cy="32" r="26" pathLength="100" stroke="#EF4444" stroke-dasharray="0 100" stroke-dashoffset="-0.35"></circle>
+          <circle class="hero-seg-fill" data-seg="1" cx="32" cy="32" r="26" pathLength="100" stroke="#F97316" stroke-dasharray="0 100" stroke-dashoffset="-20.35"></circle>
+          <circle class="hero-seg-fill" data-seg="2" cx="32" cy="32" r="26" pathLength="100" stroke="#F59E0B" stroke-dasharray="0 100" stroke-dashoffset="-40.35"></circle>
+          <circle class="hero-seg-fill" data-seg="3" cx="32" cy="32" r="26" pathLength="100" stroke="#84CC16" stroke-dasharray="0 100" stroke-dashoffset="-60.35"></circle>
+          <circle class="hero-seg-fill" data-seg="4" cx="32" cy="32" r="26" pathLength="100" stroke="#10B981" stroke-dasharray="0 100" stroke-dashoffset="-80.35"></circle>
         </svg>
         <div class="hero-gauge-val"><span id="sumPct">0</span><span class="sum-pct-u">%</span></div>
       </div>
@@ -4020,11 +4067,9 @@
         <button class="sort-chip" type="button" data-sort="default" aria-pressed="true">기본순</button>
         <button class="sort-chip" type="button" data-sort="end" aria-pressed="false">계약 만료순</button>
       </div>
-    </div>
-    <div class="add-row">
-      <button class="add-store" id="addStoreCodes" type="button">
+      <button class="add-store code-add-inline" id="addStoreCodes" type="button">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-        <span>+ 매장 추가</span>
+        <span>추가</span>
       </button>
     </div>
     <div class="card empty-card code-empty-card" id="codeEmptyState" hidden>
@@ -4523,14 +4568,17 @@
 
       <div class="rt-editor" id="rtEditor">
         <div class="rt-editor-head">
-          <span class="rt-editor-day" id="rtEditorDay">월</span>
           <span class="rt-editor-hint">요일 → 구분 → 매장 순서로 누르면 돼요</span>
         </div>
         <div class="rt-type-row" id="rtTypeRow" role="group" aria-label="구분">
+          <span class="rt-editor-day rt-type-date" id="rtEditorDay">월</span>
+          <button class="rt-type" type="button" data-rtype="연차" aria-pressed="false">연차</button>
+          <button class="rt-type" type="button" data-rtype="오전반차" aria-pressed="false">오전반차</button>
+          <button class="rt-type" type="button" data-rtype="오후반차" aria-pressed="false">오후반차</button>
           <button class="rt-type" type="button" data-rtype="직출" aria-pressed="false">직출</button>
           <button class="rt-type" type="button" data-rtype="본사" aria-pressed="false">본사</button>
           <button class="rt-type" type="button" data-rtype="정기휴무" aria-pressed="false">정기휴무</button>
-          <button class="rt-type" type="button" data-rtype="기타" aria-pressed="false">기타</button>
+          <button class="rt-type" type="button" data-rtype="대체휴무" aria-pressed="false">대체휴무</button>
         </div>
         <div class="rt-store-head" id="rtStoreHead">
           <span class="rt-store-cap">매장명</span>
@@ -4606,15 +4654,15 @@
       <span class="modal-num" id="modalNum"></span>
     </div>
     <div class="modal-name" id="modalName"></div>
-    <div class="modal-field">
-      <div class="modal-cap">매장코드</div>
-      <div class="modal-val" id="modalCode"></div>
-      <button class="modal-copy" type="button" id="modalCopyCode">코드 복사</button>
-    </div>
-    <div class="modal-field">
-      <div class="modal-cap">비밀번호</div>
-      <div class="modal-val" id="modalPw"></div>
-      <button class="modal-copy" type="button" id="modalCopyPw">비번 복사</button>
+    <div class="modal-fields">
+      <div class="modal-field">
+        <div class="modal-cap">매장코드</div>
+        <div class="modal-val" id="modalCode"></div>
+      </div>
+      <div class="modal-field">
+        <div class="modal-cap">비밀번호</div>
+        <div class="modal-val" id="modalPw"></div>
+      </div>
     </div>
     <div class="modal-contract" aria-label="계약 정보">
       <div class="mc-cell">
@@ -4645,8 +4693,14 @@
         <span class="ms-val" id="modalManager"></span>
       </div>
     </div>
-    <button class="modal-edit" type="button" id="modalEdit">정보 수정</button>
-    <button class="modal-done" type="button" id="modalClose">닫기</button>
+    <button class="modal-copyall" type="button" id="modalCopyAll">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+      <span>전체 복사</span>
+    </button>
+    <div class="modal-acts">
+      <button class="modal-edit" type="button" id="modalEdit">정보 수정</button>
+      <button class="modal-done" type="button" id="modalClose">닫기</button>
+    </div>
     <div class="sr-only" id="modalLive" role="status" aria-live="polite"></div>
   </div>
 </div>
@@ -5540,19 +5594,26 @@
     if (sumCard) sumCard.classList.toggle('no-alerts', board.hidden);
   }
 
+  // v25: 홈 원형 달성률 게이지 — 0~100%를 20%씩 5구간으로 나눠 단계별 색으로 채운다 (구간 사이 2.5° 틈)
+  function renderHeroGauge(pct) {
+    var p = clamp(pct, 0, 100);
+    var gap = 2.5 / 360 * 100;      // 2.5° 틈을 둘레 100(pathLength) 기준으로
+    var seg = 20 - gap;
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-seg-fill'), function (el, i) {
+      var start = i * 20 + gap / 2;
+      var fill = clamp((p - i * 20) / 20, 0, 1) * seg;
+      el.setAttribute('stroke-dasharray', fill.toFixed(2) + ' 100');
+      el.setAttribute('stroke-dashoffset', (-start).toFixed(2));
+    });
+  }
+
   function renderSummary() {
     var c = calc();
     var totalDone = state.stores.reduce(function (a, s) { return a + s.d; }, 0);
     var pct = c.targetSum > 0 ? Math.round(totalDone / c.targetSum * 100) : 0;
     $('sumMonth').textContent = state.month + '월';
     $('sumPct').textContent = pct;
-    var ring = $('heroRingFill');
-    if (ring) {
-      var rRad = 26;
-      var circ = 2 * Math.PI * rRad;
-      ring.style.strokeDasharray = circ.toFixed(2);
-      ring.style.strokeDashoffset = (circ * (1 - clamp(pct, 0, 100) / 100)).toFixed(2);
-    }
+    renderHeroGauge(pct);
     if ($('heroWork')) $('heroWork').textContent = c.workdays;
     if ($('homeGoalBar')) $('homeGoalBar').style.transform = 'scaleX(' + clamp(pct, 0, 100) / 100 + ')';
     $('sumDone').textContent = totalDone;
@@ -6070,6 +6131,28 @@
     }
   }
 
+  // fullName 의 호점 번호만 뽑는다 (예: '088호점(…)(C)' → '088호점')
+  function splitBranchNo(full) {
+    var m = String(full || '').match(/(\d+)\s*호점/);
+    return m ? (m[1] + '호점') : '';
+  }
+
+  // 매장명이 3열 칸보다 길면 글자를 조금씩 줄여 한 줄에 깔끔히 (잘림 없음)
+  function fitCodeName(el) {
+    if (!el || !el.clientWidth) return;
+    el.style.fontSize = '';
+    var size = parseFloat(getComputedStyle(el).fontSize) || 15;
+    var guard = 0;
+    while (el.scrollWidth > el.clientWidth + 0.5 && size > 9.5 && guard < 40) {
+      size -= 0.5;
+      el.style.fontSize = size + 'px';
+      guard++;
+    }
+  }
+  function fitCodeNames() {
+    Array.prototype.forEach.call(document.querySelectorAll('#codeList .scc-name'), fitCodeName);
+  }
+
   function buildCodeList() {
     var list = $('codeList');
     list.innerHTML = '';
@@ -6080,36 +6163,28 @@
       el.className = 'store-code-card';
       el.dataset.id = String(s.id);
       el.innerHTML =
-        '<span class="scc-head">' +
-          '<span class="scc-num"></span>' +
-          '<span class="region-badge"></span>' +
-          '<svg class="glyph scc-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
+        '<span class="scc-top">' +
+          '<span class="scc-branch"></span>' +
+          '<span class="dday scc-dday" hidden></span>' +
         '</span>' +
-        '<span class="scc-main">' +
-          '<span class="scc-name"></span>' +
-          '<span class="scc-meta">코드 <b class="scc-code"></b> · 비번 <b class="scc-pw"></b></span>' +
-          '<span class="scc-contract"></span>' +
-        '</span>';
-      el.querySelector('.scc-num').textContent = s.pos;
-      var badgeEl = el.querySelector('.region-badge');
-      badgeEl.textContent = s.region || '';
-      badgeEl.hidden = !s.region;
-      el.querySelector('.scc-name').textContent = s.full;
-      var codeEl = el.querySelector('.scc-code');
-      var pwEl = el.querySelector('.scc-pw');
-      codeEl.textContent = codeText(s.code);
-      pwEl.textContent = codeText(s.pw);
-      codeEl.classList.toggle('is-none', !hasCode(s.code));
-      pwEl.classList.toggle('is-none', !hasCode(s.pw));
-      fillContractLine(el.querySelector('.scc-contract'), s);
-      var cardDd = ddayInfo(s.contractEnd);
-      var isExpiredNeed = !!(cardDd && cardDd.days < 0);
-      el.classList.toggle('is-expired-need', isExpiredNeed);
-      el.setAttribute('aria-label', s.pos + '번 ' + s.full + (isExpiredNeed ? ' — 계약 만료 · 정보 수정 필요' : '') + ' — 코드·비밀번호·계약 정보 크게 보기');
+        '<span class="scc-name"></span>';
+      var branch = splitBranchNo(s.full) || (s.pos + '번');
+      el.querySelector('.scc-branch').textContent = branch;
+      var nameEl = el.querySelector('.scc-name');
+      nameEl.textContent = s.name;
+      var dd = ddayInfo(s.contractEnd);
+      var ddEl = el.querySelector('.scc-dday');
+      if (codeSort === 'end' && dd) {
+        ddEl.hidden = false;
+        ddEl.textContent = dd.text;
+        ddEl.className = 'dday scc-dday' + (dd.cls ? ' ' + dd.cls : '');
+      }
+      el.setAttribute('aria-label', branch + ' ' + s.name + ' 상세 보기');
       el.addEventListener('click', function () { openModal(s, el); });
       codeCardRefs[s.id] = el;
       list.appendChild(el);
     });
+    fitCodeNames();
   }
 
   function applyCodeFilter() {
@@ -6149,33 +6224,18 @@
   // ---- store detail modal ----
   var modalReturnFocus = null;
   var modalStore = null;
-  var copyTimers = {};
 
-  function setCopyBtn(btn, label, copied) {
-    if (copyTimers[btn.id]) { clearTimeout(copyTimers[btn.id]); copyTimers[btn.id] = null; }
-    if (copied) {
-      btn.classList.add('is-copied');
-      btn.textContent = '복사됨!';
-      copyTimers[btn.id] = setTimeout(function () {
-        btn.classList.remove('is-copied');
-        btn.textContent = label;
-        copyTimers[btn.id] = null;
-      }, 1600);
-    } else {
-      btn.classList.remove('is-copied');
-      btn.textContent = label;
+  // v25: 매장코드·비밀번호가 길어도 2열 칸 밖으로 넘치지 않게 글자 크기를 자동으로 줄인다.
+  function fitModalVal(el) {
+    if (!el || !el.clientWidth) return;
+    el.style.fontSize = '';
+    var size = parseFloat(getComputedStyle(el).fontSize) || 34;
+    var guard = 0;
+    while (el.scrollWidth > el.clientWidth + 0.5 && size > 16 && guard < 40) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+      guard++;
     }
-  }
-
-  function doCopy(btn, label, value, what) {
-    copyText(value).then(function (ok) {
-      if (ok) {
-        setCopyBtn(btn, label, true);
-        $('modalLive').textContent = what + ' ' + value + ' 복사됨';
-      } else {
-        $('modalLive').textContent = '복사가 안 됐어요. 화면의 숫자를 길게 눌러 복사해 주세요.';
-      }
-    });
   }
 
   function fillModalMoney(s) {
@@ -6217,10 +6277,8 @@
     $('modalPw').textContent = codeText(s.pw);
     $('modalCode').classList.toggle('is-empty', !hasCode(s.code));
     $('modalPw').classList.toggle('is-empty', !hasCode(s.pw));
-    $('modalCopyCode').disabled = !hasCode(s.code);
-    $('modalCopyPw').disabled = !hasCode(s.pw);
-    setCopyBtn($('modalCopyCode'), '코드 복사', false);
-    setCopyBtn($('modalCopyPw'), '비번 복사', false);
+    fitModalVal($('modalCode'));
+    fitModalVal($('modalPw'));
     $('modalStart').textContent = s.contractStart || '미입력';
     $('modalStart').classList.toggle('is-none', !s.contractStart);
     $('modalEnd').textContent = s.contractEnd || '미입력';
@@ -6240,13 +6298,46 @@
     }
   }
 
+  // v25: 상세 하단 '전체 복사' — 화면에 보이는 매장 정보를 줄바꿈 텍스트로 복사
+  function modalCopyText(s) {
+    if (!s) return '';
+    var out = [];
+    out.push(String(s.full || s.name || '').trim());
+    out.push('매장코드 ' + (hasCode(s.code) ? s.code : '미등록'));
+    out.push('비밀번호 ' + (hasCode(s.pw) ? s.pw : '미등록'));
+    var dd = ddayInfo(s.contractEnd);
+    var term = (s.contractStart || '미입력') + ' ~ ' + (s.contractEnd || '미입력');
+    out.push('계약기간 ' + term + (dd ? ' (' + dd.text + (dd.days < 0 ? ' · 수정 필요' : '') + ')' : ''));
+    out.push('수수료 ' + (s.commission || '미입력'));
+    var ms = normalizeMoney(s.monthlySales);
+    var hp = normalizeMoney(s.hqProfit);
+    var mp = normalizeMoney(s.managerPay);
+    out.push('월 매출 ' + ((ms === '' || ms === null) ? '미입력' : formatMoney(ms) + '원'));
+    out.push('본사 ' + ((hp === '' || hp === null) ? '미입력' : (hp > 0 ? '+' : '') + formatMoney(hp) + '원'));
+    out.push('매니저 ' + ((mp === '' || mp === null) ? '미입력' : formatMoney(mp) + '원'));
+    return out.join('\n');
+  }
+  var modalCopyTimer = null;
+  function resetModalCopyAll() {
+    var btn = $('modalCopyAll');
+    if (!btn) return;
+    if (modalCopyTimer) { clearTimeout(modalCopyTimer); modalCopyTimer = null; }
+    btn.classList.remove('is-copied');
+    var sp = btn.querySelector('span');
+    if (sp) sp.textContent = '전체 복사';
+  }
+
   function openModal(s, fromEl) {
     modalStore = s;
     modalReturnFocus = fromEl || document.activeElement;
     hideSnack();
     fillModal(s);
+    resetModalCopyAll();
     $('modalLive').textContent = '';
     $('codeModal').hidden = false;
+    // 모달이 보이게 된 뒤 실제 칸 폭으로 긴 코드·비번 크기를 다시 맞춘다
+    fitModalVal($('modalCode'));
+    fitModalVal($('modalPw'));
     document.body.classList.add('modal-open');
     $('modalClose').focus();
   }
@@ -6284,13 +6375,23 @@
       closeModal();
     }
   });
-  $('modalCopyCode').addEventListener('click', function () {
-    if (!modalStore || !hasCode(modalStore.code)) return;
-    doCopy($('modalCopyCode'), '코드 복사', modalStore.code, '매장코드');
-  });
-  $('modalCopyPw').addEventListener('click', function () {
-    if (!modalStore || !hasCode(modalStore.pw)) return;
-    doCopy($('modalCopyPw'), '비번 복사', modalStore.pw, '비밀번호');
+  $('modalCopyAll').addEventListener('click', function () {
+    if (!modalStore) return;
+    var btn = $('modalCopyAll');
+    var sp = btn.querySelector('span');
+    copyText(modalCopyText(modalStore)).then(function (ok) {
+      if (ok) {
+        btn.classList.add('is-copied');
+        if (sp) sp.textContent = '복사됨!';
+        if (modalCopyTimer) clearTimeout(modalCopyTimer);
+        modalCopyTimer = setTimeout(function () { btn.classList.remove('is-copied'); if (sp) sp.textContent = '전체 복사'; modalCopyTimer = null; }, 1600);
+        $('modalLive').textContent = '매장 정보를 전체 복사했어요';
+        snack('매장 정보를 전체 복사했어요');
+      } else {
+        $('modalLive').textContent = '복사가 안 됐어요. 화면의 글자를 길게 눌러 복사해 주세요.';
+        snack('복사하지 못했어요. 화면 글자를 길게 눌러 복사해 주세요');
+      }
+    });
   });
   $('modalEdit').addEventListener('click', function () {
     if (!modalStore) return;
@@ -7064,6 +7165,7 @@
     document.body.setAttribute('data-tab', tab);
     hideSnack();
     if (tab === 'notices') renderNotices();
+    if (tab === 'codes') fitCodeNames();
     if (tab === 'special') { if (spSub === 'phrase') qpStoreResetFold(); renderSpecial(); }
     if (tab === 'contract') { qpStoreResetFold(); qpRenderStores(); qpMcFillSv(); qpRender(); }
     if (tab === 'route') rtRenderAll();
@@ -10599,7 +10701,8 @@
   var RT_KEY = 'vg_route_report';
   var RT_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
   var RT_TITLE_DEFAULT = '다음주 동선 일정 입니다';
-  var RT_TYPES = ['직출', '본사', '정기휴무', '기타'];
+  // v25: 기타 → 대체휴무 교체 + 연차·오전반차·오후반차 추가. '기타'는 예전 저장값 호환용으로만 남긴다.
+  var RT_TYPES = ['직출', '본사', '정기휴무', '대체휴무', '연차', '오전반차', '오후반차', '기타'];
   var RT_EDIT_SUFFIX = ' (수정)';
 
   // 제목 끝에 붙는 (수정) 표시 — 켜면 '(수정)'을 붙이고, 끄면 떼어 낸다. 두 번 붙지 않는다.
@@ -10721,6 +10824,15 @@
     var memo = String(day.memo || '').trim();
     var labels = rtDayLabels(day);
     if (type === '정기휴무') return wd + ' - 정기휴무' + (memo ? '(' + memo + ')' : '');
+    if (type === '연차') return wd + ' - 연차' + (memo ? '(' + memo + ')' : '');
+    if (type === '대체휴무') {
+      if (labels.length) return wd + ' - 대체휴무) ' + labels.concat(memo ? [memo] : []).join(' ');
+      return wd + ' - 대체휴무' + (memo ? '(' + memo + ')' : '');
+    }
+    if (type === '오전반차' || type === '오후반차') {
+      var halfBody = labels.concat(memo ? [memo] : []).join(' ');
+      return wd + ' - ' + type + (halfBody ? ') ' + halfBody : '');
+    }
     if (type === '본사' || type === '직출') {
       var body = labels.concat(memo ? [memo] : []).join(' ');
       return wd + ' - ' + type + ')' + (body ? ' ' + body : '');
@@ -10756,6 +10868,10 @@
     var n = (day.stores || []).length;
     var memo = String(day.memo || '').trim();
     if (day.type === '정기휴무') return '휴무';
+    if (day.type === '연차') return '연차';
+    if (day.type === '오전반차') return '오전';
+    if (day.type === '오후반차') return '오후';
+    if (day.type === '대체휴무') return '대체';
     if (day.type) return day.type + (n ? String(n) : '');
     if (n || memo) return '기타';
     return '–';
@@ -10820,13 +10936,13 @@
     Array.prototype.forEach.call(document.querySelectorAll('#rtTypeRow .rt-type'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-rtype') === day.type ? 'true' : 'false');
     });
-    var isOff = day.type === '정기휴무';
+    var isOff = day.type === '정기휴무' || day.type === '연차';
     $('rtStoreHead').hidden = isOff;
     $('rtStores').hidden = isOff;
     if (!isOff) rtRenderStores();
     var memo = $('rtMemo');
     if (document.activeElement !== memo) memo.value = day.memo || '';
-    memo.setAttribute('placeholder', isOff ? '예: 구미 이동' : '예) 재고실사, 오픈세팅, 폐점실사 등');
+    memo.setAttribute('placeholder', day.type === '정기휴무' ? '예: 구미 이동' : day.type === '연차' ? '예: 사유 (선택)' : '예) 재고실사, 오픈세팅, 폐점실사 등');
   }
 
   function rtRenderPreview() {
@@ -10926,6 +11042,19 @@
     var type = '', body = s, m;
     m = s.match(/^(직출|본사)\s*[\)\]\}]?\s*(.*)$/);
     if (m) { type = m[1]; body = m[2] || ''; }
+    else if ((m = s.match(/^연차\s*[\)\]\}]?\s*(.*)$/))) {
+      var yTail = (m[1] || '').trim();
+      var yPm = yTail.match(/^\(([^)]*)\)\s*(.*)$/);
+      var yMemo = yPm ? (yPm[1] + ' ' + yPm[2]).trim() : yTail;
+      return { type: '연차', stores: [], memo: yMemo.replace(/^\(|\)$/g, '').trim() };
+    }
+    else if ((m = s.match(/^(오전\s*반차|오후\s*반차)\s*[\)\]\}]?\s*(.*)$/))) { type = m[1].replace(/\s+/g, ''); body = m[2] || ''; }
+    else if ((m = s.match(/^대체\s*휴무\s*[\)\]\}]?\s*(.*)$/))) {
+      var dTail = (m[1] || '').trim();
+      var dPm = dTail.match(/^\(([^)]*)\)\s*(.*)$/);
+      if (dPm) return { type: '대체휴무', stores: [], memo: (dPm[1] + ' ' + dPm[2]).trim().replace(/^\(|\)$/g, '').trim() };
+      type = '대체휴무'; body = dTail;
+    }
     else if ((m = s.match(/^기타\s*[\)\]\}]?\s*(.*)$/))) { type = '기타'; body = m[1] || ''; }
     else if ((m = s.match(/^(정기\s*휴무|휴무)\s*(.*)$/))) {
       var tail = (m[2] || '').trim();
