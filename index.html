@@ -2908,7 +2908,7 @@
   html.bigtext .htb .glyph { width: 19px; height: 19px; }
 
 
-  /* ---- section 5-b: 자주 쓰는 문구 (4종 정형 업무 요청 문구) ---- */
+  /* ---- section 5-b: 자주 쓰는 문구 (5종 정형 업무 요청 문구) ---- */
   .qf-card { padding-top: 2px; }
   .qf-tpls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .qf-tpl {
@@ -2916,6 +2916,8 @@
     justify-content: center; font-size: 14px; letter-spacing: -0.02em;
   }
   .qf-tpl-desc { margin: 6px 2px 0; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); letter-spacing: -0.01em; }
+  /* v20: 5번째 템플릿 '매니저 계약'은 한 줄 전체 폭 */
+  .qf-tpls .qf-tpl-contract { grid-column: 1 / -1; }
   .qf-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qf-stores .sp-store { height: 44px; min-height: 44px; line-height: 41px; font-size: 13.5px; }
   .qf-stores .sp-store.is-active { background: var(--coral-tab); border-color: var(--coral-tab); color: var(--coral-tab-ink); font-weight: 800; }
@@ -2958,6 +2960,78 @@
   .qf-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .qf-acts .ntc-copy { margin-top: 0; min-height: 54px; padding: 0 8px; gap: 6px; font-size: 16px; }
   .qf-share { background: var(--teal-tab); color: var(--teal-tab-ink); }
+
+  /* ---- v20: 매니저 계약 (5번째 자주 쓰는 문구 · 1~15번 번호 박스) ---- */
+  .qf-contract[hidden] { display: none; }
+  .qf-contract { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; min-width: 0; }
+  .qf-mc-item {
+    min-width: 0; padding: 10px 10px 11px; border: 1.5px solid var(--box-border); border-radius: 14px;
+    background: var(--fill);
+  }
+  .qf-mc-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin: 0 1px 7px; min-width: 0; }
+  .qf-mc-num {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 27px; height: 25px; padding: 0 6px; border-radius: 8px;
+    background: var(--coral-off); color: var(--coral-off-ink);
+    font-size: 13px; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .qf-mc-title { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .qf-mc-hint { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .qf-mc-item .qf-field { margin-top: 0; }
+  .qf-mc-item .qf-input { background: var(--card); }
+  .qf-mc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .qf-mc-pair .qf-mc-item { padding: 9px 9px 10px; }
+  .qf-mc-pair .qf-mc-title { font-size: 14px; }
+  .qf-mc-pair .qf-input { padding: 0 9px; font-size: 15.5px; }
+  .qf-mc-period { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; min-width: 0; }
+  .qf-mc-period label { display: block; min-width: 0; }
+  .qf-mc-period .qf-input { padding: 0 4px 0 9px; font-size: 15px; }
+  .qf-mc-tilde { font-size: 16px; font-weight: 800; color: var(--quiet); }
+  .qf-mc-stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; align-items: stretch; min-width: 0; }
+  .qf-mc-step {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 0;
+    border: 1.5px solid var(--step-border); border-radius: 12px; background: var(--step-bg); color: var(--step-ink);
+    font-size: 24px; font-weight: 800; line-height: 1; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+  }
+  .qf-mc-step:active { transform: scale(.95); background: var(--step-active-bg); }
+  .qf-mc-step:disabled { opacity: .45; cursor: default; }
+  .qf-mc-step:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .qf-mc-fee {
+    display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 46px; padding: 0 8px; min-width: 0;
+    border: 1.5px solid var(--box-border); border-radius: 12px; background: var(--card);
+  }
+  .qf-mc-fee:focus-within { border-color: var(--coral-strong); }
+  .qf-mc-fee-inp {
+    width: 3.2ch; padding: 0; border: 0; background: transparent; color: var(--text); text-align: right;
+    font-family: inherit; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2;
+  }
+  .qf-mc-fee-inp:focus { outline: none; }
+  .qf-mc-fee-unit { font-size: 17px; font-weight: 800; color: var(--quiet); }
+  .qf-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+  .qf-opts[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .qf-opt {
+    width: 100%; min-width: 0; min-height: 46px; padding: 0 4px; border-radius: 12px;
+    border: 1.5px solid var(--box-border); background: var(--card); color: var(--text);
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  }
+  .qf-opt:active { transform: scale(.97); }
+  .qf-opt[aria-pressed="true"] {
+    background: var(--coral-off); border-color: var(--coral-strong); color: var(--coral-off-ink);
+  }
+  .qf-opt[aria-pressed="true"]::before { content: "✓"; margin-right: 4px; font-weight: 900; }
+  .qf-opt:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .qf-mc-foot {
+    margin: 0; padding: 9px 11px; border: 1.5px dashed var(--coral-strong); border-radius: 12px;
+    background: var(--coral-off); color: var(--coral-off-ink);
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35;
+  }
+  /* 매니저 계약 1번 항목 안으로 옮겨진 매장 선택 블록: 안쪽 라벨/캡은 숨기고 칩·입력칸만 */
+  #qfMcStoreSlot #qfStoreBlock > .sp-label { display: none; }
+  #qfMcStoreSlot #qfStoreBlock > .qf-field { margin-top: 6px; }
+  #qfMcStoreSlot #qfStoreBlock > .qf-field .qf-cap { display: none; }
   /* ---- v18: 상단 대시보드(.summary)는 홈 화면 전용 ---- */
   body:not([data-tab="home"]) .summary { display: none !important; }
 
@@ -3226,6 +3300,26 @@
   html.compact-mode .qf-preview { padding: 8px 10px; min-height: 72px; max-height: 220px; font-size: 13.5px; line-height: 1.48; border-radius: 12px; }
   html.compact-mode .qf-acts { gap: 6px; margin-top: 6px; }
   html.compact-mode .qf-acts .ntc-copy { min-height: 44px; font-size: 14px; }
+  html.compact-mode .qf-contract { gap: 6px; margin-top: 6px; }
+  html.compact-mode .qf-mc-item { padding: 8px 8px 9px; border-radius: 12px; }
+  html.compact-mode .qf-mc-head { margin-bottom: 5px; gap: 3px 5px; }
+  html.compact-mode .qf-mc-num { min-width: 24px; height: 22px; padding: 0 5px; font-size: 11.5px; border-radius: 7px; }
+  html.compact-mode .qf-mc-title { font-size: 13.5px; }
+  html.compact-mode .qf-mc-pair .qf-mc-title { font-size: 12.5px; }
+  html.compact-mode .qf-mc-hint { font-size: 11px; }
+  html.compact-mode .qf-mc-pair { gap: 5px; }
+  html.compact-mode .qf-mc-pair .qf-input { padding: 0 7px; }
+  html.compact-mode .qf-mc-period { gap: 4px; }
+  html.compact-mode .qf-mc-period .qf-input { padding: 0 2px 0 7px; font-size: 13px; }
+  html.compact-mode .qf-mc-tilde { font-size: 14px; }
+  html.compact-mode .qf-mc-stepper { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 5px; }
+  html.compact-mode .qf-mc-step { min-height: 40px; border-radius: 10px; font-size: 20px; }
+  html.compact-mode .qf-mc-fee { min-height: 40px; border-radius: 10px; padding: 0 6px; }
+  html.compact-mode .qf-mc-fee-inp { font-size: 17px; }
+  html.compact-mode .qf-mc-fee-unit { font-size: 14px; }
+  html.compact-mode .qf-opts { gap: 4px; }
+  html.compact-mode .qf-opt { min-height: 40px; border-radius: 10px; font-size: 12.5px; }
+  html.compact-mode .qf-mc-foot { padding: 7px 9px; border-radius: 10px; font-size: 12px; }
 
   /* 팀 일정 · 동선 보고 */
   html.compact-mode .tc-switch { padding: 3px; border-radius: 13px; }
@@ -3419,7 +3513,7 @@
           <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg></span>
         </span>
         <span class="home-tile-big">카톡 공유</span>
-        <span class="home-tile-sub" id="homeSpecialSub">자주 쓰는 문구 4종</span>
+        <span class="home-tile-sub" id="homeSpecialSub">자주 쓰는 문구 5종</span>
       </button>
       <button class="home-tile home-tile-teamcal" id="homeTeamCal" type="button">
         <span class="home-tile-top">
@@ -3747,9 +3841,11 @@
           <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false">미과착 찾음</button>
           <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false">재고실사 확인</button>
           <button class="chip qf-tpl" type="button" data-qtpl="hq" aria-pressed="false">본사 택배주소</button>
+          <button class="chip qf-tpl qf-tpl-contract" type="button" data-qtpl="contract" aria-pressed="false">매니저 계약</button>
         </div>
         <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
 
+        <div id="qfStoreHome">
         <div class="qf-store-block" id="qfStoreBlock">
         <div class="sp-label">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
@@ -3761,6 +3857,7 @@
           <span class="qf-cap">매장명 <b>직접 입력 · 수정 가능</b></span>
           <input class="qf-input" id="qfStore" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="목록에 없으면 직접 입력 (예: 화명롯데마트점)">
         </label>
+        </div>
         </div>
 
         <div class="qf-daterow" id="qfDateRow">
@@ -3780,6 +3877,171 @@
             <span class="qf-cap">전화번호</span>
             <input class="qf-input qf-phone" id="qfPhone" type="tel" inputmode="tel" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="010-" value="010-">
           </label>
+        </div>
+
+        <div class="qf-contract" id="qfContractBlock" hidden>
+          <div class="qf-mc-item" id="qfMcStoreItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">1.</span>
+              <span class="qf-mc-title">매장명</span>
+              <span class="qf-mc-hint">내 담당 매장을 눌러 선택 · 직접 입력 가능</span>
+            </div>
+            <div id="qfMcStoreSlot"></div>
+          </div>
+          <div class="qf-mc-pair">
+            <div class="qf-mc-item" id="qfMcNameItem">
+              <div class="qf-mc-head">
+                <span class="qf-mc-num">2.</span>
+                <span class="qf-mc-title">매니저명</span>
+              </div>
+              <label class="qf-field" for="qfMcName">
+                <input class="qf-input" id="qfMcName" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예) 홍길동" aria-label="매니저명">
+              </label>
+            </div>
+            <div class="qf-mc-item" id="qfMcPhoneItem">
+              <div class="qf-mc-head">
+                <span class="qf-mc-num">3.</span>
+                <span class="qf-mc-title">매니저 연락처</span>
+              </div>
+              <label class="qf-field" for="qfMcPhone">
+                <input class="qf-input qf-phone" id="qfMcPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="off" enterkeyhint="next" placeholder="010-0000-0000" aria-label="매니저 연락처">
+              </label>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcEmailItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">4.</span>
+              <span class="qf-mc-title">매니저 이메일 주소</span>
+            </div>
+            <label class="qf-field" for="qfMcEmail">
+              <input class="qf-input" id="qfMcEmail" type="email" inputmode="email" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="example@naver.com" aria-label="매니저 이메일 주소">
+            </label>
+          </div>
+          <div class="qf-mc-item" id="qfMcPeriodItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">5.</span>
+              <span class="qf-mc-title">계약 기간</span>
+              <span class="qf-mc-hint">시작일 ~ 종료일</span>
+            </div>
+            <div class="qf-mc-period" role="group" aria-label="계약 기간">
+              <label for="qfMcStart">
+                <span class="sr-only">계약 시작일</span>
+                <input class="qf-input qf-date f-date" id="qfMcStart" type="date" autocomplete="off" aria-label="계약 시작일">
+              </label>
+              <span class="qf-mc-tilde" aria-hidden="true">~</span>
+              <label for="qfMcEnd">
+                <span class="sr-only">계약 종료일</span>
+                <input class="qf-input qf-date f-date" id="qfMcEnd" type="date" autocomplete="off" aria-label="계약 종료일">
+              </label>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcFeeItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">6.</span>
+              <span class="qf-mc-title">수수료율</span>
+              <span class="qf-mc-hint">1% 단위 · 0~100</span>
+            </div>
+            <div class="qf-mc-stepper" role="group" aria-label="수수료율 조절">
+              <button class="qf-mc-step" type="button" id="qfMcFeeMinus" aria-label="수수료율 1% 줄이기"><span aria-hidden="true">−</span></button>
+              <label class="qf-mc-fee" for="qfMcFee">
+                <span class="sr-only">수수료율</span>
+                <input class="qf-mc-fee-inp" id="qfMcFee" type="text" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="done" value="21">
+                <span class="qf-mc-fee-unit" aria-hidden="true">%</span>
+              </label>
+              <button class="qf-mc-step" type="button" id="qfMcFeePlus" aria-label="수수료율 1% 늘리기"><span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcCostItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">7.</span>
+              <span class="qf-mc-title">재고원가율</span>
+              <span class="qf-mc-hint">+ 영업이익률</span>
+            </div>
+            <div class="qf-opts" data-cols="4" id="qfMcCost" role="group" aria-label="재고원가율 선택">
+              <button class="qf-opt" type="button" data-mc-key="cost" data-mc-val="1" aria-pressed="true">1%</button>
+              <button class="qf-opt" type="button" data-mc-key="cost" data-mc-val="3" aria-pressed="false">3%</button>
+              <button class="qf-opt" type="button" data-mc-key="cost" data-mc-val="5" aria-pressed="false">5%</button>
+              <button class="qf-opt" type="button" data-mc-key="cost" data-mc-val="7" aria-pressed="false">7%</button>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcSourceItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">8.</span>
+              <span class="qf-mc-title">모집경로</span>
+            </div>
+            <label class="qf-field" for="qfMcSource">
+              <input class="qf-input" id="qfMcSource" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="매니저 추천, 알바몬 등" aria-label="모집경로">
+            </label>
+          </div>
+          <div class="qf-mc-item" id="qfMcTrainingItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">9.</span>
+              <span class="qf-mc-title">매장실습교육</span>
+            </div>
+            <label class="qf-field" for="qfMcTraining">
+              <input class="qf-input" id="qfMcTraining" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="실습 매장명" aria-label="매장실습교육">
+            </label>
+          </div>
+          <div class="qf-mc-item" id="qfMcSvItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">10.</span>
+              <span class="qf-mc-title">담당SV</span>
+              <span class="qf-mc-hint">한 번 입력하면 다음부터 자동으로 채워요</span>
+            </div>
+            <label class="qf-field" for="qfMcSv">
+              <input class="qf-input" id="qfMcSv" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="담당 SV 이름" aria-label="담당SV">
+            </label>
+          </div>
+          <div class="qf-mc-item" id="qfMcKindItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">11.</span>
+              <span class="qf-mc-title">신규or갱신</span>
+            </div>
+            <div class="qf-opts" id="qfMcKind" role="group" aria-label="신규 또는 갱신">
+              <button class="qf-opt" type="button" data-mc-key="kind" data-mc-val="신규" aria-pressed="false">신규</button>
+              <button class="qf-opt" type="button" data-mc-key="kind" data-mc-val="갱신" aria-pressed="false">갱신</button>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcDepositItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">12.</span>
+              <span class="qf-mc-title">보증금 200만원 예치 여부</span>
+            </div>
+            <div class="qf-opts" id="qfMcDeposit" role="group" aria-label="보증금 200만원 예치 여부">
+              <button class="qf-opt" type="button" data-mc-key="deposit" data-mc-val="예치" aria-pressed="false">예치</button>
+              <button class="qf-opt" type="button" data-mc-key="deposit" data-mc-val="예치금 없음" aria-pressed="false">예치금 없음</button>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcMediumItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">13.</span>
+              <span class="qf-mc-title">전자or지류</span>
+            </div>
+            <div class="qf-opts" id="qfMcMedium" role="group" aria-label="전자 또는 지류">
+              <button class="qf-opt" type="button" data-mc-key="medium" data-mc-val="지류" aria-pressed="false">지류</button>
+              <button class="qf-opt" type="button" data-mc-key="medium" data-mc-val="전자" aria-pressed="false">전자</button>
+            </div>
+          </div>
+          <div class="qf-mc-item" id="qfMcMemoItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">14.</span>
+              <span class="qf-mc-title">비고</span>
+            </div>
+            <label class="qf-field" for="qfMcMemo">
+              <input class="qf-input" id="qfMcMemo" type="text" maxlength="80" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="계약 체결일시·장소 등" aria-label="비고">
+            </label>
+          </div>
+          <div class="qf-mc-item" id="qfMcPosItem">
+            <div class="qf-mc-head">
+              <span class="qf-mc-num">15.</span>
+              <span class="qf-mc-title">POS 사용료</span>
+            </div>
+            <div class="qf-opts" id="qfMcPos" role="group" aria-label="POS 사용료 선택">
+              <button class="qf-opt" type="button" data-mc-key="pos" data-mc-val="22,000" aria-pressed="false">22,000</button>
+              <button class="qf-opt" type="button" data-mc-key="pos" data-mc-val="27,500(VAT포함)" aria-pressed="false">27,500(VAT포함)</button>
+            </div>
+          </div>
+          <div class="qf-mc-foot" id="qfMcFoot">*신용평가점수 이미지 파일 첨부</div>
         </div>
 
         <div class="sp-label">
@@ -7798,7 +8060,7 @@
       ? '새 항목'
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '완료 ' + tasks.length + '건');
     if ($('homeNoticesSub')) $('homeNoticesSub').textContent = '사진 자동 체크';
-    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 4종';
+    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 5종';
     if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '팀 달력 · 일정';
   }
 
@@ -7812,7 +8074,8 @@
     quickTpl: 'vg_qp_tpl',        // 자주 쓰는 문구 탭: 마지막 선택한 템플릿
     quickStore: 'vg_qp_store',    // 자주 쓰는 문구 탭: 마지막 매장명 (직접 입력 포함)
     quickPhone: 'vg_qp_phone',    // 자주 쓰는 문구 탭: 마지막 전화번호 (010- 로 시작)
-    quickName: 'vg_qp_name'       // 자주 쓰는 문구 탭: 매니저 이름 (택배 변경 전용)
+    quickName: 'vg_qp_name',       // 자주 쓰는 문구 탭: 매니저 이름 (택배 변경 전용)
+    svName: 'vg_sv_name'          // 자주 쓰는 문구 탭: 매니저 계약 — 담당 SV 이름 (한 번 입력하면 기억, v20)
   };
 
   // Saved values live in localStorage: in the Pickle mini-app that is its saved state
@@ -9445,8 +9708,8 @@
     snack('문구를 지웠어요');
   });
 
-  // ---- section 5-b: 자주 쓰는 문구 탭 (4종 정형 업무 문구) ----
-  // 1) 택배 변경(매니저 교체 문구 · 택배 연락처 변경) · 2) 미과착 찾음(내역 삭제) · 3) 재고실사 확인(미과착 · AS) · 4) 본사 택배주소
+  // ---- section 5-b: 자주 쓰는 문구 탭 (5종 정형 업무 문구) ----
+  // 1) 택배 변경(매니저 교체 문구 · 택배 연락처 변경) · 2) 미과착 찾음(내역 삭제) · 3) 재고실사 확인(미과착 · AS) · 4) 본사 택배주소 · 5) 매니저 계약
   // 사용자가 준 문구 원문 그대로 — 문구 내용은 임의로 고치지 않는다.
   var QP_TPLS = [
     { key: 'manager', label: '택배 변경', desc: '택배 연락처 변경', date: true, phone: true, name: true,
@@ -9465,11 +9728,41 @@
     { key: 'hq', label: '본사 택배주소', desc: '본사 택배 발송 주소', date: false, phone: false, store: false,
       text: function () {
         return '본사 택배 발송 주소\n\n서울특별시 중구 퇴계로6길 3-20 NCAT빌딩 4층\n심정희 주임 010-5248-6555';
+      } },
+    // v20: 매니저 계약 — 사용자가 준 1~15번 양식 그대로. 빈 칸은 콜론 뒤를 비운다(줄 끝 공백만 정리).
+    { key: 'contract', label: '매니저 계약', desc: '매니저 계약 정보', date: false, phone: false, contract: true,
+      text: function (v) {
+        var lines = [
+          '1.매장명 : ' + v.store,
+          '2.매니저명 : ' + v.mcName,
+          '3.매니저 연락처 : ' + v.mcPhone,
+          '4.매니저 이메일 주소 : ' + v.mcEmail,
+          '5.계약 기간 : ' + v.mcPeriod,
+          '6.수수료율 : ' + v.mcFee + '%',
+          '7.재고원가율 : ' + v.mcCost + '% + 영업이익률',
+          '8.모집경로 : ' + v.mcSource,
+          '9.매장실습교육 : ' + v.mcTraining,
+          '10.담당SV : ' + v.mcSv,
+          '11.신규or갱신 : ' + v.mcKind,
+          '12. 보증금 200만원 예치 여부 : ' + v.mcDeposit,
+          '13.전자or지류 : ' + v.mcMedium,
+          '14.비고 : ' + v.mcMemo,
+          '15.POS 사용료 : ' + v.mcPos
+        ];
+        var out = [];
+        for (var i = 0; i < lines.length; i++) out.push(lines[i].replace(/[ \t]+$/, ''));
+        return out.join('\n\n') + '\n\n*신용평가점수 이미지 파일 첨부';
       } }
   ];
   var QP_DOW = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
   var QP_PHONE_DEFAULT = '010-';
   var qp = { tpl: 'manager', store: '', date: '', phone: QP_PHONE_DEFAULT, name: '', loaded: false, timer: null };
+  // v20: 매니저 계약 전용 상태 — 택배 변경의 vg_qp_name · vg_qp_phone 과 완전히 분리.
+  //   저장하지 않는다: 계약 화면을 열 때마다 빈 칸으로 시작한다(담당 SV 이름만 vg_sv_name 에 기억).
+  var QP_MC_FEE_DEFAULT = 21;
+  var mcp = { name: '', phone: '', email: '', start: '', end: '', fee: QP_MC_FEE_DEFAULT, cost: 1,
+              source: '', training: '', sv: '', kind: '', deposit: '', medium: '', memo: '', pos: '' };
+  var mcpSvTimer = null;
   var spSub = 'request';
 
   function qpFindTpl(key) {
@@ -9509,10 +9802,12 @@
     var s = storageGet(NK.quickStore);
     var p = storageGet(NK.quickPhone);
     var n = storageGet(NK.quickName);
-    qp.tpl = (t === 'missing' || t === 'audit' || t === 'hq') ? t : 'manager';
+    var sv = storageGet(NK.svName);
+    qp.tpl = (t === 'missing' || t === 'audit' || t === 'hq' || t === 'contract') ? t : 'manager';
     qp.store = s == null ? '' : String(s);
     qp.phone = (p == null || p === '') ? QP_PHONE_DEFAULT : (qpPhoneFormat(String(p)) || QP_PHONE_DEFAULT);
     qp.name = n == null ? '' : String(n).replace(/\s+/g, ' ').trim().slice(0, 20);
+    mcp.sv = sv == null ? '' : String(sv).replace(/\s+/g, ' ').trim().slice(0, 20);
     qp.date = qpTodayIso();
     qp.loaded = true;
   }
@@ -9533,6 +9828,32 @@
     storageSet(NK.quickPhone, qp.phone);
     storageSet(NK.quickName, qp.name);
   }
+  // 담당 SV 이름만 저장(한 번 입력하면 다음부터 자동으로 채움). 비우면 빈 값으로 저장.
+  function qpSvSave() { storageSet(NK.svName, String(mcp.sv || '').trim()); }
+  function qpSvSaveSoon() {
+    if (mcpSvTimer) clearTimeout(mcpSvTimer);
+    mcpSvTimer = setTimeout(function () { mcpSvTimer = null; qpSvSave(); }, 250);
+  }
+  function qpSvFlush() {
+    if (mcpSvTimer) { clearTimeout(mcpSvTimer); mcpSvTimer = null; }
+    qpSvSave();
+  }
+  // 매니저 계약: ISO 날짜 → YYYY.MM.DD. 한쪽만 입력했으면 있는 쪽만 표시.
+  function qpMcDotDate(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : '';
+  }
+  function qpMcPeriodText() {
+    var a = qpMcDotDate(mcp.start), b = qpMcDotDate(mcp.end);
+    if (a && b) return a + ' ~ ' + b;
+    return a || b || '';
+  }
+  function mcpFeeStep(d) {
+    mcp.fee = Math.max(0, Math.min(100, (parseInt(mcp.fee, 10) || 0) + d));
+    var fee = $('qfMcFee');
+    if (fee) fee.value = String(mcp.fee);
+    qpRender();
+  }
   function qpValues() {
     var dd = qpDateInfo();
     var name = String(qp.name || '').trim();
@@ -9543,7 +9864,21 @@
       weekday: dd.weekday,
       phone: phone,
       name: name,
-      contact: name ? (name + ' ' + phone) : phone
+      contact: name ? (name + ' ' + phone) : phone,
+      mcName: String(mcp.name || '').trim(),
+      mcPhone: String(mcp.phone || '').trim(),
+      mcEmail: String(mcp.email || '').trim(),
+      mcPeriod: qpMcPeriodText(),
+      mcFee: String(mcp.fee),
+      mcCost: String(mcp.cost),
+      mcSource: String(mcp.source || '').trim(),
+      mcTraining: String(mcp.training || '').trim(),
+      mcSv: String(mcp.sv || '').trim(),
+      mcKind: mcp.kind || '',
+      mcDeposit: mcp.deposit || '',
+      mcMedium: mcp.medium || '',
+      mcMemo: String(mcp.memo || '').trim(),
+      mcPos: mcp.pos || ''
     };
   }
   function qpText() { return qpFindTpl(qp.tpl).text(qpValues()); }
@@ -9585,6 +9920,28 @@
     });
   }
 
+  // v20: 매니저 계약 입력칸 동기화 — 지금 입력 중인 칸은 건드리지 않는다.
+  function qpMcSync() {
+    var vals = [['qfMcName', mcp.name], ['qfMcEmail', mcp.email], ['qfMcStart', mcp.start], ['qfMcEnd', mcp.end],
+                ['qfMcSource', mcp.source], ['qfMcTraining', mcp.training], ['qfMcSv', mcp.sv], ['qfMcMemo', mcp.memo]];
+    vals.forEach(function (p) {
+      var el = $(p[0]);
+      if (el && document.activeElement !== el) el.value = p[1] == null ? '' : String(p[1]);
+    });
+    var ph = $('qfMcPhone');
+    if (ph && document.activeElement !== ph) ph.value = mcp.phone || '';
+    var fee = $('qfMcFee');
+    if (fee && document.activeElement !== fee) fee.value = String(mcp.fee);
+    var minus = $('qfMcFeeMinus'), plus = $('qfMcFeePlus');
+    if (minus) minus.disabled = mcp.fee <= 0;
+    if (plus) plus.disabled = mcp.fee >= 100;
+    Array.prototype.forEach.call(document.querySelectorAll('#qfContractBlock .qf-opt[data-mc-key]'), function (b) {
+      var key = b.getAttribute('data-mc-key'), val = b.getAttribute('data-mc-val');
+      var on = key === 'cost' ? (String(mcp.cost) === val) : (val !== '' && String(mcp[key] || '') === val);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function qpRender() {
     if (!qp.loaded) qpLoad();
     var t = qpFindTpl(qp.tpl);
@@ -9613,6 +9970,15 @@
     if (ph && document.activeElement !== ph) ph.value = qp.phone || QP_PHONE_DEFAULT;
     var nm = $('qfName');
     if (nm && document.activeElement !== nm) nm.value = qp.name || '';
+    // v20: 매니저 계약 — 매장 선택 블록을 1번 '매장명' 자리(#qfMcStoreSlot)로 옮긴다(다른 템플릿은 원래 자리 #qfStoreHome).
+    var sblock = $('qfStoreBlock'), slot = $('qfMcStoreSlot'), home = $('qfStoreHome');
+    if (sblock && slot && home) {
+      if (t.contract) { if (sblock.parentNode !== slot) slot.appendChild(sblock); }
+      else if (sblock.parentNode !== home) home.appendChild(sblock);
+    }
+    var cblk = $('qfContractBlock');
+    if (cblk) cblk.hidden = !t.contract;
+    if (t.contract) qpMcSync();
     var prev = $('qfPreview');
     if (prev) prev.textContent = qpText();
   }
@@ -9702,6 +10068,67 @@
         qpRender();
       }
       qpFlushSave();
+    });
+    // ---- v20: 매니저 계약 입력 이벤트 (값은 저장하지 않음 · 담당 SV 이름만 vg_sv_name 에 기억) ----
+    function mcpOn(id, key) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () { mcp[key] = this.value; qpRender(); });
+    }
+    mcpOn('qfMcName', 'name');
+    mcpOn('qfMcEmail', 'email');
+    mcpOn('qfMcSource', 'source');
+    mcpOn('qfMcTraining', 'training');
+    mcpOn('qfMcMemo', 'memo');
+    $('qfMcPhone').addEventListener('input', function () {
+      var formatted = qpPhoneFormat(this.value);
+      if (this.value !== formatted) this.value = formatted;
+      mcp.phone = formatted;
+      qpRender();
+    });
+    $('qfMcPhone').addEventListener('blur', function () {
+      mcp.phone = qpPhoneFormat(this.value);
+      if (this.value !== mcp.phone) this.value = mcp.phone;
+      qpRender();
+    });
+    $('qfMcStart').addEventListener('input', function () { mcp.start = this.value || ''; qpRender(); });
+    $('qfMcStart').addEventListener('change', function () { mcp.start = this.value || ''; qpRender(); });
+    $('qfMcEnd').addEventListener('input', function () { mcp.end = this.value || ''; qpRender(); });
+    $('qfMcEnd').addEventListener('change', function () { mcp.end = this.value || ''; qpRender(); });
+    $('qfMcSv').addEventListener('input', function () {
+      mcp.sv = this.value.replace(/\s+/g, ' ').slice(0, 20);
+      qpSvSaveSoon();
+      qpRender();
+    });
+    $('qfMcSv').addEventListener('blur', function () {
+      mcp.sv = this.value.replace(/\s+/g, ' ').trim().slice(0, 20);
+      this.value = mcp.sv;
+      qpSvFlush();
+      qpRender();
+    });
+    $('qfMcFeeMinus').addEventListener('click', function () { mcpFeeStep(-1); });
+    $('qfMcFeePlus').addEventListener('click', function () { mcpFeeStep(1); });
+    $('qfMcFee').addEventListener('input', function () {
+      var raw = this.value.replace(/\D/g, '').slice(0, 3);
+      if (raw !== this.value) this.value = raw;
+      var n = raw === '' ? 0 : parseInt(raw, 10);
+      if (n > 100) { n = 100; this.value = '100'; }
+      mcp.fee = n;
+      qpRender();
+    });
+    $('qfMcFee').addEventListener('blur', function () {
+      if (this.value === '') mcp.fee = 0;
+      this.value = String(mcp.fee);
+      qpRender();
+    });
+    $('qfContractBlock').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-opt') : null;
+      if (!b) return;
+      var key = b.getAttribute('data-mc-key'), val = b.getAttribute('data-mc-val');
+      if (!key) return;
+      if (key === 'cost') mcp.cost = parseInt(val, 10) || 1;
+      else mcp[key] = val;
+      qpRender();
     });
     $('qfCopy').addEventListener('click', function () {
       var text = qpReadyText();
