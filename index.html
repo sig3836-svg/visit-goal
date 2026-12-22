@@ -1185,6 +1185,14 @@
 
   /* ---- bulk import screen (매장 정보 등록) ---- */
   .bulk-lead { padding: 14px 16px; }
+  /* 맨 위 첫 방문 안내 — 이 화면이 '최초 매장 정보 등록'임을 알리는 배지 박스 */
+  .bulk-onboard {
+    margin: 0 0 10px; padding: 9px 11px; border-radius: 12px;
+    background: var(--accent-soft); border: 1.5px solid var(--accent-strong);
+    color: var(--accent-soft-ink);
+  }
+  .bulk-onboard-title { font-size: 14.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+  .bulk-onboard-sub { margin-top: 2px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--accent-soft-ink); }
   .bulk-lead-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
   .bulk-lead-desc { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--quiet); }
   .bulk-lead-desc b { color: var(--text); font-weight: 800; }
@@ -1895,7 +1903,13 @@
     background: var(--card); color: var(--text); font-family: inherit;
     font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
   }
-  .rt-title-input::placeholder, .rt-memo::placeholder, .rt-paste::placeholder { color: var(--quiet); opacity: 1; }
+  .rt-title-input::placeholder, .rt-paste::placeholder { color: var(--quiet); opacity: 1; }
+  /* 동선 보고 '직접 입력' 안내 문구 — 노안에도 또렷하게: 라이트=진한 슬레이트 / 다크=밝은 흰빛 회색 */
+  .rt-memo::placeholder { color: #475569; opacity: 1; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .rt-memo::placeholder { color: rgba(255, 255, 255, 0.68); }
+  }
+  :root[data-theme="dark"] .rt-memo::placeholder { color: rgba(255, 255, 255, 0.68); }
   .rt-title-input:focus, .rt-date:focus, .rt-memo:focus, .rt-paste:focus { outline: none; border-color: var(--teal-strong); }
 
   .rt-auto { margin-top: 8px; }
@@ -1995,7 +2009,7 @@
   .rt-stores .ntc-store-empty { grid-column: 1 / -1; padding: 12px 4px; text-align: center; font-size: 13.5px; color: var(--quiet); }
 
   .rt-memo-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
-  .rt-memo-cap { flex: none; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+  .rt-memo-cap { flex: none; font-size: 13.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
   .rt-memo {
     flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 10px; border: 1.5px solid var(--box-border); border-radius: 12px;
     background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 700;
@@ -3307,6 +3321,9 @@
 
   /* 매장 정보 등록(bulk) */
   html.compact-mode .bulk-lead { padding: 9px 11px; }
+  html.compact-mode .bulk-onboard { margin-bottom: 7px; padding: 6px 9px; border-radius: 10px; }
+  html.compact-mode .bulk-onboard-title { font-size: 12.5px; }
+  html.compact-mode .bulk-onboard-sub { margin-top: 1px; font-size: 11px; }
   html.compact-mode .bulk-lead-title { font-size: 14.5px; }
   html.compact-mode .bulk-lead-desc { font-size: 12.5px; }
   html.compact-mode .bulk-lead-foot { margin-top: 5px; font-size: 11.5px; }
@@ -4022,6 +4039,10 @@
   <section class="panel" id="panelBulk" role="region" aria-label="매장 정보 등록" hidden>
 
     <div class="card bulk-lead">
+      <div class="bulk-onboard" role="note">
+        <div class="bulk-onboard-title">📌 처음 쓸 때! 최초 매장 정보 등록 화면이에요.</div>
+        <div class="bulk-onboard-sub">정보를 등록해야 내 담당 매장으로 모든 화면에 자동 표시됩니다.</div>
+      </div>
       <div class="bulk-lead-title">엑셀 · ERP · 카톡 목록을 그대로 붙여넣어요</div>
       <div class="bulk-lead-desc">한 줄에 매장 하나씩.<br><b>매장명은 필수!</b> 매장명이 맨 앞에 들어가야 해당 매장에 알맞게 들어갑니다.</div>
       <ul class="bulk-formats" id="bulkFormats">
@@ -4517,8 +4538,8 @@
         </div>
         <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
         <label class="rt-memo-wrap" for="rtMemo">
-          <span class="rt-memo-cap">메모</span>
-          <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예: 오픈세팅 · 목록에 없는 매장">
+          <span class="rt-memo-cap">직접 입력</span>
+          <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예) 재고실사, 오픈세팅, 폐점실사 등">
         </label>
       </div>
 
@@ -10805,7 +10826,7 @@
     if (!isOff) rtRenderStores();
     var memo = $('rtMemo');
     if (document.activeElement !== memo) memo.value = day.memo || '';
-    memo.setAttribute('placeholder', isOff ? '예: 구미 이동' : '예: 오픈세팅 · 목록에 없는 매장');
+    memo.setAttribute('placeholder', isOff ? '예: 구미 이동' : '예) 재고실사, 오픈세팅, 폐점실사 등');
   }
 
   function rtRenderPreview() {
