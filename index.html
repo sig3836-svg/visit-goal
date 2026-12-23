@@ -4265,6 +4265,14 @@
   body.modal-subnav #firstRunBackdrop .modal,
   body.modal-subnav #manualBackdrop .modal { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
+  /* =========================================================================
+     v34 — 스페셜 주문: 끝 문구 3종을 문구 선택 4칸 바로 아래(완성 문구 미리보기 위)로 이동
+     · #spTail 은 #spReqView 첫 줄 — 스페셜 주문일 때만 표시(spReqView hidden) 그대로, 다른 문구에서는 숨김
+     · 문구 선택 설명(qf-tpl-desc) 바로 아래에 자연스럽게 붙고, 완성 문구 미리보기 라벨과 간격 확보
+     ========================================================================= */
+  #spReqView > #spTail { margin-top: 6px; margin-bottom: 2px; }
+  html.compact-mode #spReqView > #spTail { margin-top: 4px; margin-bottom: 1px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -4766,6 +4774,12 @@
       </div>
 
       <div id="spReqView" role="region" aria-label="스페셜 주문" hidden>
+        <!-- v34: 끝 문구 3종(출고 | 스페셜 | 고객 주문) — 문구 선택 4칸 바로 아래 · 완성 문구 미리보기 위 -->
+        <div class="sp-tail" id="spTail" role="group" aria-label="끝 문구 선택">
+          <button class="sp-tail-btn is-active" type="button" data-sptail="ship" aria-pressed="true">출고</button>
+          <button class="sp-tail-btn" type="button" data-sptail="special" aria-pressed="false">스페셜</button>
+          <button class="sp-tail-btn" type="button" data-sptail="customer" aria-pressed="false">고객 주문</button>
+        </div>
         <div class="sp-label">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-chat"></use></svg>
           <span>완성 문구 미리보기</span>
@@ -4783,11 +4797,6 @@
           <input id="spOcrFile" type="file" accept="image/*" hidden>
         </div>
         <textarea class="ntc-msg" id="spMsg" rows="3" autocomplete="off" autocapitalize="off" placeholder="예) A1234 보라 2개&#10;B5678 블랙 3개" aria-label="상품 입력"></textarea>
-        <div class="sp-tail" id="spTail" role="group" aria-label="끝 문구 선택">
-          <button class="sp-tail-btn is-active" type="button" data-sptail="ship" aria-pressed="true">출고</button>
-          <button class="sp-tail-btn" type="button" data-sptail="special" aria-pressed="false">스페셜</button>
-          <button class="sp-tail-btn" type="button" data-sptail="customer" aria-pressed="false">고객 주문</button>
-        </div>
         <div class="sp-acts">
           <button class="ntc-copy" id="spCopy" type="button">
             <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
@@ -5586,7 +5595,7 @@
             <li>홈 <b>스페셜 및 반복 업무</b> 타일. 맨 위 줄 왼쪽이 <b>문구 선택</b>, 오른쪽은 <b>택배주소</b>.</li>
             <li><b>문구 선택</b>: <b>택배 변경 · 미과착 · 재고실사 · 스페셜 주문</b>.</li>
             <li>택배 변경 · 미과착 · 재고실사: <b>완성 문구 미리보기</b> 확인 → <b>복사하기</b>. 매장 · 날짜 · 매니저 이름 · 전화번호를 넣어요.</li>
-            <li><b>스페셜 주문</b>: <b>상품 입력</b>(상품 코드 · 색상 · 수량을 한 줄씩, <b>📷 사진</b>으로 글자 인식) → 끝 문구 3종 <b>출고 · 스페셜 · 고객 주문</b> → <b>매장 선택</b> → <b>복사하기</b> / <b>텍스트 전체 삭제</b>.</li>
+            <li><b>스페셜 주문</b>: 문구 선택 바로 아래 끝 문구 3종 <b>출고 · 스페셜 · 고객 주문</b> → <b>완성 문구 미리보기</b> → <b>상품 입력</b>(상품 코드 · 색상 · 수량을 한 줄씩, <b>📷 사진</b>으로 글자 인식) → <b>매장 선택</b> → <b>복사하기</b> / <b>텍스트 전체 삭제</b>.</li>
           </ul>
         </div>
       </details>
