@@ -5941,6 +5941,9 @@
       } catch (e) {}
       return s;
     });
+    // v36: 예전에 붙여넣은 목록에 같은 짧은 이름(구미 등)으로 겹쳐 저장된 매장이 있으면
+    // 화면에 구분 이름(구미역사 · 구미L · 구미H)으로 보이게 한다. (저장값은 건드리지 않음)
+    disambiguateShortNames(state.stores);
   }
 
   function saveStore(s) { write(K.store(s.id), JSON.stringify({ t: s.t, d: s.d })); }
@@ -8835,13 +8838,15 @@
     return { rows: rows, bad: bad };
   }
 
-  // A row duplicates an existing store when its short name, full name or code matches.
+  // v36: 매장 동일성은 호점명(fullName)과 코드로만 판단한다.
+  // 짧은 이름(구미 등)은 같은 지역의 다른 매장(구미롯데마트점 · 구미홈플러스점)과 겹치므로,
+  // 호점명이 따로 있는 줄은 짧은 이름을 중복 열쇠로 쓰지 않는다.
+  // 호점명이 없거나 호점명 == 짧은 이름일 때(예: "모란")만 짧은 이름 열쇠('n:')를 더한다.
   function dupKeys(shortName, fullName, code) {
     var keys = [];
-    var n = trimStr(shortName).toLowerCase().replace(/\s+/g, ' ');
-    if (n) keys.push('n:' + n);
-    var f = String(fullName || '').toLowerCase().replace(/\s+/g, '');
+    var f = normKey(fullName), n = normKey(shortName);
     if (f) keys.push('f:' + f);
+    if (n && (!f || n === f)) keys.push('n:' + n);
     var c = String(code || '').trim().toUpperCase();
     if (c) keys.push('c:' + c);
     return keys;
@@ -8991,16 +8996,118 @@
 
   function normKey(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ''); }
 
-  // Find the store a 4-column contract line refers to (by full name or short name).
-  function findStoreForContract(row) {
+  // ---- v36: 같은 짧은 이름이 겹치는 매장(구미 · 울산 · 서산 · 진주 · 창원 · 김천 …) 구분 ----
+  // deriveShortName 은 '구미롯데마트점'과 '구미홈플러스점'을 모두 '구미'로 만든다.
+  // 짧은 이름이 겹치는 그룹에만 호점명의 꼬리표를 붙여 구분 이름을 만든다.
+  //   구미역사점 → 구미역사 · 구미롯데마트점 → 구미L · 구미홈플러스점 → 구미H
+  // 겹치지 않는 매장의 이름은 그대로 둔다.
+  var SHORT_NAME_TAGS = [
+    ['롯데슈퍼', 'LS'], ['맥스롯데마트', 'MAXX'], ['롯데마트MAXX', 'MAXX'], ['MAXX', 'MAXX'],
+    ['롯데마트', 'L'], ['홈플러스', 'H'], ['이마트', 'E'],
+    ['스타필드', 'SF'], ['스타시티', 'SC'], ['역사', '역사'], ['몰', '몰'], ['역', '역']
+  ];
+  function shortNameBranch(fullName) {
+    var s = trimStr(fullName);
+    var groups = s.match(/\(([^()]*)\)/g);
+    if (groups) {
+      for (var i = 0; i < groups.length; i++) {
+        var inner = trimStr(groups[i].slice(1, -1));
+        if (inner.length >= 2) return inner;
+      }
+    }
+    return s;
+  }
+  // 짧은 이름 뒤에 남는 구분 글자(롯데마트점 → L, 역사점 → 역사 …)만 찾는다. 없으면 ''.
+  function shortNameTag(fullName, base) {
+    var branch = shortNameBranch(fullName).replace(/\s+/g, '');
+    var b = String(base || '').replace(/\s+/g, '');
+    var rest = branch;
+    if (b && rest.indexOf(b) === 0) rest = rest.slice(b.length);
+    rest = rest.replace(/점$/, '');
+    if (!rest || rest === b) return '';
+    for (var i = 0; i < SHORT_NAME_TAGS.length; i++) {
+      if (rest.indexOf(SHORT_NAME_TAGS[i][0]) !== -1) return SHORT_NAME_TAGS[i][1];
+    }
+    return '';
+  }
+  // 짧은 이름의 기준(deriveShortName 결과, 예: 구미)이 2곳 이상으로 겹치면 그 그룹만 구분 이름으로 바꾼다.
+  // 기준 이름 그대로이거나 자동으로 붙인 구분 이름일 때만 바꾸고, 손으로 바꿔 둔 이름은 그대로 둔다.
+  // 바뀐 게 있으면 true.
+  function disambiguateShortNames(stores) {
+    if (!stores || stores.length < 2) return false;
+    var groups = {}, order = [];
+    stores.forEach(function (s) {
+      var base = deriveShortName(s.full || s.name);
+      var k = normKey(base);
+      if (!k) return;
+      if (!groups[k]) { groups[k] = { base: base, list: [] }; order.push(k); }
+      groups[k].list.push(s);
+    });
+    var changed = false;
+    order.forEach(function (k) {
+      var g = groups[k].list;
+      if (g.length < 2) return;
+      var base = groups[k].base;
+      g.forEach(function (s) {
+        var tag = shortNameTag(s.full || '', base);
+        var label = tag ? (base + tag) : base;
+        var cur = trimStr(s.name);
+        if (cur !== base && cur !== label) return;   // 손으로 바꿔 둔 이름은 그대로
+        if (cur !== label) { s.name = label; changed = true; }
+      });
+      // 꼬리표까지 같으면(흔치 않음) 호점 번호를 붙여 구분한다. (예: 구미L 011 · 구미L 2)
+      var byLabel = {};
+      g.forEach(function (s) { (byLabel[s.name] = byLabel[s.name] || []).push(s); });
+      Object.keys(byLabel).forEach(function (lab) {
+        var gg = byLabel[lab];
+        if (gg.length < 2) return;
+        gg.forEach(function (s, i) {
+          var m = String(s.full || '').match(/^(\d+)\s*호점/);
+          var num = m ? m[1] : String(i + 1);
+          var next = lab + ' ' + num;
+          if (next !== s.name) { s.name = next; changed = true; }
+        });
+      });
+    });
+    return changed;
+  }
+
+  // v36: 줄(row)이 가리키는 매장 찾기 — 호점명(fullName) · 코드가 기준이다.
+  //  1) 호점명이 정확히 같은 매장
+  //  2) 코드가 있는 줄은 그 코드가 같은 매장이 정확히 1곳일 때
+  //  3) 호점명 없이 짧은 이름뿐인 줄(예: "모란")만 짧은 이름으로 — 정확히 1곳일 때만
+  // 짧은 이름(구미 등)이 여러 매장에 겹쳐 있으면 어느 한 곳도 고르지 않고 null.
+  function findStoreInList(list, row) {
     var f = normKey(row.fullName), n = normKey(row.shortName);
-    for (var i = 0; i < state.stores.length; i++) {
-      var s = state.stores[i];
-      var sf = normKey(s.full), sn = normKey(s.name);
-      if (f && (sf === f || sn === f)) return s;
-      if (n && (sn === n || sf === n)) return s;
+    var code = String(row.code || '').trim().toUpperCase();
+    var i;
+    if (!list || !list.length) return null;
+    if (f) {
+      for (i = 0; i < list.length; i++) {
+        if (normKey(list[i].full) === f) return list[i];
+      }
+    }
+    if (code) {
+      var codeHits = [];
+      for (i = 0; i < list.length; i++) {
+        if (String(list[i].code || '').trim().toUpperCase() === code) codeHits.push(list[i]);
+      }
+      if (codeHits.length === 1) return codeHits[0];
+    }
+    var distinctFull = !!(f && n && f !== n);
+    if (n && !distinctFull) {
+      var nameHits = [];
+      for (i = 0; i < list.length; i++) {
+        if (normKey(list[i].name) === n || normKey(list[i].full) === n) nameHits.push(list[i]);
+      }
+      if (nameHits.length === 1) return nameHits[0];
     }
     return null;
+  }
+
+  // Find the store a 4-column contract line refers to.
+  function findStoreForContract(row) {
+    return findStoreInList(state.stores, row);
   }
 
   function applyBulk() {
@@ -9042,12 +9149,7 @@
       var seenReplace = {};
       parsed.rows.forEach(function (r, idx) {
         if (r.kind === 'perf') {
-          var pmatch = null;
-          var pfk = [normKey(r.fullName), normKey(r.shortName)];
-          for (var jp = 0; jp < fresh.length; jp++) {
-            var pfs = [normKey(fresh[jp].full), normKey(fresh[jp].name)];
-            if ((pfk[0] && pfs.indexOf(pfk[0]) !== -1) || (pfk[1] && pfs.indexOf(pfk[1]) !== -1)) { pmatch = fresh[jp]; break; }
-          }
+          var pmatch = findStoreInList(fresh, r);   // v36: 호점명 · 코드 기준
           if (pmatch) {
             pmatch.monthlySales = r.monthlySales; pmatch.hqProfit = r.hqProfit;
             if (r.managerPay !== '' && r.managerPay != null) pmatch.managerPay = r.managerPay;
@@ -9067,12 +9169,7 @@
           return;
         }
         if (r.kind === 'contract') {
-          var match = null;
-          var fk = [normKey(r.fullName), normKey(r.shortName)];
-          for (var j = 0; j < fresh.length; j++) {
-            var fs = [normKey(fresh[j].full), normKey(fresh[j].name)];
-            if ((fk[0] && (fs.indexOf(fk[0]) !== -1)) || (fk[1] && (fs.indexOf(fk[1]) !== -1))) { match = fresh[j]; break; }
-          }
+          var match = findStoreInList(fresh, r);   // v36: 호점명 · 코드 기준
           if (match) {
             match.contractStart = r.contractStart; match.contractEnd = r.contractEnd; match.commission = r.commission;
             updated += 1;
@@ -9083,17 +9180,12 @@
               code: '', pw: '',
               contractStart: r.contractStart, contractEnd: r.contractEnd, commission: r.commission
             });
-            fk.forEach(function (k) { if (k) seenReplace[k] = true; });
+            dupKeys(r.shortName, r.fullName, r.code).forEach(function (k) { seenReplace[k] = true; });
           }
           return;
         }
         if (r.kind === 'full') {
-          var fmatch = null;
-          var ffk = [normKey(r.fullName), normKey(r.shortName)];
-          for (var jf = 0; jf < fresh.length; jf++) {
-            var ffs = [normKey(fresh[jf].full), normKey(fresh[jf].name)];
-            if ((ffk[0] && ffs.indexOf(ffk[0]) !== -1) || (ffk[1] && ffs.indexOf(ffk[1]) !== -1)) { fmatch = fresh[jf]; break; }
-          }
+          var fmatch = findStoreInList(fresh, r);   // v36: 호점명 · 코드 기준
           if (fmatch) {
             fmatch.code = r.code; fmatch.pw = r.password;
             fmatch.contractStart = r.contractStart; fmatch.contractEnd = r.contractEnd; fmatch.commission = r.commission;
@@ -9177,12 +9269,7 @@
         }
         if (r.kind === 'full') {
           // 6-column line: update a matching store with code/password + contract info, or add a new store.
-          var fhit = findStoreForContract(r);
-          if (!fhit && r.code) {
-            for (var fi = 0; fi < state.stores.length; fi++) {
-              if (String(state.stores[fi].code || '').trim().toUpperCase() === r.code) { fhit = state.stores[fi]; break; }
-            }
-          }
+          var fhit = findStoreForContract(r);   // v36: 호점명 · 코드(1곳일 때) 기준
           if (fhit) {
             if (r.code) fhit.code = r.code;
             if (r.password) fhit.pw = r.password;
@@ -9231,6 +9318,9 @@
         return;
       }
     }
+
+    // v36: 같은 지역·이름이 겹치는 매장은 구분 이름(구미역사 · 구미L · 구미H)으로 바꾼다.
+    if (disambiguateShortNames(state.stores)) saveStoreList();
 
     $('codeSearch').value = '';
     codeQuery = '';
