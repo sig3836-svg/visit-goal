@@ -4459,6 +4459,47 @@
   #spPhraseView #qfCarBlock .qf-input, #spPhraseView #qfCarBlock .qf-car-pick, #spPhraseView .qf-acts .qf-car-reset { scroll-margin-bottom: 120px; scroll-margin-top: 12px; }
   #spPhraseView #qfCarBlock .qf-input::placeholder { font-size: 14px; letter-spacing: -0.02em; }
   html.compact-mode #spPhraseView #qfCarBlock .qf-input::placeholder { font-size: 13px; }
+
+  /* =========================================================================
+     v39 — 법인차량: 사용자명 SV 빠른 선택(6명) + 사용시간 30분 단위 드롭다운
+     ========================================================================= */
+  /* 사용자명 — SV 6명 3열×2줄 버튼 · 그 아래 #qfCarUser 직접 입력 */
+  .qf-car-userfield .qf-sv-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 6px; min-width: 0; }
+  .qf-sv-pick {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-width: 0; min-height: 46px; padding: 0 4px; border-radius: 12px;
+    border: 1.5px solid var(--qf-tpl-border); background: var(--qf-tpl-bg); color: var(--qf-tpl-ink);
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+  }
+  .qf-sv-pick:active { transform: scale(.97); }
+  .qf-sv-pick:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .qf-sv-pick.is-active {
+    background: var(--qf-tpl-on-bg); color: var(--qf-tpl-on-ink); border-color: var(--qf-tpl-on-border);
+    box-shadow: 0 3px 10px rgb(194 65 12 / .22);
+  }
+  html.compact-mode .qf-car-userfield .qf-sv-quick { gap: 4px; margin-bottom: 5px; }
+  html.compact-mode .qf-sv-pick { min-height: 42px; font-size: 13.5px; border-radius: 10px; }
+  html.bigtext .qf-sv-pick { font-size: 12px; }
+  html.bigtext .qf-car-userfield .qf-sv-quick { gap: 4px; }
+
+  /* 사용시간 — [시작 ▼] ~ [종료 ▼] 한 줄 · 30분 단위 · 종료 기본 '미정' */
+  .qf-car-time { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center; min-width: 0; }
+  .qf-car-selwrap { position: relative; display: block; min-width: 0; }
+  #spPhraseView #qfCarBlock .qf-car-sel {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    width: 100%; padding: 0 24px 0 22px; cursor: pointer; text-overflow: ellipsis;
+    text-align: center; text-align-last: center; font-variant-numeric: tabular-nums;
+  }
+  .qf-car-arrow { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 12px; font-weight: 800; color: var(--text); line-height: 1; }
+  .qf-car-tilde { font-size: 18px; font-weight: 800; color: var(--quiet); line-height: 1; }
+  #spPhraseView #qfCarBlock #qfCarTime[hidden] { display: none; }
+  html.compact-mode .qf-car-selwrap .qf-car-arrow { right: 6px; font-size: 11px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-sel { padding: 0 18px 0 16px; font-size: 13.5px; }
+  html.bigtext #spPhraseView #qfCarBlock .qf-car-sel { padding: 0 16px 0 14px; font-size: 12px; }
+  html.bigtext .qf-car-tilde { font-size: 14px; }
+  #spPhraseView #qfCarBlock .qf-sv-pick, #spPhraseView #qfCarBlock .qf-car-sel { scroll-margin-bottom: 120px; scroll-margin-top: 12px; }
 </style>
 </head>
 <body data-tab="home">
@@ -4969,18 +5010,112 @@
             <span class="qf-cap">사용차량 <b>빠른 선택 · 최근 차량 자동 기억</b></span>
             <input class="qf-input" id="qfCarVehicle" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="270무 5491 [셀토스]">
           </label>
-          <label class="qf-field" for="qfCarUser">
-            <span class="qf-cap">사용자명 <b>최근 이름 자동 기억</b></span>
-            <input class="qf-input" id="qfCarUser" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예: 홍길동">
-          </label>
+          <div class="qf-field qf-car-userfield">
+            <span class="qf-cap">사용자명 <b>SV 6명 선택 · 직접 입력 · 최근 이름 기억</b></span>
+            <div class="qf-sv-quick" id="qfCarUserQuick" role="group" aria-label="사용자명 SV 빠른 선택">
+              <button class="qf-sv-pick" type="button" data-sv="박희광" aria-pressed="false">박희광</button>
+              <button class="qf-sv-pick" type="button" data-sv="양은진" aria-pressed="false">양은진</button>
+              <button class="qf-sv-pick" type="button" data-sv="정연우" aria-pressed="false">정연우</button>
+              <button class="qf-sv-pick" type="button" data-sv="문수익" aria-pressed="false">문수익</button>
+              <button class="qf-sv-pick" type="button" data-sv="김진오" aria-pressed="false">김진오</button>
+              <button class="qf-sv-pick" type="button" data-sv="조승현" aria-pressed="false">조승현</button>
+            </div>
+            <input class="qf-input" id="qfCarUser" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" aria-label="사용자명 직접 입력" placeholder="직접 입력 예: 홍길동">
+          </div>
           <label class="qf-field" for="qfCarPurpose">
             <span class="qf-cap">사용목적</span>
             <input class="qf-input" id="qfCarPurpose" type="text" maxlength="60" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예: 금천 롯데마트 현장실측 [매장이전]">
           </label>
-          <label class="qf-field" for="qfCarTime">
-            <span class="qf-cap">사용시간 <b>시작 ~ 종료 · 미정이면 ~ 만</b></span>
-            <input class="qf-input" id="qfCarTime" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="예: 13:00 ~">
-          </label>
+          <div class="qf-field qf-car-timefield">
+            <span class="qf-cap">사용시간 <b>시작 ~ 종료 · 30분 단위 · 종료 미정</b></span>
+            <div class="qf-car-time" id="qfCarTimeRow" role="group" aria-label="사용시간 선택">
+              <span class="qf-car-selwrap">
+                <select class="qf-input qf-car-sel" id="qfCarTimeStart" aria-label="사용 시작 시간">
+                  <option value="" selected>선택</option>
+                  <option value="06:00">06:00</option>
+                  <option value="06:30">06:30</option>
+                  <option value="07:00">07:00</option>
+                  <option value="07:30">07:30</option>
+                  <option value="08:00">08:00</option>
+                  <option value="08:30">08:30</option>
+                  <option value="09:00">09:00</option>
+                  <option value="09:30">09:30</option>
+                  <option value="10:00">10:00</option>
+                  <option value="10:30">10:30</option>
+                  <option value="11:00">11:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="14:00">14:00</option>
+                  <option value="14:30">14:30</option>
+                  <option value="15:00">15:00</option>
+                  <option value="15:30">15:30</option>
+                  <option value="16:00">16:00</option>
+                  <option value="16:30">16:30</option>
+                  <option value="17:00">17:00</option>
+                  <option value="17:30">17:30</option>
+                  <option value="18:00">18:00</option>
+                  <option value="18:30">18:30</option>
+                  <option value="19:00">19:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                  <option value="21:00">21:00</option>
+                  <option value="21:30">21:30</option>
+                  <option value="22:00">22:00</option>
+                  <option value="22:30">22:30</option>
+                  <option value="23:00">23:00</option>
+                  <option value="23:30">23:30</option>
+                </select>
+                <span class="qf-car-arrow" aria-hidden="true">▾</span>
+              </span>
+              <span class="qf-car-tilde" aria-hidden="true">~</span>
+              <span class="qf-car-selwrap">
+                <select class="qf-input qf-car-sel" id="qfCarTimeEnd" aria-label="사용 종료 시간">
+                  <option value="미정" selected>미정</option>
+                  <option value="06:30">06:30</option>
+                  <option value="07:00">07:00</option>
+                  <option value="07:30">07:30</option>
+                  <option value="08:00">08:00</option>
+                  <option value="08:30">08:30</option>
+                  <option value="09:00">09:00</option>
+                  <option value="09:30">09:30</option>
+                  <option value="10:00">10:00</option>
+                  <option value="10:30">10:30</option>
+                  <option value="11:00">11:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="14:00">14:00</option>
+                  <option value="14:30">14:30</option>
+                  <option value="15:00">15:00</option>
+                  <option value="15:30">15:30</option>
+                  <option value="16:00">16:00</option>
+                  <option value="16:30">16:30</option>
+                  <option value="17:00">17:00</option>
+                  <option value="17:30">17:30</option>
+                  <option value="18:00">18:00</option>
+                  <option value="18:30">18:30</option>
+                  <option value="19:00">19:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                  <option value="21:00">21:00</option>
+                  <option value="21:30">21:30</option>
+                  <option value="22:00">22:00</option>
+                  <option value="22:30">22:30</option>
+                  <option value="23:00">23:00</option>
+                  <option value="23:30">23:30</option>
+                </select>
+                <span class="qf-car-arrow" aria-hidden="true">▾</span>
+              </span>
+              <input class="qf-input" id="qfCarTime" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" hidden tabindex="-1" aria-hidden="true">
+            </div>
+          </div>
         </div>
 
         <div class="qf-namerow" id="qfPhoneRow">
@@ -5820,7 +5955,7 @@
             <li><b>문구 선택</b>: <b>택배 변경 · 미과착 · 재고실사 · 스페셜 주문 · 법인차량</b>.</li>
             <li>택배 변경 · 미과착 · 재고실사: <b>완성 문구 미리보기</b> 확인 → <b>복사하기</b>. 매장 · 날짜 · 매니저 이름 · 전화번호를 넣어요.</li>
             <li><b>스페셜 주문</b>: 문구 선택 바로 아래 끝 문구 3종 <b>출고 · 스페셜 · 고객 주문</b> → <b>완성 문구 미리보기</b> → <b>상품 입력</b>(상품 코드 · 색상 · 수량을 한 줄씩, <b>📷 사진</b>으로 글자 인식) → <b>매장 선택</b> → <b>복사하기</b> / <b>텍스트 전체 삭제</b>.</li>
-            <li><b>법인차량</b>: <b>날짜</b>(오늘 기본) → <b>사용차량</b>(<b>포터 · 셀토스 · 카니발</b> 빠른 선택 또는 직접 입력 · 최근 차량 자동 기억) → <b>사용자명</b>(최근 이름 자동 기억) → <b>사용목적</b> → <b>사용시간</b> → <b>복사하기</b>. <b>↺ 초기화</b>는 두 번 눌러 날짜 · 사용목적 · 사용시간만 비워요(차량 · 이름은 유지).</li>
+            <li><b>법인차량</b>: <b>날짜</b>(오늘 기본) → <b>사용차량</b>(<b>포터 · 셀토스 · 카니발</b> 빠른 선택 또는 직접 입력 · 최근 차량 자동 기억) → <b>사용자명</b>(<b>SV 6명 빠른 선택</b> · 직접 입력 · 최근 이름 자동 기억) → <b>사용목적</b> → <b>사용시간</b>(<b>30분 단위 드롭다운</b> · 시작 ~ 종료 · 종료 <b>미정</b>) → <b>복사하기</b>. <b>↺ 초기화</b>는 두 번 눌러 날짜 · 사용목적 · 사용시간만 비워요(차량 · 이름은 유지).</li>
           </ul>
         </div>
       </details>
@@ -11596,8 +11731,18 @@
   ];
   var QP_DOW = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
   var QP_PHONE_DEFAULT = '010-';
+  // v39: 법인차량 — 사용자명 SV 6명 빠른 선택 · 사용시간 30분 단위 드롭다운(종료 기본 '미정')
+  var QP_CAR_SV = ['박희광', '양은진', '정연우', '문수익', '김진오', '조승현'];
+  // 시작·종료 → '13:00 ~'(종료 미정) 또는 '13:00 ~ 18:00'. 시작이 비면 빈칸.
+  function qpCarTimeCompose(start, end) {
+    var s = String(start == null ? '' : start).trim();
+    var e = String(end == null ? '' : end).trim();
+    if (!s) return '';
+    return (e && e !== '미정') ? (s + ' ~ ' + e) : (s + ' ~');
+  }
   var qp = { tpl: 'manager', store: '', date: '', phone: QP_PHONE_DEFAULT, name: '', loaded: false, timer: null,
-             carVehicle: '', carUser: '', carPurpose: '', carTime: '', carTimer: null };
+             carVehicle: '', carUser: '', carPurpose: '', carTime: '', carTimer: null,
+             carTimeStart: '', carTimeEnd: '미정' };
   // v20: 매니저 계약 전용 상태 — 택배 변경의 vg_qp_name · vg_qp_phone 과 완전히 분리.
   //   저장하지 않는다: 계약 화면을 열 때마다 빈 칸으로 시작한다(담당 SV 이름만 vg_sv_name 에 기억).
   var QP_MC_FEE_DEFAULT = 21;
@@ -11925,6 +12070,16 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      // v39: 사용시간 드롭다운(시작·종료) · 사용자명 SV 빠른 선택 활성 표시
+      var tS = $('qfCarTimeStart'), tE = $('qfCarTimeEnd'), tH = $('qfCarTime');
+      if (tS && document.activeElement !== tS) tS.value = qp.carTimeStart || '';
+      if (tE && document.activeElement !== tE) tE.value = qp.carTimeEnd || '미정';
+      if (tH) tH.value = qp.carTime || '';
+      Array.prototype.forEach.call(document.querySelectorAll('#qfCarUserQuick .qf-sv-pick'), function (b) {
+        var on = String(qp.carUser || '').trim() === (b.getAttribute('data-sv') || '');
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
     var prev = $('qfPreview');
     if (prev) prev.textContent = qpText();
@@ -12212,6 +12367,28 @@
       qp.carTime = this.value.slice(0, 30);
       qpRender();
     });
+    // v39: 사용시간 — 시작·종료 드롭다운 변경 → #qfCarTime 동기화 + 미리보기 즉시 갱신
+    function qpCarTimeSync() {
+      var sEl = $('qfCarTimeStart'), eEl = $('qfCarTimeEnd'), tEl = $('qfCarTime');
+      qp.carTimeStart = sEl ? String(sEl.value || '') : '';
+      qp.carTimeEnd = eEl ? String(eEl.value || '미정') : '미정';
+      qp.carTime = qpCarTimeCompose(qp.carTimeStart, qp.carTimeEnd);
+      if (tEl) tEl.value = qp.carTime;
+      qpRender();
+    }
+    if ($('qfCarTimeStart')) $('qfCarTimeStart').addEventListener('change', qpCarTimeSync);
+    if ($('qfCarTimeEnd')) $('qfCarTimeEnd').addEventListener('change', qpCarTimeSync);
+    // v39: 사용자명 — SV 6명 빠른 선택(누르면 #qfCarUser 채움 · vg_car_user 즉시 저장 · 미리보기 갱신)
+    if ($('qfCarUserQuick')) $('qfCarUserQuick').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-sv-pick') : null;
+      if (!b) return;
+      var val = b.getAttribute('data-sv') || '';
+      qp.carUser = val;
+      var uEl = $('qfCarUser'); if (uEl) uEl.value = val;
+      qpCarFlush();
+      qpRender();
+      snack('사용자명: ' + val);
+    });
     $('qfCarQuick').addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.qf-car-pick') : null;
       if (!b) return;
@@ -12241,6 +12418,8 @@
       qp.date = qpTodayIso();
       qp.carPurpose = '';
       qp.carTime = '';
+      qp.carTimeStart = '';
+      qp.carTimeEnd = '미정';
       qpCarFlush();
       qpRender();
       snack('날짜·사용목적·사용시간을 비웠어요 (차량·이름은 유지)');
