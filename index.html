@@ -4500,6 +4500,72 @@
   html.bigtext #spPhraseView #qfCarBlock .qf-car-sel { padding: 0 16px 0 14px; font-size: 12px; }
   html.bigtext .qf-car-tilde { font-size: 14px; }
   #spPhraseView #qfCarBlock .qf-sv-pick, #spPhraseView #qfCarBlock .qf-car-sel { scroll-margin-bottom: 120px; scroll-margin-top: 12px; }
+
+  /* =========================================================================
+     v40 — 법인차량 초심플 1화면 압축: 1. 날짜 · 2. 사용차량 · 3. 사용자명(드롭다운) · 4. 사용목적 · 5. 사용시간
+     ========================================================================= */
+  /* 번호 라벨 5개 — 같은 폭(78px)으로 세로 정렬 · 주황 잔글씨 설명 제거 */
+  #spUnifiedCard.is-car #qfTplDesc { display: none; }
+  #spUnifiedCard.is-car #qfCarBlock { padding-bottom: 8px; }
+  #spUnifiedCard.is-car .qf-car-num {
+    font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap;
+  }
+  html.compact-mode #spUnifiedCard.is-car .qf-car-num { font-size: 13px; }
+  html.bigtext #spUnifiedCard.is-car .qf-car-num { font-size: 11.5px; }
+
+  /* 1. 날짜 — [1. 날짜] [date] [2026.12.23 수요일] 한 줄 */
+  #spUnifiedCard.is-car #qfDateRow {
+    grid-template-columns: 78px minmax(0, 1fr) auto; gap: 6px; align-items: center; margin-top: 5px;
+  }
+  #spUnifiedCard.is-car #qfDateRow .qf-field { display: contents; }
+  #spUnifiedCard.is-car #qfDateRow .qf-cap { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; letter-spacing: -0.01em; }
+  html.compact-mode #spUnifiedCard.is-car #qfDateRow .qf-cap { font-size: 13px; }
+  html.bigtext #spUnifiedCard.is-car #qfDateRow .qf-cap { font-size: 11.5px; }
+  .qf-cap-num { display: none; }
+  #spUnifiedCard.is-car #qfDateRow .qf-cap-plain { display: none; }
+  #spUnifiedCard.is-car #qfDateRow .qf-cap-num { display: inline; }
+  #spUnifiedCard.is-car #qfDate { height: 40px; padding: 0 8px; font-size: 15px; }
+  #spUnifiedCard.is-car #qfDatePreview { height: 40px; min-height: 40px; padding: 0 10px; font-size: 13px; }
+  html.compact-mode #spUnifiedCard.is-car #qfDate { height: 40px; font-size: 14.5px; }
+  html.compact-mode #spUnifiedCard.is-car #qfDatePreview { height: 40px; min-height: 40px; font-size: 12.5px; padding: 0 8px; }
+  html.bigtext #spUnifiedCard.is-car #qfDatePreview { font-size: 11px; }
+  html.bigtext #spUnifiedCard.is-car #qfDate { font-size: 12.5px; padding: 0 6px; }
+  /* 사용목적 placeholder 가운데 1줄 안에 다 보이게(짧은 폭 270px) */
+  #spUnifiedCard.is-car #qfCarBlock #qfCarPurpose::placeholder { font-size: 12.5px; letter-spacing: -0.02em; }
+  html.compact-mode #spUnifiedCard.is-car #qfCarBlock #qfCarPurpose::placeholder { font-size: 13px; }
+  html.bigtext #spUnifiedCard.is-car #qfCarBlock #qfCarPurpose::placeholder { font-size: 11px; }
+
+  /* 2~5 — 번호 라벨 + 한 줄 입력 */
+  #spPhraseView #qfCarBlock .qf-car-row {
+    display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 6px; align-items: center; margin-top: 6px; min-width: 0;
+  }
+  #spPhraseView #qfCarBlock .qf-car-row .qf-input { height: 40px; }
+  #spPhraseView #qfCarBlock .qf-car-row .qf-input { scroll-margin-bottom: 120px; scroll-margin-top: 12px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-row { margin-top: 5px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-row .qf-input { height: 40px; }
+
+  /* 2. 사용차량 — 빠른 선택 3대 1×3 한 줄 압축(차종 + 번호) */
+  #spPhraseView #qfCarBlock .qf-car-quick { gap: 5px; margin-top: 4px; }
+  #spPhraseView #qfCarBlock .qf-car-pick { flex-direction: row; gap: 4px; min-height: 40px; padding: 0 2px; border-radius: 11px; }
+  #spPhraseView #qfCarBlock .qf-car-pick b { font-size: 12.5px; letter-spacing: -0.02em; }
+  #spPhraseView #qfCarBlock .qf-car-pick span { font-size: 11.5px; letter-spacing: -0.01em; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-quick { gap: 4px; margin-top: 3px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-pick { min-height: 38px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-pick b { font-size: 12px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-pick span { font-size: 11px; }
+  html.bigtext #spPhraseView #qfCarBlock .qf-car-pick b { font-size: 10.5px; }
+  html.bigtext #spPhraseView #qfCarBlock .qf-car-pick span { font-size: 9.5px; }
+
+  /* 3. 사용자명 — SV 6명 드롭다운 한 줄 · '직접 입력' 고를 때만 옆에 #qfCarUser */
+  .qf-car-usergrp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-items: center; min-width: 0; }
+  .qf-car-usergrp.is-custom { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .qf-car-usergrp #qfCarUser[hidden] { display: none; }
+  #spPhraseView #qfCarBlock .qf-car-usersel { text-align: left; text-align-last: left; padding: 0 22px 0 10px; font-size: 14.5px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-usersel { padding: 0 20px 0 8px; font-size: 13px; }
+  html.bigtext #spPhraseView #qfCarBlock .qf-car-usersel { padding: 0 18px 0 7px; font-size: 11.5px; }
+
+  /* 5. 사용시간 — 한 줄 [시작 ▼] ~ [종료 ▼] */
+  #spPhraseView #qfCarBlock .qf-car-timefield .qf-car-time { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 </style>
 </head>
 <body data-tab="home">
@@ -4994,41 +5060,48 @@
 
         <div class="qf-daterow" id="qfDateRow">
           <label class="qf-field" for="qfDate">
-            <span class="qf-cap">날짜</span>
+            <span class="qf-cap"><span class="qf-cap-plain">날짜</span><span class="qf-cap-num">1. 날짜</span></span>
             <input class="qf-input qf-date f-date" id="qfDate" type="date" autocomplete="off">
           </label>
           <div class="qf-date-preview" id="qfDatePreview" aria-live="polite"></div>
         </div>
 
         <div class="qf-car" id="qfCarBlock" hidden>
+          <div class="qf-car-row">
+            <label class="qf-car-num" for="qfCarVehicle">2. 사용차량</label>
+            <input class="qf-input" id="qfCarVehicle" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="270무 5491 [셀토스]">
+          </div>
           <div class="qf-car-quick" id="qfCarQuick" role="group" aria-label="법인차량 빠른 선택">
             <button class="qf-car-pick" type="button" data-car="83버 0821 [포터]" aria-pressed="false" aria-label="83버 0821 포터 선택"><b>포터</b><span>83버 0821</span></button>
             <button class="qf-car-pick" type="button" data-car="236우 6229 [셀토스]" aria-pressed="false" aria-label="236우 6229 셀토스 선택"><b>셀토스</b><span>236우 6229</span></button>
             <button class="qf-car-pick" type="button" data-car="215도 6525 [카니발]" aria-pressed="false" aria-label="215도 6525 카니발 선택"><b>카니발</b><span>215도 6525</span></button>
           </div>
-          <label class="qf-field" for="qfCarVehicle">
-            <span class="qf-cap">사용차량 <b>빠른 선택 · 최근 차량 자동 기억</b></span>
-            <input class="qf-input" id="qfCarVehicle" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="270무 5491 [셀토스]">
-          </label>
-          <div class="qf-field qf-car-userfield">
-            <span class="qf-cap">사용자명 <b>SV 6명 선택 · 직접 입력 · 최근 이름 기억</b></span>
-            <div class="qf-sv-quick" id="qfCarUserQuick" role="group" aria-label="사용자명 SV 빠른 선택">
-              <button class="qf-sv-pick" type="button" data-sv="박희광" aria-pressed="false">박희광</button>
-              <button class="qf-sv-pick" type="button" data-sv="양은진" aria-pressed="false">양은진</button>
-              <button class="qf-sv-pick" type="button" data-sv="정연우" aria-pressed="false">정연우</button>
-              <button class="qf-sv-pick" type="button" data-sv="문수익" aria-pressed="false">문수익</button>
-              <button class="qf-sv-pick" type="button" data-sv="김진오" aria-pressed="false">김진오</button>
-              <button class="qf-sv-pick" type="button" data-sv="조승현" aria-pressed="false">조승현</button>
+          <div class="qf-car-row qf-car-userrow">
+            <span class="qf-car-num" id="qfCarUserNum">3. 사용자명</span>
+            <div class="qf-car-usergrp" id="qfCarUserGrp">
+              <span class="qf-car-selwrap">
+                <select class="qf-input qf-car-sel qf-car-usersel" id="qfCarUserSel" aria-label="사용자명 선택">
+                  <option value="" selected>선택</option>
+                  <option value="박희광">박희광</option>
+                  <option value="양은진">양은진</option>
+                  <option value="정연우">정연우</option>
+                  <option value="문수익">문수익</option>
+                  <option value="김진오">김진오</option>
+                  <option value="조승현">조승현</option>
+                  <option value="__custom">직접 입력</option>
+                </select>
+                <span class="qf-car-arrow" aria-hidden="true">▾</span>
+              </span>
+              <input class="qf-input" id="qfCarUser" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" aria-label="사용자명 직접 입력" placeholder="직접 입력" hidden>
             </div>
-            <input class="qf-input" id="qfCarUser" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" aria-label="사용자명 직접 입력" placeholder="직접 입력 예: 홍길동">
           </div>
-          <label class="qf-field" for="qfCarPurpose">
-            <span class="qf-cap">사용목적</span>
-            <input class="qf-input" id="qfCarPurpose" type="text" maxlength="60" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예: 금천 롯데마트 현장실측 [매장이전]">
-          </label>
-          <div class="qf-field qf-car-timefield">
-            <span class="qf-cap">사용시간 <b>시작 ~ 종료 · 30분 단위 · 종료 미정</b></span>
-            <div class="qf-car-time" id="qfCarTimeRow" role="group" aria-label="사용시간 선택">
+          <div class="qf-car-row">
+            <label class="qf-car-num" for="qfCarPurpose">4. 사용목적</label>
+            <input class="qf-input" id="qfCarPurpose" type="text" maxlength="60" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예) 금천 롯데마트 현장실측 [매장이전]">
+          </div>
+          <div class="qf-car-row qf-car-timefield">
+            <span class="qf-car-num" id="qfCarTimeNum">5. 사용시간</span>
+            <div class="qf-car-time" id="qfCarTimeRow" role="group" aria-label="사용시간 선택" aria-labelledby="qfCarTimeNum">
               <span class="qf-car-selwrap">
                 <select class="qf-input qf-car-sel" id="qfCarTimeStart" aria-label="사용 시작 시간">
                   <option value="" selected>선택</option>
@@ -5955,7 +6028,7 @@
             <li><b>문구 선택</b>: <b>택배 변경 · 미과착 · 재고실사 · 스페셜 주문 · 법인차량</b>.</li>
             <li>택배 변경 · 미과착 · 재고실사: <b>완성 문구 미리보기</b> 확인 → <b>복사하기</b>. 매장 · 날짜 · 매니저 이름 · 전화번호를 넣어요.</li>
             <li><b>스페셜 주문</b>: 문구 선택 바로 아래 끝 문구 3종 <b>출고 · 스페셜 · 고객 주문</b> → <b>완성 문구 미리보기</b> → <b>상품 입력</b>(상품 코드 · 색상 · 수량을 한 줄씩, <b>📷 사진</b>으로 글자 인식) → <b>매장 선택</b> → <b>복사하기</b> / <b>텍스트 전체 삭제</b>.</li>
-            <li><b>법인차량</b>: <b>날짜</b>(오늘 기본) → <b>사용차량</b>(<b>포터 · 셀토스 · 카니발</b> 빠른 선택 또는 직접 입력 · 최근 차량 자동 기억) → <b>사용자명</b>(<b>SV 6명 빠른 선택</b> · 직접 입력 · 최근 이름 자동 기억) → <b>사용목적</b> → <b>사용시간</b>(<b>30분 단위 드롭다운</b> · 시작 ~ 종료 · 종료 <b>미정</b>) → <b>복사하기</b>. <b>↺ 초기화</b>는 두 번 눌러 날짜 · 사용목적 · 사용시간만 비워요(차량 · 이름은 유지).</li>
+            <li><b>법인차량</b>: 번호 순서대로 <b>1. 날짜</b>(오늘 기본) → <b>2. 사용차량</b>(<b>포터 · 셀토스 · 카니발</b> 빠른 선택 또는 직접 입력 · 최근 차량 자동 기억) → <b>3. 사용자명</b>(<b>SV 6명 드롭다운</b> · <b>직접 입력</b> 고르면 옆에 입력칸) → <b>4. 사용목적</b> → <b>5. 사용시간</b>(<b>30분 단위 드롭다운</b> · 시작 ~ 종료 · 종료 <b>미정</b>) → <b>복사하기</b>. <b>↺ 초기화</b>는 두 번 눌러 날짜 · 사용목적 · 사용시간만 비워요(차량 · 이름은 유지).</li>
           </ul>
         </div>
       </details>
@@ -11742,7 +11815,7 @@
   }
   var qp = { tpl: 'manager', store: '', date: '', phone: QP_PHONE_DEFAULT, name: '', loaded: false, timer: null,
              carVehicle: '', carUser: '', carPurpose: '', carTime: '', carTimer: null,
-             carTimeStart: '', carTimeEnd: '미정' };
+             carTimeStart: '', carTimeEnd: '미정', carUserCustom: false };
   // v20: 매니저 계약 전용 상태 — 택배 변경의 vg_qp_name · vg_qp_phone 과 완전히 분리.
   //   저장하지 않는다: 계약 화면을 열 때마다 빈 칸으로 시작한다(담당 SV 이름만 vg_sv_name 에 기억).
   var QP_MC_FEE_DEFAULT = 21;
@@ -11803,6 +11876,8 @@
     var cu = storageGet(NK.carUser);
     qp.carVehicle = cv == null ? '' : String(cv).replace(/\s+/g, ' ').trim().slice(0, 40);
     qp.carUser = cu == null ? '' : String(cu).replace(/\s+/g, ' ').trim().slice(0, 20);
+    // v40: 저장된 이름이 SV 6명 중 하나면 드롭다운 그 항목, 다른 이름이면 '직접 입력' + 입력칸 노출
+    qp.carUserCustom = !!qp.carUser && QP_CAR_SV.indexOf(qp.carUser) === -1;
     qp.date = qpTodayIso();
     qp.loaded = true;
   }
@@ -12055,7 +12130,9 @@
     if (cblk) cblk.hidden = !onContract;
     if (onContract) qpMcSync();
     // v38: 법인차량 — 입력 칸·초기화 버튼 표시, 값 동기화, 빠른 선택 3대 활성 표시
-    var isCar = !onContract && t.key === 'car';
+    var isCar = !onContract && !reqMode && t.key === 'car';
+    var spCard = $('spUnifiedCard');
+    if (spCard) spCard.classList.toggle('is-car', isCar);   // v40: 법인차량 1~5번 번호 라벨 · 상단 desc 숨김
     var carBlk = $('qfCarBlock'), carAct = $('qfActs'), carRst = $('qfCarReset');
     if (carBlk) carBlk.hidden = !isCar;
     if (carAct) carAct.classList.toggle('qf-acts-car', isCar);
@@ -12075,11 +12152,14 @@
       if (tS && document.activeElement !== tS) tS.value = qp.carTimeStart || '';
       if (tE && document.activeElement !== tE) tE.value = qp.carTimeEnd || '미정';
       if (tH) tH.value = qp.carTime || '';
-      Array.prototype.forEach.call(document.querySelectorAll('#qfCarUserQuick .qf-sv-pick'), function (b) {
-        var on = String(qp.carUser || '').trim() === (b.getAttribute('data-sv') || '');
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
+      // v40: 사용자명 드롭다운 — SV 6명이면 그 항목 · 다른 이름이면 '직접 입력' + 입력칸 노출
+      var uSel = $('qfCarUserSel'), uGrp = $('qfCarUserGrp'), uInp = $('qfCarUser');
+      var cuNow = String(qp.carUser || '').trim();
+      if (uSel && document.activeElement !== uSel) {
+        uSel.value = qp.carUserCustom ? '__custom' : (QP_CAR_SV.indexOf(cuNow) !== -1 ? cuNow : '');
+      }
+      if (uGrp) uGrp.classList.toggle('is-custom', !!qp.carUserCustom);
+      if (uInp) uInp.hidden = !qp.carUserCustom;
     }
     var prev = $('qfPreview');
     if (prev) prev.textContent = qpText();
@@ -12356,6 +12436,8 @@
     $('qfCarUser').addEventListener('blur', function () {
       qp.carUser = this.value.replace(/\s+/g, ' ').trim().slice(0, 20);
       this.value = qp.carUser;
+      // v40: 직접 입력한 이름이 SV 6명 중 하나면 드롭다운 그 항목으로 자동 전환
+      if (qp.carUser && QP_CAR_SV.indexOf(qp.carUser) !== -1) qp.carUserCustom = false;
       qpCarFlush();
       qpRender();
     });
@@ -12378,16 +12460,24 @@
     }
     if ($('qfCarTimeStart')) $('qfCarTimeStart').addEventListener('change', qpCarTimeSync);
     if ($('qfCarTimeEnd')) $('qfCarTimeEnd').addEventListener('change', qpCarTimeSync);
-    // v39: 사용자명 — SV 6명 빠른 선택(누르면 #qfCarUser 채움 · vg_car_user 즉시 저장 · 미리보기 갱신)
-    if ($('qfCarUserQuick')) $('qfCarUserQuick').addEventListener('click', function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-sv-pick') : null;
-      if (!b) return;
-      var val = b.getAttribute('data-sv') || '';
+    // v40: 사용자명 드롭다운 — SV 6명 고르면 바로 저장 · '직접 입력' 고를 때만 옆에 #qfCarUser 입력칸 노출
+    if ($('qfCarUserSel')) $('qfCarUserSel').addEventListener('change', function () {
+      var val = String(this.value || '');
+      var uEl = $('qfCarUser');
+      if (val === '__custom') {
+        qp.carUserCustom = true;
+        qp.carUser = '';
+        if (uEl) { uEl.hidden = false; uEl.value = ''; }
+        qpRender();
+        if (uEl) setTimeout(function () { try { uEl.focus(); } catch (e) {} }, 30);
+        return;
+      }
+      qp.carUserCustom = false;
       qp.carUser = val;
-      var uEl = $('qfCarUser'); if (uEl) uEl.value = val;
+      if (uEl) { uEl.value = val; uEl.hidden = true; }
       qpCarFlush();
       qpRender();
-      snack('사용자명: ' + val);
+      if (val) snack('사용자명: ' + val);
     });
     $('qfCarQuick').addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.qf-car-pick') : null;
