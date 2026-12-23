@@ -4653,6 +4653,70 @@
   /* 큰 글씨(안드로이드 WebView 글자 확대) + '작게' — 미리보기 7줄의 줄 높이만 살짝 조여
      매장명 버튼이 한 줄 더 위로 보이게 (글자 크기·미리보기 내용은 그대로) */
   html.bigtext.compact-mode body[data-tab="route"] .rt-live-row { line-height: 1.12; padding: 0 5px; }
+
+  /* =========================================================================
+     v44 — 동선 보고: 대형마트 정기휴무 자동 표시 + 주말·법정공휴일 요일 색
+     · 요일 버튼(비선택): 토요일 파랑 · 일요일·법정공휴일 빨강 (굵기 800, 진하고 선명하게 / 선택 카드는 흰 글씨 유지)
+     · 매장명 버튼: 그날 정기휴무면 빨간 2px 테두리 + 왼쪽 위 작은 빨간 '휴' 배지 (배경은 차분하게 유지, 클릭 가능)
+     · 팀 일정 월간 달력 점: 8px 선명한 코랄 레드/오렌지 + 흰 테두리 (선택된 파란 날짜 위에서도 또렷)
+     ========================================================================= */
+  :root {
+    --rt-sat-ink: #5EB2FF;
+    --rt-sun-ink: #FF5C5C;
+    --rt-hol-border: #FF6B6B;
+    --rt-hol-badge: #E03131;
+    --tcm-dot: #FF6B6B;
+    --tcm-dot-mine: #FF8787;
+  }
+  :root[data-theme="light"] {
+    --rt-sat-ink: #1864AB;
+    --rt-sun-ink: #C92A2A;
+    --rt-hol-border: #D91E18;
+    --rt-hol-badge: #C92A2A;
+    --tcm-dot: #E03131;
+    --tcm-dot-mine: #E8590C;
+  }
+  .rt-day:not(.is-active).is-sat { color: var(--rt-sat-ink); }
+  .rt-day:not(.is-active).is-sun, .rt-day:not(.is-active).is-hol { color: var(--rt-sun-ink); }
+  .rt-day:not(.is-active).is-sat .rt-day-date { color: var(--rt-sat-ink); }
+  .rt-day:not(.is-active).is-sun .rt-day-date, .rt-day:not(.is-active).is-hol .rt-day-date { color: var(--rt-sun-ink); }
+  .rt-day.is-sat .rt-day-name, .rt-day.is-sun .rt-day-name, .rt-day.is-hol .rt-day-name { font-weight: 800; }
+  .rt-day.is-active .rt-day-name, .rt-day.is-active .rt-day-date { color: var(--teal-tab-ink); }
+
+  .rt-store.is-holiday { border-width: 2px; border-color: var(--rt-hol-border); }
+  .rt-store.is-holiday:not(.is-on) { background: var(--card); color: var(--text); }
+  .rt-store.is-holiday.is-on { border-color: var(--rt-hol-border); }
+  .rt-store-hol {
+    position: absolute; top: -6px; left: -4px; display: inline-flex; align-items: center; justify-content: center;
+    width: 17px; height: 17px; border-radius: 50%; background: var(--rt-hol-badge); color: #FFFFFF;
+    border: 1.5px solid var(--card); font-size: 10px; font-weight: 800; line-height: 1; pointer-events: none;
+  }
+
+  /* 매장별 휴무 설정 (v44) */
+  .rt-hol-link {
+    margin-left: auto; flex: none; min-height: 20px; padding: 1px 7px;
+    border: 1px solid var(--box-border); border-radius: 999px; background: var(--card); color: var(--teal-strong);
+    font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; cursor: pointer;
+  }
+  .rt-hol-link:active { transform: scale(.96); }
+  .rt-hol-link:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-hol-modal { max-height: 84vh; display: flex; flex-direction: column; gap: 6px; }
+  .rt-hol-sub { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+  .rt-hol-list { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  .rt-hol-rowwrap { display: flex; flex-direction: column; gap: 4px; }
+  .rt-hol-row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--b3-tile-border); border-radius: 12px; background: var(--card); min-width: 0; }
+  .rt-hol-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rt-hol-name { font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-hol-meta { font-size: 11px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-hol-sel { flex: none; min-height: 36px; padding: 0 6px; border: 1.5px solid var(--box-border); border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800; }
+  .rt-hol-dates { width: 100%; min-height: 36px; padding: 0 8px; border: 1.5px solid var(--box-border); border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; }
+
+  /* 팀 일정 월간 달력 점 — 크고 선명하게 (v44) */
+  .tcm-dots { min-height: 9px; gap: 3px; align-items: center; }
+  .tcm-dot { width: 8px; height: 8px; background: var(--tcm-dot); box-shadow: 0 0 0 1px var(--card); }
+  .tcm-dot.is-mine { background: var(--tcm-dot-mine); }
+  .tcm-day.is-sel .tcm-dot { box-shadow: 0 0 0 1.5px #FFFFFF; }
+  .tcm-day.is-out .tcm-dot { opacity: .55; }
 </style>
 </head>
 <body data-tab="home">
@@ -5664,6 +5728,7 @@
         <div class="rt-store-head" id="rtStoreHead">
           <span class="rt-store-cap">매장명</span>
           <span class="rt-store-note" id="rtStoreNote">누른 순서대로 1, 2, 3… 들어가요</span>
+          <button class="rt-hol-link" id="rtHolOpen" type="button" aria-label="매장별 정기휴무 설정">휴무 설정</button>
         </div>
         <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
         <details class="rt-auto" id="rtAuto">
@@ -5709,6 +5774,19 @@
   </section>
 
 </main>
+
+<div class="modal-backdrop sheet-backdrop" id="rtHolBackdrop" hidden>
+  <div class="sheet-modal rt-hol-modal" role="dialog" aria-modal="true" aria-labelledby="rtHolTitle">
+    <div class="form-head">
+      <div class="form-title" id="rtHolTitle">매장별 정기휴무</div>
+      <button class="form-close" id="rtHolClose" type="button" aria-label="휴무 설정 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="rt-hol-sub">자동(기본)은 롯데마트·홈플러스·이마트 공식 휴무일이에요. 지자체·임시 변경 등 예외만 바꿔 주세요.</div>
+    <div class="rt-hol-list" id="rtHolList"></div>
+  </div>
+</div>
 
 <nav class="sub-back" id="subBack" aria-label="화면 이동" hidden>
   <button class="sub-back-btn" id="subBackBtn" type="button" aria-label="이전 화면으로 돌아가기">
@@ -12766,6 +12844,185 @@
   // v25: 기타 → 대체휴무 교체 + 연차·오전반차·오후반차 추가. '기타'는 예전 저장값 호환용으로만 남긴다.
   var RT_TYPES = ['직출', '본사', '정기휴무', '대체휴무', '연차', '오전반차', '오후반차', '기타'];
   var RT_EDIT_SUFFIX = ' (수정)';
+  // ---- v44: 대형마트 정기휴무 자동 표시 + 주말·법정공휴일 색 ----
+  var VG_HOLIDAY_KEY = 'vg_holiday_overrides';
+  var VG_HOLIDAY_INLINE = {"version":"v44-2026-12_2027-01","generatedAt":"2026-12-24","note":"롯데마트·홈플러스·이마트 6명 SV 담당 지점 정기휴무. 이마트=공식 API(2027-01 전체·2026-12 남은 날짜)와 공식 기준 12월 전체 정리 대조, 롯데마트·홈플러스=공식 매장 안내 2026-12 + 확인된 정기휴무 규칙. 2027-01 공식 게시 전인 롯데마트·홈플러스는 janPredicted=true(규칙으로 계산).","publicHolidays":{"2026-01-01":"신정","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"대체공휴일(삼일절)","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"대체공휴일(부처님오신날)","2026-06-03":"전국동시지방선거","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일(광복절)","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"대체공휴일(개천절)","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일(설날)","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"대체공휴일(노동절)","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일(제헌절)","2027-08-15":"광복절","2027-08-16":"대체공휴일(광복절)","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일(개천절)","2027-10-09":"한글날","2027-10-11":"대체공휴일(한글날)","2027-12-25":"성탄절","2027-12-27":"대체공휴일(성탄절)"},"stores":{"상봉홈플러스":{"chain":"homeplus","name":"홈플러스 서울상봉점","branch":"077호점(상봉홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=652","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"수원영통홈플러스":{"chain":"homeplus","name":"홈플러스 영통점","branch":"015호점(수원영통홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=669","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"금천홈플러스":{"chain":"homeplus","name":"홈플러스 금천점","branch":"019호점(금천홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=606","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"북수원홈플러스":{"chain":"homeplus","name":"홈플러스 북수원점","branch":"028호점(북수원홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=587","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"평촌홈플러스":{"chain":"homeplus","name":"홈플러스 평촌점","branch":"032호점(평촌홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=630","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"다산이마트":{"chain":"emart","name":"이마트 다산점","branch":"034호점(다산이마트점)(C)","owner":"양은진","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1086","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"고잔이마트":{"chain":"emart","name":"이마트 안산고잔점","branch":"037호점(고잔이마트점)(C)","owner":"양은진","pattern":"2·4주 일","verified":true,"dates":["2026-12-10","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1044","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01","note":"12월은 2주 목(12/10) 예외, 2027년 1월 공식 1/10·1/24(일)"},"이천롯데마트":{"chain":"lottemart","name":"롯데마트 이천점","branch":"058호점(이천롯데마트점)(C)","owner":"양은진","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"화성봉담이마트":{"chain":"emart","name":"이마트 화성봉담점","branch":"081호점(화성봉담이마트점)(C)","owner":"양은진","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1126","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"안산롯데마트":{"chain":"lottemart","name":"롯데마트 안산점","branch":"082호점(안산롯데마트점)(C)","owner":"양은진","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"매월 10일·4주 일","verified":true,"dates":["2026-12-10","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":"https://namu.wiki/w/롯데마트%20안산점"},"시흥배곧롯데마트":{"chain":"lottemart","name":"롯데마트 시흥배곧점","branch":"119호점(시흥배곧롯데마트점)(C)","owner":"양은진","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"시흥롯데마트":{"chain":"lottemart","name":"롯데마트 시흥점","branch":"123호점(시흥롯데마트점)(C)","owner":"양은진","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"왕십리이마트":{"chain":"emart","name":"이마트 왕십리점","branch":"124호점(왕십리이마트점)(C)","owner":"양은진","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1090","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"시화홈플러스":{"chain":"homeplus","name":"홈플러스 시화점","branch":"146호점(시화홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=656","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"의왕롯데마트":{"chain":"lottemart","name":"롯데마트 의왕점","branch":"147호점(의왕롯데마트점)(C)","owner":"양은진","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"오산홈플러스":{"chain":"homeplus","name":"홈플러스 오산점","branch":"153호점(오산홈플러스점)(C)","owner":"양은진","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=648","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"양덕롯데마트":{"chain":"lottemart","name":"롯데마트 양덕점","branch":"110호점(양덕롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"부산연제이마트":{"chain":"emart","name":"이마트 연제점","branch":"004호점(부산연제이마트점)(C)","owner":"정연우","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1036","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"목포남악롯데마트":{"chain":"lottemart","name":"롯데마트 남악점","branch":"021호점(목포남악롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"목포맥스롯데마트":{"chain":"lottemart","name":"롯데마트 맥스 목포점","branch":"036호점(목포맥스롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"진주이마트":{"chain":"emart","name":"이마트 진주점","branch":"046호점(진주이마트점)(C)","owner":"정연우","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1021","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"진주롯데마트":{"chain":"lottemart","name":"롯데마트 진주점","branch":"050호점(진주롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"부산사상롯데마트":{"chain":"lottemart","name":"롯데마트 사상점","branch":"068호점(부산사상롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"양산이마트":{"chain":"emart","name":"이마트 양산점","branch":"071호점(양산이마트점)(C)","owner":"정연우","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1056","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"동래롯데마트":{"chain":"lottemart","name":"롯데마트 동래점","branch":"072호점(동래롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"창원홈플러스":{"chain":"homeplus","name":"홈플러스 창원점","branch":"085호점(창원홈플러스점)(C)","owner":"정연우","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=621","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"아시아드홈플러스":{"chain":"homeplus","name":"홈플러스 아시아드점","branch":"091호점(아시아드홈플러스점)(C)","owner":"정연우","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=660","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"부산금정이마트":{"chain":"emart","name":"이마트 금정점","branch":"104호점(부산금정이마트점)(C)","owner":"정연우","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1046","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"부산화명롯데마트":{"chain":"lottemart","name":"롯데마트 화명점","branch":"116호점(부산화명롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"창원이마트":{"chain":"emart","name":"이마트 창원점","branch":"118호점(창원이마트점)(C)","owner":"정연우","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1040","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"마산롯데마트":{"chain":"lottemart","name":"롯데마트 마산점","branch":"120호점(마산롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"광복롯데마트":{"chain":"lottemart","name":"롯데마트 광복점","branch":"128호점(광복롯데마트점)(C)","owner":"정연우","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"해운대이마트":{"chain":"emart","name":"이마트 해운대점","branch":"149호점(해운대이마트점)(C)","owner":"정연우","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1018","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"익산롯데마트":{"chain":"lottemart","name":"롯데마트 익산점","branch":"038호점(익산롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"동구미이마트":{"chain":"emart","name":"이마트 동구미점","branch":"002호점(동구미이마트점)(C)","owner":"문수익","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1122","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"세종홈플러스":{"chain":"homeplus","name":"홈플러스 세종점","branch":"018호점(세종홈플러스점)(C)","owner":"문수익","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=653","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"울산롯데마트":{"chain":"lottemart","name":"롯데마트 울산점","branch":"025호점(울산롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2주 수·4주 일","verified":true,"dates":["2026-12-09","2026-12-27","2027-01-13","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":"https://ismartopen.com/lottemart"},"당진롯데마트":{"chain":"lottemart","name":"롯데마트 당진점","branch":"026호점(당진롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"서산롯데마트":{"chain":"lottemart","name":"롯데마트 서산점","branch":"042호점(서산롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"군산롯데마트":{"chain":"lottemart","name":"롯데마트 군산점","branch":"045호점(군산롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"서귀포홈플러스":{"chain":"homeplus","name":"홈플러스 서귀포점","branch":"065호점(서귀포홈플러스점)(C)","owner":"문수익","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2주 금·4주 토","verified":true,"dates":["2026-12-11","2026-12-26","2027-01-08","2027-01-23"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=567","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":"https://ismartopen.com/homeplus"},"구미롯데마트":{"chain":"lottemart","name":"롯데마트 구미점","branch":"067호점(구미롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"대덕롯데마트":{"chain":"lottemart","name":"롯데마트 대덕점","branch":"070호점(대덕롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"구미홈플러스":{"chain":"homeplus","name":"홈플러스 구미점","branch":"097호점(구미홈플러스점)(C)","owner":"문수익","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=604","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"청주이마트":{"chain":"emart","name":"이마트 청주점","branch":"112호점(청주이마트점)(C)","owner":"문수익","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1009","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"서산이마트":{"chain":"emart","name":"이마트 서산점","branch":"121호점(서산이마트점)(C)","owner":"문수익","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1124","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"울산홈플러스":{"chain":"homeplus","name":"홈플러스 울산점","branch":"131호점(울산홈플러스점)(C)","owner":"문수익","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2주 수·4주 일","verified":true,"dates":["2026-12-09","2026-12-27","2027-01-13","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=674","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":"https://ismartopen.com/homeplus"},"서청주롯데마트":{"chain":"lottemart","name":"롯데마트 서청주점","branch":"133호점(서청주롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"서대전롯데마트":{"chain":"lottemart","name":"롯데마트 서대전점","branch":"136호점(서대전롯데마트점)(C)","owner":"문수익","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"칠성이마트":{"chain":"emart","name":"이마트 칠성점","branch":"008호점(칠성이마트점)(C)","owner":"김진오","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1037","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"월배이마트":{"chain":"emart","name":"이마트 월배점","branch":"013호점(월배이마트점)(C)","owner":"김진오","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1027","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"대구율하롯데마트":{"chain":"lottemart","name":"롯데마트 대구율하점","branch":"033호점(대구율하롯데마트점)(C)","owner":"김진오","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"김천롯데마트":{"chain":"lottemart","name":"롯데마트 김천점","branch":"041호점(김천롯데마트점)(C)","owner":"김진오","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"천안성정롯데마트":{"chain":"lottemart","name":"롯데마트 성정점","branch":"043호점(천안성정롯데마트점)(C)","owner":"김진오","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"김천이마트":{"chain":"emart","name":"이마트 김천점","branch":"057호점(김천이마트점)(C)","owner":"김진오","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1007","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"반야월이마트":{"chain":"emart","name":"이마트 반야월점","branch":"061호점(반야월이마트점)(C)","owner":"김진오","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1058","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"충주롯데마트":{"chain":"lottemart","name":"롯데마트 충주점","branch":"086호점(충주롯데마트점)(C)","owner":"김진오","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"매월 10일·25일","verified":true,"dates":["2026-12-10","2026-12-25","2027-01-10","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":"https://www.daangn.com/kr/local-profile/롯데마트-충주점-6t8kpxwq5262/"},"칠곡홈플러스":{"chain":"homeplus","name":"홈플러스 칠곡점","branch":"102호점(칠곡홈플러스점)(C)","owner":"김진오","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=627","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"천안터미널이마트":{"chain":"emart","name":"이마트 천안터미널점","branch":"107호점(천안터미널이마트점)(C)","owner":"김진오","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1114","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"안동이마트":{"chain":"emart","name":"이마트 안동점","branch":"114호점(안동이마트점)(C)","owner":"김진오","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1061","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"성서홈플러스":{"chain":"homeplus","name":"홈플러스 성서점","branch":"143호점(성서홈플러스점)(C)","owner":"김진오","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 월","verified":true,"dates":["2026-12-14","2026-12-28","2027-01-11","2027-01-25"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=571","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"상주이마트":{"chain":"emart","name":"이마트 상주점","branch":"148호점(상주이마트점)(C)","owner":"김진오","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1081","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"제천이마트":{"chain":"emart","name":"이마트 제천점","branch":"155호점(제천이마트점)(C)","owner":"김진오","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1109","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"인하홈플러스":{"chain":"homeplus","name":"홈플러스 인하점","branch":"007호점(인하홈플러스점)(C)","owner":"조승현","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=682","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"청라홈플러스":{"chain":"homeplus","name":"홈플러스 인천청라점","branch":"016호점(청라홈플러스점)(C)","owner":"조승현","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=650","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"김포공항롯데마트":{"chain":"lottemart","name":"롯데마트 김포공항점","branch":"035호점(김포공항롯데마트점)(C)","owner":"조승현","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"인천계양롯데마트":{"chain":"lottemart","name":"롯데마트 계양점","branch":"048호점(인천계양롯데마트점)(C)","owner":"조승현","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"화정이마트":{"chain":"emart","name":"이마트 화정점","branch":"052호점(화정이마트점)(C)","owner":"조승현","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1096","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"은평이마트":{"chain":"emart","name":"이마트 은평점","branch":"060호점(은평이마트점)(C)","owner":"조승현","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1033","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"인천계양이마트":{"chain":"emart","name":"이마트 계양점","branch":"073호점(인천계양이마트점)(C)","owner":"조승현","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1098","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"김포한강롯데마트":{"chain":"lottemart","name":"롯데마트 김포한강점","branch":"079호점(김포한강롯데마트점)(C)","owner":"조승현","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"동해이마트":{"chain":"emart","name":"이마트 동해점","branch":"092호점(동해이마트점)(C)","owner":"조승현","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1052","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"춘천롯데마트":{"chain":"lottemart","name":"롯데마트 춘천점","branch":"095호점(춘천롯데마트점)(C)","owner":"조승현","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"강서홈플러스":{"chain":"homeplus","name":"홈플러스 강서점","branch":"106호점(강서홈플러스점)(C)","owner":"조승현","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=595","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"인천삼산롯데마트":{"chain":"lottemart","name":"롯데마트 삼산점","branch":"142호점(인천삼산롯데마트점)(C)","owner":"조승현","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""},"인천연수이마트":{"chain":"emart","name":"이마트 연수점","branch":"145호점(인천연수이마트점)(C)","owner":"조승현","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1042","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"월드컵홈플러스":{"chain":"homeplus","name":"홈플러스 월드컵점","branch":"152호점(월드컵홈플러스점)(C)","owner":"조승현","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=677","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"의정부홈플러스":{"chain":"homeplus","name":"홈플러스 의정부점","branch":"049호점(의정부홈플러스점)(C)","owner":"박희광","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=679","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"진접이마트":{"chain":"emart","name":"이마트 진접점","branch":"084호점(진접이마트점)(C)","owner":"박희광","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1115","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"포천이마트":{"chain":"emart","name":"이마트 포천점","branch":"138호점(포천이마트점)(C)","owner":"박희광","pattern":"2·4주 수","verified":true,"dates":["2026-12-09","2026-12-23","2027-01-13","2027-01-27"],"decVerified":true,"janVerified":true,"janPredicted":false,"source":"https://emartapp.emart.com/branch/view.do?id=1111","sourceDec":"https://emart.kinfo.co.kr/2026-12/","sourceJan":"https://store.emart.com/branch/holidayList.do?year=2027&month=01"},"강동홈플러스":{"chain":"homeplus","name":"홈플러스 강동점","branch":"024호점(강동홈플러스점)(C)","owner":"박희광","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=593","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"방학홈플러스":{"chain":"homeplus","name":"홈플러스 방학점","branch":"054호점(방학홈플러스점)(C)","owner":"박희광","operating":true,"janNote":"2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://my.homeplus.co.kr/store/store_detail?storId=579","sourceDec":"https://homeplus.kinfo.co.kr/2026-12/","sourceJan":""},"중계롯데마트":{"chain":"lottemart","name":"롯데마트 중계점","branch":"062호점(중계롯데마트점)(C)","owner":"박희광","janNote":"2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산","pattern":"2·4주 일","verified":true,"dates":["2026-12-13","2026-12-27","2027-01-10","2027-01-24"],"decVerified":true,"janVerified":false,"janPredicted":true,"source":"https://company.lottemart.com/shop/shop_search.asp","sourceDec":"https://lottemart.kinfo.co.kr/2026-12/","sourceJan":""}},"unverified":[]};
+  var vgHolData = VG_HOLIDAY_INLINE || { stores: {}, publicHolidays: {} };
+  var VG_HOL_OPTIONS = [
+    ['auto', '자동(기본)'], ['2·4주 일', '2·4주 일'], ['2·4주 수', '2·4주 수'], ['1·3주 일', '1·3주 일'], ['none', '없음'], ['dates', '직접 날짜']
+  ];
+  // getDay() 기준: 일 0 · 월 1 · 화 2 · 수 3 · 목 4 · 금 5 · 토 6
+  var VG_HOL_PAT = {
+    '2·4주 일': [[0, 2], [0, 4]], '2·4주 월': [[1, 2], [1, 4]], '2·4주 수': [[3, 2], [3, 4]],
+    '2·4주 목': [[4, 2], [4, 4]], '2·4주 금': [[5, 2], [5, 4]], '2·4주 토': [[6, 2], [6, 4]],
+    '1·3주 일': [[0, 1], [0, 3]], '2주 수·4주 일': [[3, 2], [0, 4]], '2주 금·4주 토': [[5, 2], [6, 4]]
+  };
+  function vgHolMatchPattern(ymd, pattern) {
+    var d = rtParseYmd(ymd);
+    if (!d || !pattern) return false;
+    if (pattern === '매월 10일·25일') return d.getDate() === 10 || d.getDate() === 25;
+    if (pattern === '매월 10일·4주 일') return d.getDate() === 10 || (d.getDay() === 0 && Math.ceil(d.getDate() / 7) === 4);
+    var rule = VG_HOL_PAT[pattern];
+    if (!rule) return false;
+    var nth = Math.ceil(d.getDate() / 7);
+    for (var i = 0; i < rule.length; i++) if (d.getDay() === rule[i][0] && nth === rule[i][1]) return true;
+    return false;
+  }
+  function vgHolCoreOfStore(store) {
+    var full = String((store && store.full) || '');
+    var groups = full.match(/\(([^()]*)\)/g) || [];
+    var base = '';
+    for (var i = 0; i < groups.length; i++) {
+      var inner = groups[i].slice(1, -1).replace(/\s+/g, '');
+      if (inner.length >= 2 && inner.toUpperCase() !== 'C') { base = inner; break; }
+    }
+    if (!base) base = String((store && store.name) || '').replace(/\s+/g, '');
+    return base.replace(/점$/, '');
+  }
+  function vgHolRecFor(store) {
+    var d = vgHolData && vgHolData.stores;
+    if (!d || !store) return null;
+    var k = vgHolCoreOfStore(store);
+    if (d[k]) return d[k];
+    // 전체 호점명이 비었거나 형식이 다를 때: 짧은 이름 + 브랜드(홈플러스/롯데마트/이마트)로 찾기
+    var nm = String(store.name || '').replace(/\s+/g, '').replace(/점$/, '');
+    var full = String(store.full || '') + ' ' + String(store.name || '');
+    var brand = /홈플러스/.test(full) ? 'H' : (/롯데마트/.test(full) ? 'L' : (/이마트/.test(full) ? 'E' : ''));
+    if (nm && brand) {
+      for (var key in d) {
+        if (!Object.prototype.hasOwnProperty.call(d, key)) continue;
+        var r = d[key];
+        var rb = r.chain === 'homeplus' ? 'H' : (r.chain === 'lottemart' ? 'L' : 'E');
+        if (rb !== brand) continue;
+        var short = String(r.name || '').replace(/^홈플러스\s*|^롯데마트\s*|^이마트\s*/, '').replace(/점$/, '').replace(/\s+/g, '');
+        if (short === nm || String(r.name || '').replace(/\s+/g, '') === full.replace(/\s+/g, '')) return r;
+      }
+    }
+    return null;
+  }
+  function vgHolOverrides() {
+    var raw = read(VG_HOLIDAY_KEY);
+    if (!raw) return {};
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function vgHolSetOverride(id, val) {
+    var o = vgHolOverrides();
+    id = String(id);
+    if (val == null || val === '' || val === 'auto') delete o[id]; else o[id] = val;
+    try {
+      if (Object.keys(o).length) write(VG_HOLIDAY_KEY, JSON.stringify(o));
+      else window.localStorage.removeItem(VG_HOLIDAY_KEY);
+    } catch (e) {}
+  }
+  function vgPubHolidayName(ymd) {
+    var m = (vgHolData && vgHolData.publicHolidays) || {};
+    return m[ymd] || '';
+  }
+  function vgHolIsHoliday(store, ymd) {
+    if (!store || !ymd) return false;
+    var ov = vgHolOverrides()[String(store.id)];
+    if (ov) {
+      if (ov === 'none') return false;
+      if (typeof ov === 'object') return (ov.mode === 'dates' && Array.isArray(ov.dates) && ov.dates.indexOf(ymd) >= 0);
+      if (ov === 'dates') return false;
+      return vgHolMatchPattern(ymd, String(ov));
+    }
+    var rec = vgHolRecFor(store);
+    if (!rec) return false;
+    if (rec.dates && rec.dates.indexOf(ymd) >= 0) return true;
+    var ym = ymd.slice(0, 7), monthKnown = false;
+    if (rec.dates) for (var i = 0; i < rec.dates.length; i++) if (String(rec.dates[i]).slice(0, 7) === ym) { monthKnown = true; break; }
+    if (monthKnown) return false;   // 그 달 날짜 목록(예외 포함)이 있으면 그것만 신뢰
+    return vgHolMatchPattern(ymd, rec.pattern);
+  }
+  function vgHolRenderList() {
+    var host = $('rtHolList');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!state.stores.length) {
+      var em = document.createElement('div'); em.className = 'rt-hol-sub'; em.textContent = '등록된 매장이 없어요.'; host.appendChild(em); return;
+    }
+    var ovs = vgHolOverrides();
+    state.stores.forEach(function (s) {
+      var rec = vgHolRecFor(s);
+      var ov = ovs[String(s.id)];
+      var mode = 'auto';
+      if (ov === 'none') mode = 'none';
+      else if (typeof ov === 'string' && ov !== 'auto') mode = ov;
+      else if (ov && typeof ov === 'object' && ov.mode === 'dates') mode = 'dates';
+      var wrap = document.createElement('div'); wrap.className = 'rt-hol-rowwrap';
+      var row = document.createElement('div'); row.className = 'rt-hol-row';
+      var info = document.createElement('div'); info.className = 'rt-hol-info';
+      var nm = document.createElement('div'); nm.className = 'rt-hol-name'; nm.textContent = rtStoreLabel(s) + ' · ' + String(s.name || '');
+      var meta = document.createElement('div'); meta.className = 'rt-hol-meta';
+      meta.textContent = rec ? (rec.name + ' · ' + (mode === 'auto' ? rec.pattern : (mode === 'none' ? '휴무 없음' : '직접 설정'))) : '대형마트 자동 정보 없음(직접 설정 가능)';
+      info.appendChild(nm); info.appendChild(meta);
+      var sel = document.createElement('select'); sel.className = 'rt-hol-sel';
+      sel.setAttribute('data-hol-id', String(s.id)); sel.setAttribute('aria-label', s.name + ' 정기휴무 설정');
+      VG_HOL_OPTIONS.forEach(function (o) {
+        var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1];
+        if (o[0] === mode) op.selected = true;
+        sel.appendChild(op);
+      });
+      row.appendChild(info); row.appendChild(sel); wrap.appendChild(row);
+      if (mode === 'dates') {
+        var dtIn = document.createElement('input'); dtIn.type = 'text'; dtIn.className = 'rt-hol-dates';
+        dtIn.setAttribute('data-hol-dates-id', String(s.id));
+        dtIn.value = (ov && ov.dates) ? ov.dates.join(', ') : '';
+        dtIn.placeholder = '직접 날짜 (예: 2026-12-27, 2027-01-10)';
+        dtIn.setAttribute('aria-label', s.name + ' 직접 휴무 날짜');
+        wrap.appendChild(dtIn);
+      }
+      host.appendChild(wrap);
+    });
+  }
+  function vgHolLoad() {
+    try {
+      if (typeof fetch !== 'function') return;
+      fetch('./holidays.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (j && j.stores && typeof j.stores === 'object') {
+          vgHolData = j;
+          if (typeof rtRenderTabs === 'function') { rtRenderTabs(); rtRenderEditor(); }
+          var bd = $('rtHolBackdrop');
+          if (bd && !bd.hidden) vgHolRenderList();
+        }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function vgHolInit() {
+    var open = $('rtHolOpen');
+    if (open) open.addEventListener('click', function () { var bd = $('rtHolBackdrop'); if (!bd) return; bd.hidden = false; vgHolRenderList(); });
+    var close = $('rtHolClose');
+    if (close) close.addEventListener('click', function () { var bd = $('rtHolBackdrop'); if (bd) bd.hidden = true; });
+    var bd = $('rtHolBackdrop');
+    if (bd) bd.addEventListener('click', function (ev) { if (ev.target === bd) bd.hidden = true; });
+    var list = $('rtHolList');
+    if (list) list.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute('data-hol-id') != null) {
+        var id = t.getAttribute('data-hol-id'), v = t.value;
+        if (v === 'dates') {
+          var st = rtStoreById(id), rec = st ? vgHolRecFor(st) : null, cur = vgHolOverrides()[id];
+          var dates = (cur && cur.dates) ? cur.dates : ((rec && rec.dates) ? rec.dates.slice() : []);
+          vgHolSetOverride(id, { mode: 'dates', dates: dates });
+        } else vgHolSetOverride(id, v);
+        vgHolRenderList(); rtRenderTabs(); rtRenderEditor();
+      } else if (t && t.getAttribute && t.getAttribute('data-hol-dates-id') != null) {
+        var did = t.getAttribute('data-hol-dates-id');
+        var parts = String(t.value || '').split(/[,\s]+/), out = [];
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i].replace(/[./]/g, '-');
+          var d = rtParseYmd(p);
+          if (d && out.indexOf(rtYmd(d)) === -1) out.push(rtYmd(d));
+        }
+        vgHolSetOverride(did, { mode: 'dates', dates: out });
+        t.value = out.join(', ');
+        rtRenderTabs(); rtRenderEditor();
+      }
+    });
+    vgHolLoad();
+  }
+
 
   // 제목 끝에 붙는 (수정) 표시 — 켜면 '(수정)'을 붙이고, 끄면 떼어 낸다. 두 번 붙지 않는다.
   function rtHasEditMark(t) { return /\(\s*수정\s*\)/.test(String(t || '')); }
@@ -12855,6 +13112,10 @@
     var m = rtMondayDate();
     var d = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i);
     return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+  function rtDateOfDay(i) {
+    var m = rtMondayDate();
+    return new Date(m.getFullYear(), m.getMonth(), m.getDate() + i);
   }
   function rtStoreById(id) {
     var key = String(id);
@@ -12956,8 +13217,12 @@
       b.querySelector('.rt-day-date').textContent = rtDayDate(i);
       var on = i === rt.sel;
       b.classList.toggle('is-active', on);
+      var dObj = rtDateOfDay(i), ymdDay = rtYmd(dObj), holName = vgPubHolidayName(ymdDay);
+      b.classList.toggle('is-sat', dObj.getDay() === 6);
+      b.classList.toggle('is-sun', dObj.getDay() === 0);
+      b.classList.toggle('is-hol', !!holName);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.setAttribute('aria-label', RT_DAYS[i] + ' ' + rtDayDate(i) + ' ' + rtDayStateText(rt.days[i]));
+      b.setAttribute('aria-label', RT_DAYS[i] + ' ' + rtDayDate(i) + (holName ? ' ' + holName : '') + ' ' + rtDayStateText(rt.days[i]));
     });
     if (typeof rtRenderLive === 'function') rtRenderLive();
   }
@@ -12977,14 +13242,16 @@
     state.stores.forEach(function (s) {
       var id = String(s.id);
       var idx = day.stores.indexOf(id);
+      var holHere = vgHolIsHoliday(s, rtYmd(rtDateOfDay(rt.sel)));
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'rt-store' + (idx >= 0 ? ' is-on' : '');
+      b.className = 'rt-store' + (idx >= 0 ? ' is-on' : '') + (holHere ? ' is-holiday' : '');
       b.dataset.id = id;
+      if (holHere) b.dataset.holiday = '1';
       b.setAttribute('aria-pressed', idx >= 0 ? 'true' : 'false');
-      b.setAttribute('aria-label', s.name + ' 매장 선택' + (idx >= 0 ? ' (순서 ' + (idx + 1) + ')' : ''));
-      b.title = s.name;
-      b.innerHTML = '<span class="rt-store-label"></span><span class="rt-store-num" aria-hidden="true"></span>';
+      b.setAttribute('aria-label', s.name + ' 매장 선택' + (idx >= 0 ? ' (순서 ' + (idx + 1) + ')' : '') + (holHere ? ' · ' + rtDayDate(rt.sel) + ' 정기휴무' : ''));
+      b.title = s.name + (holHere ? ' · ' + rtDayDate(rt.sel) + ' 정기휴무' : '');
+      b.innerHTML = '<span class="rt-store-label"></span><span class="rt-store-num" aria-hidden="true"></span>' + (holHere ? '<span class="rt-store-hol" aria-hidden="true">휴</span>' : '');
       b.querySelector('.rt-store-label').textContent = rtStoreLabel(s);
       b.querySelector('.rt-store-num').textContent = idx >= 0 ? String(idx + 1) : '';
       host.appendChild(b);
@@ -13249,6 +13516,7 @@
   function rtInit() {
     rtLoad();
     rtRenderAll();
+    vgHolInit();
 
     var lvTg = $('rtLiveToggle');
     if (lvTg) lvTg.addEventListener('click', rtToggleLive);
@@ -13278,6 +13546,8 @@
       var pos = day.stores.indexOf(id);
       if (pos >= 0) day.stores.splice(pos, 1);
       else day.stores.push(id);
+      var stHit = rtStoreById(id);
+      if (stHit && vgHolIsHoliday(stHit, rtYmd(rtDateOfDay(rt.sel)))) snack('⚠ ' + rtStoreLabel(stHit) + '은 ' + rtDayDate(rt.sel) + ' 정기휴무예요');
       rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
     });
     $('rtMemo').addEventListener('input', function () {
