@@ -10,6 +10,7 @@
       var t = window.localStorage.getItem('vg_theme');
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
       if (window.localStorage.getItem('vg_density') === 'compact') document.documentElement.classList.add('compact-mode');
+      if (window.localStorage.getItem('vg_hand_side') === 'left') document.documentElement.classList.add('hand-left');
     } catch (e) {}
   })();
 </script>
@@ -923,17 +924,48 @@
   .calc-label { font-size: 15px; font-weight: 500; min-width: 0; }
   .calc-val { min-width: 52px; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
 
-  .res-card { padding: 14px 16px 16px; }
-  .res-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; }
-  .res-row + .res-row { border-top: 1px solid var(--row-rule); }
-  .res-label { font-size: 14px; color: var(--quiet); }
-  .res-val { font-size: 19px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* v37: 기준 설정 — 2열 × 4행 컴팩트 그리드
+     (기준월·총일수 / 연차·공휴일 / 정기휴무·내근작업 / 특수작업·신규점 지원) */
+  .days-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+  .days-grid .calc-row {
+    flex-direction: column; align-items: stretch; justify-content: center;
+    gap: 4px; min-height: 0; padding: 8px 8px 9px;
+  }
+  .days-grid .calc-row + .calc-row { border-top: 0; }
+  .days-grid .calc-row:nth-child(even) { border-left: 1px solid var(--row-rule); }
+  .days-grid .calc-row:nth-child(n+3) { border-top: 1px solid var(--row-rule); }
+  .days-grid .calc-label {
+    font-size: 13.5px; font-weight: 600; color: var(--quiet); text-align: center;
+    line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .days-grid .stepper { width: 100%; justify-content: space-between; }
+  .days-grid .calc-val { flex: 1 1 auto; min-width: 0; padding: 0 2px; }
+  .days-grid .step-sm { width: 38px; height: 38px; border-radius: 12px; }
+  .days-grid .step-sm .glyph { width: 16px; height: 16px; }
+
+  /* v37: 자동 계산 — 2열 × 2행 컴팩트 타일 (근무일 · 매장방문목표수 · 매장별 목표 합계 · 배분 잔여) */
+  .res-card { padding: 0; }
+  .res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res-cell {
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    min-width: 0; padding: 9px 12px 10px;
+  }
+  .res-cell:nth-child(even) { border-left: 1px solid var(--row-rule); }
+  .res-cell:nth-child(n+3) { border-top: 1px solid var(--row-rule); }
+  .res-label { font-size: 13.5px; font-weight: 600; color: var(--quiet); line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+  .res-val {
+    display: inline-flex; align-items: baseline; gap: 2px;
+    font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    white-space: nowrap; color: var(--text); font-variant-numeric: tabular-nums;
+  }
   .res-unit { font-size: 14px; font-weight: 600; color: var(--quiet); margin-left: 2px; }
-  .res-hero { align-items: center; padding: 10px 0 8px; }
-  .res-hero .res-label { font-size: 15px; font-weight: 600; color: var(--text); }
-  .res-hero .res-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--accent-strong); }
-  .res-hero .res-unit { font-size: 15px; color: var(--quiet); }
-  .res-note { margin-top: 8px; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+  .res-cell-hero .res-label { color: var(--text); }
+  .res-cell-hero .res-val { font-size: 28px; color: var(--accent-strong); }
+  .res-cell-hero .res-unit { font-size: 15px; }
+  .res-alloc { align-items: center; }
+  .res-alloc .state-tag { font-size: 14px; padding: 3px 11px; }
+  .report-cap { display: flex; align-items: center; gap: 5px; margin-top: 16px; color: var(--text); font-weight: 700; }
+  .report-cap .glyph { width: 16px; height: 16px; color: var(--accent-strong); }
 
   .state-tag {
     display: inline-flex; align-items: center;
@@ -3052,10 +3084,12 @@
   .qf-mc-hint { font-size: 12px; font-weight: 700; color: var(--quiet); }
   .qf-mc-item .qf-field { margin-top: 0; }
   .qf-mc-item .qf-input { background: var(--card); }
-  .qf-mc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  /* v37: 2. 매니저명 | 3. 매니저 연락처 — 연락처 칸을 넓게(1fr 1.4fr) 010-XXXX-XXXX 13자가 잘리지 않게 */
+  .qf-mc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; min-width: 0; }
   .qf-mc-pair .qf-mc-item { padding: 9px 9px 10px; }
   .qf-mc-pair .qf-mc-title { font-size: 14px; }
   .qf-mc-pair .qf-input { padding: 0 9px; font-size: 15.5px; }
+  .qf-mc-pair .qf-phone { padding: 0 8px; font-size: 15px; letter-spacing: 0; }
   /* v21: 4번 매니저 이메일 주소 — [아이디] @ [도메인 선택 ▾] 한 줄 + 직접 입력 도메인 칸 */
   .qf-mc-email { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.08fr); align-items: center; gap: 6px; min-width: 0; }
   .qf-mc-email .qf-field { margin-top: 0; min-width: 0; }
@@ -3260,18 +3294,23 @@
   html.compact-mode .total-unit { font-size: 13px; }
   html.compact-mode .total-basis { padding-top: 6px; }
   html.compact-mode .section-cap { margin: 8px 4px 5px; font-size: 12px; }
-  html.compact-mode .calc-card { padding: 2px 12px; }
-  html.compact-mode .calc-row { padding: 5px 0; }
-  html.compact-mode .calc-label { font-size: 13.5px; }
-  html.compact-mode .calc-val { font-size: 17px; }
   html.compact-mode .step-sm { width: 30px; height: 30px; }
-  html.compact-mode .res-card { padding: 8px 12px 10px; }
-  html.compact-mode .res-row { padding: 4px 0; }
-  html.compact-mode .res-label { font-size: 12.5px; }
-  html.compact-mode .res-val { font-size: 16px; }
-  html.compact-mode .res-hero { padding: 6px 0 4px; }
-  html.compact-mode .res-hero .res-val { font-size: 22px; }
-  html.compact-mode .res-note { margin-top: 4px; font-size: 11px; }
+  html.compact-mode .days-grid { padding: 0; }
+  html.compact-mode .days-grid .calc-row { gap: 2px; padding: 4px 6px 6px; }
+  html.compact-mode .days-grid .calc-label { font-size: 12.5px; }
+  html.compact-mode .days-grid .calc-val { font-size: 18px; }
+  html.compact-mode .days-grid .step-sm { width: 34px; height: 34px; border-radius: 11px; }
+  html.compact-mode .days-grid .step-sm .glyph { width: 15px; height: 15px; }
+  html.compact-mode .res-card { padding: 0; }
+  html.compact-mode .res-cell { padding: 5px 10px 6px; gap: 2px; }
+  html.compact-mode .res-label { font-size: 12px; }
+  html.compact-mode .res-val { font-size: 21px; }
+  html.compact-mode .res-cell-hero .res-val { font-size: 25px; }
+  html.compact-mode .res-unit { font-size: 12.5px; }
+  html.compact-mode .res-cell-hero .res-unit { font-size: 13px; }
+  html.compact-mode .res-alloc .state-tag { font-size: 12.5px; padding: 2px 9px; }
+  html.compact-mode .report-cap { margin-top: 5px; font-size: 12.5px; }
+  html.compact-mode .report-cap .glyph { width: 15px; height: 15px; }
   html.compact-mode .report-card { padding: 8px 10px 8px; }
   html.compact-mode .report-title { font-size: 14px; }
   html.compact-mode .report-meta { font-size: 11px; margin-top: 2px; }
@@ -3412,6 +3451,7 @@
   html.compact-mode .qf-mc-hint { font-size: 11px; }
   html.compact-mode .qf-mc-pair { gap: 5px; }
   html.compact-mode .qf-mc-pair .qf-input { padding: 0 7px; }
+  html.compact-mode .qf-mc-pair .qf-phone { padding: 0 8px; font-size: 14px; letter-spacing: 0; }
   html.compact-mode .qf-mc-period { gap: 4px; }
   html.compact-mode .qf-mc-period .qf-input { padding: 0 2px 0 7px; font-size: 13px; }
   html.compact-mode .qf-mc-tilde { font-size: 14px; }
@@ -3763,7 +3803,6 @@
   :root[data-theme="light"] .ms-row + .ms-row,
   :root[data-theme="light"] .ntc-body,
   :root[data-theme="light"] .calc-row + .calc-row,
-  :root[data-theme="light"] .res-row + .res-row,
   :root[data-theme="light"] .bulk-prev-row + .bulk-prev-row { border-top-color: #D6CBB8; }
   :root[data-theme="light"] .code-search,
   :root[data-theme="light"] .bulk-input,
@@ -4300,6 +4339,64 @@
   html.compact-mode .bulk-delall { min-height: 44px; padding: 6px 10px; border-radius: 13px; font-size: 14.5px; }
   html.compact-mode .bulk-danger-note { margin-top: 4px; font-size: 11.5px; }
 
+
+  /* v37: 매니저 계약 제목 줄 오른쪽 끝 ↺ 초기화 (2단계 확인: 정말 초기화? → 4초 자동 복귀) */
+  #qfMcCard > .qf-mc-headbar .sp-hint { flex: 1 1 100%; }
+  #qfMcCard > .qf-mc-headbar .qf-mc-reset {
+    flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1.5px solid var(--box-border); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+  }
+  #qfMcCard > .qf-mc-headbar .qf-mc-reset:active { transform: scale(.96); }
+  #qfMcCard > .qf-mc-headbar .qf-mc-reset:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  #qfMcCard > .qf-mc-headbar .qf-mc-reset.is-armed { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  html.compact-mode #qfMcCard > .qf-mc-headbar .qf-mc-reset { min-height: 34px; padding: 0 11px; font-size: 12.5px; }
+  /* 큰 글씨(WebView 글자 확대)일 때도 제목 줄 오른쪽 끝에 붙도록 */
+  html.bigtext #qfMcCard > .qf-mc-headbar { font-size: 14px; }
+  html.bigtext #qfMcCard > .qf-mc-headbar .qf-mc-reset { min-height: 30px; padding: 0 9px; font-size: 10.5px; }
+
+  /* ---- v37: 뒤로·홈 버튼 좌우 전환 (오른손/왼손) ---- */
+  .hand-toggle {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--b3-hero-border); background: var(--b3-pill-bg); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .hand-toggle:active { transform: scale(.96); }
+  .hand-toggle:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
+  /* 왼손: 왼쪽 아래로 옮기고 순서도 [🏠 홈] [← 뒤로] (모달 안 플로팅 버튼도 #subBack 이라 함께 반영) */
+  html.hand-left .sub-back {
+    right: auto;
+    left: max(12px, calc(50% - 360px + 10px));
+    flex-direction: row-reverse;
+  }
+  /* 상단 헤더 한 줄에 모두 들어가도록 버튼 패딩·간격을 살짝씩 줄임 */
+  .app-head { gap: 4px; }
+  .theme-toggle { padding: 0 8px 0 7px; }
+  .density-toggle { padding: 2px; }
+  .density-btn { padding: 0 6px; }
+  .manual-btn { padding: 0 6px; }
+  .hand-toggle { padding: 0 9px; }
+  html.compact-mode .hand-toggle { min-height: 36px; padding: 0 7px; font-size: 11.5px; }
+  html.compact-mode .app-head { gap: 3px; }
+  html.compact-mode .theme-toggle { padding: 0 8px 0 6px; }
+  html.compact-mode .density-btn { padding: 0 6px; }
+  html.compact-mode .manual-btn { padding: 0 6px; }
+  html.bigtext .hand-toggle { padding: 0 6px; font-size: 11px; }
+
+  /* ---- v37: 큰 글씨(WebView 글자 확대)에서도 근무일·목표 계산 첫 화면에 기준 설정 + 자동 계산 ---- */
+  html.bigtext .days-grid .calc-label { font-size: 11px; }
+  html.bigtext .days-grid .calc-val { font-size: 16px; }
+  html.bigtext .days-grid .step-sm { width: 30px; height: 30px; }
+  html.bigtext .res-label { font-size: 10.5px; }
+  html.bigtext .res-val { font-size: 18.5px; }
+  html.bigtext .res-cell-hero .res-val { font-size: 22px; }
+  html.bigtext .res-cell { padding: 4px 10px 5px; }
+  html.bigtext .res-alloc .state-tag { font-size: 11px; padding: 2px 8px; }
+  html.bigtext .section-cap { font-size: 11px; }
 </style>
 </head>
 <body data-tab="home">
@@ -4329,6 +4426,7 @@
   <symbol id="glyph-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4.5h6v2.6H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.8h17M8 3.2v3.8M16 3.2v3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-list" viewBox="0 0 24 24"><path d="M8.5 6.5h11.5M8.5 12h11.5M8.5 17.5h11.5M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.8h17M3.5 14.2h17M9 5v14.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="glyph-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-box" viewBox="0 0 24 24"><path d="M3.5 7.6L12 3.2l8.5 4.4v8.8L12 20.8l-8.5-4.4V7.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 7.6L12 12l8.5-4.4M12 12v8.8M7.7 5.4l8.6 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7M10 10.5v6M14 10.5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -4348,6 +4446,7 @@
       <button class="density-btn" type="button" data-density="compact" aria-pressed="false">작게</button>
       <button class="density-btn is-active" type="button" data-density="lg" aria-pressed="true">크게</button>
     </div>
+    <button class="hand-toggle" id="handToggle" type="button" aria-pressed="false" aria-label="뒤로·홈 버튼을 왼쪽으로 옮기기 (지금 오른손 배치)" title="뒤로·홈 버튼 위치: 오른손 (누르면 왼쪽)"><span id="handToggleLabel">오른손</span></button>
   </div>
 
   <!-- v33: 첫 진입(매장 0곳) [중요] 박스 — state.stores.length === 0 일 때만 (매장이 생기면 완전히 숨김) -->
@@ -4547,7 +4646,7 @@
     <div class="calc-grid">
       <div class="calc-col">
         <div class="section-cap">기준 설정</div>
-        <div class="card calc-card" id="daysCard">
+        <div class="card calc-card days-grid" id="daysCard">
           <div class="calc-row">
             <div class="calc-label">기준월</div>
             <div class="stepper">
@@ -4561,28 +4660,29 @@
       <div class="calc-col">
         <div class="section-cap">자동 계산</div>
         <div class="card res-card">
-          <div class="res-row">
-            <div class="res-label">근무일</div>
-            <div class="res-val"><span id="resWork">0</span><span class="res-unit">일</span></div>
+          <div class="res-grid">
+            <div class="res-cell">
+              <span class="res-label">근무일</span>
+              <span class="res-val"><span id="resWork">0</span><span class="res-unit">일</span></span>
+            </div>
+            <div class="res-cell res-cell-hero">
+              <span class="res-label">매장방문목표수</span>
+              <span class="res-val"><span id="resGoal">0</span><span class="res-unit">곳</span></span>
+            </div>
+            <div class="res-cell">
+              <span class="res-label">매장별 목표 합계</span>
+              <span class="res-val"><span id="resTarget">0</span><span class="res-unit">곳</span></span>
+            </div>
+            <div class="res-cell">
+              <span class="res-label">배분 잔여</span>
+              <span class="res-val res-alloc"><span class="state-tag is-warn" id="resAlloc">—</span></span>
+            </div>
           </div>
-          <div class="res-row res-hero">
-            <div class="res-label">매장방문목표수</div>
-            <div class="res-val"><span id="resGoal">0</span><span class="res-unit">곳</span></div>
-          </div>
-          <div class="res-row">
-            <div class="res-label">매장별 목표 합계</div>
-            <div class="res-val"><span id="resTarget">0</span><span class="res-unit">곳</span></div>
-          </div>
-          <div class="res-row">
-            <div class="res-label">배분 잔여</div>
-            <div><span class="state-tag is-warn" id="resAlloc">—</span></div>
-          </div>
-          <div class="res-note">근무일 = 총일수 − (연차·공휴일·정기휴무·내근작업·특수작업·신규점 지원)<br>매장방문목표수 = 근무일 × 3 · 배분 잔여 = 매장방문목표수 − 매장별 목표 합계</div>
         </div>
       </div>
     </div>
 
-    <div class="section-cap report-cap">팀장 보고용 표</div>
+    <div class="section-cap report-cap"><svg class="glyph" aria-hidden="true"><use href="#glyph-table"></use></svg><span>팀장 보고용 표</span></div>
     <div class="card report-card">
       <div class="report-head">
         <div class="report-title"><span id="repTitle"></span> 매장 방문 목표</div>
@@ -4866,9 +4966,10 @@
       <pre class="mcp-top-text" id="mcpTopText" hidden></pre>
     </div>
     <div class="sp-card qf-card" id="qfMcCard">
-      <div class="sp-label">
+      <div class="sp-label qf-mc-headbar">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
         <span>매니저 계약 정보 업로드</span>
+        <button class="qf-mc-reset" id="qfMcReset" type="button" aria-label="매니저 계약 입력값 초기화" aria-pressed="false">↺ 초기화</button>
         <span class="sp-hint">순서대로 하나씩 체크하세요</span>
       </div>
         <div class="qf-contract" id="qfContractBlock">
@@ -5705,6 +5806,7 @@
     list: 'vg_store_list',
     theme: 'vg_theme',
     density: 'vg_density',
+    hand: 'vg_hand_side',
     store: function (id) { return 'vg_store_' + id; }
   };
 
@@ -11932,6 +12034,46 @@
     }
     $('qfCopy').addEventListener('click', qpDoCopy);
     $('qfMcCopy').addEventListener('click', qpDoCopy);
+    // v37: 매니저 계약 1~15번 입력·선택값 초기화 — 2단계 확인(1차 '정말 초기화?' · 4초 뒤 자동 복귀)
+    var mcResetArmed = false, mcResetTimer = null;
+    var QF_MC_RESET_LABEL = '↺ 초기화', QF_MC_RESET_ARMED = '정말 초기화?';
+    function qfMcResetBtnSync() {
+      var btn = $('qfMcReset');
+      if (!btn) return;
+      btn.textContent = mcResetArmed ? QF_MC_RESET_ARMED : QF_MC_RESET_LABEL;
+      btn.classList.toggle('is-armed', mcResetArmed);
+      btn.setAttribute('aria-pressed', mcResetArmed ? 'true' : 'false');
+      btn.setAttribute('aria-label', mcResetArmed ? '한 번 더 누르면 매니저 계약 입력값을 초기화합니다' : '매니저 계약 입력값 초기화');
+    }
+    function qfMcResetAll() {
+      // 열려 있던 입력칸의 blur 저장이 끝난 뒤에 기본값으로 되돌린다
+      if (document.activeElement && document.activeElement.blur) { try { document.activeElement.blur(); } catch (e) {} }
+      if (qp.timer) { clearTimeout(qp.timer); qp.timer = null; }
+      if (mcpSvTimer) { clearTimeout(mcpSvTimer); mcpSvTimer = null; }
+      mcp.name = ''; mcp.phone = QP_MC_PHONE_DEFAULT; mcp.emailId = ''; mcp.emailDomain = QP_MC_EMAIL_DOMAIN_DEFAULT; mcp.emailCustom = '';
+      mcp.start = ''; mcp.end = ''; mcp.fee = QP_MC_FEE_DEFAULT; mcp.cost = 1;
+      mcp.source = ''; mcp.training = ''; mcp.sv = ''; mcp.kind = ''; mcp.deposit = ''; mcp.medium = ''; mcp.memo = ''; mcp.pos = '';
+      qp.store = '';
+      storageSet(NK.quickStore, '');
+      storageSet(NK.svName, '');
+      qpRenderStores();
+      qpRender();
+      snack('입력값을 초기화했어요');
+    }
+    var mcResetBtn = $('qfMcReset');
+    if (mcResetBtn) mcResetBtn.addEventListener('click', function () {
+      if (!mcResetArmed) {
+        mcResetArmed = true;
+        qfMcResetBtnSync();
+        if (mcResetTimer) clearTimeout(mcResetTimer);
+        mcResetTimer = setTimeout(function () { mcResetTimer = null; mcResetArmed = false; qfMcResetBtnSync(); }, 4000);
+        return;
+      }
+      if (mcResetTimer) { clearTimeout(mcResetTimer); mcResetTimer = null; }
+      mcResetArmed = false;
+      qfMcResetBtnSync();
+      qfMcResetAll();
+    });
     // v31 B2: 상단 완성 문구 요약 펼치기/접기
     (function initMcTop() {
       var tg = $('mcpTopToggle'), txt = $('mcpTopText'), line = $('mcpTopLine'), tog = $('mcpTopTog');
@@ -12606,6 +12748,34 @@
       applyDensity(b.getAttribute('data-density') === 'compact' ? 'compact' : 'lg', true);
     });
     applyDensity(savedDensity(), false);
+  })();
+
+  // ---- v37: 뒤로 · 홈 버튼 좌우 전환 (오른손 = 오른쪽 [← 뒤로][🏠 홈] / 왼손 = 왼쪽 [🏠 홈][← 뒤로]) ----
+  function savedHandSide() { return read(K.hand) === 'left' ? 'left' : 'right'; }
+  function applyHandSide(side, persist) {
+    var left = side === 'left';
+    document.documentElement.classList.toggle('hand-left', left);
+    if (persist) write(K.hand, left ? 'left' : 'right');
+    renderHandToggle();
+  }
+  function renderHandToggle() {
+    var btn = $('handToggle');
+    if (!btn) return;
+    var left = document.documentElement.classList.contains('hand-left');
+    var lbl = $('handToggleLabel');
+    if (lbl) lbl.textContent = left ? '왼손' : '오른손';
+    btn.setAttribute('aria-pressed', left ? 'true' : 'false');
+    btn.setAttribute('aria-label', left ? '뒤로·홈 버튼을 오른쪽으로 옮기기 (지금 왼손 배치)' : '뒤로·홈 버튼을 왼쪽으로 옮기기 (지금 오른손 배치)');
+    btn.setAttribute('title', left ? '뒤로·홈 버튼 위치: 왼손 (누르면 오른쪽)' : '뒤로·홈 버튼 위치: 오른손 (누르면 왼쪽)');
+  }
+  (function initHandSide() {
+    var btn = $('handToggle');
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.documentElement.classList.contains('hand-left') ? 'right' : 'left';
+      applyHandSide(next, true);
+      snack(next === 'left' ? '왼손잡이 모드(왼쪽 배치)' : '오른손잡이 모드(오른쪽 배치)');
+    });
+    applyHandSide(savedHandSide(), false);
   })();
 
   // ---- init ----
