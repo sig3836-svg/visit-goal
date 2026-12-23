@@ -6076,7 +6076,7 @@
             <li>홈 <b>팀 일정</b> 타일 → <b>월간 달력 / 일정 목록 / 일정 추가</b> 탭.</li>
             <li><b>월간 달력</b>: ◀ ▶ 로 달을 옮기고 날짜를 누르면 그날 일정이 보여요(팀 일정은 점으로 표시).</li>
             <li><b>일정 추가</b>: 날짜(필수) · 시간 · 제목(필수) · 메모를 넣고 <b>저장</b> → <b>일정 목록</b>의 내 일정에서 <b>수정 / 삭제</b>.</li>
-            <li>공개 웹 주소로 열어도 피클 앱과 똑같은 <b>월간 달력 · 일정 목록</b>이 보여요(30분마다 자동 갱신). 일정 추가·수정은 <b>구글 캘린더 새 창 열기</b>에서 해요.</li>
+            <li>공개 웹 주소로 열어도 피클 앱과 똑같은 <b>월간 달력 · 일정 목록</b>이 보여요(매일 아침 6시에 자동 갱신). 일정 추가·수정은 <b>구글 캘린더 새 창 열기</b>에서 해요.</li>
           </ul>
         </div>
       </details>
@@ -7695,7 +7695,7 @@
     pub: false, busyOnly: false, feedUpdated: '', lastFetch: 0
   };
   // v42: 공개 웹은 서버가 없어, 같은 사이트의 team-events.json(공개 구글 캘린더 .ics 를
-  // GitHub Actions 가 30분마다 갱신)을 읽어 피클 안과 똑같은 자체 달력을 그린다.
+  // 예약 작업이 매일 아침 6시에 갱신)을 읽어 피클 안과 똑같은 자체 달력을 그린다.
   // 피드가 없거나 실패하면 기존 구글 캘린더 iframe 으로 그대로 폴백한다.
   var TC_PUB_FEED = 'team-events.json';
 
@@ -7865,7 +7865,7 @@
     });
   }
 
-  // ---- 공개 웹: team-events.json (GitHub Actions 가 공개 .ics 를 30분마다 갱신) ----
+  // ---- 공개 웹: team-events.json (예약 작업이 SV팀일정을 매일 아침 6시에 갱신) ----
   function tcApplyPubFeed(j) {
     if (!j || !j.ok || !Array.isArray(j.events)) throw new Error('bad-feed');
     tc.events = j.events.filter(function (ev) { return ev && rtParseYmd(String(ev.start || '')); });
@@ -8203,7 +8203,7 @@
       var tabs = $('tc3Tabs');
       if (tabs) tabs.classList.add('tc2tabs');
       var note = $('tcNote');
-      if (note) note.textContent = '오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 구글 캘린더와 30분마다 자동으로 맞춰져요. 일정 추가·수정은 구글 캘린더에서 해 주세요.';
+      if (note) note.textContent = '오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 구글 캘린더와 매일 아침 6시에 자동으로 맞춰져요. 일정 추가·수정은 구글 캘린더에서 해 주세요.';
       var sub = $('homeTeamCalSub');
       if (sub) sub.textContent = '월간 달력 · 일정 목록';
     }
