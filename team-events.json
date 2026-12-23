@@ -1,0 +1,258 @@
+{
+ "ok": true,
+ "calendar": "SV팀일정",
+ "source": "google-calendar-public-basic-ics",
+ "updated": "2026-12-24 00:34 KST",
+ "busy_only": true,
+ "count": 31,
+ "events": [
+  {
+   "id": "5rc6ma1taofn2ko739tofjm3t4@google.com",
+   "summary": "Busy",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "4ectdtuls1mslmu4tuuu1q1bd8@google.com",
+   "summary": "Busy",
+   "start": "2026-12-06",
+   "end": "2026-12-07",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "5u4mtakbecc9tnt6mrv7bic27c@google.com",
+   "summary": "Busy",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "t3vgfe991b2046nli4d2esi7fo@google.com",
+   "summary": "Busy",
+   "start": "2026-12-16",
+   "end": "2026-12-17",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "ujrjv05gvtok3jrp09ktk10v0g@google.com",
+   "summary": "Busy",
+   "start": "2026-12-17",
+   "end": "2026-12-18",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "8u88ilvm82snotscga9lcii7bs@google.com",
+   "summary": "Busy",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "7gnfsfjd25prvndqs8rkfp5rvo@google.com",
+   "summary": "Busy",
+   "start": "2026-12-20",
+   "end": "2026-12-21",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "eaappu0gietfcgnee8rfq7pf3c@google.com",
+   "summary": "Busy",
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "hqf6slfu4qjsauiqin0hu9a5n4@google.com",
+   "summary": "Busy",
+   "start": "2026-12-22",
+   "end": "2026-12-23",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "vu6e45uccui8qb3r0o8d1vrljc@google.com",
+   "summary": "Busy",
+   "start": "2026-12-22",
+   "end": "2026-12-23",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "iuq0am6p160fa79k5dess475s0@google.com",
+   "summary": "Busy",
+   "start": "2026-12-24",
+   "end": "2026-12-25",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "lr8rtlu7ddmkvgqlagjmmmabi4@google.com",
+   "summary": "Busy",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "fn9kl3o6qt75k7rf3gjtku9qb4@google.com",
+   "summary": "Busy",
+   "start": "2026-12-28",
+   "end": "2026-12-29",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "qr70fb66vb2h8kb13dkf19htnc@google.com",
+   "summary": "Busy",
+   "start": "2026-12-29",
+   "end": "2026-12-30",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "q7h9b0s10u15ktc1c5bota8q18@google.com",
+   "summary": "Busy",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "08jd25v2hndqkeshv0to8vl87k@google.com",
+   "summary": "Busy",
+   "start": "2027-01-04",
+   "end": "2027-01-05",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "121oernjjg6lp8pv5q07okmn4k@google.com",
+   "summary": "Busy",
+   "start": "2027-01-05",
+   "end": "2027-01-06",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "vb1f7n9o11m8vrtc9rafp34peg@google.com",
+   "summary": "Busy",
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "0ggrktslhlh4h395bfpuu0i58k@google.com",
+   "summary": "Busy",
+   "start": "2027-01-07",
+   "end": "2027-01-08",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "c6kuckusg1p54o0heukuds3sm0@google.com",
+   "summary": "Busy",
+   "start": "2027-01-11",
+   "end": "2027-01-12",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "q5p09mvsiq872aqbrdcj6qcrts@google.com",
+   "summary": "Busy",
+   "start": "2027-01-12",
+   "end": "2027-01-13",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "p3aphqlbtg528kqlr8u0gu4jo4@google.com",
+   "summary": "Busy",
+   "start": "2027-01-13",
+   "end": "2027-01-14",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "aahfkaa20g0av57k4131v5j05c@google.com",
+   "summary": "Busy",
+   "start": "2027-01-14",
+   "end": "2027-01-15",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "729tsovpkfmu5pm9u2pgpicv0s@google.com",
+   "summary": "Busy",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "j2rpmref3242o7su59cc70ane0@google.com",
+   "summary": "Busy",
+   "start": "2027-01-18",
+   "end": "2027-01-19",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "5nioktmatkln8ephu98g44a020@google.com",
+   "summary": "Busy",
+   "start": "2027-01-19",
+   "end": "2027-01-20",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "vnjuqg3rmq0hbd722qj4s5iqsg@google.com",
+   "summary": "Busy",
+   "start": "2027-01-19",
+   "end": "2027-01-20",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "9obvqusg86vp560un3sbi2m7es@google.com",
+   "summary": "Busy",
+   "start": "2027-01-20",
+   "end": "2027-01-21",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "u57j7jc7he0tt5meceebgtusgc@google.com",
+   "summary": "Busy",
+   "start": "2027-01-21",
+   "end": "2027-01-22",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "u1mh02ruhf5vkb8j8jog13518o@google.com",
+   "summary": "Busy",
+   "start": "2027-01-27",
+   "end": "2027-01-28",
+   "time": "",
+   "description": ""
+  },
+  {
+   "id": "0gjed51qcru82uikh0nroh7fdk@google.com",
+   "summary": "Busy",
+   "start": "2027-01-28",
+   "end": "2027-01-29",
+   "time": "",
+   "description": ""
+  }
+ ]
+}

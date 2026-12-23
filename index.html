@@ -3634,6 +3634,15 @@
 
   /* 팀 일정 상단 한 줄 3탭 (월간 달력 | 일정 목록 | 일정 추가) */
   .tc3tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 14px; margin: 0 0 8px; }
+  /* v42: 공개 웹 팀 일정 — 서버가 없어 '일정 추가' 탭을 숨기면 2탭(월간 달력 | 일정 목록)으로 */
+  .tc3tabs.tc2tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-pubnote {
+    margin: 0 0 8px; padding: 7px 10px; border-radius: 10px;
+    background: var(--seg-off-bg); color: var(--seg-off-ink);
+    border: 1px solid var(--seg-track);
+    font-size: 12.5px; font-weight: 700; line-height: 1.45; text-align: center;
+  }
+  html.compact-mode .tc-pubnote { margin-bottom: 6px; padding: 6px 9px; font-size: 12px; }
   .tc3tabs .tctab { min-width: 0; min-height: 42px; padding: 0 4px; gap: 4px; font-size: 13.5px; border-radius: 10px; white-space: nowrap; }
   .tc3tabs .tctab .glyph { width: 15px; height: 15px; }
   .tc3tabs .tctab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -5506,6 +5515,7 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg><span>일정 추가</span>
         </button>
       </div>
+      <div class="tc-pubnote" id="tcPubNote" hidden></div>
       <div class="myev-form" id="myEvForm" hidden>
         <div class="myev-form-head">
           <span class="myev-form-title" id="myEvFormTitle">일정 추가</span>
@@ -5540,7 +5550,7 @@
       <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
       <span>구글 캘린더 새 창 열기</span>
     </a>
-    <div class="tc-note">오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 실시간으로 공유됩니다.</div>
+    <div class="tc-note" id="tcNote">오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 실시간으로 공유됩니다.</div>
     </div>
   </section>
 
@@ -6066,7 +6076,7 @@
             <li>홈 <b>팀 일정</b> 타일 → <b>월간 달력 / 일정 목록 / 일정 추가</b> 탭.</li>
             <li><b>월간 달력</b>: ◀ ▶ 로 달을 옮기고 날짜를 누르면 그날 일정이 보여요(팀 일정은 점으로 표시).</li>
             <li><b>일정 추가</b>: 날짜(필수) · 시간 · 제목(필수) · 메모를 넣고 <b>저장</b> → <b>일정 목록</b>의 내 일정에서 <b>수정 / 삭제</b>.</li>
-            <li>공개 웹 주소로 열면 팀 구글 캘린더가 그대로 보이고 <b>구글 캘린더 새 창 열기</b>로 크게 열 수 있어요.</li>
+            <li>공개 웹 주소로 열어도 피클 앱과 똑같은 <b>월간 달력 · 일정 목록</b>이 보여요(30분마다 자동 갱신). 일정 추가·수정은 <b>구글 캘린더 새 창 열기</b>에서 해요.</li>
           </ul>
         </div>
       </details>
@@ -7681,8 +7691,13 @@
     view: 'month', loaded: false, timer: null, sub: 'cal',
     app: false, busy: false, events: null, eventsError: '', eventsFrom: '', eventsTo: '',
     scope: 'all', month: '', selDate: '', userPicked: false,
-    myEvents: [], myEditId: null, delArmed: null
+    myEvents: [], myEditId: null, delArmed: null,
+    pub: false, busyOnly: false, feedUpdated: '', lastFetch: 0
   };
+  // v42: 공개 웹은 서버가 없어, 같은 사이트의 team-events.json(공개 구글 캘린더 .ics 를
+  // GitHub Actions 가 30분마다 갱신)을 읽어 피클 안과 똑같은 자체 달력을 그린다.
+  // 피드가 없거나 실패하면 기존 구글 캘린더 iframe 으로 그대로 폴백한다.
+  var TC_PUB_FEED = 'team-events.json';
 
   // ---- 내 일정 (localStorage vg_my_events — 이 사람·이 기기에만 저장, 공유/업로드 안 함) ----
   var MY_EV_KEY = 'vg_my_events';
@@ -7782,12 +7797,23 @@
     return base;
   }
 
+  function tcIsBusyWord(s) {
+    var t = String(s || '').trim().toLowerCase();
+    return t === 'busy' || t === '바쁨' || t === '바쁜 시간';
+  }
+  function tcTeamTitle(ev) {
+    var s = String((ev && ev.summary) || '').trim();
+    if (!s) return '(제목 없음)';
+    if (tcIsBusyWord(s)) return '팀 일정';
+    return s;
+  }
+
   // ---- 일정 합치기: 팀 일정(서버) + 내 일정(로컬) ----
   function tcTeamList() {
     return (tc.events || []).map(function (ev) {
       return {
         src: 'team', id: String(ev.id || ''), date: String(ev.start || ''), end: String(ev.end || ''),
-        time: String(ev.time || ''), title: String(ev.summary || '(제목 없음)'), memo: String(ev.description || '')
+        time: String(ev.time || ''), title: tcTeamTitle(ev), memo: String(ev.description || '')
       };
     }).filter(function (ev) { return !!rtParseYmd(ev.date); });
   }
@@ -7814,6 +7840,7 @@
   // ---- 팀 일정 불러오기 (피클 미니앱 백엔드 api/teamcal → gog로 읽은 팀 캘린더) ----
   function tcLoadEvents(centerYmd) {
     if (!tc.app || tc.busy) return;
+    if (tc.pub) { tcLoadPubFeed(centerYmd); return; }
     var d = rtParseYmd(centerYmd) || rtKstToday();
     var fromD = new Date(d.getFullYear(), d.getMonth() - 2, 1);
     var toD = new Date(d.getFullYear(), d.getMonth() + 3, 1);
@@ -7830,6 +7857,36 @@
     }).then(function (j) {
       if (!j || !j.ok || !Array.isArray(j.events)) throw new Error((j && j.error) || 'bad');
       tc.events = j.events; tc.eventsFrom = from; tc.eventsTo = to; tc.busy = false; tc.eventsError = '';
+      tcRenderApp(); renderNextEvents();
+    }).catch(function (e) {
+      tc.busy = false;
+      tc.eventsError = String((e && e.message) || e || 'error').slice(0, 80);
+      tcRenderApp(); renderNextEvents();
+    });
+  }
+
+  // ---- 공개 웹: team-events.json (GitHub Actions 가 공개 .ics 를 30분마다 갱신) ----
+  function tcApplyPubFeed(j) {
+    if (!j || !j.ok || !Array.isArray(j.events)) throw new Error('bad-feed');
+    tc.events = j.events.filter(function (ev) { return ev && rtParseYmd(String(ev.start || '')); });
+    tc.eventsFrom = '0000-01-01'; tc.eventsTo = '9999-12-31';
+    tc.busyOnly = !!j.busy_only || (tc.events.length > 0 && tc.events.every(function (ev) { return tcIsBusyWord(ev.summary); }));
+    tc.feedUpdated = String(j.updated || '');
+    tc.busy = false; tc.eventsError = ''; tc.lastFetch = Date.now();
+  }
+  function tcLoadPubFeed(centerYmd) {
+    if (tc.busy) return;
+    tc.busy = true; tc.eventsError = '';
+    tcRenderApp();
+    var p;
+    try {
+      p = fetch(TC_PUB_FEED + '?t=' + Date.now(), { cache: 'no-store' });
+    } catch (e) { p = Promise.reject(e); }
+    p.then(function (r) {
+      if (!r.ok) { var er = new Error('HTTP ' + r.status); er.status = r.status; throw er; }
+      return r.json();
+    }).then(function (j) {
+      tcApplyPubFeed(j);
       tcRenderApp(); renderNextEvents();
     }).catch(function (e) {
       tc.busy = false;
@@ -8065,7 +8122,22 @@
   }
   function tcRenderApp() {
     if (!tc.app) return;
+    tcRenderPubNote();
     tcSetPane(tc.view || 'month');
+  }
+  // v42: 공개 웹 안내 한 줄 — 공개 달력이 '바쁨만 보기'라 제목이 없을 때만 띄운다.
+  // (구글 캘린더 공개 설정이 '모든 일정 세부정보 보기'로 바뀌면 자동으로 사라짐)
+  function tcRenderPubNote() {
+    var el = $('tcPubNote');
+    if (!el) return;
+    if (!tc.pub) { el.hidden = true; return; }
+    if (tc.busyOnly) {
+      el.hidden = false;
+      el.textContent = '구글 캘린더가 지금은 ‘바쁨’만 공개돼 있어 일정 날짜만 보여요.';
+    } else {
+      el.hidden = true;
+      el.textContent = '';
+    }
   }
 
   function tcShowLoading() {
@@ -8107,6 +8179,7 @@
     tc.view = 'month';   // v23: 다시 들어오면 항상 월간 달력 탭부터
     if (tc.app) {
       if (tc.events === null && !tc.busy) tcLoadEvents(tc.month + '-01');
+      else if (tc.pub && !tc.busy && (Date.now() - tc.lastFetch) > 60000) tcLoadEvents(tc.month + '-01');
       tcRenderApp();
       return;
     }
@@ -8114,7 +8187,7 @@
     if (!f) return;
     if (!f.getAttribute('src') || !tc.loaded) { tcShowLoading(); f.src = TC_URL['month']; }
   }
-  function tcEnterAppMode() {
+  function tcEnterAppMode(alreadyLoaded) {
     if (tc.app) return;
     tc.app = true;
     var web = $('tcWebView'), appv = $('tcAppView');
@@ -8123,7 +8196,18 @@
     tc.view = 'month';
     tc.sync = true;
     tcSyncControls();
-    tcLoadEvents((tc.month || tcMonthKey(tcTodayYmd())) + '-01');
+    if (tc.pub) {
+      // v42: 공개 웹은 서버가 없어 '일정 추가'(내 일정) 탭은 숨긴다 — 추가·수정은 구글 캘린더에서
+      var addTab = $('tc3TabAdd');
+      if (addTab) addTab.hidden = true;
+      var tabs = $('tc3Tabs');
+      if (tabs) tabs.classList.add('tc2tabs');
+      var note = $('tcNote');
+      if (note) note.textContent = '오픈 세팅 · 폐점 · 재고 실사 등 팀 전체 일정이 구글 캘린더와 30분마다 자동으로 맞춰져요. 일정 추가·수정은 구글 캘린더에서 해 주세요.';
+      var sub = $('homeTeamCalSub');
+      if (sub) sub.textContent = '월간 달력 · 일정 목록';
+    }
+    if (!alreadyLoaded) tcLoadEvents((tc.month || tcMonthKey(tcTodayYmd())) + '-01');
     tcRenderApp();
     renderNextEvents();
   }
@@ -8281,10 +8365,25 @@
   }
 
   // 피클 미니앱(백엔드 있음 = window.initialData.ocr)인지 확인 — 있으면 외부 달력 iframe 은 CSP 로 막히므로 앱 내장 일정 보기로 전환
+  // v42: 공개 웹(GitHub Pages)은 같은 사이트의 team-events.json 이 있으면 똑같은 자체 달력으로, 없으면 기존 iframe 그대로
   function detectTeamCalApp() {
     if (typeof window.initialData !== 'undefined' && window.initialData !== null) {
       tcEnterAppMode();
+      return;
     }
+    tcDetectPublicFeed();
+  }
+  function tcDetectPublicFeed() {
+    var p;
+    try { p = fetch(TC_PUB_FEED + '?t=' + Date.now(), { cache: 'no-store' }); } catch (e) { return; }
+    p.then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      tcApplyPubFeed(j);      // 모양이 이상하면 throw → catch 에서 iframe 폴백 유지
+      tc.pub = true;
+      tcEnterAppMode(true);
+    }).catch(function () { /* 피드 없음·실패 → 기존 구글 캘린더 iframe 폴백 그대로 */ });
   }
 
   // v23: '동선 보고'(#panelRoute) 와 '팀 일정'(#panelTeamCal) 완전 분리 — 각각 단독 화면
@@ -9909,7 +10008,7 @@
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '완료 ' + tasks.length + '건');
     if ($('homeNoticesSub')) $('homeNoticesSub').textContent = '사진 자동 체크';
     if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 5종';
-    if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '내 일정 · 일정 목록';
+    if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = tc.pub ? '월간 달력 · 일정 목록' : '내 일정 · 일정 목록';
   }
 
 
