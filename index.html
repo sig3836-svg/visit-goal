@@ -4273,6 +4273,33 @@
   #spReqView > #spTail { margin-top: 6px; margin-bottom: 2px; }
   html.compact-mode #spReqView > #spTail { margin-top: 4px; margin-bottom: 1px; }
 
+  /* =========================================================================
+     v35 — 매장 정보 등록: 입력창 글 지우기 명확화 + 등록된 매장 전체 삭제(두 번 눌러 삭제)
+     · #bulkClear 는 입력창 글자만 비우고, 등록된 매장은 아래 빨간 버튼으로만 지운다
+     · #bulkDeleteAllStores: 0곳 disabled → N곳 빨간 테두리 → 1차 탭 is-armed(진한 빨강) → 2차 탭 삭제
+     ========================================================================= */
+  .bulk-clear-note { margin: 6px 2px 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--quiet); text-align: center; }
+  #panelBulk #bulkClear { box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .bulk-danger-zone { margin-top: 16px; padding-top: 14px; border-top: 1.5px solid var(--rule); }
+  .bulk-danger-cap { margin: 0 2px 8px; font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .bulk-delall {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 52px; padding: 8px 12px; border: 0; border-radius: 16px;
+    background: var(--card); color: var(--red); box-shadow: inset 0 0 0 2px var(--red);
+    font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; word-break: keep-all;
+    cursor: pointer; transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+  .bulk-delall:active:not(:disabled) { transform: scale(.98); }
+  .bulk-delall:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .bulk-delall:disabled { background: var(--fill); color: var(--quiet); box-shadow: inset 0 0 0 2px var(--rule); cursor: default; }
+  .bulk-delall.is-armed { background: var(--danger-bg); color: var(--on-danger); box-shadow: none; }
+  .bulk-danger-note { margin: 6px 2px 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--quiet); text-align: center; }
+  html.compact-mode .bulk-clear-note { margin-top: 4px; font-size: 11.5px; }
+  html.compact-mode .bulk-danger-zone { margin-top: 12px; padding-top: 10px; }
+  html.compact-mode .bulk-danger-cap { margin-bottom: 5px; font-size: 12px; }
+  html.compact-mode .bulk-delall { min-height: 44px; padding: 6px 10px; border-radius: 13px; font-size: 14.5px; }
+  html.compact-mode .bulk-danger-note { margin-top: 4px; font-size: 11.5px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -4669,8 +4696,15 @@
     </div>
     <div class="form-error" id="bulkError" role="alert" hidden></div>
     <button class="form-save" id="bulkSubmit" type="button">기존 목록에 추가 · 병합하기</button>
-    <button class="form-cancel" id="bulkClear" type="button">입력 지우기</button>
+    <button class="form-cancel" id="bulkClear" type="button">입력창 글 지우기</button>
+    <div class="bulk-clear-note" id="bulkClearNote">붙여넣은 글자만 비워요 · 등록된 매장은 그대로 남아요</div>
     <div class="bulk-result" id="bulkResult" role="status" hidden></div>
+    <!-- v35: 등록된 매장 전체 삭제 — 두 번 눌러 삭제(4초 안에 다시 누르지 않으면 취소) -->
+    <div class="bulk-danger-zone" id="bulkDangerZone">
+      <div class="bulk-danger-cap">등록된 매장을 모두 지우려면</div>
+      <button class="bulk-delall" id="bulkDeleteAllStores" type="button" disabled>등록된 매장 없음 (0곳)</button>
+      <div class="bulk-danger-note" id="bulkDeleteAllNote">두 번 눌러야 삭제돼요 · 4초 안에 다시 누르지 않으면 취소돼요</div>
+    </div>
   </section>
 
   <section class="panel" id="panelNotices" role="region" aria-label="취합 · 반품 · 전달" hidden>
@@ -5548,6 +5582,7 @@
             <li>함께 넣을 수 있는 항목: <b>매장코드 · 비밀번호</b>, <b>계약 시작일 · 종료일 · 수수료(%)</b>, <b>월 매출 · 본사 · 매니저</b>(실적표).</li>
             <li>붙여넣으면 <b>N줄 인식됨</b>과 <b>미리보기</b>가 떠요 → 확인 후 <b>기존 목록에 추가 · 병합하기</b>.</li>
             <li>매장 하나씩 넣을 땐 <b>+ 추가</b>(위탁매장 정보) 또는 <b>매장 추가</b>(목표 편집 중) → 매장 이름 · 월 목표 · 매장코드 · 비밀번호 · 계약 기간 · 수수료 · 월 매출 · 본사 · 매니저 → <b>저장</b>.</li>
+            <li>잘못 넣었다면 <b>등록된 매장 전체 삭제</b>(두 번 눌러 삭제)로 비우고 다시 등록할 수 있어요. <b>입력창 글 지우기</b>는 붙여넣은 글만 비우고 등록된 매장은 그대로예요.</li>
           </ul>
         </div>
       </details>
@@ -7875,6 +7910,7 @@
     var appCur = $('appNameCur');
     if (appCur) { appCur.textContent = tabTitle ? '· ' + tabTitle : ''; appCur.hidden = !tabTitle; }
     hideSnack();
+    resetBulkDeleteAllArm();   // v35: 탭을 옮기면 '전체 삭제' 무장 상태를 바로 해제
     if (tab === 'notices') renderNotices();
     if (tab === 'codes') fitCodeNames();
     if (tab === 'special') { spModeFromStored(); if (spSub === 'phrase') qpStoreResetFold(); renderSpecial(); }
@@ -8113,6 +8149,7 @@
     renderNotices();
     renderSpecial();
     updateFirstRunUi();
+    updateBulkDeleteAll();   // v35: 등록된 매장 N곳 배지·disabled 상태 동기화
     if (rt.monday) rtRenderAll();
   }
 
@@ -8924,6 +8961,7 @@
 
   function openBulk() {
     hideSnack();
+    resetBulkDeleteAllArm();   // v35: 화면을 다시 열면 '전체 삭제' 무장 상태 해제
     bulk.mode = 'add';
     $('bulkInput').value = '';
     $('bulkResult').hidden = true;
@@ -9240,7 +9278,77 @@
     clearBulkError();
     $('bulkResult').hidden = true;
     updateBulkCount();
-    snack('입력을 지웠어요');
+    snack('입력창 글을 지웠어요 · 등록된 매장은 그대로');
+  });
+
+  // ---- v35: 등록된 매장 전체 삭제 (두 번 눌러 삭제 · 4초 뒤 자동 취소) ----
+  var BULK_DELALL_ARM_MS = 4000;
+  var bulkDelAllArmed = false, bulkDelAllTimer = null;
+  function bulkDelAllLabel() {
+    var n = state.stores.length;
+    if (n === 0) return '등록된 매장 없음 (0곳)';
+    if (bulkDelAllArmed) return '정말 ' + n + '곳 모두 삭제할까요? (한 번 더 누르면 삭제)';
+    return '등록된 매장 전체 삭제 (' + n + '곳)';
+  }
+  function updateBulkDeleteAll() {
+    var btn = $('bulkDeleteAllStores');
+    if (!btn) return;
+    var n = state.stores.length;
+    if (n === 0 && bulkDelAllArmed) {
+      bulkDelAllArmed = false;
+      if (bulkDelAllTimer) { clearTimeout(bulkDelAllTimer); bulkDelAllTimer = null; }
+    }
+    btn.disabled = n === 0;
+    btn.classList.toggle('is-armed', n > 0 && bulkDelAllArmed);
+    btn.textContent = bulkDelAllLabel();
+    btn.setAttribute('aria-label', n === 0 ? '등록된 매장 없음'
+      : (bulkDelAllArmed ? '등록된 매장 ' + n + '곳 전체 삭제 확인 — 한 번 더 누르면 삭제' : '등록된 매장 ' + n + '곳 전체 삭제'));
+  }
+  function resetBulkDeleteAllArm() {
+    if (bulkDelAllTimer) { clearTimeout(bulkDelAllTimer); bulkDelAllTimer = null; }
+    bulkDelAllArmed = false;
+    updateBulkDeleteAll();
+  }
+  $('bulkDeleteAllStores').addEventListener('click', function () {
+    var count = state.stores.length;
+    if (!count) return;
+    if (!bulkDelAllArmed) {
+      bulkDelAllArmed = true;
+      if (bulkDelAllTimer) clearTimeout(bulkDelAllTimer);
+      bulkDelAllTimer = setTimeout(function () {
+        bulkDelAllTimer = null;
+        bulkDelAllArmed = false;
+        updateBulkDeleteAll();
+      }, BULK_DELALL_ARM_MS);
+      updateBulkDeleteAll();
+      return;
+    }
+    if (bulkDelAllTimer) { clearTimeout(bulkDelAllTimer); bulkDelAllTimer = null; }
+    bulkDelAllArmed = false;
+    state.stores = [];
+    setEditTarget(false);
+    saveStoreList();
+    // 매장별 저장 키(vg_store_*)를 모두 정리 — 목록에 없던 예전 매장의 남은 키까지 포함
+    try {
+      var ls = window.localStorage, deadKeys = [];
+      for (var ki = 0; ki < ls.length; ki++) {
+        var kk = ls.key(ki);
+        if (kk && kk.indexOf('vg_store_') === 0 && kk !== K.list) deadKeys.push(kk);
+      }
+      deadKeys.forEach(function (kk) { removeKey(kk); });
+    } catch (e) {}
+    $('codeSearch').value = '';
+    codeQuery = '';
+    if (state.filter !== 'all') setFilter('all');
+    refreshStoreUi();
+    applyBulkHelp();
+    setBulkMode(bulk.mode);
+    updateBulkCount();
+    updateBulkDeleteAll();
+    var resEl = $('bulkResult');
+    resEl.textContent = '✓ 등록된 매장 ' + count + '곳을 모두 삭제했어요. 다시 붙여넣어 등록할 수 있어요.';
+    resEl.hidden = false;
+    snack('등록된 매장 ' + count + '곳을 모두 삭제했어요', 4200);
   });
 
   window.addEventListener('storage', function () {
