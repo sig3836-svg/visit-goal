@@ -1963,14 +1963,8 @@
   .rt-day:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
   .rt-day-name { font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
   .rt-day-date { font-size: 10.5px; font-weight: 700; line-height: 1.2; color: var(--quiet); white-space: nowrap; }
-  .rt-day-state {
-    max-width: 100%; margin-top: 1px; padding: 1px 5px; border-radius: 999px; background: var(--fill); color: var(--quiet);
-    font-size: 10px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
-  }
   .rt-day.is-active { background: var(--teal-tab); border-color: var(--teal-tab); color: var(--teal-tab-ink); }
   .rt-day.is-active .rt-day-date { color: var(--teal-tab-ink); }
-  .rt-day.is-active .rt-day-state { background: rgb(0 0 0 / .24); color: #FFFFFF; }
 
   .rt-editor { padding-bottom: 10px; }
   .rt-editor-head { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; min-width: 0; }
@@ -2766,7 +2760,6 @@
   .bulk-pill[aria-pressed="true"], .pill[aria-pressed="true"] { background: var(--accent-seg, var(--seg-on-blue)); border-color: var(--accent-seg, var(--seg-on-blue)); color: #FFFFFF; }
   .ntc-filter { background: var(--seg-off-bg); color: var(--seg-off-ink); font-weight: 700; }
   .ntc-filter[aria-pressed="true"] { background: var(--seg-on-violet); color: #FFFFFF; }
-  .rt-day-state { background: var(--seg-off-bg); color: var(--seg-off-ink); }
 
   /* ---- 팀 일정 (피클 앱 내장 보기 + 내 일정) ---- */
   .tc-app { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -3491,7 +3484,6 @@
   html.compact-mode .rt-day { min-height: 50px; padding: 2px 1px; border-radius: 11px; }
   html.compact-mode .rt-day-name { font-size: 15px; }
   html.compact-mode .rt-day-date { font-size: 10px; }
-  html.compact-mode .rt-day-state { font-size: 9.5px; padding: 0 4px; }
   html.compact-mode .rt-editor { padding-bottom: 6px; }
   html.compact-mode .rt-editor-day { font-size: 16px; }
   html.compact-mode .rt-type-row { gap: 4px; margin-top: 5px; }
@@ -3718,7 +3710,6 @@
     html.compact-mode body[data-tab="route"] .rt-day { min-height: 42px; padding: 2px 1px; border-radius: 10px; gap: 0; }
     html.compact-mode body[data-tab="route"] .rt-day-name { font-size: 13px; }
     html.compact-mode body[data-tab="route"] .rt-day-date { font-size: 9px; }
-    html.compact-mode body[data-tab="route"] .rt-day-state { font-size: 9px; padding: 0 3px; }
     html.compact-mode body[data-tab="route"] .rt-editor { padding: 6px 8px 7px; margin-bottom: 5px; }
     html.compact-mode body[data-tab="route"] .rt-editor-head { line-height: 1.2; }
     html.compact-mode body[data-tab="route"] .rt-editor-day { font-size: 14.5px; }
@@ -4063,7 +4054,6 @@
   html.compact-mode body[data-tab="route"] .rt-live-edit { font-size: 11px; }
   html.compact-mode body[data-tab="route"] .rt-live-toggle { font-size: 11px; }
   html.compact-mode body[data-tab="route"] .rt-day-date { font-size: 11px; }
-  html.compact-mode body[data-tab="route"] .rt-day-state { font-size: 11px; padding: 0 4px; }
   html.compact-mode body[data-tab="route"] .rt-editor-hint { font-size: 11px; }
   html.compact-mode body[data-tab="route"] .rt-store-note { font-size: 11px; }
   .rt-store-num { font-size: 11px; }
@@ -4141,7 +4131,6 @@
     html:not(.compact-mode) body[data-tab="route"] .rt-live-cap { font-size: 12px; }
   }
   .rt-day-date { font-size: 11px; }
-  .rt-day-state { font-size: 11px; }
 
   /* B2. 매니저 계약 — 상단 sticky 완성 문구 요약 + 펼치기 (맨 아래까지 안 내려가도 보이게) */
   #mcpTop { position: sticky; top: 0; z-index: 31; margin: 0 0 6px; padding: 5px 10px 6px; border: 1.5px solid var(--coral-strong); border-radius: 12px; background: var(--card); box-shadow: 0 4px 12px rgb(0 0 0 / .20); }
@@ -4591,6 +4580,79 @@
      ========================================================================= */
   #goalCalcView { padding-bottom: 104px; }
   html.compact-mode #goalCalcView { padding-bottom: 92px; }
+
+  /* =========================================================================
+     v43 — 동선 보고 컴팩트 압축
+     · 요일 카드: 상태 배지(직출·본사·휴무…) 없이 요일(굵게) + 날짜(12/28) 두 줄만 — 높이·상하 패딩 축소
+       (aria-label·내부 상태·저장값 vg_route_report 는 그대로 유지)
+     · 구분 버튼 2줄: 버튼 높이·줄 간격·카드 내부 여백 슬림화 (터치 영역 35~38px 이상 유지)
+     · 기준 주(월요일) + 직접 입력 카드의 불필요한 상하 여백도 살짝 정리
+     · 실시간 미리보기는 펼친 그대로 — 첫 화면에서 매장명 버튼이 ← 뒤로 / 🏠 홈 위로 1~2줄 먼저 보이게
+     ========================================================================= */
+  .rt-days { margin-bottom: 6px; }
+  .rt-day { min-height: 42px; padding: 2px 1px; gap: 0; }
+  .rt-day-name { line-height: 1.08; }
+  .rt-day-date { font-size: 12px; font-weight: 800; line-height: 1.15; }
+  .rt-card, .rt-editor, .rt-preview-card { padding: 8px 12px 9px; }
+  .rt-editor { padding-bottom: 8px; }
+  .rt-memo-wrap { margin-top: 6px; }
+  .rt-editor-head, .rt-editor-hint { line-height: 1.15; }
+  .rt-type-row { gap: 4px; margin-top: 5px; }
+  .rt-type { min-height: 38px; }
+  .rt-store-head { margin: 6px 1px 4px; }
+
+  html.compact-mode .rt-card, html.compact-mode .rt-editor, html.compact-mode .rt-preview-card { padding: 5px 9px 5px; }
+  html.compact-mode .rt-editor { padding-bottom: 5px; }
+  html.compact-mode .rt-memo-wrap { margin-top: 3px; }
+  html.compact-mode .rt-days { margin-bottom: 4px; }
+  html.compact-mode .rt-day { min-height: 38px; padding: 2px 1px; gap: 0; }
+  html.compact-mode .rt-day-date { font-size: 12px; }
+  html.compact-mode .rt-type-row { gap: 3px; margin-top: 3px; }
+  html.compact-mode .rt-type { min-height: 36px; }
+  html.compact-mode .rt-store-head { margin: 3px 1px 3px; }
+
+  @media (max-width: 760px) {
+    html.compact-mode body[data-tab="route"] .rt-live { margin-bottom: 4px; }
+    html.compact-mode body[data-tab="route"] .rt-card { padding: 4px 8px 5px; margin-bottom: 4px; }
+    html.compact-mode body[data-tab="route"] .rt-memo-wrap { margin-top: 3px; }
+    html.compact-mode body[data-tab="route"] .rt-days { gap: 3px; margin-bottom: 4px; }
+    html.compact-mode body[data-tab="route"] .rt-day { min-height: 36px; padding: 1px 1px; border-radius: 10px; gap: 0; }
+    html.compact-mode body[data-tab="route"] .rt-day-name { font-size: 14px; line-height: 1.08; }
+    html.compact-mode body[data-tab="route"] .rt-day-date { font-size: 12px; line-height: 1.15; }
+    html.compact-mode body[data-tab="route"] .rt-editor { padding: 4px 8px 4px; margin-bottom: 4px; }
+    html.compact-mode body[data-tab="route"] .rt-editor-head { line-height: 1.1; }
+    html.compact-mode body[data-tab="route"] .rt-type-row { gap: 3px; margin-top: 3px; }
+    html.compact-mode body[data-tab="route"] .rt-type { min-height: 35px; border-radius: 10px; }
+    html.compact-mode body[data-tab="route"] .rt-store-head { margin: 3px 1px 2px; }
+  }
+
+  /* v43: 390×623 처럼 아주 낮은 화면 + '크게' 모드 — 미리보기는 펼친 그대로 두고 여백만 조여
+     매장명 버튼 첫 줄이 ← 뒤로 / 🏠 홈 위로 보이게 (v32 짧은 화면 미리보기 축소 규칙을 잇는다) */
+  @media (max-width: 760px) and (max-height: 740px) {
+    html:not(.compact-mode) body[data-tab="route"] .rt-live { padding: 3px 9px 3px; margin-bottom: 4px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-edit,
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-toggle { min-height: 26px; padding: 0 8px; font-size: 11px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-cap { font-size: 11.5px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-all { margin-top: 1px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-title { font-size: 12px; padding: 0 2px; line-height: 1.15; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-row { font-size: 12px; padding: 0 5px; line-height: 1.15; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-card { padding: 5px 10px 6px; margin-bottom: 4px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-btn { width: 40px; height: 40px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-date { width: 140px; height: 40px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-memo-wrap { margin-top: 4px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-memo { height: 40px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-days { margin-bottom: 4px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-day { min-height: 36px; padding: 1px 1px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-editor { padding: 5px 10px 5px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-editor-hint { display: none; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-type-row { gap: 3px; margin-top: 0; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-type { min-height: 35px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-store-head { margin: 3px 1px 2px; }
+  }
+
+  /* 큰 글씨(안드로이드 WebView 글자 확대) + '작게' — 미리보기 7줄의 줄 높이만 살짝 조여
+     매장명 버튼이 한 줄 더 위로 보이게 (글자 크기·미리보기 내용은 그대로) */
+  html.bigtext.compact-mode body[data-tab="route"] .rt-live-row { line-height: 1.12; padding: 0 5px; }
 </style>
 </head>
 <body data-tab="home">
@@ -12884,7 +12946,7 @@
       RT_DAYS.forEach(function (wd) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'rt-day'; b.setAttribute('role', 'tab');
-        b.innerHTML = '<span class="rt-day-name"></span><span class="rt-day-date"></span><span class="rt-day-state"></span>';
+        b.innerHTML = '<span class="rt-day-name"></span><span class="rt-day-date"></span>';
         b.querySelector('.rt-day-name').textContent = wd;
         host.appendChild(b);
       });
@@ -12892,7 +12954,6 @@
     Array.prototype.forEach.call(host.children, function (b, i) {
       b.setAttribute('data-day', String(i));
       b.querySelector('.rt-day-date').textContent = rtDayDate(i);
-      b.querySelector('.rt-day-state').textContent = rtDayStateText(rt.days[i]);
       var on = i === rt.sel;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
