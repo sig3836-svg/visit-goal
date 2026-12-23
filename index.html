@@ -12977,6 +12977,8 @@
     });
   }
   function vgHolLoad() {
+    // 피클 미니앱(백엔드 있음)은 폴더의 json 을 fetch 할 수 없어 인라인 데이터를 그대로 쓴다
+    if (typeof window.initialData !== 'undefined' && window.initialData !== null) return;
     try {
       if (typeof fetch !== 'function') return;
       fetch('./holidays.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
