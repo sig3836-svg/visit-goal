@@ -4397,6 +4397,66 @@
   html.bigtext .res-cell { padding: 4px 10px 5px; }
   html.bigtext .res-alloc .state-tag { font-size: 11px; padding: 2px 8px; }
   html.bigtext .section-cap { font-size: 11px; }
+
+  /* =========================================================================
+     v38 — 스페셜 및 반복 업무 → 자주 쓰는 문구: 법인차량 운행보고
+     ========================================================================= */
+  /* 문구 선택 5칸 한 줄 — 기존 4칸과 같은 높이 유지(아래 내용 밀림 0) */
+  #qfTpls.qf-tpls { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  #qfTpls .qf-tpl { padding: 0 1px; font-size: 13px; letter-spacing: -0.045em; }
+  html.compact-mode #qfTpls.qf-tpls { gap: 4px; }
+  html.compact-mode #qfTpls .qf-tpl { min-height: 42px; padding: 0 1px; font-size: 12.5px; letter-spacing: -0.045em; }
+  html.bigtext #qfTpls .qf-tpl { font-size: 10px; letter-spacing: -0.05em; }
+  html.bigtext #qfTpls.qf-tpls { gap: 3px; }
+
+  /* 법인차량 — ↺ 초기화 (복사하기 옆 · 2단계 확인: 정말 초기화? → 4초 자동 복귀) */
+  .qf-acts.qf-acts-car { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .qf-acts.qf-acts-car .ntc-copy, .qf-acts.qf-acts-car .qf-car-reset { margin-top: 0; }
+  .qf-acts .qf-car-reset {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; min-width: 0; min-height: 54px; margin: 0; padding: 0 6px; border-radius: 14px;
+    border: 1.5px solid var(--box-border); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .qf-acts .qf-car-reset[hidden] { display: none; }
+  .qf-acts .qf-car-reset:active { transform: scale(.97); }
+  .qf-acts .qf-car-reset:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .qf-acts .qf-car-reset.is-armed { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  #spPhraseView .qf-acts .qf-car-reset { min-height: 48px; }
+  html.compact-mode #spPhraseView .qf-acts .qf-car-reset { min-height: 42px; font-size: 13.5px; border-radius: 12px; }
+  html.bigtext #spPhraseView .qf-acts .qf-car-reset { font-size: 13px; }
+
+  /* 법인차량 입력 칸 + 빠른 선택 3대(포터 · 셀토스 · 카니발) */
+  #qfCarBlock[hidden] { display: none; }
+  #qfCarBlock { min-width: 0; padding-bottom: 48px; }
+  .qf-car-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 0; min-width: 0; }
+  .qf-car-pick {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    width: 100%; min-width: 0; min-height: 50px; padding: 4px 2px; border-radius: 12px;
+    border: 1.5px solid var(--qf-tpl-border); background: var(--qf-tpl-bg); color: var(--qf-tpl-ink);
+    font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+  }
+  .qf-car-pick b { max-width: 100%; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qf-car-pick span { max-width: 100%; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .qf-car-pick:active { transform: scale(.97); }
+  .qf-car-pick:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .qf-car-pick.is-active {
+    background: var(--qf-tpl-on-bg); color: var(--qf-tpl-on-ink); border-color: var(--qf-tpl-on-border);
+    box-shadow: 0 3px 10px rgb(194 65 12 / .22);
+  }
+  html.compact-mode .qf-car-quick { gap: 4px; margin-top: 2px; }
+  html.compact-mode .qf-car-pick { min-height: 44px; padding: 2px; }
+  html.compact-mode .qf-car-pick b { font-size: 13.5px; }
+  html.compact-mode .qf-car-pick span { font-size: 11.5px; }
+  html.bigtext .qf-car-pick b { font-size: 12px; }
+  html.bigtext .qf-car-pick span { font-size: 10px; }
+  #spPhraseView #qfCarBlock .qf-field { margin-top: 8px; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-field { margin-top: 6px; }
+  #spPhraseView #qfCarBlock .qf-cap b { font-weight: 700; }
+  #spPhraseView #qfCarBlock .qf-input::placeholder { font-size: 14px; letter-spacing: -0.02em; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-input::placeholder { font-size: 13px; }
 </style>
 </head>
 <body data-tab="home">
@@ -4852,6 +4912,7 @@
         <button class="chip qf-tpl" type="button" data-qtpl="missing" aria-pressed="false">미과착</button>
         <button class="chip qf-tpl" type="button" data-qtpl="audit" aria-pressed="false">재고실사</button>
         <button class="chip qf-tpl" type="button" data-qtpl="special" aria-pressed="false">스페셜 주문</button>
+        <button class="chip qf-tpl" type="button" data-qtpl="car" aria-pressed="false">법인차량</button>
       </div>
       <div class="qf-tpl-desc" id="qfTplDesc">택배 연락처 변경</div>
 
@@ -4862,11 +4923,12 @@
           <span class="sp-hint">길게 눌러 복사할 수도 있어요</span>
         </div>
         <pre class="qf-preview" id="qfPreview" aria-live="polite" tabindex="0"></pre>
-        <div class="qf-acts qf-acts-single">
+        <div class="qf-acts qf-acts-single" id="qfActs">
           <button class="ntc-copy qf-copy" id="qfCopy" type="button">
             <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
             <span>복사하기</span>
           </button>
+          <button class="qf-car-reset" id="qfCarReset" type="button" aria-label="날짜·사용목적·사용시간 비우기 (차량·이름은 유지)" aria-pressed="false" hidden>↺ 초기화</button>
         </div>
         <div id="qfStoreHome" class="is-collapsed">
         <button class="qf-store-toggle" id="qfStoreToggle" type="button" aria-expanded="false" aria-controls="qfStoreBlock">
@@ -4893,6 +4955,30 @@
             <input class="qf-input qf-date f-date" id="qfDate" type="date" autocomplete="off">
           </label>
           <div class="qf-date-preview" id="qfDatePreview" aria-live="polite"></div>
+        </div>
+
+        <div class="qf-car" id="qfCarBlock" hidden>
+          <div class="qf-car-quick" id="qfCarQuick" role="group" aria-label="법인차량 빠른 선택">
+            <button class="qf-car-pick" type="button" data-car="83버 0821 [포터]" aria-pressed="false" aria-label="83버 0821 포터 선택"><b>포터</b><span>83버 0821</span></button>
+            <button class="qf-car-pick" type="button" data-car="236우 6229 [셀토스]" aria-pressed="false" aria-label="236우 6229 셀토스 선택"><b>셀토스</b><span>236우 6229</span></button>
+            <button class="qf-car-pick" type="button" data-car="215도 6525 [카니발]" aria-pressed="false" aria-label="215도 6525 카니발 선택"><b>카니발</b><span>215도 6525</span></button>
+          </div>
+          <label class="qf-field" for="qfCarVehicle">
+            <span class="qf-cap">사용차량 <b>빠른 선택 · 최근 차량 자동 기억</b></span>
+            <input class="qf-input" id="qfCarVehicle" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="270무 5491 [셀토스]">
+          </label>
+          <label class="qf-field" for="qfCarUser">
+            <span class="qf-cap">사용자명 <b>최근 이름 자동 기억</b></span>
+            <input class="qf-input" id="qfCarUser" type="text" maxlength="20" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예: 홍길동">
+          </label>
+          <label class="qf-field" for="qfCarPurpose">
+            <span class="qf-cap">사용목적</span>
+            <input class="qf-input" id="qfCarPurpose" type="text" maxlength="60" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="예: 금천 롯데마트 현장실측 [매장이전]">
+          </label>
+          <label class="qf-field" for="qfCarTime">
+            <span class="qf-cap">사용시간 <b>시작 ~ 종료 · 미정이면 ~ 만</b></span>
+            <input class="qf-input" id="qfCarTime" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="예: 13:00 ~">
+          </label>
         </div>
 
         <div class="qf-namerow" id="qfPhoneRow">
@@ -5729,9 +5815,10 @@
         <div class="manual-body">
           <ul>
             <li>홈 <b>스페셜 및 반복 업무</b> 타일. 맨 위 줄 왼쪽이 <b>문구 선택</b>, 오른쪽은 <b>택배주소</b>.</li>
-            <li><b>문구 선택</b>: <b>택배 변경 · 미과착 · 재고실사 · 스페셜 주문</b>.</li>
+            <li><b>문구 선택</b>: <b>택배 변경 · 미과착 · 재고실사 · 스페셜 주문 · 법인차량</b>.</li>
             <li>택배 변경 · 미과착 · 재고실사: <b>완성 문구 미리보기</b> 확인 → <b>복사하기</b>. 매장 · 날짜 · 매니저 이름 · 전화번호를 넣어요.</li>
             <li><b>스페셜 주문</b>: 문구 선택 바로 아래 끝 문구 3종 <b>출고 · 스페셜 · 고객 주문</b> → <b>완성 문구 미리보기</b> → <b>상품 입력</b>(상품 코드 · 색상 · 수량을 한 줄씩, <b>📷 사진</b>으로 글자 인식) → <b>매장 선택</b> → <b>복사하기</b> / <b>텍스트 전체 삭제</b>.</li>
+            <li><b>법인차량</b>: <b>날짜</b>(오늘 기본) → <b>사용차량</b>(<b>포터 · 셀토스 · 카니발</b> 빠른 선택 또는 직접 입력 · 최근 차량 자동 기억) → <b>사용자명</b>(최근 이름 자동 기억) → <b>사용목적</b> → <b>사용시간</b> → <b>복사하기</b>. <b>↺ 초기화</b>는 두 번 눌러 날짜 · 사용목적 · 사용시간만 비워요(차량 · 이름은 유지).</li>
           </ul>
         </div>
       </details>
@@ -9595,7 +9682,7 @@
       ? '새 항목'
       : (openTasks > 0 ? '진행 ' + openTasks + '건' : '완료 ' + tasks.length + '건');
     if ($('homeNoticesSub')) $('homeNoticesSub').textContent = '사진 자동 체크';
-    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 4종';
+    if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 5종';
     if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '내 일정 · 일정 목록';
   }
 
@@ -9667,7 +9754,9 @@
     quickStore: 'vg_qp_store',    // 자주 쓰는 문구 탭: 마지막 매장명 (직접 입력 포함)
     quickPhone: 'vg_qp_phone',    // 자주 쓰는 문구 탭: 마지막 전화번호 (010- 로 시작)
     quickName: 'vg_qp_name',       // 자주 쓰는 문구 탭: 매니저 이름 (택배 변경 전용)
-    svName: 'vg_sv_name'          // 자주 쓰는 문구 탭: 매니저 계약 — 담당 SV 이름 (한 번 입력하면 기억, v20)
+    svName: 'vg_sv_name',         // 자주 쓰는 문구 탭: 매니저 계약 — 담당 SV 이름 (한 번 입력하면 기억, v20)
+    carVehicle: 'vg_car_vehicle', // v38: 법인차량 — 최근 사용차량 (빠른 선택·직접 입력 자동 기억)
+    carUser: 'vg_car_user'        // v38: 법인차량 — 최근 사용자명 자동 기억
   };
 
   // Saved values live in localStorage: in the Pickle mini-app that is its saved state
@@ -11461,6 +11550,19 @@
       text: function (v) {
         return '안녕하세요.\n\n' + v.md + ' ' + v.weekday + '\n' + v.store + ' 재고실사 입니다.\n\n미과착, AS미처리건 확인 부탁드리겠습니다.';
       } },
+    // v38: 법인차량 — 희광님이 보낸 양식 그대로. [이야기] 말머리는 빼고 첫 줄은 'YYYY.MM.DD 요일 법인차량 운행보고'.
+    { key: 'car', label: '법인차량', desc: '법인차량 운행보고', date: true, phone: false, store: false,
+      text: function (v) {
+        var lines = [
+          v.carYmd + ' ' + v.weekday + ' 법인차량 운행보고',
+          '사용차량 : ' + v.carVehicle,
+          '사용자명 : ' + v.carUser,
+          '사용목적 : ' + v.carPurpose,
+          '사용시간 : ' + v.carTime
+        ];
+        for (var i = 0; i < lines.length; i++) lines[i] = lines[i].replace(/[ \t]+$/, '');
+        return lines.join('\n');
+      } },
     { key: 'hq', label: '본사 택배주소', desc: '본사 택배 발송 주소', date: false, phone: false, store: false,
       text: function () {
         return '본사 택배 발송 주소\n\n서울특별시 중구 퇴계로6길 3-20 NCAT빌딩 4층\n심정희 주임 010-5248-6555';
@@ -11492,7 +11594,8 @@
   ];
   var QP_DOW = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
   var QP_PHONE_DEFAULT = '010-';
-  var qp = { tpl: 'manager', store: '', date: '', phone: QP_PHONE_DEFAULT, name: '', loaded: false, timer: null };
+  var qp = { tpl: 'manager', store: '', date: '', phone: QP_PHONE_DEFAULT, name: '', loaded: false, timer: null,
+             carVehicle: '', carUser: '', carPurpose: '', carTime: '', carTimer: null };
   // v20: 매니저 계약 전용 상태 — 택배 변경의 vg_qp_name · vg_qp_phone 과 완전히 분리.
   //   저장하지 않는다: 계약 화면을 열 때마다 빈 칸으로 시작한다(담당 SV 이름만 vg_sv_name 에 기억).
   var QP_MC_FEE_DEFAULT = 21;
@@ -11543,11 +11646,16 @@
     var p = storageGet(NK.quickPhone);
     var n = storageGet(NK.quickName);
     var sv = storageGet(NK.svName);
-    qp.tpl = (t === 'manager' || t === 'missing' || t === 'audit' || t === 'hq') ? t : 'manager';
+    qp.tpl = (t === 'manager' || t === 'missing' || t === 'audit' || t === 'hq' || t === 'car') ? t : 'manager';
     qp.store = s == null ? '' : String(s);
     qp.phone = (p == null || p === '') ? QP_PHONE_DEFAULT : (qpPhoneFormat(String(p)) || QP_PHONE_DEFAULT);
     qp.name = n == null ? '' : String(n).replace(/\s+/g, ' ').trim().slice(0, 20);
     mcp.sv = sv == null ? '' : String(sv).replace(/\s+/g, ' ').trim().slice(0, 20);
+    // v38: 법인차량 — 최근 사용차량·사용자명 자동 기억 (목적·시간은 기억하지 않음)
+    var cv = storageGet(NK.carVehicle);
+    var cu = storageGet(NK.carUser);
+    qp.carVehicle = cv == null ? '' : String(cv).replace(/\s+/g, ' ').trim().slice(0, 40);
+    qp.carUser = cu == null ? '' : String(cu).replace(/\s+/g, ' ').trim().slice(0, 20);
     qp.date = qpTodayIso();
     qp.loaded = true;
   }
@@ -11647,7 +11755,12 @@
       mcDeposit: mcp.deposit || '',
       mcMedium: mcp.medium || '',
       mcMemo: String(mcp.memo || '').trim(),
-      mcPos: mcp.pos || ''
+      mcPos: mcp.pos || '',
+      carVehicle: String(qp.carVehicle || '').trim(),
+      carUser: String(qp.carUser || '').trim(),
+      carPurpose: String(qp.carPurpose || '').trim(),
+      carTime: String(qp.carTime || '').trim(),
+      carYmd: qpMcDotDate(qp.date || qpTodayIso())
     };
   }
   function qpOnContract() { return !!(state && state.tab === 'contract'); }
@@ -11778,7 +11891,8 @@
     var dp = $('qfDatePreview');
     if (dp) {
       var dd = qpDateInfo();
-      dp.textContent = t.key === 'audit' ? (dd.md + ' ' + dd.weekday) : dd.md;
+      dp.textContent = t.key === 'audit' ? (dd.md + ' ' + dd.weekday)
+        : (t.key === 'car' ? (qpMcDotDate(qp.date || qpTodayIso()) + ' ' + dd.weekday) : dd.md);
     }
     var ph = $('qfPhone');
     if (ph && document.activeElement !== ph) ph.value = qp.phone || QP_PHONE_DEFAULT;
@@ -11793,6 +11907,23 @@
     var cblk = $('qfContractBlock');
     if (cblk) cblk.hidden = !onContract;
     if (onContract) qpMcSync();
+    // v38: 법인차량 — 입력 칸·초기화 버튼 표시, 값 동기화, 빠른 선택 3대 활성 표시
+    var isCar = !onContract && t.key === 'car';
+    var carBlk = $('qfCarBlock'), carAct = $('qfActs'), carRst = $('qfCarReset');
+    if (carBlk) carBlk.hidden = !isCar;
+    if (carAct) carAct.classList.toggle('qf-acts-car', isCar);
+    if (carRst) carRst.hidden = !isCar;
+    if (isCar) {
+      [['qfCarVehicle', qp.carVehicle], ['qfCarUser', qp.carUser], ['qfCarPurpose', qp.carPurpose], ['qfCarTime', qp.carTime]].forEach(function (p) {
+        var el = $(p[0]);
+        if (el && document.activeElement !== el) el.value = p[1] == null ? '' : String(p[1]);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#qfCarQuick .qf-car-pick'), function (b) {
+        var on = String(qp.carVehicle || '').trim() === (b.getAttribute('data-car') || '');
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
     var prev = $('qfPreview');
     if (prev) prev.textContent = qpText();
     var mprev = $('qfMcPreview');
@@ -11864,6 +11995,7 @@
       spSub = 'phrase';
       qp.tpl = k;
       qpTplSave();
+      qfCarResetDisarm();
       qpStoreResetFold();
       qpRender();
       if (wasReq) window.scrollTo(0, 0);
@@ -12034,6 +12166,97 @@
     }
     $('qfCopy').addEventListener('click', qpDoCopy);
     $('qfMcCopy').addEventListener('click', qpDoCopy);
+    // ---- v38: 법인차량 — 사용차량·사용자명 자동 기억(vg_car_vehicle · vg_car_user) · 빠른 선택 3대 · ↺ 초기화 ----
+    function qpCarSaveSoon() {
+      if (qp.carTimer) clearTimeout(qp.carTimer);
+      qp.carTimer = setTimeout(function () {
+        qp.carTimer = null;
+        storageSet(NK.carVehicle, String(qp.carVehicle || '').trim());
+        storageSet(NK.carUser, String(qp.carUser || '').trim());
+      }, 250);
+    }
+    function qpCarFlush() {
+      if (qp.carTimer) { clearTimeout(qp.carTimer); qp.carTimer = null; }
+      storageSet(NK.carVehicle, String(qp.carVehicle || '').trim());
+      storageSet(NK.carUser, String(qp.carUser || '').trim());
+    }
+    $('qfCarVehicle').addEventListener('input', function () {
+      qp.carVehicle = this.value.replace(/\s+/g, ' ').slice(0, 40);
+      qpCarSaveSoon();
+      qpRender();
+    });
+    $('qfCarVehicle').addEventListener('blur', function () {
+      qp.carVehicle = this.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+      this.value = qp.carVehicle;
+      qpCarFlush();
+      qpRender();
+    });
+    $('qfCarUser').addEventListener('input', function () {
+      qp.carUser = this.value.replace(/\s+/g, ' ').slice(0, 20);
+      qpCarSaveSoon();
+      qpRender();
+    });
+    $('qfCarUser').addEventListener('blur', function () {
+      qp.carUser = this.value.replace(/\s+/g, ' ').trim().slice(0, 20);
+      this.value = qp.carUser;
+      qpCarFlush();
+      qpRender();
+    });
+    $('qfCarPurpose').addEventListener('input', function () {
+      qp.carPurpose = this.value.slice(0, 60);
+      qpRender();
+    });
+    $('qfCarTime').addEventListener('input', function () {
+      qp.carTime = this.value.slice(0, 30);
+      qpRender();
+    });
+    $('qfCarQuick').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-car-pick') : null;
+      if (!b) return;
+      var val = b.getAttribute('data-car') || '';
+      qp.carVehicle = val;
+      qpCarFlush();
+      qpRender();
+      snack('사용차량: ' + val);
+    });
+    // ↺ 초기화 — 2단계 확인(1차 '정말 초기화?' · 4초 뒤 자동 복귀) · 날짜(오늘)·사용목적·사용시간만 비우고 차량·이름은 유지
+    var carResetArmed = false, carResetTimer = null;
+    var QF_CAR_RESET_LABEL = '↺ 초기화', QF_CAR_RESET_ARMED = '정말 초기화?';
+    function qfCarResetBtnSync() {
+      var btn = $('qfCarReset');
+      if (!btn) return;
+      btn.textContent = carResetArmed ? QF_CAR_RESET_ARMED : QF_CAR_RESET_LABEL;
+      btn.classList.toggle('is-armed', carResetArmed);
+      btn.setAttribute('aria-pressed', carResetArmed ? 'true' : 'false');
+      btn.setAttribute('aria-label', carResetArmed ? '한 번 더 누르면 날짜·사용목적·사용시간을 비웁니다 (차량·이름은 유지)' : '날짜·사용목적·사용시간 비우기 (차량·이름은 유지)');
+    }
+    function qfCarResetDisarm() {
+      if (carResetTimer) { clearTimeout(carResetTimer); carResetTimer = null; }
+      if (carResetArmed) { carResetArmed = false; qfCarResetBtnSync(); }
+    }
+    function qfCarResetDo() {
+      if (document.activeElement && document.activeElement.blur) { try { document.activeElement.blur(); } catch (e) {} }
+      qp.date = qpTodayIso();
+      qp.carPurpose = '';
+      qp.carTime = '';
+      qpCarFlush();
+      qpRender();
+      snack('날짜·사용목적·사용시간을 비웠어요 (차량·이름은 유지)');
+    }
+    var carResetBtn = $('qfCarReset');
+    if (carResetBtn) carResetBtn.addEventListener('click', function () {
+      if (!carResetArmed) {
+        carResetArmed = true;
+        qfCarResetBtnSync();
+        if (carResetTimer) clearTimeout(carResetTimer);
+        carResetTimer = setTimeout(function () { carResetTimer = null; carResetArmed = false; qfCarResetBtnSync(); }, 4000);
+        return;
+      }
+      if (carResetTimer) { clearTimeout(carResetTimer); carResetTimer = null; }
+      carResetArmed = false;
+      qfCarResetBtnSync();
+      qfCarResetDo();
+    });
     // v37: 매니저 계약 1~15번 입력·선택값 초기화 — 2단계 확인(1차 '정말 초기화?' · 4초 뒤 자동 복귀)
     var mcResetArmed = false, mcResetTimer = null;
     var QF_MC_RESET_LABEL = '↺ 초기화', QF_MC_RESET_ARMED = '정말 초기화?';
