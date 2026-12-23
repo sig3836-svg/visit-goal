@@ -4114,6 +4114,157 @@
      · 고정 하단 탭바 블러(blur 14px) 제거 — 배경 97% 안팎으로 불투명해 시각 차이 없이 스크롤 페인트 비용만 절감
      ========================================================================= */
 
+  /* =========================================================================
+     v33 — 첫 진입(매장 0곳) [중요] 박스 · 상세 안내 · 메뉴별 사용 설명서
+     · state.stores.length === 0 일 때만 홈 맨 위에 [중요] 박스 표시 (매장 >=1곳이면 박스·안내 모두 숨김)
+     · [? 사용법](홈 헤더) · 상세 안내 모달의 [📖 사용 설명서 보기] → 메뉴별 사용 설명서 모달
+     · 저장값 키 추가 0 · scroll 리스너 0 · 기존 8칸 타일 크기·배치 그대로
+     ========================================================================= */
+
+  /* v33: [중요] 박스 — 홈 맨 위 · 매장 0곳일 때만 */
+  .first-run-box {
+    --fr-bg: linear-gradient(135deg, rgb(245 158 11 / .28) 0%, rgb(234 88 12 / .18) 100%);
+    --fr-border: #F59E0B;
+    --fr-ink: #FFEFC2;
+    --fr-more: #FDE68A;
+    --fr-badge-bg: #F59E0B;
+    --fr-badge-ink: #111827;
+    --fr-shadow: 0 6px 18px rgb(245 158 11 / .18);
+    flex: none;
+    display: flex; flex-direction: column; gap: 4px;
+    width: 100%; margin: 0 0 6px; padding: 9px 12px 10px;
+    border: 2px solid var(--fr-border); border-radius: 16px;
+    background: var(--fr-bg); color: var(--fr-ink);
+    box-shadow: var(--fr-shadow);
+    font-family: inherit; text-align: left; cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  :root[data-theme="light"] .first-run-box {
+    --fr-bg: #FFF1C9;
+    --fr-border: #B45309;
+    --fr-ink: #5B2A00;
+    --fr-more: #8A4B00;
+    --fr-badge-bg: #B45309;
+    --fr-badge-ink: #FFFFFF;
+    --fr-shadow: 0 4px 12px rgb(120 78 20 / .16);
+  }
+  .first-run-box:active { transform: scale(.985); }
+  .first-run-box:focus-visible { outline: 2px solid var(--fr-border); outline-offset: 2px; }
+  body:not([data-tab="home"]) #firstRunBox { display: none !important; }
+  .frn-row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .frn-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 22px; padding: 0 9px; border-radius: 999px;
+    background: var(--fr-badge-bg); color: var(--fr-badge-ink);
+    font-size: 12.5px; font-weight: 900; letter-spacing: .02em; line-height: 1;
+  }
+  .frn-more { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--fr-more); white-space: nowrap; }
+  .frn-row2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .frn-box-title { min-width: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--fr-ink); }
+  .frn-arrow { flex: none; font-size: 20px; font-weight: 900; line-height: 1; color: var(--fr-more); }
+  html.compact-mode .first-run-box { padding: 7px 11px 8px; margin-bottom: 4px; }
+  html.compact-mode .frn-box-title { font-size: 15.5px; }
+  html.compact-mode .frn-badge { min-height: 20px; font-size: 11.5px; }
+  html.compact-mode .frn-more { font-size: 11.5px; }
+
+  /* v33: 홈 헤더 [? 사용법] 버튼 (다른 화면·다른 버튼 크기에는 영향 없음) */
+  .manual-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid var(--b3-hero-border); background: var(--b3-pill-bg); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; cursor: pointer;
+  }
+  .manual-btn:active { transform: scale(.96); }
+  .manual-btn:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
+  body:not([data-tab="home"]) .manual-btn { display: none !important; }
+  html.compact-mode .manual-btn { padding: 0 8px; font-size: 11.5px; }
+  html.bigtext .manual-btn { padding: 0 7px; font-size: 11px; }
+
+  /* v33: 상세 안내 모달 */
+  #firstRunBackdrop .modal.frn-modal { padding: 16px 16px 14px; }
+  .frn-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .frn-head-badge {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 24px; padding: 0 9px; border-radius: 999px;
+    background: var(--amber-tab); color: var(--amber-tab-ink);
+    font-size: 12.5px; font-weight: 900; letter-spacing: .02em; line-height: 1;
+  }
+  .frn-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); }
+  .frn-lead {
+    margin: 10px 0 0; font-size: 17.5px; font-weight: 800; line-height: 1.42;
+    letter-spacing: -0.02em; color: var(--text); word-break: keep-all;
+  }
+  .frn-sub { margin: 7px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--quiet); word-break: keep-all; }
+  .frn-items {
+    margin: 10px 0 0; padding: 9px 12px 10px; border-radius: 14px;
+    background: var(--fill); border: 1.5px solid var(--rule);
+  }
+  .frn-items-cap { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); }
+  .frn-items-cap span { display: block; margin-top: 1px; font-weight: 700; color: var(--quiet); font-size: 12px; }
+  .frn-list { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 3px; }
+  .frn-list li { position: relative; padding-left: 11px; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--text); }
+  .frn-list li::before { content: "·"; position: absolute; left: 1px; top: 0; font-weight: 900; color: var(--amber-strong); }
+  .frn-list li b { font-weight: 900; }
+  .frn-list li em { font-style: normal; font-weight: 600; color: var(--quiet); }
+  .frn-go {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 56px; margin-top: 12px; padding: 0 14px; border: 0; border-radius: 16px;
+    background: var(--green-tab); color: var(--green-tab-ink);
+    font-family: inherit; font-size: 17.5px; font-weight: 900; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .frn-go:active { transform: scale(.985); }
+  .frn-go:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
+  .frn-acts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .frn-close, .frn-manual {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 46px; padding: 0 10px; border: 0; border-radius: 14px;
+    background: var(--fill); color: var(--text);
+    box-shadow: inset 0 0 0 1.5px var(--rule);
+    font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    white-space: nowrap; cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .frn-manual { color: var(--green-strong); }
+  .frn-close:active, .frn-manual:active { transform: scale(.98); }
+  .frn-close:focus-visible, .frn-manual:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+
+  /* v33: 메뉴별 사용 설명서 모달 (접이식 9개 항목) */
+  #manualBackdrop .modal.frn-modal.manual-modal { padding: 14px 14px 12px; }
+  .manual-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .manual-title { margin: 0; min-width: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); }
+  .manual-lead { margin: 4px 2px 8px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+  .manual-list { display: grid; gap: 6px; }
+  .manual-item {
+    border: 1.5px solid var(--rule); border-radius: 13px; background: var(--fill);
+    overflow: hidden;
+  }
+  .manual-item[open] { border-color: var(--amber-strong); }
+  .manual-sum {
+    display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 7px 10px;
+    list-style: none; cursor: pointer;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--text);
+  }
+  .manual-sum::-webkit-details-marker { display: none; }
+  .manual-sum:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+  .manual-num {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 7px;
+    background: var(--amber-off); color: var(--amber-off-ink);
+    font-size: 12px; font-weight: 900; line-height: 1;
+  }
+  .manual-sum-t { flex: 1 1 auto; min-width: 0; }
+  .manual-chev { flex: none; font-size: 12px; color: var(--quiet); transition: transform 140ms ease-out; }
+  .manual-item[open] .manual-chev { transform: rotate(180deg); }
+  .manual-body { padding: 2px 12px 12px; }
+  .manual-body ul { margin: 0; padding-left: 14px; display: grid; gap: 4px; }
+  .manual-body li { font-size: 13px; line-height: 1.5; color: var(--text); }
+  .manual-body b { font-weight: 800; }
+  .manual-close { margin-top: 10px; }
+
+  /* v33: 두 모달에서도 우하단 ← 뒤로(닫기) · 🏠 홈 이 내용을 가리지 않게 (v31 C2 방식) */
+  body.modal-subnav #firstRunBackdrop .modal,
+  body.modal-subnav #manualBackdrop .modal { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
 </style>
 </head>
 <body data-tab="home">
@@ -4153,6 +4304,7 @@
   <div class="app-head">
     <span class="app-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-clipboard"></use></svg></span>
     <h1 class="app-name"><span class="app-name-main">SV 업무</span><span class="app-name-cur" id="appNameCur" hidden></span></h1>
+    <button class="manual-btn" id="manualBtn" type="button" aria-haspopup="dialog" aria-controls="manualBackdrop" aria-label="메뉴별 사용 설명서 열기">? 사용법</button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트 모드로 바꾸기" title="밝은 화면으로 바꾸기">
       <svg class="glyph" aria-hidden="true"><use id="themeUse" href="#glyph-sun"></use></svg>
       <span id="themeToggleLabel">라이트</span>
@@ -4162,6 +4314,18 @@
       <button class="density-btn is-active" type="button" data-density="lg" aria-pressed="true">크게</button>
     </div>
   </div>
+
+  <!-- v33: 첫 진입(매장 0곳) [중요] 박스 — state.stores.length === 0 일 때만 (매장이 생기면 완전히 숨김) -->
+  <button class="first-run-box" id="firstRunBox" type="button" hidden aria-haspopup="dialog" aria-controls="firstRunBackdrop">
+    <span class="frn-row1">
+      <span class="frn-badge">중요</span>
+      <span class="frn-more">자세히 보기 <span aria-hidden="true">▸</span></span>
+    </span>
+    <span class="frn-row2">
+      <span class="frn-box-title">처음 방문 시 여기부터 눌러 주세요!</span>
+      <span class="frn-arrow" aria-hidden="true">→</span>
+    </span>
+  </button>
 
   <section class="summary" aria-label="이번 달 방문 요약">
     <div class="hero-top">
@@ -5316,6 +5480,151 @@
       <button class="ntc-autopick tpl-add-btn" id="tplAdd" type="button">+ 이 문구 저장</button>
     </div>
     <button class="form-cancel" id="tplDone" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- v33: 첫 진입 상세 안내 모달 (홈 [중요] 박스를 누르면 열림 · 매장 0곳일 때만) -->
+<div class="modal-backdrop" id="firstRunBackdrop" hidden>
+  <div class="modal frn-modal" role="dialog" aria-modal="true" aria-labelledby="frnTitle" aria-describedby="frnLead">
+    <div class="frn-head">
+      <span class="frn-head-badge">중요</span>
+      <h2 class="frn-title" id="frnTitle">처음 시작하기 전 안내</h2>
+    </div>
+    <p class="frn-lead" id="frnLead">각 담당자는 본인 담당 매장의 정보를<br>먼저 입력해야 합니다.</p>
+    <p class="frn-sub">한 번만 등록하면 모든 메뉴에 자동 반영됩니다.<br>입력한 정보는 본인 휴대폰 안에만 저장됩니다.</p>
+    <div class="frn-items">
+      <div class="frn-items-cap">입력할 내용<span>엑셀·카톡 표 그대로 붙여넣기 가능</span></div>
+      <ul class="frn-list">
+        <li><b>매장명 (호점명)</b> — 필수 · 맨 앞</li>
+        <li>매장코드 · 비밀번호</li>
+        <li>계약기간 (시작일 ~ 종료일) · 수수료(%)</li>
+        <li>월 매출 · 본사 · 매니저 <em>(실적표)</em></li>
+      </ul>
+    </div>
+    <button class="frn-go" id="firstRunGo" type="button">매장 정보 등록하러 가기</button>
+    <div class="frn-acts2">
+      <button class="frn-manual" id="firstRunManual" type="button">📖 사용 설명서 보기</button>
+      <button class="frn-close" id="firstRunClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- v33: 메뉴별 사용 설명서 모달 (홈 헤더 [? 사용법] · 상세 안내의 [📖 사용 설명서 보기]) -->
+<div class="modal-backdrop" id="manualBackdrop" hidden>
+  <div class="modal frn-modal manual-modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+    <div class="manual-head">
+      <h2 class="manual-title" id="manualTitle">📖 메뉴별 사용 설명서</h2>
+      <button class="form-close" id="manualClose" type="button" aria-label="사용 설명서 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <p class="manual-lead">궁금한 메뉴를 누르면 펼쳐져요. 버튼 이름은 어플 화면 그대로 적었어요.</p>
+    <div class="manual-list">
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">0</span><span class="manual-sum-t">폰 홈 화면에 설치(SV 아이콘) &amp; 처음 시작</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>폰 브라우저에서 어플 주소를 열고 브라우저 메뉴(⋮ 또는 공유) → <b>홈 화면에 추가</b>를 누르면 홈 화면에 <b>SV 아이콘</b>이 생겨요. 아이콘을 누르면 어플처럼 바로 열려요.</li>
+            <li>처음 열면 홈 맨 위에 <b>[중요] 처음 방문 시 여기부터 눌러 주세요!</b> 박스가 보여요. 누르고 <b>매장 정보 등록하러 가기</b>로 매장을 먼저 등록해요.</li>
+            <li>매장을 한 번 등록하면 모든 메뉴에 자동으로 반영되고, 입력한 정보는 본인 기기에만 저장돼요.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">1</span><span class="manual-sum-t">매장 정보 등록 (최초 1회)</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>매장 정보 등록</b> 타일 → <b>1. 등록 방식</b>에서 <b>기존 목록에 추가 · 병합</b>(기본) 또는 <b>새로 덮어쓰기</b>를 골라요.</li>
+            <li><b>2. 매장 목록 붙여넣기</b>에 엑셀 · ERP · 카톡 표를 그대로 붙여넣어요. 한 줄에 매장 하나, 맨 앞에 <b>매장명 (호점명)</b>이 필수예요.</li>
+            <li>함께 넣을 수 있는 항목: <b>매장코드 · 비밀번호</b>, <b>계약 시작일 · 종료일 · 수수료(%)</b>, <b>월 매출 · 본사 · 매니저</b>(실적표).</li>
+            <li>붙여넣으면 <b>N줄 인식됨</b>과 <b>미리보기</b>가 떠요 → 확인 후 <b>기존 목록에 추가 · 병합하기</b>.</li>
+            <li>매장 하나씩 넣을 땐 <b>+ 추가</b>(위탁매장 정보) 또는 <b>매장 추가</b>(목표 편집 중) → 매장 이름 · 월 목표 · 매장코드 · 비밀번호 · 계약 기간 · 수수료 · 월 매출 · 본사 · 매니저 → <b>저장</b>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">2</span><span class="manual-sum-t">방문목표</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>방문목표</b> 타일 → <b>매장별 달성율</b> 화면. 맨 위에 <b>목표 합계 · 달성 합계</b>(기준 N곳 · 딱 맞음/부족)가 있어요.</li>
+            <li>매장 타일의 <b>− / +</b> 로 이번 달 방문 달성 횟수를 올리고 내려요(예: 1/2 → 50%, 2/2 → 100%).</li>
+            <li>위 칩 <b>전체 / 미달성만</b>으로 골라 보고, <b>목표 편집</b>을 켜면 − / + 가 그 매장의 월 목표 수를 바꿔요(이때 <b>매장 추가</b>가 보여요).</li>
+            <li><b>근무일 · 목표 계산</b>: 기준월과 <b>총일수 · 연차 · 공휴일 · 정기휴무 · 내근작업 · 특수작업 · 신규점 지원</b>을 맞추면 <b>근무일 × 3 = 매장방문목표수</b>와 <b>배분 잔여</b>를 자동 계산해요.</li>
+            <li>아래 <b>팀장 보고용 표</b>에서 <b>보고 문구 복사하기</b> · <b>표 이미지 저장</b> · <b>카톡용 텍스트 보기</b>, 맨 아래 <b>새 달 시작 (달성 초기화)</b>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">3</span><span class="manual-sum-t">동선 보고</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>동선 보고</b> 타일. 화면 맨 위 <b>실시간 미리보기</b>는 항상 고정되어 있고 <b>접기 ▴ / 전체 보기 ▾</b>로 접고 펼쳐요.</li>
+            <li><b>기준 주 (월요일)</b> 날짜를 ◀ ▶ 로 옮기고, <b>직접 입력</b>에 제목(예: 재고실사, 오픈세팅)을 적어요.</li>
+            <li><b>요일 → 구분 → 매장 순서</b>로 눌러요. 구분은 <b>연차 · 오전반차 · 오후반차 · 직출 · 본사 · 정기휴무 · 대체휴무</b>, 매장은 누른 순서대로 1, 2, 3… 들어가요.</li>
+            <li>제목 끝에 <b>(수정)</b>을 붙이려면 <b>(수정) 표기</b>를 눌러요.</li>
+            <li>카톡으로 받은 동선은 <b>📷 사진 · 📋 텍스트로 자동 불러오기</b> → <b>사진으로 불러오기</b> 또는 <b>텍스트 자동 채우기</b>.</li>
+            <li>확인 후 <b>복사하기</b>, 다시 쓰려면 <b>초기화</b>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">4</span><span class="manual-sum-t">취합 · 반품</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>취합 · 반품</b> 타일 → <b>진행 중 / 완료</b> 탭.</li>
+            <li><b>+ 새 항목 만들기</b> → 유형 4칸 <b>취합 · 택배 도착 · 반품 · 공지</b>(유형마다 체크 방법이 달라요).</li>
+            <li>제목 · 메모 · 마감일을 넣고 <b>대상 매장</b>을 골라요. <b>📷 사진으로 매장 자동 인식</b>(<b>내 담당만 / 전체 보기</b>) → <b>인식된 N곳 체크 적용</b>, 또는 매장 이름을 붙여넣어 <b>텍스트로 매장 자동 체크</b>.</li>
+            <li>전달 문구를 적고 <b>저장</b> → 카드에서 유형별로 체크: <b>취합 완료</b> · <b>도착 / 미도착</b> · <b>회수 완료</b> · <b>전달</b>.</li>
+            <li>기한이 있는 건 홈 상단 <b>중요 일정 · 알림</b>에도 떠요.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">5</span><span class="manual-sum-t">스페셜 및 반복 업무</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>스페셜 및 반복 업무</b> 타일. 맨 위 줄 왼쪽이 <b>문구 선택</b>, 오른쪽은 <b>택배주소</b>.</li>
+            <li><b>문구 선택</b>: <b>택배 변경 · 미과착 · 재고실사 · 스페셜 주문</b>.</li>
+            <li>택배 변경 · 미과착 · 재고실사: <b>완성 문구 미리보기</b> 확인 → <b>복사하기</b>. 매장 · 날짜 · 매니저 이름 · 전화번호를 넣어요.</li>
+            <li><b>스페셜 주문</b>: <b>상품 입력</b>(상품 코드 · 색상 · 수량을 한 줄씩, <b>📷 사진</b>으로 글자 인식) → 끝 문구 3종 <b>출고 · 스페셜 · 고객 주문</b> → <b>매장 선택</b> → <b>복사하기</b> / <b>텍스트 전체 삭제</b>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">6</span><span class="manual-sum-t">매니저 계약</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>매니저 계약</b> 타일. <b>매니저 계약 정보 업로드</b>에서 번호 순서대로 채워요.</li>
+            <li><b>1. 매장명 → 2. 매니저명 → 3. 매니저 연락처 → 4. 매니저 이메일 주소 → 5. 계약 기간 → 6. 수수료율 → 7. 재고원가율 + 영업이익률 → 8. 모집경로 → 9. 매장실습교육 → 10. 담당SV → 11. 신규or갱신 → 12. 보증금 200만원 예치 여부 → 13. 전자or지류 → 14. 비고 → 15. POS 사용료</b>.</li>
+            <li><b>담당SV</b>는 한 번 입력하면 다음부터 자동으로 채워져요.</li>
+            <li>맨 위 <b>완성 문구 미리보기</b>(<b>펼치기 ▾ / 접기 ▴</b>)가 항상 고정돼 있어요 → <b>복사하기</b>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">7</span><span class="manual-sum-t">팀 일정</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>팀 일정</b> 타일 → <b>월간 달력 / 일정 목록 / 일정 추가</b> 탭.</li>
+            <li><b>월간 달력</b>: ◀ ▶ 로 달을 옮기고 날짜를 누르면 그날 일정이 보여요(팀 일정은 점으로 표시).</li>
+            <li><b>일정 추가</b>: 날짜(필수) · 시간 · 제목(필수) · 메모를 넣고 <b>저장</b> → <b>일정 목록</b>의 내 일정에서 <b>수정 / 삭제</b>.</li>
+            <li>공개 웹 주소로 열면 팀 구글 캘린더가 그대로 보이고 <b>구글 캘린더 새 창 열기</b>로 크게 열 수 있어요.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">8</span><span class="manual-sum-t">위탁매장 정보</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>위탁매장 정보</b> 타일 → 검색창에 매장명 · 코드 · 수수료 검색.</li>
+            <li><b>기본순 / 계약 만료순</b> 정렬. <b>계약 만료순</b>에서는 카드에 만료 <b>D-day</b>가 보여요.</li>
+            <li>카드를 누르면 상세: <b>매장코드 · 비밀번호 · 계약 정보 · 월 매출 · 본사 · 매니저</b> → <b>전체 복사하기</b> · <b>정보 수정</b> · <b>닫기</b>.</li>
+            <li><b>+ 추가</b>로 매장을 직접 추가해요.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <button class="frn-close manual-close" id="manualClose2" type="button">닫기</button>
   </div>
 </div>
 
@@ -6758,6 +7067,10 @@
       closeTplMgr();
     } else if (!$('codeModal').hidden) {
       closeModal();
+    } else if (!$('firstRunBackdrop').hidden) {
+      closeFirstRunGuide(true);
+    } else if (!$('manualBackdrop').hidden) {
+      closeManual(true);
     }
   });
   $('modalCopyAll').addEventListener('click', function () {
@@ -7586,6 +7899,8 @@
   function subBackGet() {
     var tab = (state && state.tab) || document.body.getAttribute('data-tab') || 'home';
     if (ntcSheetOpen()) return { aria: '새 항목 창 닫기', action: 'ntc-close' };
+    if (modalBoxOpen('manualBackdrop')) return { aria: '사용 설명서 닫기', action: 'manual-close' };
+    if (modalBoxOpen('firstRunBackdrop')) return { aria: '상세 안내 닫기', action: 'firstrun-close' };
     // v31 C2: 매장 상세 모달 · 매장 추가/수정 시트 · 자주 쓰는 문구 등록 시트에도 ← 뒤로(닫기) · 🏠 홈
     if (modalBoxOpen('codeModal')) return { aria: '매장 상세 닫기', action: 'code-close' };
     if (modalBoxOpen('formBackdrop')) return { aria: '매장 정보 창 닫기', action: 'form-close' };
@@ -7599,7 +7914,7 @@
     var bar = $('subBack');
     if (!bar) return;
     var sheetOpen = ntcSheetOpen();
-    var subModal = modalBoxOpen('codeModal') || modalBoxOpen('formBackdrop') || modalBoxOpen('tplBackdrop');
+    var subModal = modalBoxOpen('codeModal') || modalBoxOpen('formBackdrop') || modalBoxOpen('tplBackdrop') || modalBoxOpen('firstRunBackdrop') || modalBoxOpen('manualBackdrop');
     document.body.classList.toggle('modal-subnav', subModal);
     var modalOpen = document.body.classList.contains('modal-open');
     var st = subBackGet();
@@ -7640,6 +7955,8 @@
     if (st.action === 'code-close') { closeModal(); return; }
     if (st.action === 'form-close') { if (form.confirming) cancelDelete(); else closeForm(); return; }
     if (st.action === 'tpl-close') { closeTplMgr(); return; }
+    if (st.action === 'manual-close') { closeManual(true); return; }
+    if (st.action === 'firstrun-close') { closeFirstRunGuide(true); return; }
     if (st.action === 'list') {
       var openId = ntc.openId;
       ntc.openId = null;
@@ -7668,6 +7985,8 @@
       if (modalBoxOpen('codeModal')) closeModal();
       if (form.open) { form.backToDetail = false; closeForm(); }
       if (modalBoxOpen('tplBackdrop')) closeTplMgr();
+      if (modalBoxOpen('firstRunBackdrop')) closeFirstRunGuide(false);
+      if (modalBoxOpen('manualBackdrop')) closeManual(false);
       setTab('home');
     });
     window.addEventListener('resize', updateSubBack);
@@ -7677,6 +7996,16 @@
   $('homeRoute').addEventListener('click', function () { openRoute(); });
   $('homeCodes').addEventListener('click', function () { setTab('codes'); });
   $('homeBulk').addEventListener('click', function () { openBulk(); });
+  // v33: 첫 진입 [중요] 박스 · 상세 안내 모달 · 메뉴별 사용 설명서 (열 때만 표시 · 저장값 키 추가 없음)
+  $('firstRunBox').addEventListener('click', function () { openFirstRunGuide(this); });
+  $('firstRunGo').addEventListener('click', function () { closeFirstRunGuide(false); openBulk(); });
+  $('firstRunManual').addEventListener('click', function () { closeFirstRunGuide(false); openManual($('manualBtn')); });
+  $('firstRunClose').addEventListener('click', function () { closeFirstRunGuide(true); });
+  $('firstRunBackdrop').addEventListener('click', function (ev) { if (ev.target === $('firstRunBackdrop')) closeFirstRunGuide(true); });
+  $('manualBtn').addEventListener('click', function () { openManual(this); });
+  $('manualClose').addEventListener('click', function () { closeManual(true); });
+  $('manualClose2').addEventListener('click', function () { closeManual(true); });
+  $('manualBackdrop').addEventListener('click', function (ev) { if (ev.target === $('manualBackdrop')) closeManual(true); });
   $('homeNotices').addEventListener('click', function () { setTab('notices'); });
   $('homeSpecial').addEventListener('click', function () { setTab('special'); });
   $('homeContract').addEventListener('click', function () { setTab('contract'); });
@@ -7774,6 +8103,7 @@
     applyCodeFilter();
     renderNotices();
     renderSpecial();
+    updateFirstRunUi();
     if (rt.monday) rtRenderAll();
   }
 
@@ -8958,6 +9288,61 @@
     if ($('homeNoticesSub')) $('homeNoticesSub').textContent = '사진 자동 체크';
     if ($('homeSpecialSub')) $('homeSpecialSub').textContent = '자주 쓰는 문구 4종';
     if ($('homeTeamCalSub')) $('homeTeamCalSub').textContent = '내 일정 · 일정 목록';
+  }
+
+
+  // ---- v33: 첫 진입(매장 0곳) [중요] 박스 · 상세 안내 모달 · 메뉴별 사용 설명서 ----
+  function firstRunNeeded() { return state.stores.length === 0; }
+  function updateFirstRunUi() {
+    var box = $('firstRunBox');
+    if (box) box.hidden = !firstRunNeeded();
+  }
+  var firstRunReturnFocus = null;
+  function openFirstRunGuide(fromEl) {
+    if (!firstRunNeeded()) return;
+    var bd = $('firstRunBackdrop');
+    if (!bd || !bd.hidden) return;
+    firstRunReturnFocus = fromEl || document.activeElement || null;
+    bd.hidden = false;
+    document.body.classList.add('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+    var btn = $('firstRunClose');
+    if (btn && btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) { try { btn.focus(); } catch (e2) {} } }
+  }
+  function closeFirstRunGuide(restoreFocus) {
+    var bd = $('firstRunBackdrop');
+    if (!bd || bd.hidden) return;
+    bd.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+    if (restoreFocus !== false && firstRunReturnFocus && firstRunReturnFocus.focus && document.body.contains(firstRunReturnFocus)) {
+      try { firstRunReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    firstRunReturnFocus = null;
+  }
+  var manualReturnFocus = null;
+  function openManual(fromEl) {
+    var bd = $('manualBackdrop');
+    if (!bd || !bd.hidden) return;
+    manualReturnFocus = fromEl || document.activeElement || null;
+    bd.hidden = false;
+    document.body.classList.add('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+    var mbox = bd.querySelector('.manual-modal');
+    if (mbox) { try { mbox.scrollTop = 0; } catch (e) {} }
+    var btn = $('manualClose');
+    if (btn && btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) { try { btn.focus(); } catch (e2) {} } }
+  }
+  function closeManual(restoreFocus) {
+    var bd = $('manualBackdrop');
+    if (!bd || bd.hidden) return;
+    bd.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+    if (restoreFocus !== false && manualReturnFocus && manualReturnFocus.focus && document.body.contains(manualReturnFocus)) {
+      try { manualReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    manualReturnFocus = null;
   }
 
   // ---- section 4 & 5: storage keys ----
