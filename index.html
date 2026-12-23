@@ -4566,6 +4566,22 @@
 
   /* 5. 사용시간 — 한 줄 [시작 ▼] ~ [종료 ▼] */
   #spPhraseView #qfCarBlock .qf-car-timefield .qf-car-time { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+
+  /* =========================================================================
+     v41 — 법인차량 빠른 선택 3대 버튼: 차종 이름만(포터 · 셀토스 · 카니발)
+     누르면 위 입력칸·미리보기·저장에 번호까지 그대로(data-car) — 보이는 글씨만 짧게
+     ========================================================================= */
+  #spPhraseView #qfCarBlock .qf-car-pick b { font-size: 15px; letter-spacing: -0.01em; }
+  html.compact-mode #spPhraseView #qfCarBlock .qf-car-pick b { font-size: 14px; }
+  html.bigtext #spPhraseView #qfCarBlock .qf-car-pick b { font-size: 12px; }
+
+  /* =========================================================================
+     v41 — 방문목표 → 근무일 · 목표 계산: 패널 하단 여백 보강
+     끝까지 스크롤했을 때 [보고 문구 복사하기 · 표 이미지 저장] 버튼과 [새 달 시작(달성 초기화)] 카드가
+     우하단 플로팅 [← 뒤로] [🏠 홈] 위로 여유 있게 올라오게(가림 0)
+     ========================================================================= */
+  #goalCalcView { padding-bottom: 104px; }
+  html.compact-mode #goalCalcView { padding-bottom: 92px; }
 </style>
 </head>
 <body data-tab="home">
@@ -5072,9 +5088,9 @@
             <input class="qf-input" id="qfCarVehicle" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="270무 5491 [셀토스]">
           </div>
           <div class="qf-car-quick" id="qfCarQuick" role="group" aria-label="법인차량 빠른 선택">
-            <button class="qf-car-pick" type="button" data-car="83버 0821 [포터]" aria-pressed="false" aria-label="83버 0821 포터 선택"><b>포터</b><span>83버 0821</span></button>
-            <button class="qf-car-pick" type="button" data-car="236우 6229 [셀토스]" aria-pressed="false" aria-label="236우 6229 셀토스 선택"><b>셀토스</b><span>236우 6229</span></button>
-            <button class="qf-car-pick" type="button" data-car="215도 6525 [카니발]" aria-pressed="false" aria-label="215도 6525 카니발 선택"><b>카니발</b><span>215도 6525</span></button>
+            <button class="qf-car-pick" type="button" data-car="83버 0821 [포터]" aria-pressed="false" aria-label="83버 0821 포터 선택"><b>포터</b></button>
+            <button class="qf-car-pick" type="button" data-car="236우 6229 [셀토스]" aria-pressed="false" aria-label="236우 6229 셀토스 선택"><b>셀토스</b></button>
+            <button class="qf-car-pick" type="button" data-car="215도 6525 [카니발]" aria-pressed="false" aria-label="215도 6525 카니발 선택"><b>카니발</b></button>
           </div>
           <div class="qf-car-row qf-car-userrow">
             <span class="qf-car-num" id="qfCarUserNum">3. 사용자명</span>
