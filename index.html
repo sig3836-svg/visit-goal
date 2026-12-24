@@ -5,23 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>
-  /* v50: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
+  /* v51: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
      (로그인 후 홈에 처음 들어올 때 vg_last_seen_version 과 APP_VERSION 이 다르면 버전마다 1회 표시) */
-  var APP_VERSION = 'v50';
+  var APP_VERSION = 'v51';
   var RELEASE_NOTES = {
-    version: 'v50',
+    version: 'v51',
     title: '업데이트 안내',
     summary: [
-      "홈 화면에 공지와 월말 알림이 생겼어요 — 말일·1일엔 '법인카드 기안서', 7·8일엔 '역발행 안내'가 깜빡이며 알려 줘요",
-      "팀 공지는 정한 기간 동안 홈 화면에 바로 보여요 — 경조사·전달사항을 놓치지 않게 챙겨요",
-      "동선 보고 다듬기 — '챙길 것' 주황 점이 버튼 안쪽으로 깔끔하게 들어오고, 폰 뒤로가기도 더 부드러워졌어요"
+      "근무일 · 목표 계산에서 다음 달 목표를 미리 정해 둘 수 있어요 — '다음 달 (1월)'을 누르면 총일수·공휴일·정기휴무가 저절로 채워져요",
+      "다음 달 값은 그 달 전용으로 따로 저장돼요 — 이번 달 설정과 매장별 달성 기록은 하나도 바뀌지 않아요",
+      "다음 달 화면에서 보고 문구 복사·표 이미지 저장을 누르면 그 달 기준으로 나와요"
     ],
     details: [
-      { title: '① 매월 말일·1일 — 법인카드 기안서', text: "매월 말일과 1일이 되면 홈 화면 알림 칸에 '법인카드 기안서 쓰세요!'가 깜빡이며 떠요. 그날이 지나면 저절로 사라져요." },
-      { title: '② 매월 7일·8일 — 역발행 안내', text: "매월 7일과 8일에는 '매니저 역발행 안내해 주세요!'가 깜빡이며 알려 줘요. 이틀이 지나면 자동으로 숨겨져요." },
-      { title: '③ 팀 공지 — 기간 정해서 올리기', text: "홈 화면 위쪽 공지 칸에 경조사·전달사항을 적어 두면, 정한 시작일부터 종료일까지 모두에게 보여요. 기간이 지나면 저절로 사라져요." },
-      { title: '④ 동선 보고 — 주황 점 안쪽으로', text: "'챙길 것'이 있는 매장 버튼의 주황 점이 버튼 안쪽 오른쪽 위로 들어가서, 어느 매장인지 한눈에 들어와요." },
-      { title: '⑤ 폰 뒤로가기 — 더 부드럽게', text: "뒤로가기 한 번에 창이 닫히고, 다음 한 번에 홈으로 와요. 기록이 쌓이지 않아 버벅임이 줄었어요." }
+      { title: '① 이번 달 | 다음 달 — 두 칸 버튼', text: "근무일 · 목표 계산 맨 위에서 '이번 달 (12월)'과 '다음 달 (1월)'을 오갈 수 있어요. 다음 달을 보고 있으면 '다음 달 미리 설정' 배지가 눈에 띄게 떠요." },
+      { title: '② 총일수 · 공휴일 · 정기휴무 자동 채움', text: "다음 달을 처음 열면 총일수(31일), 법정공휴일(신정 1일), 정기휴무(토·일 10일)가 미리 채워져 있어요. 필요하면 숫자를 고치면 그대로 저장돼요." },
+      { title: '③ 이번 달은 그대로', text: "다음 달에서 고친 값은 그 달 전용으로 따로 저장돼요. 이번 달 기준 설정과 매장별 달성 기록은 그대로 남고, '새 달 시작'은 이번 달 화면에서만 눌러요." },
+      { title: '④ 보고 문구 · 표 이미지도 고른 달 기준', text: "다음 달 화면에서 '보고 문구 복사하기'나 '표 이미지 저장'을 누르면 1월 매장 방문 목표로 만들어져요." }
     ]
   };
   (function () {
@@ -757,6 +756,46 @@
   .goal-pill:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
   .goal-view { min-width: 0; }
   @media (max-width: 359px) { .goal-pill { font-size: 13.5px; } }
+
+  /* ---- v51: 근무일 · 목표 계산 — 이번 달 | 다음 달 미리 설정 ---- */
+  .calc-month-bar {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    margin: 0 0 8px; padding: 4px;
+    background: var(--track); border-radius: 16px;
+  }
+  .cm-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 0 6px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--quiet);
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .cm-btn:active { transform: scale(.97); }
+  .cm-btn.is-active {
+    background: var(--card); color: var(--text);
+    box-shadow: 0 1px 3px rgb(15 23 42 / .16), 0 0 0 1.5px var(--accent-fill);
+  }
+  .cm-btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .cm-num { font-weight: 800; }
+  .calc-next-badge {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    width: max-content; max-width: 100%; margin: 0 auto 8px; padding: 4px 12px;
+    border-radius: 999px; background: var(--amber-soft); color: var(--amber);
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;
+  }
+  .calc-next-badge[hidden] { display: none; }
+  .days-grid .calc-row.is-next .step { display: none; }
+  .days-grid .calc-row.is-next .calc-val { font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+  .btn-reset:disabled { opacity: .45; cursor: default; }
+  .btn-reset:disabled:active { transform: none; }
+  @media (max-width: 359px) { .cm-btn { font-size: 13px; } }
+  html.compact-mode .calc-month-bar { padding: 3px; gap: 4px; margin-bottom: 6px; border-radius: 13px; }
+  html.compact-mode .cm-btn { min-height: 44px; font-size: 13px; border-radius: 10px; }
+  html.compact-mode .calc-next-badge { margin-bottom: 6px; font-size: 12px; padding: 3px 10px; }
+  html.compact-mode .days-grid .calc-row.is-next .calc-val { font-size: 16px; }
+  html.bigtext .cm-btn { font-size: 12px; }
+  html.bigtext .calc-next-badge { font-size: 11px; }
+  html.bigtext .days-grid .calc-row.is-next .calc-val { font-size: 14px; }
 
   .chip:focus-visible, .edit-toggle:focus-visible, .step:focus-visible, .btn:focus-visible, .btn-reset:focus-visible,
   .store-code-card:focus-visible, .modal-done:focus-visible, .code-search:focus-visible {
@@ -5442,11 +5481,17 @@
     </div>
 
     <div class="goal-view" id="goalCalcView" hidden>
+    <!-- v51: 이번 달 | 다음 달 미리 설정 -->
+    <div class="calc-month-bar" id="calcMonthBar" role="group" aria-label="근무일 · 목표 계산할 달">
+      <button class="cm-btn is-active" type="button" id="calcMonthThis" data-cm="this" aria-pressed="true">이번 달 <span class="cm-num" id="calcMonthThisNum"></span></button>
+      <button class="cm-btn" type="button" id="calcMonthNext" data-cm="next" aria-pressed="false">다음 달 <span class="cm-num" id="calcMonthNextNum"></span></button>
+    </div>
+    <div class="calc-next-badge" id="calcNextBadge" hidden>다음 달 미리 설정</div>
     <div class="calc-grid">
       <div class="calc-col">
         <div class="section-cap">기준 설정</div>
         <div class="card calc-card days-grid" id="daysCard">
-          <div class="calc-row">
+          <div class="calc-row" id="monthRow">
             <div class="calc-label">기준월</div>
             <div class="stepper">
               <button class="step step-sm" type="button" id="monthMinus" aria-label="기준월 이전 달"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
@@ -6772,6 +6817,49 @@
   function currentMonth() { return new Date().getMonth() + 1; }
   function daysInMonth(month) { return new Date(new Date().getFullYear(), month, 0).getDate(); }
 
+  // v51: 근무일 · 목표 계산 — 이번 달 / 다음 달 미리 설정
+  function thisMonthInfo() {
+    var t = todayStart();
+    return { y: t.getFullYear(), m: t.getMonth() + 1 };
+  }
+  function nextMonthInfo() {
+    var t = todayStart();
+    var y = t.getFullYear(), m = t.getMonth() + 2;
+    if (m > 12) { m = 1; y += 1; }
+    return { y: y, m: m, key: y + '-' + pad2(m) };
+  }
+  function goalDaysKey(info) { return 'vg_goal_calc_next_' + info.key; }
+  // v51: 다음 달 첫 화면에 채워 둘 값 — 총일수 · 법정공휴일(인라인 공휴일 데이터) · 정기휴무(토·일)
+  function goalMonthDefaults(y, m) {
+    var total = new Date(y, m, 0).getDate();
+    var ph = (typeof VG_HOLIDAY_INLINE !== 'undefined' && VG_HOLIDAY_INLINE && VG_HOLIDAY_INLINE.publicHolidays) ? VG_HOLIDAY_INLINE.publicHolidays : {};
+    var key = y + '-' + pad2(m);
+    var holiday = 0, off = 0;
+    for (var d = 1; d <= total; d++) {
+      var ymd = key + '-' + pad2(d);
+      if (Object.prototype.hasOwnProperty.call(ph, ymd)) { holiday += 1; continue; }
+      var dow = new Date(y, m - 1, d).getDay();
+      if (dow === 0 || dow === 6) off += 1;
+    }
+    return { total: total, annual: 0, holiday: holiday, off: off, office: 0, special: 0, support: 0 };
+  }
+  function loadNextDays(info) {
+    var d = goalMonthDefaults(info.y, info.m);
+    var raw = read(goalDaysKey(info));
+    if (raw !== null && raw !== '') {
+      try {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          DAY_FIELDS.forEach(function (f) {
+            var v = parseInt(obj[f.key], 10);
+            if (isFinite(v)) d[f.key] = clamp(v, f.min, f.max);
+          });
+        }
+      } catch (e) {}
+    }
+    return d;
+  }
+
   var K = {
     month: 'vg_month',
     days: 'vg_days',
@@ -6786,6 +6874,8 @@
   var state = {
     month: currentMonth(),
     days: { total: 31, annual: 0, holiday: 0, off: 0, office: 0, special: 0, support: 0 },
+    nextMonth: null,      // v51: 다음 달 미리 설정 { y, m, key }
+    nextDays: null,       // v51: 다음 달 기준 설정 (별도 키 vg_goal_calc_next_{YYYY-MM})
     other: 0,
     stores: [],
     filter: 'all',
@@ -6793,6 +6883,8 @@
     goalView: 'stores',
     editTarget: false
   };
+  // v51: 근무일 · 목표 계산에서 보고 있는 달 — 'this'(이번 달) | 'next'(다음 달 미리 설정)
+  var calcMonthView = 'this';
 
   function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
   function $(id) { return document.getElementById(id); }
@@ -6996,6 +7088,9 @@
         }
       } catch (e) {}
     }
+    // v51: 다음 달 미리 설정 — 저장값이 있으면 그 값, 없으면 총일수·공휴일·정기휴무 자동 채움
+    state.nextMonth = nextMonthInfo();
+    state.nextDays = loadNextDays(state.nextMonth);
     var ot = read(K.other);
     if (ot !== null && ot !== '') {
       var on = parseInt(ot, 10);
@@ -7051,18 +7146,23 @@
   function hasCode(v) { return !!(v && String(v).trim()); }
   function findStoreIndex(s) { return state.stores.indexOf(s); }
   function saveDays() { write(K.days, JSON.stringify(state.days)); }
+  function saveNextDays() { write(goalDaysKey(state.nextMonth), JSON.stringify(state.nextDays)); }
+  function saveActiveDays() { if (calcMonthView === 'next') saveNextDays(); else saveDays(); }
+  function activeDays() { return calcMonthView === 'next' ? (state.nextDays || state.days) : state.days; }
+  function activeMonthNum() { return calcMonthView === 'next' ? state.nextMonth.m : state.month; }
   function saveOther() { write(K.other, String(state.other)); }
   function saveMonth() { write(K.month, String(state.month)); }
 
   // ---- calculation ----
-  function calc() {
-    var d = state.days;
+  function calcOf(d) {
     var excluded = d.annual + d.holiday + d.off + d.office + d.special + d.support;
     var workdays = Math.max(0, d.total - excluded);
     var goalCount = workdays * PER_DAY;
     var targetSum = state.stores.reduce(function (a, s) { return a + s.t; }, 0);
     return { workdays: workdays, goalCount: goalCount, targetSum: targetSum, diff: goalCount - targetSum };
   }
+  function calc() { return calcOf(state.days); }        // 이번 달 — 홈·매장별 달성율
+  function calcView() { return calcOf(activeDays()); }  // 근무일 · 목표 계산에서 보고 있는 달
   function allocInfo(diff) {
     if (diff > 0) return { text: diff + '곳 부족', cls: 'is-warn' };
     if (diff === 0) return { text: '배분 완료', cls: 'is-ok' };
@@ -7466,7 +7566,7 @@
       var allocText = allocInfo(c.diff).text;
       $('sumAlloc').textContent = allocText.indexOf('배분') === 0 ? allocText : '배분 ' + allocText;
     }
-    if ($('resetHint')) $('resetHint').textContent = '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다 · 버튼을 두 번 누르면 실행돼요 · 4초 안에 다시 누르지 않으면 취소돼요 · 목표와 기준 설정은 그대로 유지돼요';
+    syncCalcMonthUi();   // v51: 새 달 시작 안내 · 다음 달 토글 상태도 함께 맞춘다
     renderSumAlert();
     renderStoreTotals();
     renderHome();
@@ -7487,7 +7587,7 @@
   }
 
   function renderResults() {
-    var c = calc();
+    var c = calcView();
     $('resWork').textContent = c.workdays;
     $('resGoal').textContent = c.goalCount;
     $('resTarget').textContent = c.targetSum;
@@ -7518,11 +7618,11 @@
   }
 
   function reportModel() {
-    var c = calc();
-    var d = state.days;
+    var c = calcView();
+    var d = activeDays();
     var excluded = d.annual + d.holiday + d.off + d.office + d.special + d.support;
     return {
-      month: state.month,
+      month: activeMonthNum(),
       total: d.total,
       excluded: excluded,
       workdays: c.workdays,
@@ -7777,7 +7877,7 @@
 
   function makePng() {
     var cv = buildPngCanvas();
-    pngName = state.month + '월_매장방문목표.png';
+    pngName = activeMonthNum() + '월_매장방문목표.png';
     if (pngUrl) {
       try { URL.revokeObjectURL(pngUrl); } catch (e) {}
       pngUrl = null;
@@ -7851,10 +7951,11 @@
       plus.setAttribute('aria-label', f.label + ' 늘리기');
 
       function step(dir) {
-        var next = clamp(state.days[f.key] + dir, f.min, f.max);
-        if (next === state.days[f.key]) return;
-        state.days[f.key] = next;
-        saveDays();
+        var days = activeDays();   // v51: 이번 달 또는 다음 달 미리 설정 값
+        var next = clamp(days[f.key] + dir, f.min, f.max);
+        if (next === days[f.key]) return;
+        days[f.key] = next;
+        saveActiveDays();
         val.textContent = next;
         minus.disabled = next <= f.min;
         plus.disabled = next >= f.max;
@@ -7871,15 +7972,51 @@
   }
 
   function renderDays() {
-    $('monthVal').textContent = state.month + '월';
+    var next = calcMonthView === 'next';
+    var nm = state.nextMonth || nextMonthInfo();
+    $('monthVal').textContent = next ? (nm.y + '년 ' + nm.m + '월') : (state.month + '월');
+    var mrow = $('monthRow');
+    if (mrow) mrow.classList.toggle('is-next', next);
+    var days = activeDays();
     DAY_FIELDS.forEach(function (f) {
       var r = dayRefs[f.key];
-      var v = state.days[f.key];
+      var v = days[f.key];
       r.val.textContent = v;
       r.minus.disabled = v <= f.min;
       r.plus.disabled = v >= f.max;
     });
+    syncCalcMonthUi();
   }
+
+  // v51: 이번 달 | 다음 달 미리 설정 — 토글 · 배지 · 새 달 시작 잠금
+  function syncCalcMonthUi() {
+    var next = calcMonthView === 'next';
+    var ti = thisMonthInfo();
+    var ni = state.nextMonth || nextMonthInfo();
+    if ($('calcMonthThisNum')) $('calcMonthThisNum').textContent = '(' + ti.m + '월)';
+    if ($('calcMonthNextNum')) $('calcMonthNextNum').textContent = '(' + ni.m + '월)';
+    var bt = $('calcMonthThis'), bn = $('calcMonthNext');
+    if (bt) { bt.classList.toggle('is-active', !next); bt.setAttribute('aria-pressed', next ? 'false' : 'true'); }
+    if (bn) { bn.classList.toggle('is-active', next); bn.setAttribute('aria-pressed', next ? 'true' : 'false'); }
+    if ($('calcNextBadge')) $('calcNextBadge').hidden = !next;
+    var rb = $('resetBtn');
+    if (rb) { rb.disabled = next; rb.setAttribute('aria-disabled', next ? 'true' : 'false'); }
+    if ($('resetHint')) {
+      $('resetHint').textContent = next
+        ? '다음 달 미리 설정 화면에서는 실행되지 않아요 · 이번 달 화면에서 눌러 주세요'
+        : '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다 · 버튼을 두 번 누르면 실행돼요 · 4초 안에 다시 누르지 않으면 취소돼요 · 목표와 기준 설정은 그대로 유지돼요';
+    }
+  }
+  function setCalcMonthView(view) {
+    var v = view === 'next' ? 'next' : 'this';
+    if (v === calcMonthView) return;
+    calcMonthView = v;
+    disarmResetBtn();
+    renderDays();
+    renderResults();
+  }
+  $('calcMonthThis').addEventListener('click', function () { setCalcMonthView('this'); });
+  $('calcMonthNext').addEventListener('click', function () { setCalcMonthView('next'); });
 
   // ---- tab 3: store codes, passwords & contracts ----
   var codeCardRefs = {};
@@ -8469,20 +8606,22 @@
 
   // ---- events ----
   $('monthMinus').addEventListener('click', function () {
+    if (calcMonthView === 'next') return;   // v51: 다음 달 화면에서는 기준월 고정
     state.month = state.month === 1 ? 12 : state.month - 1;
     saveMonth();
-    $('monthVal').textContent = state.month + '월';
+    renderDays();
     bump($('monthVal'));
     renderSummary();
-    renderReport();
+    renderResults();
   });
   $('monthPlus').addEventListener('click', function () {
+    if (calcMonthView === 'next') return;   // v51: 다음 달 화면에서는 기준월 고정
     state.month = state.month === 12 ? 1 : state.month + 1;
     saveMonth();
-    $('monthVal').textContent = state.month + '월';
+    renderDays();
     bump($('monthVal'));
     renderSummary();
-    renderReport();
+    renderResults();
   });
 
   $('editToggle').addEventListener('click', function () {
@@ -8522,6 +8661,7 @@
   }
   onDisarmConfirm(disarmResetBtn);
   $('resetBtn').addEventListener('click', function () {
+    if (calcMonthView === 'next') return;   // v51: 다음 달 미리 설정 화면에서는 이번 달 달성 기록을 건드리지 않는다
     if (!resetArmed) {
       resetArmed = true;
       $('resetDone').hidden = true;
