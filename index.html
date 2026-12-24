@@ -5122,27 +5122,34 @@
   .rt-suggest-tail { flex: none; font-weight: 900; color: var(--accent-strong); }
   html.compact-mode .rt-suggest { font-size: 12px; padding: 5px 9px; margin-bottom: 4px; }
 
-  /* ===== v50: 홈 공지 2칸 (위: 팀 공지 · 아래: 매월 고정 알림 — 깜빡임) ===== */
+  /* ===== v50: 홈 공지 2칸 (위: 팀 공지 · 아래: 매월 고정 알림 — 깜빡임) =====
+     v50b: 글씨 확대 — 본문 14px → 17~20px(clamp) · 가운데 정렬 · 패딩 넉넉하게 (버전은 v50 유지) ===== */
   .hero-notices {
-    display: flex; flex-direction: column; align-items: stretch; gap: 5px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
     margin-top: 7px; min-width: 0;
   }
   .hero-notices[hidden] { display: none !important; }
   .hn-card {
-    display: flex; flex-direction: column; gap: 2px; min-width: 0;
-    padding: 6px 10px 7px; border-radius: 12px; overflow-wrap: anywhere; word-break: keep-all;
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    padding: 8px 12px 10px; border-radius: 14px; overflow-wrap: anywhere; word-break: keep-all;
   }
   .hn-card[hidden] { display: none !important; }
   .hn-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .hn-team .hn-head { justify-content: center; }
   .hn-tag {
-    flex: none; display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
-    font-size: 10.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
+    flex: none; display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap;
   }
   .hn-when {
     flex: 1 1 auto; min-width: 0; text-align: right;
-    font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .hn-text { font-size: 14px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
+  .hn-text {
+    font-size: clamp(17px, 4.9vw, 20px); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em;
+    text-align: center; text-wrap: balance;
+  }
+  /* 긴 팀 공지(한 줄을 넘기는 문구)는 왼쪽 정렬로 차분하게 읽히게 */
+  .hn-text.is-long { text-align: left; text-wrap: pretty; }
 
   /* 위칸 — 팀 공지 (차분한 블루 · 다크/라이트 모두 고대비) */
   .hn-team { background: #1E3A6E; border: 1.5px solid #5B9BFF; color: #FFFFFF; }
@@ -5164,12 +5171,13 @@
   }
   .notice-chip { color: var(--text); }
   html.bigtext .hero-notices { margin-top: 5px; gap: 4px; }
-  html.bigtext .hn-card { padding: 4px 8px 5px; border-radius: 10px; }
-  html.bigtext .hn-text { font-size: 12px; line-height: 1.28; }
-  html.bigtext .hn-tag { font-size: 9.5px; padding: 0 6px; }
-  html.bigtext .hn-when { font-size: 9.5px; }
-  html.compact-mode .hn-card { padding: 4px 8px 5px; }
-  html.compact-mode .hn-text { font-size: 13px; }
+  html.bigtext .hn-card { padding: 6px 10px 7px; border-radius: 12px; gap: 2px; }
+  html.bigtext .hn-text { font-size: clamp(14px, 3.9vw, 16px); line-height: 1.22; }
+  html.bigtext .hn-tag { font-size: 10px; padding: 1px 7px; }
+  html.bigtext .hn-when { font-size: 10px; }
+  html.compact-mode .hn-card { padding: 6px 10px 7px; }
+  html.compact-mode .hn-text { font-size: clamp(16px, 4.5vw, 18px); }
+  html.bigtext.compact-mode .hn-text { font-size: clamp(14px, 3.7vw, 15px); }
 
   /* v50: 팀 공지 작성/수정 모달 (박희광님 계정에서만 만들어짐) */
   .notice-modal { width: 100%; max-width: 420px; padding: 15px 15px 13px; }
@@ -15679,7 +15687,11 @@
     var team = el('hnTeam'), ttext = el('hnTeamText');
     var showTeam = noticeActive(noticeData, today);
     if (team) team.hidden = !showTeam;
-    if (ttext) ttext.textContent = showTeam ? String(noticeData.text).trim() : '';
+    if (ttext) {
+      var tt = showTeam ? String(noticeData.text).trim() : '';
+      ttext.textContent = tt;
+      ttext.classList.toggle('is-long', tt.length > 18);   // v50b: 한 줄을 넘는 긴 공지는 왼쪽 정렬
+    }
     var fx = el('hnFixed'), ftext = el('hnFixedText'), ftag = el('hnFixedTag'), fwhen = el('hnFixedWhen');
     var fa = vgFixedAlertFor(today);
     if (fx) {
