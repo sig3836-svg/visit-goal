@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>
+  /* v47: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
+     (로그인 후 홈에 처음 들어올 때 vg_last_seen_version 과 APP_VERSION 이 다르면 버전마다 1회 표시) */
+  var APP_VERSION = 'v47';
+  var RELEASE_NOTES = {
+    version: 'v47',
+    title: '업데이트 안내',
+    summary: [
+      "동선 보고 — '지난주 불러오기' · '휴무 설정' · 제목 입력칸 추가, 첫 매장을 누르면 예전 순서를 한 줄로 추천 (최근 8주 자동 보관)",
+      "매장 정보 등록 — 빈 칸이 있어도 값이 밀리지 않게 방어 · 덮어쓰기 2단계 확인 (같은 매장 달성 유지)",
+      "편의 개선 — 초기화·삭제 확인 방식 통일 (같은 버튼 2번 · 4초) · 1월 롯데·홈플 예측 휴무 표시"
+    ],
+    details: [
+      { title: '동선 보고', text: "맨 위에 '지난주 불러오기' · '휴무 설정' · 제목 입력칸이 한 줄로 있어요. 빈 주에서는 지난주 동선을 한 번에 불러오고, 최근 8주 동선은 자동으로 보관돼요." },
+      { title: '매장 정보 등록', text: "빈 칸이 있어도 옆 칸 값이 밀리지 않게 막았어요. 실적표의 연 매출액 칸이 비어 있는 줄은 등록 전에 '확인 필요'로 알려 줘요." },
+      { title: '덮어쓰기 2단계 확인', text: "'새로 덮어쓰기'는 한 번 더 눌러 확인한 뒤 적용돼요. 같은 매장의 목표와 달성 기록은 그대로 유지돼요." },
+      { title: '확인 방법 통일', text: "초기화·삭제 버튼은 모두 '같은 버튼을 두 번, 4초 안에' 누르면 실행돼요. 실수로 눌러 지워지는 일을 줄였어요." },
+      { title: '예측 휴무 표시', text: "2027년 1월 롯데마트·홈플러스는 아직 공식 휴무가 게시되지 않아 예측으로 표시해요. 이마트 1월은 공식 휴무일이에요." },
+      { title: '자주 가는 동선 추천', text: "빈 요일에서 첫 매장을 누르면 예전에 그 매장으로 시작했던 순서를 한 줄로 알려 줘요. 추천을 누르면 남은 매장을 순서대로 한 번에 채우고, 다른 매장을 누르면 추천은 조용히 사라져요." }
+    ]
+  };
   (function () {
     try {
       var t = window.localStorage.getItem('vg_theme');
@@ -4883,6 +4903,116 @@
   /* 팀 일정: 갱신 범위 밖 달 안내 */
   .tcm-outrange { color: var(--quiet); font-weight: 700; }
 
+  /* =========================================================================
+     v47 — 업데이트 안내(What's New) · 👥 팀 현황(박희광님 계정 전용)
+     ========================================================================= */
+  /* What's New — 첫 화면은 짧게: 제목 + 2~3줄 요약 + [자세히 보기 ▾] + [확인] */
+  .wn-modal { width: 100%; max-width: 420px; padding: 16px 16px 14px; }
+  .wn-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .wn-badge {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 24px; padding: 0 9px; border-radius: 999px;
+    background: var(--green-tab); color: var(--green-tab-ink);
+    font-size: 12px; font-weight: 900; letter-spacing: .02em; line-height: 1;
+  }
+  .wn-title { margin: 0; min-width: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); }
+  .wn-summary { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+  .wn-summary li {
+    position: relative; padding-left: 14px;
+    font-size: 15px; font-weight: 700; line-height: 1.42; letter-spacing: -0.01em;
+    color: var(--text); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .wn-summary li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--green-strong); }
+  .wn-details {
+    margin-top: 10px; padding: 10px 12px 11px; border-radius: 14px;
+    background: var(--fill); border: 1.5px solid var(--rule);
+    display: grid; gap: 8px;
+  }
+  .wn-details[hidden] { display: none; }
+  .wn-detail-t { display: block; font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); }
+  .wn-detail-x { display: block; margin-top: 1px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--quiet); word-break: keep-all; overflow-wrap: anywhere; }
+  .wn-more {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 44px; margin-top: 12px; padding: 0 12px; border: 0; border-radius: 14px;
+    background: var(--fill); color: var(--green-strong);
+    box-shadow: inset 0 0 0 1.5px var(--rule);
+    font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .wn-more:active { transform: scale(.98); }
+  .wn-more:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .wn-done {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 52px; margin-top: 8px; padding: 0 14px; border: 0; border-radius: 16px;
+    background: var(--green-tab); color: var(--green-tab-ink);
+    font-family: inherit; font-size: 17px; font-weight: 900; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .wn-done:active { transform: scale(.985); }
+  .wn-done:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; }
+
+  /* 👥 팀 현황 — 박희광님 계정에서만 버튼·창이 만들어짐 (다른 계정 DOM 에는 없음) */
+  .team-chip { color: var(--text); }
+  .team-modal { width: 100%; max-width: 420px; padding: 15px 15px 13px; }
+  .team-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .team-title { margin: 0; min-width: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); }
+  .team-lead { margin: 4px 2px 9px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .team-cap, .team-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; gap: 8px; }
+  .team-cap { padding: 0 10px 5px; font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+  .team-cap span:last-child, .team-ver { text-align: center; }
+  .team-list { display: grid; gap: 6px; }
+  .team-row {
+    min-height: 48px; padding: 7px 10px; border-radius: 13px;
+    background: var(--fill); border: 1.5px solid var(--rule);
+  }
+  .team-name { min-width: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+  .team-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 26px; padding: 0 9px; border-radius: 999px; border: 1.5px solid transparent;
+    font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .team-badge.is-on { background: #DCFCE7; color: #14532D; border-color: #16A34A; }
+  :root[data-theme="dark"] .team-badge.is-on { background: rgb(22 163 74 / .26); color: #BBF7D0; border-color: #22C55E; }
+  .team-badge.is-today { background: var(--green-off); color: var(--green-off-ink); border-color: var(--rule); }
+  .team-badge.is-old { background: var(--card); color: var(--quiet); border-color: var(--rule); }
+  .team-badge.is-off { background: var(--track); color: var(--quiet); border-color: var(--rule); }
+  .team-ver { font-size: 12.5px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .team-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--quiet); }
+  .team-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .team-refresh, .team-close-btn {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 46px; padding: 0 10px; border: 0; border-radius: 14px;
+    font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    white-space: nowrap; cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .team-refresh { background: var(--fill); color: var(--green-strong); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .team-close-btn { background: var(--green-tab); color: var(--green-tab-ink); }
+  .team-refresh:active, .team-close-btn:active { transform: scale(.98); }
+  .team-refresh:focus-visible, .team-close-btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  html.compact-mode .wn-summary li { font-size: 13.5px; }
+  html.compact-mode .wn-title, html.compact-mode .team-title { font-size: 18px; }
+  html.compact-mode .wn-more, html.compact-mode .team-refresh, html.compact-mode .team-close-btn { min-height: 40px; font-size: 13.5px; }
+  html.compact-mode .wn-done { min-height: 46px; font-size: 15.5px; }
+  html.compact-mode .team-row { min-height: 42px; padding: 5px 9px; }
+  html.compact-mode .team-name { font-size: 14px; }
+  html.bigtext .wn-summary li { line-height: 1.38; }
+
+  /* 자주 가는 동선 추천 칩 — 빈 요일의 첫 매장을 누르면 매장명 바로 위에 한 줄만 (평소엔 hidden) */
+  .rt-suggest {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px;
+    width: 100%; margin: 0 0 6px; padding: 7px 10px; border-radius: 12px;
+    border: 1.5px solid var(--accent-strong); background: var(--accent-soft); color: var(--accent-soft-ink);
+    font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35;
+    text-align: left; white-space: normal; overflow-wrap: anywhere; word-break: keep-all;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .rt-suggest[hidden] { display: none; }
+  .rt-suggest:active { transform: scale(.985); }
+  .rt-suggest:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .rt-suggest-cap { flex: none; font-weight: 800; color: var(--quiet); }
+  .rt-suggest-seq { flex: 1 1 auto; min-width: 0; font-weight: 900; color: var(--accent-strong); }
+  .rt-suggest-tail { flex: none; font-weight: 900; color: var(--accent-strong); }
+  html.compact-mode .rt-suggest { font-size: 12px; padding: 5px 9px; margin-bottom: 4px; }
 </style>
 </head>
 <body data-tab="home">
@@ -5898,6 +6028,8 @@
           <span class="rt-store-cap">매장명</span>
           <span class="rt-store-note" id="rtStoreNote">누른 순서대로 1, 2, 3… 들어가요</span>
         </div>
+        <!-- v47: 자주 가는 동선 추천 칩 — 빈 요일에서 첫 매장을 누르면 여기에 한 줄로 나타났다가 사라져요 -->
+        <button class="rt-suggest" id="rtSuggest" type="button" hidden aria-label="예전 순서 추천으로 이어 넣기"></button>
         <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
         <details class="rt-auto" id="rtAuto">
           <summary class="rt-auto-sum">📷 사진 · 📋 텍스트로 자동 불러오기</summary>
@@ -5998,6 +6130,20 @@
     <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg><span>위탁매장</span>
   </button>
 </nav>
+
+<!-- v47: 업데이트 안내(What's New) — 로그인 후 홈에 처음 들어올 때 버전마다 1회. 내용은 RELEASE_NOTES 에서 채워요 -->
+<div class="modal-backdrop" id="whatsNewBackdrop" hidden>
+  <div class="modal wn-modal" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+    <div class="wn-head">
+      <span class="wn-badge" id="wnBadge">NEW</span>
+      <h2 class="wn-title" id="wnTitle">업데이트 안내 · v47</h2>
+    </div>
+    <ul class="wn-summary" id="wnSummary"></ul>
+    <div class="wn-details" id="wnDetails" hidden></div>
+    <button class="wn-more" id="wnMore" type="button" aria-expanded="false" aria-controls="wnDetails">자세히 보기 ▾</button>
+    <button class="wn-done" id="wnDone" type="button">확인</button>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="codeModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
@@ -8786,6 +8932,8 @@
     if (tab === 'route') rtRenderAll();
     if (tab === 'teamcal') onTeamCalOpen();
     if (tab === 'home') renderHome();
+    // v47: 로그인 후 홈에 들어오면 아직 안 본 버전의 업데이트 안내를 한 번 띄운다 (함수는 공개 웹 인증 스크립트가 정의)
+    if (tab === 'home') { try { if (typeof window.__vgMaybeShowWhatsNew === 'function') window.__vgMaybeShowWhatsNew(); } catch (e) {} }
     if (tab === 'bulk' && $('bulkCount')) { updateBulkCount(); applyBulkHelp(); }
     if (tab === 'goal') setGoalView(state.goalView);
     // v46: 하단 5탭에 없는 화면(팀 일정·스페셜·매니저 계약·매장 정보 등록)도 '홈'을 활성으로
@@ -13563,8 +13711,63 @@
       rt.days = rtEmptyDays();
     }
     rt.sel = 0;
+    rtSuggest = null;
     rtSave();
     rtRenderAll();
+  }
+  // v47: 자주 가는 동선 — vg_route_history(최근 8주)에서 '첫 매장 → 뒤따르는 매장들' 순서를 자동으로 기억한다
+  //   별도 저장 버튼 없이 평소처럼 동선을 쓰면 rtSave()→rtHistoryPut 으로 자동 보관된다.
+  var rtSuggest = null;
+  function rtSuggestFor(firstId) {
+    var fid = String(firstId);
+    var h = rtHistoryLoad();
+    var keys = Object.keys(h).filter(function (k) { return !!rtParseYmd(k) && h[k] && h[k].days; }).sort();
+    var seq = null;
+    // 가장 최근 주 → 그 주의 늦은 요일부터: 같은 첫 매장으로 시작하는 가장 최근 기록 1개를 찾는다
+    for (var ki = keys.length - 1; ki >= 0 && !seq; ki--) {
+      var days = h[keys[ki]].days || [];
+      for (var di = days.length - 1; di >= 0; di--) {
+        var st = (days[di] && Array.isArray(days[di].stores)) ? days[di].stores.map(String) : [];
+        if (st.length >= 2 && st[0] === fid) { seq = st; break; }
+      }
+    }
+    if (!seq) return null;
+    var out = [];
+    for (var i = 1; i < seq.length; i++) {
+      var sid = String(seq[i]);
+      if (sid === fid || out.indexOf(sid) !== -1) continue;
+      if (!rtStoreById(sid)) continue;          // 지금 등록된 매장 목록에 있는 매장만
+      out.push(sid);
+    }
+    if (!out.length) return null;
+    return { firstId: fid, ids: out };
+  }
+  function rtRenderSuggest() {
+    var btn = $('rtSuggest');
+    if (!btn) return;
+    var day = rt.days[rt.sel];
+    var isOff = !!(day && (day.type === '정기휴무' || day.type === '연차'));
+    var ok = !!(rtSuggest && day && !isOff && day.stores.length === 1 && day.stores[0] === rtSuggest.firstId && rtSuggest.ids.length);
+    if (!ok) { btn.hidden = true; btn.innerHTML = ''; return; }
+    var labels = rtSuggest.ids.map(function (sid) { var s = rtStoreById(sid); return s ? rtStoreLabel(s) : ''; }).filter(function (x) { return !!x; });
+    if (!labels.length) { btn.hidden = true; btn.innerHTML = ''; return; }
+    btn.innerHTML = '';
+    var cap = document.createElement('span'); cap.className = 'rt-suggest-cap'; cap.textContent = '예전 순서:';
+    var sq = document.createElement('span'); sq.className = 'rt-suggest-seq'; sq.textContent = labels.join(' → ');
+    var tail = document.createElement('span'); tail.className = 'rt-suggest-tail'; tail.textContent = '이어 넣기';
+    btn.appendChild(cap); btn.appendChild(sq); btn.appendChild(tail);
+    btn.hidden = false;
+  }
+  function rtApplySuggest() {
+    if (!rtSuggest) return;
+    var day = rt.days[rt.sel];
+    rtSuggest.ids.slice().forEach(function (sid) {
+      if (!rtStoreById(sid)) return;
+      if (day.stores.indexOf(sid) === -1) day.stores.push(sid);
+    });
+    rtSuggest = null;
+    rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
+    snack('예전 순서대로 채웠어요!');
   }
   function rtLoad() {
     var raw = read(RT_KEY);
@@ -13773,6 +13976,7 @@
     var memo = $('rtMemo');
     if (document.activeElement !== memo) memo.value = day.memo || '';
     memo.setAttribute('placeholder', day.type === '정기휴무' ? '예: 구미 이동' : day.type === '연차' ? '예: 사유 (선택)' : '예) 재고실사, 오픈세팅, 폐점실사 등');
+    rtRenderSuggest();
   }
 
   function rtRenderPreview() {
@@ -13937,6 +14141,7 @@
       if (d.type || d.stores.length || d.memo) { first = i; break; }
     }
     rt.sel = first;
+    rtSuggest = null;
     var ti = $('rtTitle');
     if (ti) ti.value = rt.title || RT_TITLE_DEFAULT;
     rtSave();
@@ -14029,6 +14234,7 @@
       var i = parseInt(b.getAttribute('data-day'), 10);
       if (!isFinite(i) || i < 0 || i > 6 || i === rt.sel) return;
       rt.sel = i;
+      rtSuggest = null;
       rtRenderTabs();
       rtRenderEditor();
     });
@@ -14038,16 +14244,24 @@
       var t = b.getAttribute('data-rtype');
       var day = rt.days[rt.sel];
       day.type = (day.type === t) ? '' : t;
+      rtSuggest = null;
       rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
     });
+    var sgBtn = $('rtSuggest');
+    if (sgBtn) sgBtn.addEventListener('click', rtApplySuggest);
     $('rtStores').addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.rt-store') : null;
       if (!b) return;
       var id = String(b.dataset.id || '');
       var day = rt.days[rt.sel];
       var pos = day.stores.indexOf(id);
-      if (pos >= 0) day.stores.splice(pos, 1);
-      else day.stores.push(id);
+      var wasEmpty = day.stores.length === 0;
+      if (pos >= 0) { day.stores.splice(pos, 1); rtSuggest = null; }
+      else {
+        day.stores.push(id);
+        // v47 자주 가는 동선: 빈 요일의 첫 매장일 때만 예전 순서 추천 · 다른 매장을 누르면 바로 조용히 사라짐
+        rtSuggest = wasEmpty ? rtSuggestFor(id) : null;
+      }
       var stHit = rtStoreById(id);
       if (stHit) {
         var hsHit = vgHolStatus(stHit, rtYmd(rtDateOfDay(rt.sel)));
@@ -14203,6 +14417,7 @@
       rt.title = RT_TITLE_DEFAULT;
       rt.isEdit = false;
       rt.sel = 0;
+      rtSuggest = null;
       var ti = $('rtTitle'); if (ti) ti.value = RT_TITLE_DEFAULT;
       rtSave(); rtRenderAll();
       snack('동선 작성을 초기화했어요');
@@ -14390,7 +14605,8 @@
   var PIN_PREFIX = 'vg-pin-';
   var SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup', K_DIRTY = 'vgc_dirty';
-  var SKIP = { vg_ocr_diag: 1 };
+  // v47: vg_last_seen_version 은 기기별 UI 상태 — 클라우드 동기화에서 제외(기기마다 업데이트 안내를 한 번씩 봄)
+  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1 };
 
   var rawGet = Storage.prototype.getItem;
   var rawSet = Storage.prototype.setItem;
@@ -14416,6 +14632,263 @@
 
   function isSyncKey(k) { return typeof k === 'string' && k.indexOf('vg_') === 0 && !SKIP[k]; }
   function toast(m) { try { if (typeof window.__vgToast === 'function') window.__vgToast(m); } catch (e) {} }
+
+  // ================= v47 =================
+  // 1) 업데이트 안내(What's New): vg_last_seen_version !== APP_VERSION 이면 로그인 후 홈에 1회
+  // 2) 팀 현황: 박희광님 계정(OWNER_UID)으로 로그인했을 때만 버튼·창을 만들고, presence/{uid} 만 읽고 쓴다
+  //    · presence 에는 name · lastSeenAt · appVersion 세 필드만 (매장·실적·비밀번호·메모 절대 없음)
+  var OWNER_UID = 'rNOcy2XtEwPedeJS5NA8xKS52py2';   // 박희광 (park@sv-visit-goal.app) — v45 계정 매핑에서 확인
+  var K_SEEN = 'vg_last_seen_version';
+  var TEAM_ORDER = ['박희광', '양은진', '정연우', '문수익', '김진오', '조승현'];
+  var PRESENCE_EVERY = 60000;   // 최대 1분 간격으로만 갱신
+  var wnShown = false;
+  var presenceTimer = null, presenceLastAt = 0;
+
+  // ---------- What's New ----------
+  function renderWhatsNew() {
+    var rn = window.RELEASE_NOTES || {};
+    var ver = window.APP_VERSION || rn.version || '';
+    var badge = el('wnBadge'); if (badge) badge.textContent = 'NEW';
+    var title = el('wnTitle'); if (title) title.textContent = (rn.title || '업데이트 안내') + (ver ? ' · ' + ver : '');
+    var sum = el('wnSummary');
+    if (sum) {
+      sum.innerHTML = '';
+      (rn.summary || []).forEach(function (line) {
+        var li = document.createElement('li'); li.textContent = String(line); sum.appendChild(li);
+      });
+    }
+    var det = el('wnDetails');
+    if (det) {
+      det.innerHTML = '';
+      (rn.details || []).forEach(function (it) {
+        var wrap = document.createElement('div'); wrap.className = 'wn-detail';
+        if (it && typeof it === 'object') {
+          var t = document.createElement('span'); t.className = 'wn-detail-t'; t.textContent = String(it.title || '');
+          var x = document.createElement('span'); x.className = 'wn-detail-x'; x.textContent = String(it.text || '');
+          wrap.appendChild(t); wrap.appendChild(x);
+        } else {
+          var x2 = document.createElement('span'); x2.className = 'wn-detail-x'; x2.textContent = String(it || '');
+          wrap.appendChild(x2);
+        }
+        det.appendChild(wrap);
+      });
+      det.hidden = true;
+    }
+    var more = el('wnMore');
+    if (more) { more.textContent = '자세히 보기 ▾'; more.setAttribute('aria-expanded', 'false'); }
+  }
+  function wireWhatsNew() {
+    var more = el('wnMore'), done = el('wnDone');
+    if (!more || !done) return;
+    more.addEventListener('click', function () {
+      var det = el('wnDetails'); if (!det) return;
+      var open = det.hidden;
+      det.hidden = !open;
+      more.textContent = open ? '접기 ▴' : '자세히 보기 ▾';
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    done.addEventListener('click', confirmWhatsNew);
+  }
+  function confirmWhatsNew() {
+    lset(K_SEEN, window.APP_VERSION || '');
+    var bd = el('whatsNewBackdrop');
+    if (bd) bd.hidden = true;
+    document.body.classList.remove('modal-open');
+    wnShown = true;
+  }
+  function maybeShowWhatsNew() {
+    if (wnShown) return;
+    if (!currentUser) return;                       // 로그인 후에만
+    if (!window.APP_VERSION || !window.RELEASE_NOTES) return;
+    if (document.documentElement.classList.contains('auth-locked')) return;
+    if (document.body.getAttribute('data-tab') !== 'home') return;
+    var gate = el('authGate'); if (gate && !gate.hidden) return;
+    if (lget(K_SEEN) === window.APP_VERSION) return;
+    // 다른 창(첫 방문 안내 · 사용법 등)이 떠 있으면 그게 닫힌 뒤 홈 진입 때 다시 시도
+    if (document.querySelector('.modal-backdrop:not([hidden])')) return;
+    var bd = el('whatsNewBackdrop'); if (!bd || !bd.hidden) return;
+    renderWhatsNew();
+    bd.hidden = false;
+    document.body.classList.add('modal-open');
+    wnShown = true;
+    var btn = el('wnDone');
+    if (btn && btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function scheduleWhatsNew() {
+    if (wnShown) return;
+    setTimeout(function () { try { maybeShowWhatsNew(); } catch (e) {} }, 450);
+  }
+  window.__vgMaybeShowWhatsNew = function () { try { maybeShowWhatsNew(); } catch (e) {} };
+
+  // ---------- 접속 현황(presence) 갱신 ----------
+  function touchPresence(force) {
+    if (!currentUser || !fbDb || !FieldValue) return;
+    if (!force && document.visibilityState === 'hidden') return;
+    var now = Date.now();
+    if (!force && now - presenceLastAt < PRESENCE_EVERY) return;
+    presenceLastAt = now;
+    try {
+      var p = fbDb.collection('presence').doc(currentUser.uid).set({
+        name: currentName,
+        lastSeenAt: FieldValue.serverTimestamp(),
+        appVersion: (window.APP_VERSION || '')
+      }, { merge: true });
+      if (p && p.catch) p.catch(function (err) {
+        presenceLastAt = 0;
+        try { console.warn('[v47] presence write failed', err); } catch (e) {}
+      });
+    } catch (e) { presenceLastAt = 0; }
+  }
+  function startPresence() {
+    stopPresence();
+    touchPresence(true);
+    presenceTimer = setInterval(function () {
+      if (document.visibilityState === 'hidden') return;
+      touchPresence(false);
+    }, PRESENCE_EVERY);
+  }
+  function stopPresence() {
+    if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+    presenceLastAt = 0;
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && currentUser) touchPresence(false);
+  });
+
+  // ---------- 박희광 전용: 팀 현황 버튼 · 창 ----------
+  function isOwner(user) { return !!(user && user.uid === OWNER_UID); }
+  function applyOwnerUi(user) {
+    var owner = isOwner(user);
+    var oldBtn = el('teamStatusBtn');
+    if (!owner) {
+      // 다른 계정에서는 버튼·창을 DOM 에 남기지 않는다
+      if (oldBtn) oldBtn.remove();
+      var oldBd = el('teamStatusBackdrop');
+      if (oldBd) {
+        if (!oldBd.hidden) document.body.classList.remove('modal-open');
+        oldBd.remove();
+      }
+      return;
+    }
+    if (oldBtn) return;
+    var side = document.querySelector('.hero-side');
+    if (!side) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'teamStatusBtn'; btn.className = 'auth-chip team-chip';
+    btn.setAttribute('aria-label', '팀 현황 열기');
+    btn.innerHTML = '<span aria-hidden="true">👥</span><span>팀 현황</span>';
+    btn.addEventListener('click', function () { openTeamStatus(); });
+    side.insertBefore(btn, el('authChip'));
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtHM(ms) { var d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function teamStatusOf(ms, now) {
+    if (!ms || isNaN(ms)) return { cls: 'is-off', label: '미접속' };
+    var diff = now - ms; if (diff < 0) diff = 0;
+    if (diff <= 10 * 60 * 1000) return { cls: 'is-on', label: '접속 중' };
+    var d = new Date(ms), n = new Date(now);
+    var sameDay = d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+    if (sameDay) return { cls: 'is-today', label: '오늘 ' + fmtHM(ms) };
+    return { cls: 'is-old', label: (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmtHM(ms) };
+  }
+  function toMillis(v) {
+    if (!v) return 0;
+    if (typeof v.toMillis === 'function') return v.toMillis();
+    if (typeof v === 'number') return v;
+    if (typeof v.seconds === 'number') return v.seconds * 1000;
+    var t = Date.parse(v); return isNaN(t) ? 0 : t;
+  }
+  function ensureTeamModal() {
+    var bd = el('teamStatusBackdrop');
+    if (bd) return bd;
+    if (!isOwner(currentUser)) return null;     // 엄격 가드: 오너 계정이 아니면 만들지도 않음
+    bd = document.createElement('div');
+    bd.className = 'modal-backdrop';
+    bd.id = 'teamStatusBackdrop';
+    bd.hidden = true;
+    bd.innerHTML = '<div class="modal team-modal" role="dialog" aria-modal="true" aria-labelledby="teamTitle">'
+      + '<div class="team-head"><h2 class="team-title" id="teamTitle">👥 팀 현황</h2>'
+      + '<button class="form-close" id="teamClose" type="button" aria-label="팀 현황 닫기">'
+      + '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button></div>'
+      + '<p class="team-lead">어플을 마지막으로 연 시각이에요. 10분 안에 열었으면 접속 중으로 보여요.</p>'
+      + '<div class="team-cap"><span>이름</span><span>최근 사용</span><span>버전</span></div>'
+      + '<div class="team-list" id="teamList"></div>'
+      + '<div class="team-acts"><button class="team-refresh" id="teamRefresh" type="button">↻ 새로고침</button>'
+      + '<button class="team-close-btn" id="teamCloseBtn" type="button">닫기</button></div>'
+      + '</div>';
+    document.body.appendChild(bd);
+    bd.addEventListener('click', function (ev) { if (ev.target === bd) closeTeamStatus(); });
+    el('teamClose').addEventListener('click', closeTeamStatus);
+    el('teamCloseBtn').addEventListener('click', closeTeamStatus);
+    el('teamRefresh').addEventListener('click', function () { loadTeamStatus(true); });
+    return bd;
+  }
+  function openTeamStatus() {
+    if (!isOwner(currentUser)) return;          // 오너 계정만 열 수 있음
+    var bd = ensureTeamModal();
+    if (!bd) return;
+    bd.hidden = false;
+    document.body.classList.add('modal-open');
+    loadTeamStatus(false);
+  }
+  function closeTeamStatus() {
+    var bd = el('teamStatusBackdrop');
+    if (bd) bd.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  function renderTeamStatus(byName) {
+    var list = el('teamList');
+    if (!list) return;
+    var now = Date.now();
+    list.innerHTML = '';
+    TEAM_ORDER.forEach(function (name) {
+      var rec = byName[name] || null;
+      var st = teamStatusOf(rec ? rec.at : 0, now);
+      var row = document.createElement('div');
+      row.className = 'team-row';
+      row.setAttribute('data-name', name);
+      var nm = document.createElement('span'); nm.className = 'team-name'; nm.textContent = name;
+      var badge = document.createElement('span'); badge.className = 'team-badge ' + st.cls; badge.textContent = st.label;
+      var ver = document.createElement('span'); ver.className = 'team-ver'; ver.textContent = (rec && rec.ver) ? rec.ver : '-';
+      row.appendChild(nm); row.appendChild(badge); row.appendChild(ver);
+      list.appendChild(row);
+    });
+  }
+  function loadTeamStatus(manual) {
+    var list = el('teamList');
+    if (!list) return;
+    var btn = el('teamRefresh');
+    if (manual && btn) btn.textContent = '불러오는 중…';
+    list.innerHTML = '<div class="team-empty">불러오는 중…</div>';
+    if (!fbDb) {
+      list.innerHTML = '<div class="team-empty">지금은 불러올 수 없어요.</div>';
+      if (manual && btn) btn.textContent = '↻ 새로고침';
+      return;
+    }
+    fbDb.collection('presence').get().then(function (snap) {
+      var byName = {};
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        if (!d.name) return;
+        byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '' };
+      });
+      renderTeamStatus(byName);
+      if (btn) btn.textContent = '↻ 새로고침';
+    }).catch(function (err) {
+      try { console.warn('[v47] team status read failed', err); } catch (e) {}
+      var l = el('teamList');
+      if (l) l.innerHTML = '<div class="team-empty">불러오지 못했어요. 잠시 후 ↻ 새로고침을 눌러 주세요.</div>';
+      if (btn) btn.textContent = '↻ 새로고침';
+    });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var tb = el('teamStatusBackdrop');
+    if (tb && !tb.hidden) { closeTeamStatus(); return; }
+    var wn = el('whatsNewBackdrop');
+    if (wn && !wn.hidden) confirmWhatsNew();
+  });
+  // ================= /v47 =================
   // v46: 아직 클라우드에 못 올린 이 기기의 변경(vgc_dirty) — 시계가 어긋나도 다른 기기 변경을 덮어쓰지 않게 키 단위로만 올린다
   function dirtyLoad() {
     try { var r = lget(K_DIRTY); var d = r ? JSON.parse(r) : null; return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {}; } catch (e) { return {}; }
@@ -14884,11 +15357,18 @@
       hideGate();
       setChip(currentName);
       syncStart(user);
+      // v47: 오너 전용 팀 현황 버튼 · 접속 현황 갱신 · 업데이트 안내 1회
+      applyOwnerUi(user);
+      startPresence();
+      scheduleWhatsNew();
     } else {
       currentUser = null; currentName = '';
       stopListener(); docRef = null;
       pending = {}; lastPushedAt = 0; lastSeenAt = 0; lastCloudKv = {}; firstPendingAt = 0;
       if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+      stopPresence();
+      applyOwnerUi(null);
+      wnShown = false;
       hideChip();
       showGate();
     }
@@ -14923,6 +15403,7 @@
       buildNames();
       wireLoginUi();
       wireChip();
+      wireWhatsNew();
       ready = true;
       updateLoginBtn();
       gateMsg('');
