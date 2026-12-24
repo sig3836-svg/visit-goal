@@ -4717,6 +4717,81 @@
   .tcm-dot.is-mine { background: var(--tcm-dot-mine); }
   .tcm-day.is-sel .tcm-dot { box-shadow: 0 0 0 1.5px #FFFFFF; }
   .tcm-day.is-out .tcm-dot { opacity: .55; }
+
+  /* ================= v45: Firebase 로그인 화면 · 로그인한 사람 칩 ================= */
+  html.auth-locked, html.auth-locked body { overflow: hidden; }
+  .auth-gate {
+    position: fixed; inset: 0; z-index: 4000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+    background: var(--ground); overflow-y: auto;
+  }
+  .auth-gate[hidden] { display: none; }
+  .auth-card {
+    width: 100%; max-width: 372px; padding: 20px 18px 16px; border-radius: 24px;
+    background: var(--card); border: 1.5px solid var(--box-border); color: var(--text);
+    box-shadow: 0 18px 44px rgb(0 0 0 / .35);
+  }
+  :root[data-theme="light"] .auth-card { background: #FAF6EE; border-color: #C4B7A0; box-shadow: 0 18px 44px rgb(72 58 38 / .18); }
+  .auth-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; }
+  .auth-logo { flex: none; width: 46px; height: 46px; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center; background: var(--b3-pink); color: #FFFFFF; }
+  .auth-logo .glyph { width: 25px; height: 25px; }
+  .auth-title { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+  .auth-sub { margin: 4px 0 0; font-size: 13.5px; font-weight: 700; color: var(--quiet); line-height: 1.35; }
+  .auth-names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .auth-name {
+    min-height: 54px; padding: 0 4px; border-radius: 15px; border: 1.5px solid var(--box-border);
+    background: var(--fill); color: var(--text); font-family: inherit;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+    transition: transform 90ms ease-out, background-color 120ms ease-out;
+  }
+  .auth-name:active { transform: scale(.97); }
+  .auth-name.is-on { background: var(--b3-pink); border-color: var(--b3-pink); color: #FFFFFF; box-shadow: 0 4px 12px rgb(216 27 96 / .30); }
+  .auth-name:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
+  .auth-name:disabled { opacity: .6; }
+  .auth-pin-label { display: block; margin: 14px 2px 5px; font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+  .auth-pin {
+    width: 100%; min-height: 60px; padding: 0 12px; border-radius: 16px;
+    border: 1.5px solid var(--box-border); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 31px; font-weight: 800; letter-spacing: 14px;
+    text-align: center; text-indent: 14px; font-variant-numeric: tabular-nums;
+  }
+  .auth-pin::placeholder { letter-spacing: 8px; text-indent: 8px; color: var(--faint); font-size: 20px; }
+  .auth-pin:focus { outline: none; border-color: var(--b3-pink); box-shadow: 0 0 0 3px rgb(216 27 96 / .18); }
+  .auth-msg { min-height: 20px; margin: 8px 2px 0; font-size: 13.5px; font-weight: 800; color: var(--red); line-height: 1.35; }
+  .auth-msg.is-ok { color: var(--green); }
+  .auth-btn {
+    width: 100%; min-height: 54px; margin-top: 6px; border-radius: 16px; border: 0;
+    background: var(--b3-pink); color: #FFFFFF; font-family: inherit;
+    font-size: 19px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .auth-btn:disabled { opacity: .42; cursor: default; }
+  .auth-btn:active:not(:disabled) { transform: scale(.98); }
+  .auth-foot { margin: 11px 2px 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; text-align: center; }
+  @media (max-height: 640px) {
+    .auth-card { padding: 14px 14px 12px; }
+    .auth-name { min-height: 46px; font-size: 16px; }
+    .auth-pin { min-height: 52px; font-size: 26px; }
+    .auth-btn { min-height: 48px; }
+  }
+  /* 홈 대시보드 오른쪽 위: 로그인한 사람 · 로그아웃 */
+  .hero-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; align-self: flex-start; }
+  .hero-side .hero-mini-chip { margin: 0 !important; align-self: flex-end !important; }
+  .auth-chip {
+    flex: none; display: inline-flex; align-items: center; gap: 4px; margin: 0;
+    min-height: 24px; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--box-border); background: var(--fill); color: var(--quiet);
+    font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    line-height: 1.15; white-space: nowrap; cursor: pointer;
+  }
+  .auth-chip[hidden] { display: none; }
+  .auth-chip b { color: var(--text); font-weight: 800; }
+  .auth-chip.is-armed { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+  .auth-chip.is-armed b { color: var(--red); }
+  .auth-chip:active { transform: scale(.96); }
+  .auth-chip:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
+  html.compact-mode .auth-chip { font-size: 11px; min-height: 22px; padding: 1px 8px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -4807,7 +4882,10 @@
           <span class="hero-sub-other">타매장 <b id="sumOther">0</b></span>
         </div>
       </div>
-      <button type="button" class="hero-mini-chip" id="heroTaskChip" aria-label="취합·반품 진행 건수 — 취합·반품 열기" hidden><span>취합·반품</span><b id="heroTaskN">0</b><span>건</span></button>
+      <div class="hero-side">
+        <button type="button" class="hero-mini-chip" id="heroTaskChip" aria-label="취합·반품 진행 건수 — 취합·반품 열기" hidden><span>취합·반품</span><b id="heroTaskN">0</b><span>건</span></button>
+        <button type="button" class="auth-chip" id="authChip" hidden aria-label="로그인한 사람 · 로그아웃"><b id="authChipName"></b><span aria-hidden="true">·</span><span id="authChipAction">로그아웃</span></button>
+      </div>
     </div>
     <div class="hero-split">
       <section class="sum-alert" id="sumAlert" aria-label="중요 일정 · 알림" hidden>
@@ -5774,6 +5852,26 @@
   </section>
 
 </main>
+
+<!-- v45: Firebase 로그인 화면 (공개 웹 전용 · 피클 미니앱은 이 파일을 쓰지 않음) -->
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-logo" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-clipboard"></use></svg></span>
+      <div>
+        <h1 class="auth-title" id="authTitle">SV 업무 어플</h1>
+        <p class="auth-sub">본인 이름을 고르고 숫자 4자리를 입력하세요</p>
+      </div>
+    </div>
+    <div class="auth-names" id="authNames" role="group" aria-label="본인 이름 선택"></div>
+    <label class="auth-pin-label" for="authPin">숫자 4자리</label>
+    <input class="auth-pin" id="authPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" aria-label="숫자 4자리 입력">
+    <div class="auth-msg" id="authMsg" role="status" aria-live="polite">연결 중…</div>
+    <button class="auth-btn" id="authLogin" type="button" disabled>로그인</button>
+    <p class="auth-foot">처음 한 번만 로그인하면 이 기기에서 자동으로 유지돼요.<br>카톡 · 크롬 · 새 폰에서 로그인해도 같은 자료가 이어져요.</p>
+  </div>
+</div>
+
 
 <div class="modal-backdrop sheet-backdrop" id="rtHolBackdrop" hidden>
   <div class="sheet-modal rt-hol-modal" role="dialog" aria-modal="true" aria-labelledby="rtHolTitle">
@@ -13720,6 +13818,32 @@
     applyHandSide(savedHandSide(), false);
   })();
 
+  // ---- v45: 클라우드 동기화(Firebase)가 localStorage 를 바꾼 뒤 화면을 다시 읽는다 ----
+  window.__vgReloadFromStorage = function () {
+    try { applyTheme(effectiveTheme(), false); } catch (e) {}
+    try { applyDensity(savedDensity(), false); } catch (e) {}
+    try { applyHandSide(savedHandSide(), false); } catch (e) {}
+    loadState();
+    buildDayRows();
+    renderDays();
+    loadNotices();
+    spLoadDraft();
+    qpLoad();
+    refreshStoreUi();
+    renderNotices();
+    renderSpecial();
+    rtLoad();
+    rtRenderAll();
+    myLoad();
+    renderNextEvents();
+    detectTeamCalApp();
+    try {
+      var bd = $('rtHolBackdrop');
+      if (bd && !bd.hidden && typeof vgHolRenderList === 'function') vgHolRenderList();
+    } catch (e) {}
+  };
+  window.__vgToast = function (m) { try { snack(m, 3400); } catch (e) {} };
+
   // ---- init ----
   (function detectBigText() {
     // 안드로이드 피클 앱 '큰 글씨'(WebView text zoom)면 계산된 글자 크기가 CSS 값(14px)보다 크게 나온다.
@@ -13746,6 +13870,490 @@
   // v31 A1: 매장이 0곳이어도 첫 화면은 항상 홈 (홈의 '매장 정보 등록' 타일로 바로 안내)
   setTab('home');
 })();
+</script>
+
+<script>
+/* ================= v45: Firebase 무료 로그인 + 클라우드 동기화 =================
+   공개 웹(GitHub Pages) 전용. 피클 미니앱(window.initialData 있음)은 로그인 없이 기존처럼 기기에만 저장한다.
+   - 로그인: 화면에서 본인 이름 선택 + 숫자 4자리 → Firebase Auth(이메일/비밀번호).
+     ※ PIN 원문은 이 파일에 없다. Firebase 계정 비밀번호는 'vg-pin-{4자리}' 로 설정되어 있다.
+   - 자동 로그인: browserLocalPersistence (한 번 로그인하면 이 브라우저에 유지)
+   - 데이터: localStorage 의 vg_* 값을 Firestore users/{uid}/state/main 문서의 kv 맵으로 실시간 동기화
+   - 첫 로그인 때 이 기기에 이미 있던 vg_* 자료가 있고 클라우드가 비어 있으면 자동 업로드(이관) */
+(function () {
+  'use strict';
+  if (typeof window.initialData !== 'undefined' && window.initialData !== null) {
+    var gateEl = document.getElementById('authGate');
+    if (gateEl) gateEl.hidden = true;
+    return;
+  }
+
+  var FB_CONFIG = {"apiKey": "AIzaSyBx3vlEWc341xmLRnPT5-OFF4uX7rq2gTc", "authDomain": "sv-visit-goal.firebaseapp.com", "projectId": "sv-visit-goal", "storageBucket": "sv-visit-goal.firebasestorage.app", "messagingSenderId": "397013895775", "appId": "1:397013895775:web:e48f56d4c1396ca45829ea"};
+  var ACCOUNTS = [
+    { key: 'moon',  name: '문수익', email: 'moon@sv-visit-goal.app' },
+    { key: 'yang',  name: '양은진', email: 'yang@sv-visit-goal.app' },
+    { key: 'cho',   name: '조승현', email: 'cho@sv-visit-goal.app' },
+    { key: 'kim',   name: '김진오', email: 'kim@sv-visit-goal.app' },
+    { key: 'jeong', name: '정연우', email: 'jeong@sv-visit-goal.app' },
+    { key: 'park',  name: '박희광', email: 'park@sv-visit-goal.app' }
+  ];
+  var PIN_PREFIX = 'vg-pin-';
+  var SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup';
+  var SKIP = { vg_ocr_diag: 1 };
+
+  var rawGet = Storage.prototype.getItem;
+  var rawSet = Storage.prototype.setItem;
+  var rawRemove = Storage.prototype.removeItem;
+  var rawClear = Storage.prototype.clear;
+  function lget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lset(k, v) { try { rawSet.call(window.localStorage, k, String(v)); } catch (e) {} }
+  function ldel(k) { try { rawRemove.call(window.localStorage, k); } catch (e) {} }
+  function el(id) { return document.getElementById(id); }
+
+  var fbAuth = null, fbDb = null, FieldValue = null;
+  var currentUser = null, currentName = '', docRef = null, unsubDoc = null;
+  var selectedAcct = null, busy = false, ready = false;
+  var applying = false, pending = {}, flushTimer = null, retryTimer = null, firstPendingAt = 0;
+  var lastPushedAt = 0, lastSeenAt = 0, lastCloudKv = {};
+  var chipArmed = false, chipTimer = null, reloadWaiting = false;
+
+  var deviceId = lget(K_DEV);
+  if (!deviceId) {
+    deviceId = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    lset(K_DEV, deviceId);
+  }
+
+  function isSyncKey(k) { return typeof k === 'string' && k.indexOf('vg_') === 0 && !SKIP[k]; }
+  function toast(m) { try { if (typeof window.__vgToast === 'function') window.__vgToast(m); } catch (e) {} }
+
+  function collectLocal() {
+    var out = {};
+    try {
+      var ls = window.localStorage;
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i);
+        if (isSyncKey(k)) { var v = rawGet.call(ls, k); if (v !== null) out[k] = v; }
+      }
+    } catch (e) {}
+    return out;
+  }
+  // ---------- localStorage 쓰기 감지 → 클라우드로 올리기 ----------
+  function onLocalChange(k, v, removed) {
+    if (applying) return;
+    if (!isSyncKey(k)) return;
+    if (!currentUser || !docRef) return;
+    pending[k] = removed ? null : String(v);
+    lset(K_AT, Date.now());
+    if (!firstPendingAt) firstPendingAt = Date.now();
+    if (flushTimer) clearTimeout(flushTimer);
+    if (Date.now() - firstPendingAt > 2500) { flushNow(); return; }
+    flushTimer = setTimeout(flushNow, 600);
+  }
+  Storage.prototype.setItem = function (k, v) {
+    rawSet.call(this, k, v);
+    if (this === window.localStorage) { try { onLocalChange(k, v, false); } catch (e) {} }
+  };
+  Storage.prototype.removeItem = function (k) {
+    rawRemove.call(this, k);
+    if (this === window.localStorage) { try { onLocalChange(k, null, true); } catch (e) {} }
+  };
+  Storage.prototype.clear = function () {
+    rawClear.call(this);
+    if (this === window.localStorage && currentUser && !applying) {
+      try {
+        Object.keys(lastCloudKv).forEach(function (k) { if (isSyncKey(k)) pending[k] = null; });
+        lset(K_AT, Date.now());
+        if (!firstPendingAt) firstPendingAt = Date.now();
+        if (flushTimer) clearTimeout(flushTimer);
+        flushTimer = setTimeout(flushNow, 300);
+      } catch (e) {}
+    }
+  };
+
+  function flushNow() {
+    if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+    if (!currentUser || !docRef) return;
+    var keys = Object.keys(pending);
+    if (!keys.length) { firstPendingAt = 0; return; }
+    var batch = pending; pending = {}; firstPendingAt = 0;
+    var now = Date.now();
+    var update = { updatedAt: now, by: deviceId };
+    keys.forEach(function (k) {
+      if (batch[k] === null) update['kv.' + k] = FieldValue.delete();
+      else update['kv.' + k] = batch[k];
+    });
+    lastPushedAt = now;
+    lset(K_AT, String(now));
+    docRef.update(update).catch(function (err) {
+      if (err && (err.code === 'not-found' || /NOT_FOUND/i.test(String(err.code || '')))) {
+        var kv = collectLocal();
+        return docRef.set({ kv: kv, updatedAt: now, by: deviceId }).catch(function (e2) { writeFailed(e2, batch); });
+      }
+      writeFailed(err, batch);
+    });
+  }
+  function writeFailed(err, batch) {
+    try { console.warn('[v45] cloud write failed', err); } catch (e) {}
+    if (batch) {
+      Object.keys(batch).forEach(function (k) { if (!(k in pending)) pending[k] = batch[k]; });
+      if (!firstPendingAt) firstPendingAt = Date.now();
+    }
+    if (!retryTimer) retryTimer = setTimeout(function () { retryTimer = null; flushNow(); }, 5000);
+  }
+
+  // ---------- 클라우드 → localStorage ----------
+  function applyRemoteKv(kv) {
+    applying = true;
+    var changed = false;
+    try {
+      var local = collectLocal();
+      Object.keys(local).forEach(function (k) {
+        if (!(k in kv)) { rawRemove.call(window.localStorage, k); changed = true; }
+      });
+      Object.keys(kv).forEach(function (k) {
+        if (!isSyncKey(k)) return;
+        var v = kv[k];
+        if (typeof v !== 'string') return;
+        if (local[k] !== v) { try { rawSet.call(window.localStorage, k, v); changed = true; } catch (e) {} }
+      });
+    } catch (e) {}
+    applying = false;
+    if (changed) queueReload();
+  }
+  function doReloadUi() {
+    try { if (typeof window.__vgReloadFromStorage === 'function') window.__vgReloadFromStorage(); } catch (e) {}
+  }
+  function queueReload() {
+    if (reloadWaiting) return;
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable) && ready) {
+      reloadWaiting = true;
+      try {
+        ae.addEventListener('blur', function h() {
+          ae.removeEventListener('blur', h);
+          reloadWaiting = false;
+          setTimeout(doReloadUi, 60);
+        });
+      } catch (e) { reloadWaiting = false; doReloadUi(); }
+      return;
+    }
+    doReloadUi();
+  }
+
+  // ---------- 동기화 시작 / 실시간 반영 ----------
+  function stopListener() { if (unsubDoc) { try { unsubDoc(); } catch (e) {} unsubDoc = null; } }
+
+  function attachListener() {
+    stopListener();
+    if (!docRef) return;
+    unsubDoc = docRef.onSnapshot(function (snap) {
+      var d = snap.exists ? snap.data() : null;
+      if (!d || !d.kv) { lastCloudKv = {}; return; }
+      lastCloudKv = d.kv || {};
+      var serverAt = Number(d.updatedAt) || 0;
+      if (serverAt <= lastSeenAt) return;
+      lastSeenAt = serverAt;
+      if (d.by === deviceId && serverAt <= lastPushedAt) {
+        // 내가 방금 올린 내용이 되돌아온 것 — 다른 기기 변경분이 섞여 있을 수 있어 그대로 반영(변경분만 적용됨)
+        if (!Object.keys(pending).length) applyRemoteKv(lastCloudKv);
+        return;
+      }
+      var kv = {};
+      Object.keys(lastCloudKv).forEach(function (k) { kv[k] = lastCloudKv[k]; });
+      Object.keys(pending).forEach(function (k) { if (pending[k] === null) delete kv[k]; else kv[k] = pending[k]; });
+      lset(K_AT, String(serverAt));
+      applyRemoteKv(kv);
+    }, function (err) {
+      try { console.warn('[v45] listener error', err); } catch (e) {}
+    });
+  }
+
+  function pushAll(kv) {
+    var now = Date.now();
+    lastPushedAt = now;
+    return docRef.set({ kv: kv, updatedAt: now, by: deviceId }).then(function () {
+      lastSeenAt = Math.max(lastSeenAt, now);
+      return now;
+    });
+  }
+  function backupLocal(local) {
+    try { lset(K_BACKUP, JSON.stringify({ at: Date.now(), kv: local })); } catch (e) {}
+  }
+  function clearLocalSyncKeys() {
+    applying = true;
+    try {
+      Object.keys(collectLocal()).forEach(function (k) { rawRemove.call(window.localStorage, k); });
+    } catch (e) {}
+    applying = false;
+    queueReload();
+  }
+
+  function syncStart(user) {
+    stopListener();
+    docRef = fbDb.collection('users').doc(user.uid).collection('state').doc('main');
+    docRef.get().then(function (snap) {
+      var local = collectLocal();
+      var hasLocal = Object.keys(local).length > 0;
+      var owner = lget(K_OWNER) || '';
+      var localAt = parseInt(lget(K_AT) || '0', 10) || 0;
+      var d = snap.exists ? snap.data() : null;
+      var serverKv = (d && d.kv) ? d.kv : {};
+      var hasServer = Object.keys(serverKv).length > 0;
+      var serverAt = d ? (Number(d.updatedAt) || 0) : 0;
+
+      if (!hasServer) {
+        if (hasLocal && (owner === '' || owner === user.uid)) {
+          return pushAll(local).then(function (at) {
+            lset(K_OWNER, user.uid); lset(K_AT, String(at)); lastSeenAt = at; lastPushedAt = at;
+            toast('☁️ 이 기기에 있던 자료를 클라우드에 저장했어요');
+          });
+        }
+        if (hasLocal && owner !== '' && owner !== user.uid) {
+          backupLocal(local);
+          clearLocalSyncKeys();
+        }
+        lset(K_OWNER, user.uid); lset(K_AT, '0');
+        return;
+      }
+      if (hasLocal && owner === user.uid && localAt > serverAt) {
+        return pushAll(local).then(function (at) {
+          lset(K_AT, String(at)); lset(K_OWNER, user.uid); lastSeenAt = at; lastPushedAt = at;
+          toast('☁️ 이 기기의 최신 자료를 클라우드에 저장했어요');
+        });
+      }
+      if (hasLocal) backupLocal(local);
+      lset(K_OWNER, user.uid); lset(K_AT, String(serverAt)); lastSeenAt = serverAt;
+      applyRemoteKv(serverKv);
+      if (hasLocal) toast('☁️ 클라우드 자료를 불러왔어요');
+    }).catch(function (err) {
+      try { console.warn('[v45] initial sync failed', err); } catch (e) {}
+      toast('☁️ 클라우드 연결이 지연되고 있어요');
+    }).then(function () { attachListener(); });
+  }
+
+  // ---------- 로그인 화면 ----------
+  function gateMsg(t, ok) {
+    var m = el('authMsg');
+    if (!m) return;
+    m.textContent = t || '';
+    m.className = 'auth-msg' + (ok ? ' is-ok' : '');
+  }
+  function showGate() {
+    var g = el('authGate');
+    if (g) g.hidden = false;
+    document.documentElement.classList.add('auth-locked');
+    var pin = el('authPin');
+    if (pin) pin.value = '';
+    updateLoginBtn();
+  }
+  function hideGate() {
+    var g = el('authGate');
+    if (g) g.hidden = true;
+    document.documentElement.classList.remove('auth-locked');
+  }
+  function buildNames() {
+    var host = el('authNames');
+    if (!host) return;
+    host.innerHTML = '';
+    ACCOUNTS.forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'auth-name';
+      b.textContent = a.name;
+      b.setAttribute('data-key', a.key);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { selectAccount(a.key); });
+      host.appendChild(b);
+    });
+  }
+  function selectAccount(key) {
+    selectedAcct = null;
+    ACCOUNTS.forEach(function (a) { if (a.key === key) selectedAcct = a; });
+    Array.prototype.forEach.call(document.querySelectorAll('.auth-name'), function (btn) {
+      var on = btn.getAttribute('data-key') === key;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    gateMsg('');
+    updateLoginBtn();
+    var pin = el('authPin');
+    if (pin && selectedAcct) { try { pin.focus(); } catch (e) {} }
+  }
+  function setLoginBusy(on) {
+    var pin = el('authPin');
+    if (pin) pin.disabled = on;
+    Array.prototype.forEach.call(document.querySelectorAll('.auth-name'), function (btn) { btn.disabled = on; });
+    updateLoginBtn();
+  }
+  function updateLoginBtn() {
+    var btn = el('authLogin');
+    var pin = el('authPin');
+    if (!btn) return;
+    var v = pin ? pin.value.replace(/[^0-9]/g, '') : '';
+    btn.disabled = busy || !ready || !selectedAcct || v.length !== 4;
+    btn.textContent = busy ? '로그인 중…' : '로그인';
+  }
+  function errText(err) {
+    var c = err && err.code ? String(err.code) : '';
+    if (c === 'auth/user-disabled') return '사용이 중지된 계정이에요. 관리자에게 문의해 주세요.';
+    if (c === 'auth/too-many-requests') return '시도가 많아 잠시 잠겼어요. 잠시 후 다시 해 주세요.';
+    if (c === 'auth/network-request-failed') return '인터넷 연결을 확인해 주세요.';
+    if (c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-credential' ||
+        c === 'auth/invalid-email' || c === 'auth/invalid-login-credentials') return '이름 또는 숫자 4자리가 맞지 않아요.';
+    return '로그인하지 못했어요. 잠시 후 다시 해 주세요.';
+  }
+  function attemptLogin() {
+    if (busy || !fbAuth) return;
+    var pinEl = el('authPin');
+    var pin = ((pinEl && pinEl.value) || '').replace(/[^0-9]/g, '');
+    if (!selectedAcct) { gateMsg('본인 이름을 먼저 눌러 주세요.'); return; }
+    if (pin.length !== 4) { gateMsg('숫자 4자리를 입력해 주세요.'); return; }
+    busy = true;
+    setLoginBusy(true);
+    gateMsg('');
+    fbAuth.signInWithEmailAndPassword(selectedAcct.email, PIN_PREFIX + pin).then(function () {
+      busy = false;
+      setLoginBusy(false);
+      if (pinEl) pinEl.value = '';
+    }).catch(function (err) {
+      busy = false;
+      setLoginBusy(false);
+      if (pinEl) pinEl.value = '';
+      gateMsg(errText(err));
+      updateLoginBtn();
+      if (pinEl) { try { pinEl.focus(); } catch (e) {} }
+    });
+  }
+  function wireLoginUi() {
+    var pin = el('authPin');
+    var btn = el('authLogin');
+    if (pin) {
+      pin.addEventListener('input', function () {
+        var v = pin.value.replace(/[^0-9]/g, '').slice(0, 4);
+        if (pin.value !== v) pin.value = v;
+        var m = el('authMsg');
+        if (m && m.textContent) gateMsg('');
+        updateLoginBtn();
+        if (v.length === 4 && selectedAcct && !busy) attemptLogin();
+      });
+      pin.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); attemptLogin(); }
+      });
+    }
+    if (btn) btn.addEventListener('click', function () { attemptLogin(); });
+  }
+
+  // ---------- 로그인한 사람 표시 · 로그아웃 ----------
+  function setChip(name) {
+    var chip = el('authChip');
+    var nm = el('authChipName');
+    var act = el('authChipAction');
+    if (nm) nm.textContent = name || '';
+    if (act) act.textContent = '로그아웃';
+    chipArmed = false;
+    if (chipTimer) { clearTimeout(chipTimer); chipTimer = null; }
+    if (chip) { chip.hidden = false; chip.classList.remove('is-armed'); chip.setAttribute('aria-label', (name || '') + ' 로그인됨 — 로그아웃'); }
+  }
+  function hideChip() {
+    var chip = el('authChip');
+    if (chip) chip.hidden = true;
+  }
+  function wireChip() {
+    var chip = el('authChip');
+    if (!chip) return;
+    chip.addEventListener('click', function () {
+      if (!currentUser || !fbAuth) return;
+      var act = el('authChipAction');
+      if (chipArmed) {
+        chipArmed = false;
+        if (chipTimer) { clearTimeout(chipTimer); chipTimer = null; }
+        stopListener();
+        if (docRef && Object.keys(pending).length) { try { flushNow(); } catch (e) {} }
+        docRef = null;
+        fbAuth.signOut().then(function () { toast('로그아웃했어요'); });
+        return;
+      }
+      chipArmed = true;
+      chip.classList.add('is-armed');
+      if (act) act.textContent = '정말 로그아웃?';
+      if (chipTimer) clearTimeout(chipTimer);
+      chipTimer = setTimeout(function () {
+        chipArmed = false; chip.classList.remove('is-armed');
+        if (act) act.textContent = '로그아웃';
+        chipTimer = null;
+      }, 3200);
+    });
+  }
+
+  // ---------- auth 상태 ----------
+  function accountByEmail(email) {
+    var e = String(email || '').toLowerCase();
+    for (var i = 0; i < ACCOUNTS.length; i++) if (ACCOUNTS[i].email.toLowerCase() === e) return ACCOUNTS[i];
+    return null;
+  }
+  function onAuth(user) {
+    if (user) {
+      currentUser = user;
+      var a = accountByEmail(user.email);
+      currentName = a ? a.name : (user.email || '내 계정');
+      hideGate();
+      setChip(currentName);
+      syncStart(user);
+    } else {
+      currentUser = null; currentName = '';
+      stopListener(); docRef = null;
+      pending = {}; lastPushedAt = 0; lastSeenAt = 0; lastCloudKv = {}; firstPendingAt = 0;
+      if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+      hideChip();
+      showGate();
+    }
+  }
+
+  // ---------- SDK 불러오기 ----------
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('load failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadSdk() {
+    return loadScript(SDK_BASE + 'firebase-app-compat.js')
+      .then(function () { return loadScript(SDK_BASE + 'firebase-auth-compat.js'); })
+      .then(function () { return loadScript(SDK_BASE + 'firebase-firestore-compat.js'); });
+  }
+
+  function boot() {
+    document.documentElement.classList.add('auth-locked');
+    gateMsg('연결 중…');
+    loadSdk().then(function () {
+      if (!window.firebase) throw new Error('firebase global missing');
+      firebase.initializeApp(FB_CONFIG);
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      FieldValue = firebase.firestore.FieldValue;
+      buildNames();
+      wireLoginUi();
+      wireChip();
+      ready = true;
+      updateLoginBtn();
+      gateMsg('');
+      var p = fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      if (p && p.then) p.catch(function () {}).then(function () { fbAuth.onAuthStateChanged(onAuth); });
+      else fbAuth.onAuthStateChanged(onAuth);
+    }).catch(function (err) {
+      try { console.warn('[v45] SDK load failed', err); } catch (e) {}
+      gateMsg('인터넷 연결을 확인한 뒤 새로고침해 주세요.');
+    });
+  }
+
+  boot();
+})();
+
 </script>
 </body>
 </html>
