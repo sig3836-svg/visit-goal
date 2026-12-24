@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>
-  /* v49: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
+  /* v50: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
      (로그인 후 홈에 처음 들어올 때 vg_last_seen_version 과 APP_VERSION 이 다르면 버전마다 1회 표시) */
-  var APP_VERSION = 'v49';
+  var APP_VERSION = 'v50';
   var RELEASE_NOTES = {
-    version: 'v49',
+    version: 'v50',
     title: '업데이트 안내',
     summary: [
-      "실수로 [완료]를 눌러도 이제 되돌릴 수 있어요 — '위탁매장 정보' 상세의 [다시 켜기]로 언제든 되살려요",
-      "완료한 챙길 것은 7일 동안 보관한 뒤 자동으로 정리돼요",
-      "폰 뒤로가기 개선 — 창 닫기 → 홈 이동 → 종료 순서로 버벅임 없이 한 번에 반응해요"
+      "홈 화면에 공지와 월말 알림이 생겼어요 — 말일·1일엔 '법인카드 기안서', 7·8일엔 '역발행 안내'가 깜빡이며 알려 줘요",
+      "팀 공지는 정한 기간 동안 홈 화면에 바로 보여요 — 경조사·전달사항을 놓치지 않게 챙겨요",
+      "동선 보고 다듬기 — '챙길 것' 주황 점이 버튼 안쪽으로 깔끔하게 들어오고, 폰 뒤로가기도 더 부드러워졌어요"
     ],
     details: [
-      { title: '① 완료된 챙길 것 보기', text: "'위탁매장 정보'에서 매장을 열면 '🎒 다음 방문 챙길 것' 칸에 ✓ 완료됨 (M/D) 표시와 [다시 켜기] 버튼이 함께 보여요." },
-      { title: '② [다시 켜기]로 되돌리기', text: "실수로 [완료]를 눌렀다면 [다시 켜기]를 누르세요. 주황 점과 '동선 보고' 카드가 바로 되살아나고, 스낵바 '챙길 것 다시 켰어요!'가 떠요." },
-      { title: '③ 7일 뒤 자동 정리', text: "완료한 지 7일이 지난 항목은 앱을 열 때 저절로 정리돼 빈 칸으로 돌아가요. 그 전에는 언제든 [다시 켜기]로 되돌릴 수 있어요." },
-      { title: '④ 동선 보고 4초 되돌리기', text: "동선 보고에서 [완료]를 누른 직후 4초 동안은 스낵바의 [되돌리기]도 그대로 쓸 수 있어요." },
-      { title: '⑤ 폰 뒤로가기 개선', text: "창이 열려 있으면 뒤로가기 한 번에 창만 닫히고, 하위 화면에서는 홈으로 와요. 홈 화면에서는 뒤로가기 한 번에 바로 종료돼요." }
+      { title: '① 매월 말일·1일 — 법인카드 기안서', text: "매월 말일과 1일이 되면 홈 화면 알림 칸에 '법인카드 기안서 쓰세요!'가 깜빡이며 떠요. 그날이 지나면 저절로 사라져요." },
+      { title: '② 매월 7일·8일 — 역발행 안내', text: "매월 7일과 8일에는 '매니저 역발행 안내해 주세요!'가 깜빡이며 알려 줘요. 이틀이 지나면 자동으로 숨겨져요." },
+      { title: '③ 팀 공지 — 기간 정해서 올리기', text: "홈 화면 위쪽 공지 칸에 경조사·전달사항을 적어 두면, 정한 시작일부터 종료일까지 모두에게 보여요. 기간이 지나면 저절로 사라져요." },
+      { title: '④ 동선 보고 — 주황 점 안쪽으로', text: "'챙길 것'이 있는 매장 버튼의 주황 점이 버튼 안쪽 오른쪽 위로 들어가서, 어느 매장인지 한눈에 들어와요." },
+      { title: '⑤ 폰 뒤로가기 — 더 부드럽게', text: "뒤로가기 한 번에 창이 닫히고, 다음 한 번에 홈으로 와요. 기록이 쌓이지 않아 버벅임이 줄었어요." }
     ]
   };
   (function () {
@@ -5121,6 +5121,94 @@
   .rt-suggest-seq { flex: 1 1 auto; min-width: 0; font-weight: 900; color: var(--accent-strong); }
   .rt-suggest-tail { flex: none; font-weight: 900; color: var(--accent-strong); }
   html.compact-mode .rt-suggest { font-size: 12px; padding: 5px 9px; margin-bottom: 4px; }
+
+  /* ===== v50: 홈 공지 2칸 (위: 팀 공지 · 아래: 매월 고정 알림 — 깜빡임) ===== */
+  .hero-notices {
+    display: flex; flex-direction: column; align-items: stretch; gap: 5px;
+    margin-top: 7px; min-width: 0;
+  }
+  .hero-notices[hidden] { display: none !important; }
+  .hn-card {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    padding: 6px 10px 7px; border-radius: 12px; overflow-wrap: anywhere; word-break: keep-all;
+  }
+  .hn-card[hidden] { display: none !important; }
+  .hn-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .hn-tag {
+    flex: none; display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .hn-when {
+    flex: 1 1 auto; min-width: 0; text-align: right;
+    font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hn-text { font-size: 14px; font-weight: 800; line-height: 1.32; letter-spacing: -0.015em; }
+
+  /* 위칸 — 팀 공지 (차분한 블루 · 다크/라이트 모두 고대비) */
+  .hn-team { background: #1E3A6E; border: 1.5px solid #5B9BFF; color: #FFFFFF; }
+  .hn-team .hn-tag { background: #2563EB; color: #FFFFFF; }
+  :root[data-theme="light"] .hn-team { background: #E3EEFF; border-color: #2563EB; color: #0B2559; }
+
+  /* 아래칸 — 매월 고정 알림 (밝은 앰버 · 부드러운 깜빡임) */
+  .hn-fixed { background: #FFB627; border: 2px solid #FFE08A; color: #2A1700; }
+  .hn-fixed .hn-tag { background: #7A3F00; color: #FFE7B0; }
+  .hn-fixed .hn-when { color: #5A3300; }
+  :root[data-theme="light"] .hn-fixed { background: #FFC233; border-color: #E08900; color: #2A1700; }
+  @keyframes v50Blink {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(255 176 32 / .85), 0 0 12px rgb(255 176 32 / .40); filter: brightness(1); }
+    50% { box-shadow: 0 0 0 7px rgb(255 176 32 / 0), 0 0 22px rgb(255 176 32 / .95); filter: brightness(1.14); }
+  }
+  .hn-fixed:not([hidden]) { animation: v50Blink 1.35s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .hn-fixed:not([hidden]) { animation: none; }
+  }
+  .notice-chip { color: var(--text); }
+  html.bigtext .hero-notices { margin-top: 5px; gap: 4px; }
+  html.bigtext .hn-card { padding: 4px 8px 5px; border-radius: 10px; }
+  html.bigtext .hn-text { font-size: 12px; line-height: 1.28; }
+  html.bigtext .hn-tag { font-size: 9.5px; padding: 0 6px; }
+  html.bigtext .hn-when { font-size: 9.5px; }
+  html.compact-mode .hn-card { padding: 4px 8px 5px; }
+  html.compact-mode .hn-text { font-size: 13px; }
+
+  /* v50: 팀 공지 작성/수정 모달 (박희광님 계정에서만 만들어짐) */
+  .notice-modal { width: 100%; max-width: 420px; padding: 15px 15px 13px; }
+  .notice-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .notice-title { margin: 0; min-width: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); }
+  .notice-lead { margin: 4px 2px 10px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .notice-label { display: block; margin: 0 2px 4px; font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .notice-input {
+    display: block; box-sizing: border-box; width: 100%; min-height: 78px; padding: 9px 11px;
+    border-radius: 13px; border: 1.5px solid var(--rule); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 15.5px; font-weight: 700; line-height: 1.4; resize: vertical;
+  }
+  .notice-input::placeholder { color: var(--faint); font-weight: 600; }
+  .notice-input:focus-visible, .notice-date:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .notice-dates { display: flex; align-items: flex-end; gap: 6px; margin-top: 9px; }
+  .notice-dfield { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .notice-date {
+    box-sizing: border-box; width: 100%; min-width: 0; height: 42px; padding: 0 8px;
+    border-radius: 12px; border: 1.5px solid var(--rule); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .notice-tilde { flex: none; padding-bottom: 11px; font-size: 14px; font-weight: 800; color: var(--quiet); }
+  .notice-msg { margin: 7px 2px 0; font-size: 12.5px; font-weight: 800; color: var(--red); line-height: 1.35; }
+  .notice-acts { display: flex; gap: 8px; margin-top: 12px; }
+  .notice-del {
+    flex: 1 1 0; min-height: 46px; padding: 0 10px; border-radius: 14px;
+    border: 1.5px solid var(--rule); background: var(--fill); color: var(--red);
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .notice-del.is-armed { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  .notice-save {
+    flex: 1.2 1 0; min-height: 46px; padding: 0 10px; border: 0; border-radius: 14px;
+    background: var(--green-tab); color: var(--green-tab-ink);
+    font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .notice-del:active, .notice-save:active { transform: scale(.98); }
+  .notice-del:focus-visible, .notice-save:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  html.compact-mode .notice-title { font-size: 18px; }
+  html.compact-mode .notice-save, html.compact-mode .notice-del { min-height: 40px; font-size: 13.5px; }
 </style>
 </head>
 <body data-tab="home">
@@ -5214,6 +5302,22 @@
       <div class="hero-side">
         <button type="button" class="hero-mini-chip" id="heroTaskChip" aria-label="취합·반품 진행 건수 — 취합·반품 열기" hidden><span>취합·반품</span><b id="heroTaskN">0</b><span>건</span></button>
         <button type="button" class="auth-chip" id="authChip" hidden aria-label="로그인한 사람 · 로그아웃"><b id="authChipName"></b><span aria-hidden="true">·</span><span id="authChipAction">로그아웃</span></button>
+      </div>
+    </div>
+    <!-- v50: 홈 공지 2칸 — 위: 팀 공지(박희광님 작성·기간 지정) / 아래: 매월 고정 알림(말일·1일 법인카드, 7·8일 역발행 — 깜빡임). 표시할 게 없으면 통째로 숨김 -->
+    <div class="hero-notices" id="heroNotices" hidden>
+      <div class="hn-card hn-team" id="hnTeam" hidden role="note" aria-label="팀 공지">
+        <div class="hn-head">
+          <span class="hn-tag">📢 팀 공지</span>
+        </div>
+        <div class="hn-text" id="hnTeamText"></div>
+      </div>
+      <div class="hn-card hn-fixed" id="hnFixed" hidden role="note" aria-label="월말·역발행 알림">
+        <div class="hn-head">
+          <span class="hn-tag" id="hnFixedTag">이달의 할 일</span>
+          <span class="hn-when" id="hnFixedWhen"></span>
+        </div>
+        <div class="hn-text" id="hnFixedText"></div>
       </div>
     </div>
     <div class="hero-split">
@@ -9428,7 +9532,7 @@
   //   · 앱 안 버튼(← 뒤로 · 🏠 홈 · X)으로 홈까지 돌아오면 그 한 칸을 history.go(-1) 로 정리
   //   · 새로고침·탭 복원으로 예전에 쌓아 둔 앱 칸 위에 올라가 있으면(history.state.d>0) 시작할 때 바로 되감는다
   var vgH = { ready: false, busy: false, pending: false, timer: null, rewindTry: 0, rewindT: null, backFwd: false };
-  var VG_MODAL_IDS = ['whatsNewBackdrop', 'firstRunBackdrop', 'manualBackdrop', 'teamStatusBackdrop', 'rtHolBackdrop', 'formBackdrop', 'tplBackdrop', 'ntcBackdrop', 'codeModal'];
+  var VG_MODAL_IDS = ['whatsNewBackdrop', 'firstRunBackdrop', 'manualBackdrop', 'noticeBackdrop', 'teamStatusBackdrop', 'rtHolBackdrop', 'formBackdrop', 'tplBackdrop', 'ntcBackdrop', 'codeModal'];
   function vgHistKind(st) { return (st && st.vg) ? st.vg : 'home'; }
   function vgHistDepth(st) { return (st && typeof st.d === 'number') ? st.d : 0; }
   function vgTopModalId() {
@@ -9446,6 +9550,7 @@
     else if (id === 'firstRunBackdrop') { if (typeof closeFirstRunGuide === 'function') closeFirstRunGuide(true); }
     else if (id === 'manualBackdrop') { if (typeof closeManual === 'function') closeManual(true); }
     else if (id === 'teamStatusBackdrop') { if (typeof window.__vgCloseTeamStatus === 'function') window.__vgCloseTeamStatus(); }
+    else if (id === 'noticeBackdrop') { if (typeof window.__vgCloseNotice === 'function') window.__vgCloseNotice(); }
     else if (id === 'rtHolBackdrop') { var hb = $('rtHolBackdrop'); if (hb) hb.hidden = true; }
     else if (id === 'formBackdrop') { if (form && form.confirming && typeof cancelDelete === 'function') cancelDelete(); else closeForm(); }
     else if (id === 'ntcBackdrop') closeNoticeForm();
@@ -15376,25 +15481,42 @@
   function applyOwnerUi(user) {
     var owner = isOwner(user);
     var oldBtn = el('teamStatusBtn');
+    var oldNoticeBtn = el('noticeBtn');
     if (!owner) {
       // 다른 계정에서는 버튼·창을 DOM 에 남기지 않는다
       if (oldBtn) oldBtn.remove();
+      if (oldNoticeBtn) oldNoticeBtn.remove();
       var oldBd = el('teamStatusBackdrop');
       if (oldBd) {
         if (!oldBd.hidden) document.body.classList.remove('modal-open');
         oldBd.remove();
       }
+      var oldNb = el('noticeBackdrop');
+      if (oldNb) {
+        if (!oldNb.hidden) document.body.classList.remove('modal-open');
+        oldNb.remove();
+      }
       return;
     }
-    if (oldBtn) return;
     var side = document.querySelector('.hero-side');
     if (!side) return;
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.id = 'teamStatusBtn'; btn.className = 'auth-chip team-chip';
-    btn.setAttribute('aria-label', '팀 현황 열기');
-    btn.innerHTML = '<span aria-hidden="true">👥</span><span>팀 현황</span>';
-    btn.addEventListener('click', function () { openTeamStatus(); });
-    side.insertBefore(btn, el('authChip'));
+    if (!oldBtn) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.id = 'teamStatusBtn'; btn.className = 'auth-chip team-chip';
+      btn.setAttribute('aria-label', '팀 현황 열기');
+      btn.innerHTML = '<span aria-hidden="true">👥</span><span>팀 현황</span>';
+      btn.addEventListener('click', function () { openTeamStatus(); });
+      side.insertBefore(btn, el('authChip'));
+    }
+    if (!oldNoticeBtn) {
+      // v50: 박희광님 전용 팀 공지 버튼 — 다른 5명 화면에는 만들지 않는다
+      var nb = document.createElement('button');
+      nb.type = 'button'; nb.id = 'noticeBtn'; nb.className = 'auth-chip notice-chip';
+      nb.setAttribute('aria-label', '팀 공지 쓰기 · 수정');
+      nb.innerHTML = '<span aria-hidden="true">📢</span><span>공지</span>';
+      nb.addEventListener('click', function () { openNoticeModal(); });
+      side.insertBefore(nb, el('authChip'));
+    }
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtHM(ms) { var d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
@@ -15501,10 +15623,245 @@
     if (ev.key !== 'Escape') return;
     var tb = el('teamStatusBackdrop');
     if (tb && !tb.hidden) { closeTeamStatus(); return; }
+    var nb = el('noticeBackdrop');
+    if (nb && !nb.hidden) { closeNoticeModal(); return; }
     var wn = el('whatsNewBackdrop');
     if (wn && !wn.hidden) confirmWhatsNew();
   });
   // ================= /v47 =================
+
+  // ================= v50: 홈 공지 2칸 =================
+  //  · 위칸 — 팀 공지: Firestore notices/team { text, startDate, endDate, updatedAt, updatedBy }
+  //    → 오늘(Asia/Seoul)이 startDate <= today <= endDate 일 때만 모두에게 표시 · 아니면 슴김
+  //  · 아래칸 — 매월 고정 알림: 말일·1일 '법인카드 기안서 쓰세요!' / 7·8일 '매니저 역발행 안내해 주세요!' (깜빡임) · 그 외는 숨김
+  //  · 작성/수정/삭제 UI 는 박희광님(OWNER_UID) 계정에서만 만든다 (다른 5명은 버튼·모달 DOM 0)
+  var NOTICE_COL = 'notices', NOTICE_ID = 'team';
+  var noticeData = null, noticeRef = null, noticeUnsub = null;
+  var noticeDelArmed = false, noticeDelTimer = null, noticeDeletePending = false;
+  function vgTodayStr() {
+    var o = window.__vgTodayOverride;
+    if (typeof o === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o)) return o;
+    try {
+      var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f);
+      if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    } catch (e) {}
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function vgDaysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+  function vgAddDays(dateStr, n) {
+    var p = String(dateStr || '').split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2] + n);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function vgFixedAlertFor(dateStr) {
+    var p = String(dateStr || '').split('-');
+    if (p.length !== 3) return null;
+    var y = +p[0], mo = +p[1], d = +p[2];
+    if (!(y > 2000 && mo >= 1 && mo <= 12 && d >= 1)) return null;
+    var last = vgDaysInMonth(y, mo);
+    if (d === last || d === 1) return { key: 'card', tag: '이달의 할 일', when: '매월 말일 · 1일', text: '법인카드 기안서 쓰세요!' };
+    if (d === 7 || d === 8) return { key: 'reverse', tag: '이달의 할 일', when: '매월 7일 · 8일', text: '매니저 역발행 안내해 주세요!' };
+    return null;
+  }
+  function noticeActive(n, today) {
+    if (!n) return false;
+    var t = String(n.text || '').trim();
+    if (!t) return false;
+    var s = String(n.startDate || ''), e = String(n.endDate || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || !/^\d{4}-\d{2}-\d{2}$/.test(e)) return false;
+    return s <= today && today <= e;
+  }
+  function renderHeroNotices() {
+    var wrap = el('heroNotices'); if (!wrap) return;
+    var today = vgTodayStr();
+    var team = el('hnTeam'), ttext = el('hnTeamText');
+    var showTeam = noticeActive(noticeData, today);
+    if (team) team.hidden = !showTeam;
+    if (ttext) ttext.textContent = showTeam ? String(noticeData.text).trim() : '';
+    var fx = el('hnFixed'), ftext = el('hnFixedText'), ftag = el('hnFixedTag'), fwhen = el('hnFixedWhen');
+    var fa = vgFixedAlertFor(today);
+    if (fx) {
+      fx.hidden = !fa;
+      if (fa) fx.setAttribute('data-kind', fa.key); else fx.removeAttribute('data-kind');
+    }
+    if (fa) {
+      if (ftag) ftag.textContent = fa.tag;
+      if (fwhen) fwhen.textContent = fa.when;
+      if (ftext) ftext.textContent = fa.text;
+    } else if (ftext) ftext.textContent = '';
+    wrap.hidden = !(showTeam || !!fa);
+  }
+  function stopTeamNotice() {
+    if (noticeUnsub) { try { noticeUnsub(); } catch (e) {} noticeUnsub = null; }
+  }
+  function loadTeamNotice() {
+    stopTeamNotice();
+    noticeRef = null; noticeData = null;
+    if (!fbDb || !currentUser) { renderHeroNotices(); return; }
+    try {
+      var ref = fbDb.collection(NOTICE_COL).doc(NOTICE_ID);
+      noticeRef = ref;
+      var apply = function (snap) {
+        noticeData = (snap && snap.exists) ? (snap.data() || null) : null;
+        renderHeroNotices();
+      };
+      if (typeof ref.onSnapshot === 'function') {
+        noticeUnsub = ref.onSnapshot(function (snap) { apply(snap); }, function (err) {
+          try { console.warn('[v50] notice listen failed', err); } catch (e) {}
+        });
+      } else if (typeof ref.get === 'function') {
+        ref.get().then(apply).catch(function (err) { try { console.warn('[v50] notice read failed', err); } catch (e) {} });
+      }
+    } catch (e) {}
+    renderHeroNotices();
+  }
+  // ---------- 작성/수정/삭제 모달 (박희광님 전용) ----------
+  function noticeDisarmDelete() {
+    if (noticeDelTimer) { clearTimeout(noticeDelTimer); noticeDelTimer = null; }
+    noticeDelArmed = false;
+    var b = el('noticeDelete');
+    if (b) { b.classList.remove('is-armed'); b.textContent = '공지 내리기'; }
+  }
+  function ensureNoticeModal() {
+    var bd = el('noticeBackdrop');
+    if (bd) return bd;
+    if (!isOwner(currentUser)) return null;     // 엄격 가드: 오너 계정이 아니면 만들지도 않음
+    bd = document.createElement('div');
+    bd.className = 'modal-backdrop';
+    bd.id = 'noticeBackdrop';
+    bd.hidden = true;
+    bd.innerHTML = '<div class="modal notice-modal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">'
+      + '<div class="notice-head"><h2 class="notice-title" id="noticeTitle">📢 팀 공지</h2>'
+      + '<button class="form-close" id="noticeClose" type="button" aria-label="팀 공지 닫기">'
+      + '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button></div>'
+      + '<p class="notice-lead">정한 기간 동안 모두의 홈 화면에 보여요. 기간이 지나면 저절로 사라져요.</p>'
+      + '<label class="notice-label" for="noticeText">공지 내용</label>'
+      + '<textarea class="notice-input" id="noticeText" rows="3" maxlength="120" placeholder="예: 문수익 사원 득남 축하해요!"></textarea>'
+      + '<div class="notice-dates">'
+      + '<label class="notice-dfield" for="noticeStart">시작일<input class="notice-date f-date" id="noticeStart" type="date"></label>'
+      + '<span class="notice-tilde" aria-hidden="true">~</span>'
+      + '<label class="notice-dfield" for="noticeEnd">종료일<input class="notice-date f-date" id="noticeEnd" type="date"></label>'
+      + '</div>'
+      + '<div class="notice-msg" id="noticeMsg" hidden></div>'
+      + '<div class="notice-acts">'
+      + '<button class="notice-del" id="noticeDelete" type="button" hidden>공지 내리기</button>'
+      + '<button class="notice-save" id="noticeSave" type="button">저장</button>'
+      + '</div>'
+      + '</div>';
+    document.body.appendChild(bd);
+    bd.addEventListener('click', function (ev) { if (ev.target === bd) closeNoticeModal(); });
+    el('noticeClose').addEventListener('click', closeNoticeModal);
+    el('noticeSave').addEventListener('click', saveNotice);
+    el('noticeDelete').addEventListener('click', noticeDeleteClick);
+    ['noticeText', 'noticeStart', 'noticeEnd'].forEach(function (id) {
+      var f = el(id); if (f) f.addEventListener('input', function () { noticeMsgShow(''); });
+    });
+    return bd;
+  }
+  function openNoticeModal() {
+    if (!isOwner(currentUser)) return;          // 오너 계정만 열 수 있음
+    var bd = ensureNoticeModal();
+    if (!bd) return;
+    var today = vgTodayStr();
+    var has = noticeActive(noticeData, today) || !!(noticeData && String(noticeData.text || '').trim());
+    var ta = el('noticeText'), s = el('noticeStart'), e = el('noticeEnd'), del = el('noticeDelete'), msg = el('noticeMsg');
+    ta.value = has ? String(noticeData.text || '') : '';
+    s.value = (has && /^\d{4}-\d{2}-\d{2}$/.test(String(noticeData.startDate || ''))) ? noticeData.startDate : today;
+    e.value = (has && /^\d{4}-\d{2}-\d{2}$/.test(String(noticeData.endDate || ''))) ? noticeData.endDate : vgAddDays(today, 3);
+    if (msg) { msg.hidden = true; msg.textContent = ''; }
+    noticeDisarmDelete();
+    if (del) del.hidden = !has;
+    bd.hidden = false;
+    document.body.classList.add('modal-open');
+    try { ta.focus({ preventScroll: true }); } catch (err) {}
+  }
+  function closeNoticeModal() {
+    var bd = el('noticeBackdrop');
+    if (bd) bd.hidden = true;
+    noticeSyncModalOpen();
+  }
+  function noticeSyncModalOpen() {
+    try {
+      if (!document.querySelector('.modal-backdrop:not([hidden])')) document.body.classList.remove('modal-open');
+    } catch (e) { document.body.classList.remove('modal-open'); }
+  }
+  function noticeMsgShow(text) {
+    var m = el('noticeMsg');
+    if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function saveNotice() {
+    if (!isOwner(currentUser) || !noticeRef) return;
+    var ta = el('noticeText'), s = el('noticeStart'), e = el('noticeEnd');
+    var text = String(ta.value || '').trim();
+    var sd = String(s.value || ''), ed = String(e.value || '');
+    if (!text) { noticeMsgShow('공지 내용을 입력해 주세요.'); try { ta.focus(); } catch (err) {} return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(sd) || !/^\d{4}-\d{2}-\d{2}$/.test(ed)) { noticeMsgShow('시작일과 종료일을 골라 주세요.'); return; }
+    if (sd > ed) { noticeMsgShow('종료일은 시작일보다 뒤여야 해요.'); return; }
+    noticeMsgShow('');
+    var btn = el('noticeSave');
+    if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+    var payload = { text: text, startDate: sd, endDate: ed, updatedAt: FieldValue.serverTimestamp(), updatedBy: currentUser.uid };
+    var done = function () {
+      if (btn) { btn.disabled = false; btn.textContent = '저장'; }
+      noticeData = { text: text, startDate: sd, endDate: ed, updatedAt: Date.now(), updatedBy: currentUser.uid };
+      renderHeroNotices();
+      closeNoticeModal();
+      toast('팀 공지를 올렸어요!');
+    };
+    var fail = function (err) {
+      try { console.warn('[v50] notice write failed', err); } catch (er) {}
+      if (btn) { btn.disabled = false; btn.textContent = '저장'; }
+      noticeMsgShow('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    };
+    try {
+      var p = noticeRef.set(payload);
+      if (p && p.then) p.then(done, fail); else done();
+    } catch (err) { fail(err); }
+  }
+  function noticeDeleteClick() {
+    if (!isOwner(currentUser) || !noticeRef) return;
+    var b = el('noticeDelete');
+    if (!noticeDelArmed) {
+      noticeDelArmed = true;
+      if (b) { b.classList.add('is-armed'); b.textContent = '정말 내릴까요? 다시 누르기'; }
+      if (noticeDelTimer) clearTimeout(noticeDelTimer);
+      noticeDelTimer = setTimeout(noticeDisarmDelete, 4000);
+      return;
+    }
+    noticeDisarmDelete();
+    if (noticeDeletePending) return;
+    noticeDeletePending = true;
+    noticeMsgShow('');
+    if (b) b.disabled = true;
+    var done = function () {
+      noticeDeletePending = false;
+      if (b) { b.disabled = false; b.hidden = true; }
+      noticeData = null;
+      renderHeroNotices();
+      closeNoticeModal();
+      toast('공지를 내렸어요!');
+    };
+    var fail = function (err) {
+      noticeDeletePending = false;
+      if (b) b.disabled = false;
+      try { console.warn('[v50] notice delete failed', err); } catch (er) {}
+      noticeMsgShow('내리지 못했어요. 잠시 후 다시 시도해 주세요.');
+    };
+    try {
+      var p = (typeof noticeRef.delete === 'function') ? noticeRef.delete() : noticeRef.set({ text: '', startDate: '', endDate: '', updatedAt: FieldValue.serverTimestamp(), updatedBy: currentUser.uid });
+      if (p && p.then) p.then(done, fail); else done();
+    } catch (err) { fail(err); }
+  }
+  window.__vgCloseNotice = function () { try { closeNoticeModal(); } catch (e) {} };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { try { renderHeroNotices(); } catch (e) {} }
+  });
+  setInterval(function () { try { renderHeroNotices(); } catch (e) {} }, 60000);
+  // ================= /v50 =================
   // v46: 아직 클라우드에 못 올린 이 기기의 변경(vgc_dirty) — 시계가 어긋나도 다른 기기 변경을 덮어쓰지 않게 키 단위로만 올린다
   function dirtyLoad() {
     try { var r = lget(K_DIRTY); var d = r ? JSON.parse(r) : null; return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {}; } catch (e) { return {}; }
@@ -15977,6 +16334,7 @@
       // v47: 오너 전용 팀 현황 버튼 · 접속 현황 갱신 · 업데이트 안내 1회
       applyOwnerUi(user);
       startPresence();
+      loadTeamNotice();   // v50: 팀 공지(notices/team) 읽어 홈 공지 칸에 표시
       scheduleWhatsNew();
     } else {
       currentUser = null; currentName = '';
@@ -15985,6 +16343,7 @@
       if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
       stopPresence();
       applyOwnerUi(null);
+      stopTeamNotice(); noticeData = null; noticeRef = null; renderHeroNotices();   // v50: 로그아웃하면 팀 공지 숨김
       wnShown = false;
       hideChip();
       showGate();
