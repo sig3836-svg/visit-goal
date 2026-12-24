@@ -20,7 +20,8 @@
       { title: '① 어디에 적나요?', text: "'위탁매장 정보'에서 매장을 열어 '다음 방문 챙길 것' 칸에 적고 저장하세요. (예: 쇼핑백 중 1묶음, 가격표 홀더)" },
       { title: '② 어떻게 알 수 있나요?', text: "미완료 메모가 있는 매장은 '위탁매장 정보'와 '동선 보고' 버튼 구석에 주황 점이 찍혀요." },
       { title: '③ 동선 보고에서 확인', text: "그 매장을 누르면 바로 아래에 메모 한 줄과 [완료] 버튼이 떠요. (카톡에 복사되는 동선 문구에는 절대 안 들어가요!)" },
-      { title: '④ 완료 처리 & 되돌리기', text: "[완료]를 누르면 주황 점이 꺼지고 다시 뜨지 않아요. 실수로 눌렀다면 4초 안에 '되돌리기'를 누르세요." }
+      { title: '④ 완료 처리 & 되돌리기', text: "[완료]를 누르면 주황 점이 꺼지고 다시 뜨지 않아요. 실수로 눌렀다면 4초 안에 '되돌리기'를 누르세요." },
+      { title: '⑤ 정렬 추가', text: "'위탁매장 정보'에서 기본·계약에 이어 매출·본사·매니저 순 정렬이 생겼어요. 금액이 큰 매장이 위로, 미입력 매장은 맨 뒤로 가고 카드에 금액이 바로 보여요." }
     ]
   };
   (function () {
@@ -1090,18 +1091,19 @@
   .code-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
   .code-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; flex-wrap: nowrap; }
-  .sort-chips { display: flex; flex: 1 1 auto; gap: 4px; min-width: 0; flex-wrap: nowrap; }
+  /* v48: 정렬 칩 5개 — 기본 · 계약 · 매출 · 본사 · 매니저 (390·큰글씨에서도 균등 5칸 1줄) */
+  .sort-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; min-width: 0; }
   .code-tools .add-store {
     flex: none; width: auto; min-height: 44px; margin-top: 0; padding: 0 12px; gap: 3px;
     border-radius: 999px; font-size: 14px; letter-spacing: -0.01em;
   }
   .code-tools .add-store .glyph { width: 14px; height: 14px; }
   .sort-chip {
-    flex: 0 0 auto; min-height: 44px; padding: 0 13px;
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-width: 0; min-height: 44px; padding: 0 2px;
     border: 0; border-radius: 999px;
     background: var(--card); color: var(--quiet);
-    font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; cursor: pointer;
     transition: transform 120ms ease-out, background-color 140ms ease-out;
   }
   .sort-chip:active { transform: scale(.97); }
@@ -2117,6 +2119,17 @@
     box-shadow: 0 0 0 2px var(--card), 0 0 0 3px rgb(0 0 0 / .28);
   }
   .scc-prep-dot[hidden] { display: none; }
+  /* v48: 매출·본사·매니저 정렬 때 카드에 보여 주는 금액 (없으면 '-') */
+  .scc-amt {
+    display: block; max-width: 100%; min-width: 0; margin-top: 1px;
+    font-size: 12px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden;
+    color: var(--green);
+  }
+  .scc-amt[hidden] { display: none; }
+  .scc-amt.is-minus { color: var(--profit-red); }
+  .scc-amt.is-none { color: var(--quiet); font-weight: 700; }
+  html.compact-mode .scc-amt { font-size: 11px; }
   .rt-store-prep {
     position: absolute; top: -5px; right: -5px; width: 10px; height: 10px; border-radius: 50%;
     background: #FF7A00;
@@ -3430,7 +3443,7 @@
   html.compact-mode .code-search-wrap { margin-bottom: 4px; }
   html.compact-mode .code-search { min-height: 40px; font-size: 14.5px; border-radius: 11px; }
   html.compact-mode .code-tools { margin-bottom: 4px; }
-  html.compact-mode .sort-chip { min-height: 36px; padding: 0 11px; font-size: 12.5px; }
+  html.compact-mode .sort-chip { min-height: 36px; padding: 0 2px; font-size: 12.5px; }
   html.compact-mode .code-tools .add-store { min-height: 36px; padding: 0 10px; font-size: 12.5px; border-radius: 999px; }
   html.compact-mode .add-row { margin-bottom: 4px; }
   html.compact-mode .add-store { min-height: 40px; font-size: 13.5px; border-radius: 13px; }
@@ -5081,6 +5094,12 @@
   html.compact-mode .team-row { min-height: 42px; padding: 5px 9px; }
   html.compact-mode .team-name { font-size: 14px; }
   html.bigtext .wn-summary li { line-height: 1.38; }
+  /* v48 큰 글씨: 정렬 칩 5개 · 카드 금액 · 챙길 것 카드가 한 줄 안에 들어오게 */
+  html.bigtext .sort-chip { padding: 0 1px; font-size: 12px; letter-spacing: -0.06em; }
+  html.bigtext .scc-amt { font-size: 11px; }
+  html.bigtext .rt-prep-text { font-size: 13px; }
+  html.bigtext .prep-title { font-size: 13.5px; }
+  html.bigtext .prep-save, html.bigtext .prep-done { padding: 0 10px; font-size: 14px; }
 
   /* 자주 가는 동선 추천 칩 — 빈 요일의 첫 매장을 누르면 매장명 바로 위에 한 줄만 (평소엔 hidden) */
   .rt-suggest {
@@ -5435,9 +5454,12 @@
       <input class="code-search" id="codeSearch" type="search" inputmode="search" autocomplete="off" placeholder="매장명·코드·수수료 검색 (예: 강남, A123, 15%)" aria-label="매장 검색">
     </div>
     <div class="code-tools" id="codeTools">
-      <div class="sort-chips" id="codeSort" role="group" aria-label="계약 정렬">
-        <button class="sort-chip" type="button" data-sort="default" aria-pressed="true">기본순</button>
-        <button class="sort-chip" type="button" data-sort="end" aria-pressed="false">계약 만료순</button>
+      <div class="sort-chips" id="codeSort" role="group" aria-label="매장 정렬">
+        <button class="sort-chip" type="button" data-sort="default" aria-pressed="true" aria-label="기본 순서">기본</button>
+        <button class="sort-chip" type="button" data-sort="end" aria-pressed="false" aria-label="계약 만료순">계약</button>
+        <button class="sort-chip" type="button" data-sort="sales" aria-pressed="false" aria-label="월 매출 높은 순">매출</button>
+        <button class="sort-chip" type="button" data-sort="hq" aria-pressed="false" aria-label="본사 이익 높은 순">본사</button>
+        <button class="sort-chip" type="button" data-sort="mgr" aria-pressed="false" aria-label="매니저 수령액 높은 순">매니저</button>
       </div>
       <button class="add-store code-add-inline" id="addStoreCodes" type="button">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
@@ -7799,18 +7821,54 @@
   var codeQuery = '';
   var codeSort = 'default';
 
+  // v48: 정렬 — 기본(default) · 계약 만료순(end) · 월 매출(sales) · 본사 이익(hq) · 매니저 수령액(mgr)
+  //   금액 정렬은 숫자가 있는 매장을 높은 순(내림차순)으로, 미입력/숫자 없음은 맨 뒤로 · 같은 값은 기본 순서 유지
+  var CODE_SORT_FIELD = { sales: 'monthlySales', hq: 'hqProfit', mgr: 'managerPay' };
+  var CODE_SORT_LABEL = { sales: '월 매출', hq: '본사', mgr: '매니저' };
+  function codeSortAmount(s, sort) {
+    var f = CODE_SORT_FIELD[sort || codeSort];
+    if (!f || !s) return null;
+    var n = normalizeMoney(s[f]);
+    return (n === '' || n === null) ? null : n;
+  }
   function sortStoresForCodes() {
-    if (codeSort !== 'end') return state.stores.slice();
-    return state.stores.slice().sort(function (a, b) {
-      var da = ymdToDate(a.contractEnd), db = ymdToDate(b.contractEnd);
-      if (da && db) {
-        if (da.getTime() !== db.getTime()) return da.getTime() - db.getTime();
+    var list = state.stores.slice();
+    if (codeSort === 'end') {
+      return list.sort(function (a, b) {
+        var da = ymdToDate(a.contractEnd), db = ymdToDate(b.contractEnd);
+        if (da && db) {
+          if (da.getTime() !== db.getTime()) return da.getTime() - db.getTime();
+          return a.pos - b.pos;
+        }
+        if (da) return -1;
+        if (db) return 1;
+        return a.pos - b.pos;
+      });
+    }
+    if (!CODE_SORT_FIELD[codeSort]) return list;
+    return list.sort(function (a, b) {
+      var na = codeSortAmount(a), nb = codeSortAmount(b);
+      if (na !== null && nb !== null) {
+        if (na !== nb) return nb - na;
         return a.pos - b.pos;
       }
-      if (da) return -1;
-      if (db) return 1;
+      if (na !== null) return -1;
+      if (nb !== null) return 1;
       return a.pos - b.pos;
     });
+  }
+  // 금액이 길어도 카드 밖으로 넘치지 않게 글자를 조금씩 줄인다 (최소 8.5px)
+  function fitCodeAmt(el) {
+    if (!el || !el.clientWidth) return;
+    el.style.fontSize = '';
+    var size = parseFloat(getComputedStyle(el).fontSize) || 12;
+    var guard = 0;
+    while (el.scrollWidth > el.clientWidth + 0.5 && size > 8.5 && guard < 30) {
+      size -= 0.5; el.style.fontSize = size + 'px'; guard++;
+    }
+  }
+  function fitCodeAmts() {
+    Array.prototype.forEach.call(document.querySelectorAll('#codeList .scc-amt'), fitCodeAmt);
   }
 
   // One card's contract line: “수수료 15% · 종료 2026-12-31 [D-12]”
@@ -7905,7 +7963,8 @@
         '<span class="scc-name-row">' +
           '<span class="scc-name"></span>' +
           '<span class="scc-prep-dot" aria-hidden="true" hidden></span>' +
-        '</span>';
+        '</span>' +
+        '<span class="scc-amt" hidden></span>';
       var branch = splitBranchNo(s.full) || (s.pos + '번');
       el.querySelector('.scc-branch').textContent = branch;
       var nameEl = el.querySelector('.scc-name');
@@ -7922,12 +7981,29 @@
         ddEl.textContent = dd.text;
         ddEl.className = 'dday scc-dday' + (dd.cls ? ' ' + dd.cls : '');
       }
-      el.setAttribute('aria-label', branch + ' ' + s.name + ' 상세 보기' + (prepIsActive(s) ? ' · 챙길 것 있음' : ''));
+      // v48: 매출·본사·매니저 정렬 때는 카드에 그 금액을 보여 준다 (없으면 '-')
+      var amtEl = el.querySelector('.scc-amt');
+      var amtTail = '';
+      if (CODE_SORT_FIELD[codeSort]) {
+        var amt = codeSortAmount(s);
+        amtEl.hidden = false;
+        if (amt === null) { amtEl.textContent = '-'; amtEl.className = 'scc-amt is-none'; }
+        else if (codeSort === 'hq') {
+          amtEl.textContent = (amt > 0 ? '+' : '') + formatMoney(amt) + '원';
+          amtEl.className = 'scc-amt' + (amt < 0 ? ' is-minus' : '');
+        } else {
+          amtEl.textContent = formatMoney(amt) + '원';
+          amtEl.className = 'scc-amt';
+        }
+        amtTail = ' · ' + CODE_SORT_LABEL[codeSort] + ' ' + (amt === null ? '미입력' : formatMoney(amt) + '원');
+      }
+      el.setAttribute('aria-label', branch + ' ' + s.name + ' 상세 보기' + (prepIsActive(s) ? ' · 챙길 것 있음' : '') + amtTail);
       el.addEventListener('click', function () { openModal(s, el); });
       codeCardRefs[s.id] = el;
       list.appendChild(el);
     });
     fitCodeNames();
+    fitCodeAmts();
   }
 
   function applyCodeFilter() {
@@ -7951,7 +8027,7 @@
   }
 
   function setCodeSort(sort) {
-    codeSort = sort === 'end' ? 'end' : 'default';
+    codeSort = (sort === 'end' || CODE_SORT_FIELD[sort]) ? sort : 'default';
     Array.prototype.forEach.call(document.querySelectorAll('#codeSort .sort-chip'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-sort') === codeSort ? 'true' : 'false');
     });
