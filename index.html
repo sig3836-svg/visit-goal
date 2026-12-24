@@ -1929,48 +1929,15 @@
     background: var(--card); color: var(--text); font-family: inherit;
     font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
   }
-  .rt-title-input::placeholder, .rt-paste::placeholder { color: var(--quiet); opacity: 1; }
+  .rt-title-input::placeholder { color: var(--quiet); opacity: 1; }
   /* 동선 보고 '직접 입력' 안내 문구 — 노안에도 또렷하게: 라이트=진한 슬레이트 / 다크=밝은 흰빛 회색 */
   .rt-memo::placeholder { color: #475569; opacity: 1; }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .rt-memo::placeholder { color: rgba(255, 255, 255, 0.68); }
   }
   :root[data-theme="dark"] .rt-memo::placeholder { color: rgba(255, 255, 255, 0.68); }
-  .rt-title-input:focus, .rt-date:focus, .rt-memo:focus, .rt-paste:focus { outline: none; border-color: var(--teal-strong); }
+  .rt-title-input:focus, .rt-date:focus, .rt-memo:focus { outline: none; border-color: var(--teal-strong); }
 
-  .rt-auto { margin-top: 8px; }
-  .rt-auto-sum {
-    display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
-    border: 1.5px solid var(--box-border); border-radius: 13px; background: var(--fill);
-    font-size: 14.5px; font-weight: 800; color: var(--text); cursor: pointer; list-style: none;
-  }
-  .rt-auto-sum::-webkit-details-marker { display: none; }
-  .rt-auto-sum::before { content: "\25B8"; font-size: 13px; color: var(--teal-strong); transition: transform 140ms ease-out; }
-  .rt-auto[open] .rt-auto-sum::before { transform: rotate(90deg); }
-  .rt-auto-body { padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-  .rt-auto-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 46px; padding: 0 12px;
-    border-radius: 13px; font-size: 15px; font-weight: 800; cursor: pointer; text-align: center;
-    transition: transform 120ms ease-out, filter 120ms ease-out;
-  }
-  .rt-auto-btn:active { transform: scale(.98); }
-  .rt-auto-btn .glyph { width: 18px; height: 18px; }
-  .rt-auto-photo { border: 1.5px solid var(--teal-tab); background: var(--teal-off); color: var(--teal-off-ink); }
-  .rt-auto-photo.is-busy { opacity: .55; pointer-events: none; }
-  .rt-auto-text { border: 0; background: var(--teal-tab); color: var(--teal-tab-ink); }
-  .rt-paste {
-    width: 100%; min-height: 74px; padding: 9px 11px; border: 1.5px solid var(--box-border); border-radius: 12px;
-    background: var(--card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.45;
-    resize: vertical;
-  }
-  .rt-status { min-height: 18px; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--teal-strong); }
-  .rt-status:empty { display: none; }
-  .rt-status.is-warn { color: var(--red); }
-  .rt-status.is-busy::before {
-    content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px;
-    border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
-    animation: ocrSpin .8s linear infinite;
-  }
 
   .rt-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 8px; min-width: 0; }
   .rt-day {
@@ -2076,7 +2043,7 @@
   .rt-share { border: 1.5px solid var(--teal-tab); background: var(--card); color: var(--teal-strong); }
   .rt-copy:active, .rt-share:active { transform: scale(.98); filter: brightness(.95); }
   .rt-copy .glyph, .rt-share .glyph { width: 18px; height: 18px; flex: none; }
-  .rt-copy:focus-visible, .rt-share:focus-visible, .rt-reset:focus-visible, .rt-auto-sum:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-copy:focus-visible, .rt-share:focus-visible, .rt-reset:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
   @media (max-width: 359.98px) {
     .rt-editor-hint { display: none; }
     .rt-week-label { font-size: 12.5px; }
@@ -3597,10 +3564,6 @@
   html.compact-mode .rt-title-wrap { margin-top: 4px; }
   html.compact-mode .rt-title-input { height: 36px; font-size: 14px; border-radius: 10px; }
   html.compact-mode .rt-title-cap, html.compact-mode .rt-week-label { font-size: 12px; }
-  html.compact-mode .rt-auto { margin-top: 5px; }
-  html.compact-mode .rt-auto-sum { min-height: 38px; font-size: 13px; border-radius: 11px; }
-  html.compact-mode .rt-auto-btn { min-height: 40px; font-size: 13.5px; }
-  html.compact-mode .rt-paste { min-height: 56px; font-size: 13.5px; padding: 6px 9px; }
   html.compact-mode .rt-days { gap: 3px; margin-bottom: 6px; }
   html.compact-mode .rt-day { min-height: 50px; padding: 2px 1px; border-radius: 11px; }
   html.compact-mode .rt-day-name { font-size: 15px; }
@@ -3809,7 +3772,7 @@
       height: clamp(280px, calc((100dvh - 249px - env(safe-area-inset-bottom)) * .75), 560px);
     }
 
-    /* ---- 동선 보고 단독 화면 (작게): 펼친 미리보기 → 기준 주 → 직접 입력 → 요일 → 구분 → 매장 칩 → 자동 불러오기까지 첫 화면에 ---- */
+    /* ---- 동선 보고 단독 화면 (작게): 펼친 미리보기 → 기준 주 → 직접 입력 → 요일 → 구분 → 매장 칩까지 첫 화면에 ---- */
     html.compact-mode body[data-tab="route"] .app-head { padding-bottom: 0; }
     html.compact-mode body[data-tab="route"] .rt-live { padding: 4px 8px 5px; border-radius: 12px; margin-bottom: 5px; border-width: 1.5px; }
     html.compact-mode body[data-tab="route"] .rt-live-head { gap: 4px; }
@@ -3825,8 +3788,6 @@
     html.compact-mode body[data-tab="route"] .rt-week-label { font-size: 11.5px; }
     html.compact-mode body[data-tab="route"] .rt-week-btn { width: 32px; height: 32px; border-radius: 9px; font-size: 12px; }
     html.compact-mode body[data-tab="route"] .rt-date { width: 126px; height: 32px; font-size: 12.5px; border-radius: 9px; }
-    html.compact-mode body[data-tab="route"] .rt-auto { margin-top: 4px; }
-    html.compact-mode body[data-tab="route"] .rt-auto-sum { min-height: 32px; font-size: 12px; border-radius: 10px; padding: 0 9px; }
     html.compact-mode body[data-tab="route"] .rt-days { gap: 3px; margin-bottom: 5px; }
     html.compact-mode body[data-tab="route"] .rt-day { min-height: 42px; padding: 2px 1px; border-radius: 10px; gap: 0; }
     html.compact-mode body[data-tab="route"] .rt-day-name { font-size: 13px; }
@@ -3929,7 +3890,6 @@
   :root[data-theme="light"] .bulk-input,
   :root[data-theme="light"] .f-input,
   :root[data-theme="light"] .rt-memo,
-  :root[data-theme="light"] .rt-paste,
   :root[data-theme="light"] .rt-date { border-color: #C4B7A0; }
 
   /* =========================================================================
@@ -6256,22 +6216,6 @@
         <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
         <!-- v48: 누른 매장 중 챙길 것이 미완료인 매장만 한 줄 카드로 (복사 문구에는 미포함) -->
         <div class="rt-prep" id="rtPrep" role="group" aria-label="챙길 것" hidden></div>
-        <details class="rt-auto" id="rtAuto">
-          <summary class="rt-auto-sum">📷 사진 · 📋 텍스트로 자동 불러오기</summary>
-          <div class="rt-auto-body">
-            <label class="rt-auto-btn rt-auto-photo" id="rtPhotoBtn" for="rtPhotoFile">
-              <svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>
-              <span>사진으로 불러오기</span>
-            </label>
-            <input id="rtPhotoFile" type="file" accept="image/*" hidden>
-            <div class="rt-status" id="rtStatus" role="status" aria-live="polite"></div>
-            <textarea class="rt-paste" id="rtPaste" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="카톡에서 복사한 동선을 붙여넣으세요.&#10;예) 월 - 직출)안산L 오픈세팅" aria-label="동선 텍스트 붙여넣기"></textarea>
-            <button class="rt-auto-btn rt-auto-text" id="rtPasteBtn" type="button">
-              <svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>
-              <span>텍스트 자동 채우기</span>
-            </button>
-          </div>
-        </details>
       </div>
 
       <div class="rt-preview-card rt-done-card">
@@ -6736,7 +6680,6 @@
             <li><b>기준 주 (월요일)</b> 날짜를 ◀ ▶ 로 옮기고, <b>직접 입력</b>에 제목(예: 재고실사, 오픈세팅)을 적어요.</li>
             <li><b>요일 → 구분 → 매장 순서</b>로 눌러요. 구분은 <b>연차 · 오전반차 · 오후반차 · 직출 · 본사 · 정기휴무 · 대체휴무</b>, 매장은 누른 순서대로 1, 2, 3… 들어가요.</li>
             <li>제목 끝에 <b>(수정)</b>을 붙이려면 <b>(수정) 표기</b>를 눌러요.</li>
-            <li>카톡으로 받은 동선은 <b>📷 사진 · 📋 텍스트로 자동 불러오기</b> → <b>사진으로 불러오기</b> 또는 <b>텍스트 자동 채우기</b>.</li>
             <li>확인 후 <b>복사하기</b>, 다시 쓰려면 <b>초기화</b>.</li>
           </ul>
         </div>
@@ -9532,152 +9475,6 @@
     });
     window.addEventListener('resize', updateSubBack);
     updateSubBack();
-  })();
-  // ================= v49c: 폰 하드웨어·제스처 뒤로가기 (1-depth · 누적 0) =================
-  //   · history 칸은 '홈(칸 0) → 하위 메뉴/창(칸 1)' 딱 한 칸만 쓴다. 홈 첫 화면에서는 pushState 0회.
-  //   · 하위 메뉴끼리 이동 · 하위 화면 위에서 창 열고 닫기는 replaceState (칸 안 늘림)
-  //   · popstate(폰 뒤로가기) 안에서는 절대 pushState 하지 않는다 — 화면을 홈으로 내리는 일만 한다
-  //   · 앱 안 버튼(← 뒤로 · 🏠 홈 · X)으로 홈까지 돌아오면 그 한 칸을 history.go(-1) 로 정리
-  //   · 새로고침·탭 복원으로 예전에 쌓아 둔 앱 칸 위에 올라가 있으면(history.state.d>0) 시작할 때 바로 되감는다
-  var vgH = { ready: false, busy: false, pending: false, timer: null, rewindTry: 0, rewindT: null, backFwd: false };
-  var VG_MODAL_IDS = ['whatsNewBackdrop', 'firstRunBackdrop', 'manualBackdrop', 'noticeBackdrop', 'teamStatusBackdrop', 'rtHolBackdrop', 'formBackdrop', 'tplBackdrop', 'ntcBackdrop', 'codeModal'];
-  function vgHistKind(st) { return (st && st.vg) ? st.vg : 'home'; }
-  function vgHistDepth(st) { return (st && typeof st.d === 'number') ? st.d : 0; }
-  function vgTopModalId() {
-    for (var i = 0; i < VG_MODAL_IDS.length; i++) {
-      var b = $(VG_MODAL_IDS[i]);
-      if (b && !b.hidden) return VG_MODAL_IDS[i];
-    }
-    return '';
-  }
-  function vgAnyModalOpen() { return !!vgTopModalId(); }
-  function vgCloseTopModal() {
-    var id = vgTopModalId();
-    if (!id) return false;
-    if (id === 'whatsNewBackdrop') { if (typeof window.__vgCloseWhatsNew === 'function') window.__vgCloseWhatsNew(); }
-    else if (id === 'firstRunBackdrop') { if (typeof closeFirstRunGuide === 'function') closeFirstRunGuide(true); }
-    else if (id === 'manualBackdrop') { if (typeof closeManual === 'function') closeManual(true); }
-    else if (id === 'teamStatusBackdrop') { if (typeof window.__vgCloseTeamStatus === 'function') window.__vgCloseTeamStatus(); }
-    else if (id === 'noticeBackdrop') { if (typeof window.__vgCloseNotice === 'function') window.__vgCloseNotice(); }
-    else if (id === 'rtHolBackdrop') { var hb = $('rtHolBackdrop'); if (hb) hb.hidden = true; }
-    else if (id === 'formBackdrop') { if (form && form.confirming && typeof cancelDelete === 'function') cancelDelete(); else closeForm(); }
-    else if (id === 'ntcBackdrop') closeNoticeForm();
-    else if (id === 'tplBackdrop') closeTplMgr();
-    else if (id === 'codeModal') closeModal();
-    return true;
-  }
-  // 폰 뒤로가기로 홈 칸까지 내려왔을 때: 열린 창을 모두 닫는다 (삭제 확인 단계·편집 창을 닫으면 상세가 다시 열리는 경우까지 마저 닫아, 남은 창 때문에 다시 칸이 쌓이지 않게)
-  function vgCloseAllModalsForHome() {
-    for (var i = 0; i < 8; i++) {
-      if (!vgTopModalId()) return;
-      vgCloseTopModal();
-    }
-  }
-  function vgHistDesired() {
-    var tab = (state && state.tab) || 'home';
-    if (vgAnyModalOpen()) return { kind: 'modal', d: 1 };
-    if (tab !== 'home') return { kind: 'sub', d: 1 };
-    return { kind: 'home', d: 0 };
-  }
-  function vgHistRewind(steps) {
-    if (!(steps > 0)) return;
-    if (vgH.busy) { vgH.pending = true; return; }
-    if (vgH.rewindTry >= 2) {
-      // 브라우저가 history.go 를 무시한 경우 — 상태 기록만 홈으로 맞추고 더 시도하지 않는다
-      vgH.rewindTry = 0;
-      try { history.replaceState({ vg: 'home', d: 0 }, ''); } catch (e) {}
-      return;
-    }
-    vgH.busy = true; vgH.rewindTry++;
-    try { history.go(-steps); } catch (e) { vgH.busy = false; vgH.rewindTry = 0; return; }
-    if (vgH.rewindT) clearTimeout(vgH.rewindT);
-    vgH.rewindT = setTimeout(function () {
-      vgH.rewindT = null;
-      if (!vgH.busy) return;
-      // popstate 가 오지 않았다(무시·지연) → 한 번 풀고 다시 맞춘다
-      vgH.busy = false;
-      vgHistSyncSoon();
-    }, 600);
-  }
-  function vgHistReconcile() {
-    if (!vgH.ready) return;
-    try {
-      if (vgH.busy) { vgH.pending = true; return; }
-      var cur = history.state || {};
-      var curD = vgHistDepth(cur), curKind = vgHistKind(cur);
-      var want = vgHistDesired();
-      if (curD === want.d && curKind === want.kind) { vgH.rewindTry = 0; return; }
-      if (want.d > curD) { history.pushState({ vg: want.kind, d: want.d }, ''); vgH.rewindTry = 0; return; }
-      if (want.d === curD) { history.replaceState({ vg: want.kind, d: want.d }, ''); vgH.rewindTry = 0; return; }
-      vgHistRewind(curD - want.d);
-    } catch (e) {}
-  }
-  function vgHistSyncSoon() {
-    if (vgH.timer) return;
-    vgH.timer = setTimeout(function () { vgH.timer = null; vgHistReconcile(); }, 0);
-  }
-  function vgHistOnPop() {
-    if (vgH.busy) {
-      // 앱이 직접 줄인 이동(history.go) — 화면은 이미 홈으로 맞춰져 있다
-      vgH.busy = false; vgH.rewindTry = 0;
-      if (vgH.rewindT) { clearTimeout(vgH.rewindT); vgH.rewindT = null; }
-      if (!vgH.ready) { vgH.ready = true; }
-      if (vgH.pending) { vgH.pending = false; vgHistSyncSoon(); }
-      return;
-    }
-    vgH.rewindTry = 0;
-    // 폰 뒤로가기: 홈 칸으로 내려왔으면 열린 창을 모두 닫고 홈 화면으로 — 여기서 pushState 는 절대 하지 않는다
-    var d = vgHistDepth(history.state || {});
-    if (d === 0) {
-      vgCloseAllModalsForHome();
-      if (((state && state.tab) || 'home') !== 'home') setTab('home');
-    }
-  }
-  window.addEventListener('popstate', vgHistOnPop);
-  (function initVgHist() {
-    try {
-      var nt = '';
-      try {
-        var navs = (performance.getEntriesByType && performance.getEntriesByType('navigation')) || [];
-        nt = (navs[0] && navs[0].type) || '';
-      } catch (e2) {}
-      vgH.backFwd = (nt === 'back_forward');
-    } catch (e) {}
-    if (!vgH.backFwd) { try { sessionStorage.removeItem('vg_hist_skip'); } catch (e) {} }
-    window.__vgHistState = function () { var s = history.state || {}; return { vg: vgHistKind(s), d: vgHistDepth(s), len: history.length, busy: vgH.busy, ready: vgH.ready }; };
-    // 로그인 화면(SV 이름 선택)이 처음 뜬 것이 '뒤로가기로 들어온 칸'(back_forward)이면, 예전 방문이 남긴 같은 앱 칸을 이어서 되감아 한 번에 빠져나가게 한다
-    window.__vgAuthGateShown = function () {
-      if (!vgH.backFwd) return;
-      var n = 0;
-      try { n = parseInt(sessionStorage.getItem('vg_hist_skip') || '0', 10) || 0; } catch (e) {}
-      if (n >= 30) return;
-      try { sessionStorage.setItem('vg_hist_skip', String(n + 1)); } catch (e) {}
-      try { history.back(); } catch (e) {}
-    };
-    try {
-      if (typeof MutationObserver === 'function' && document.body) {
-        new MutationObserver(function () { if (vgH.ready) vgHistSyncSoon(); })
-          .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
-      }
-    } catch (e) {}
-    var st0 = {};
-    try { st0 = history.state || {}; } catch (e) {}
-    var d0 = (st0 && st0.vg) ? vgHistDepth(st0) : 0;
-    if (d0 > 0) {
-      // 새로고침·탭 복원으로 예전에 쌓아 둔 앱 칸 위에 있다 → 그 칸만큼 바로 되감는다 (홈 기준 칸으로)
-      vgH.busy = true;
-      try { history.go(-d0); } catch (e) { vgH.busy = false; }
-      setTimeout(function () {
-        if (!vgH.busy) return;
-        vgH.busy = false;
-        try { history.replaceState({ vg: 'home', d: 0 }, ''); } catch (e) {}
-        vgH.ready = true;
-        vgHistSyncSoon();
-      }, 600);
-      return;
-    }
-    try { history.replaceState({ vg: 'home', d: 0 }, ''); } catch (e) { vgH.ready = false; }
-    vgH.ready = true;
   })();
 
   $('homeGoal').addEventListener('click', function () { setGoalView('stores'); setTab('goal'); });
@@ -14295,7 +14092,7 @@
   function rtEmptyDay() { return { type: '', stores: [], memo: '' }; }
   function rtEmptyDays() { return RT_DAYS.map(function () { return rtEmptyDay(); }); }
 
-  var rt = { monday: '', title: RT_TITLE_DEFAULT, isEdit: false, days: rtEmptyDays(), sel: 0, busy: false };
+  var rt = { monday: '', title: RT_TITLE_DEFAULT, isEdit: false, days: rtEmptyDays(), sel: 0 };
 
   // v46: 기준 주(월요일)별 동선 자동 보관 — 최근 8주치 (vg_route_history · vg_* 라서 클라우드 동기화됨)
   var RT_HISTORY_KEY = 'vg_route_history';
@@ -14739,200 +14536,6 @@
     rtRenderPreview();
   }
 
-  // ---- 동선 텍스트 파서 ----
-  function rtNormKey(s) {
-    return String(s == null ? '' : s).toLowerCase().replace(/[\s()\[\]{}.,·:;'"!?~\-_/]/g, '');
-  }
-  function rtStripBrand(k) { return k.replace(/(sc|[leh])$/i, ''); }
-  function rtStoreKeys(store) {
-    var keys = [];
-    function add(v) {
-      var k = rtNormKey(v);
-      if (k.length >= 2 && keys.indexOf(k) === -1) keys.push(k);
-      var k2 = rtStripBrand(k);
-      if (k2.length >= 2 && keys.indexOf(k2) === -1) keys.push(k2);
-    }
-    add(store.name);
-    add(shortStoreLabel(store.name));
-    add(rtStoreLabel(store));
-    var full = String(store.full || '');
-    var pm = full.match(/\(([^()]+)\)/);
-    var core = pm ? pm[1] : full.replace(/^\d{2,4}\s*호점/, '');
-    core = core.replace(/점$/, '');
-    add(core);
-    return keys;
-  }
-  function rtMatchStoreToken(tok, used) {
-    var k = rtNormKey(tok);
-    if (!k) return null;
-    var k2 = rtStripBrand(k);
-    var best = null, bestScore = 0;
-    state.stores.forEach(function (s) {
-      var id = String(s.id);
-      if (used && used.indexOf(id) !== -1) return;
-      var keys = rtStoreKeys(s);
-      var score = 0;
-      for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
-        if (k === key || k2 === key) { score = Math.max(score, 100 + key.length * 2); continue; }
-        if ((k.length >= 2 && key.indexOf(k) === 0) || (k2.length >= 2 && key.indexOf(k2) === 0)) { score = Math.max(score, 70 + Math.min(key.length, k.length)); continue; }
-        if ((key.length >= 2 && k.indexOf(key) === 0) || (key.length >= 2 && k2.indexOf(key) === 0)) { score = Math.max(score, 65 + key.length); continue; }
-        if (key.length >= 2 && k.indexOf(key) >= 0) { score = Math.max(score, 50 + key.length); continue; }
-        if (k.length >= 2 && key.indexOf(k) >= 0) { score = Math.max(score, 45 + k.length); continue; }
-      }
-      if (score > bestScore) { bestScore = score; best = s; }
-    });
-    return bestScore >= 50 ? best : null;
-  }
-  function rtParseDayContent(rest) {
-    var s = String(rest || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
-    // OCR 전각 영문/숫자(예: Ｌ) → 반각, '안산L'의 L을 ㄴ으로 읽은 경우 보정
-    s = s.replace(/[\uFF21-\uFF3A\uFF41-\uFF5A\uFF10-\uFF19]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
-    s = s.replace(/([가-힣])ㄴ(?=\s|$)/g, '$1L');
-    s = s.replace(/([A-Za-z])(?=[가-힣])/g, '$1 ');
-    var type = '', body = s, m;
-    m = s.match(/^(직출|본사)\s*[\)\]\}]?\s*(.*)$/);
-    if (m) { type = m[1]; body = m[2] || ''; }
-    else if ((m = s.match(/^연차\s*[\)\]\}]?\s*(.*)$/))) {
-      var yTail = (m[1] || '').trim();
-      var yPm = yTail.match(/^\(([^)]*)\)\s*(.*)$/);
-      var yMemo = yPm ? (yPm[1] + ' ' + yPm[2]).trim() : yTail;
-      return { type: '연차', stores: [], memo: yMemo.replace(/^\(|\)$/g, '').trim() };
-    }
-    else if ((m = s.match(/^(오전\s*반차|오후\s*반차)\s*[\)\]\}]?\s*(.*)$/))) { type = m[1].replace(/\s+/g, ''); body = m[2] || ''; }
-    else if ((m = s.match(/^대체\s*휴무\s*[\)\]\}]?\s*(.*)$/))) {
-      var dTail = (m[1] || '').trim();
-      var dPm = dTail.match(/^\(([^)]*)\)\s*(.*)$/);
-      if (dPm) return { type: '대체휴무', stores: [], memo: (dPm[1] + ' ' + dPm[2]).trim().replace(/^\(|\)$/g, '').trim() };
-      type = '대체휴무'; body = dTail;
-    }
-    else if ((m = s.match(/^기타\s*[\)\]\}]?\s*(.*)$/))) { type = '기타'; body = m[1] || ''; }
-    else if ((m = s.match(/^(정기\s*휴무|휴무)\s*(.*)$/))) {
-      var tail = (m[2] || '').trim();
-      var pm = tail.match(/^\(([^)]*)\)\s*(.*)$/);
-      var memo = pm ? (pm[1] + ' ' + pm[2]).trim() : tail;
-      return { type: '정기휴무', stores: [], memo: memo.replace(/^\(|\)$/g, '').trim() };
-    }
-    var tokens = body ? body.split(/\s+/) : [];
-    var stores = [], memoParts = [], used = [];
-    tokens.forEach(function (tok) {
-      var s2 = rtMatchStoreToken(tok, used);
-      if (s2) { used.push(String(s2.id)); stores.push(String(s2.id)); }
-      else memoParts.push(tok);
-    });
-    return { type: type, stores: stores, memo: memoParts.join(' ').trim() };
-  }
-  function rtParseText(text) {
-    var src = String(text || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
-    var lines = src.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return !!l; });
-    var days = rtEmptyDays();
-    var title = '', count = 0;
-    lines.forEach(function (line) {
-      var m = line.match(/^(월|화|수|목|금|토|일)(?:\s*요일)?\s*[-–—:·.|]\s*(.*)$/);
-      if (!m) m = line.match(/^(월|화|수|목|금|토|일)(?:\s*요일)?\s+(.+)$/);
-      if (!m) m = line.match(/^(월|화|수|목|금|토|일)(?:\s*요일)?\s*$/);
-      if (m) {
-        var idx = RT_DAYS.indexOf(m[1]);
-        if (idx >= 0) {
-          days[idx] = rtParseDayContent(m[2] == null ? '' : m[2]);
-          count++;
-          return;
-        }
-      }
-      if (!count && !title && line.length <= 60) title = line;
-    });
-    return { title: title, days: days, count: count, isEdit: rtHasEditMark(title) };
-  }
-  function rtApplyParsed(parsed) {
-    rt.days = parsed.days;
-    if (parsed.title) rt.title = parsed.title.slice(0, 60);
-    rt.isEdit = !!parsed.isEdit || rtHasEditMark(rt.title);
-    if (rt.isEdit && !rtHasEditMark(rt.title)) rt.title = rtWithEditMark(rt.title);
-    var first = 0;
-    for (var i = 0; i < 7; i++) {
-      var d = parsed.days[i];
-      if (d.type || d.stores.length || d.memo) { first = i; break; }
-    }
-    rt.sel = first;
-    rtSuggest = null;
-    var ti = $('rtTitle');
-    if (ti) ti.value = rt.title || RT_TITLE_DEFAULT;
-    rtSave();
-    rtRenderAll();
-  }
-
-  // ---- 📷 사진 OCR (취합·반품·전달 OCR v2 인식 엔진 재사용) ----
-  function rtSetStatus(msg, cls) {
-    var el = $('rtStatus');
-    if (!el) return;
-    el.textContent = msg || '';
-    el.className = 'rt-status' + (cls ? ' is-' + cls : '');
-  }
-  async function rtHandlePhoto(file) {
-    if (!file || rt.busy) return;
-    rt.busy = true;
-    var btn = $('rtPhotoBtn'); if (btn) btn.classList.add('is-busy');
-    rtSetStatus('사진 확인 중…', 'busy');
-    var t0 = Date.now();
-    var diag = { v: 2, at: new Date().toISOString(), ok: false, path: '', steps: [], route: 1 };
-    try {
-      if (!ocrIsImageFile(file)) {
-        diag.steps.push('type:' + (file.type || '') + ' name:' + String(file.name || '').slice(0, 40));
-        throw new Error('사진 파일(png·jpg)만 인식할 수 있어요.');
-      }
-      diag.file = { t: String(file.type || '').slice(0, 30), sz: file.size || 0 };
-      rtSetStatus('사진을 읽기 좋게 줄이는 중…', 'busy'); await ocrPaint();
-      var img = await ocrPrepare(file);
-      diag.img = { sw: img.srcW, sh: img.srcH, w: img.w, h: img.h, bytes: img.bytes.length, plan: img.plan };
-      var text = null;
-      if (ocrBackendPossible()) {
-        rtSetStatus('글자를 인식하는 중…', 'busy'); await ocrPaint();
-        try {
-          var j = await ocrBackendCall(img.bytes);
-          text = j.text || '';
-          diag.path = 'server';
-          diag.steps.push('server ok ' + (j.total_ms || j.ms || '?') + 'ms');
-        } catch (be) {
-          diag.steps.push('server fail: ' + String((be && be.message) || be).slice(0, 90));
-          if (be && (be.status === 404 || be.status === 405 || be.status === 501)) ocrBackend.dead = true;
-          text = null;
-        }
-      } else {
-        diag.steps.push('server skip');
-      }
-      if (text === null) {
-        var wbad = ocrWasmBlocked();
-        if (wbad) {
-          diag.steps.push('wasm blocked: ' + wbad);
-          throw new Error('이 화면에서는 사진 글자 인식이 막혀 있어요. 아래 칸에 동선 텍스트를 붙여넣어 주세요.');
-        }
-        var lr = await ocrRunLocal(img.bytes, function (msg) { rtSetStatus(msg, 'busy'); });
-        text = lr.text || '';
-        diag.path = 'device';
-        diag.steps.push('device ok');
-      }
-      if (!String(text || '').trim()) throw new Error('사진에서 글자를 찾지 못했어요. 글자가 크게 보이는 사진으로 다시 시도해 주세요.');
-      diag.text = String(text).slice(0, 400);
-      var parsed = rtParseText(text);
-      diag.days = parsed.count;
-      if (!parsed.count) throw new Error('사진에서 요일(월~일) 동선 줄을 찾지 못했어요. 텍스트로 붙여넣어 보세요.');
-      rtApplyParsed(parsed);
-      diag.ok = true;
-      var secs = Math.round((Date.now() - t0) / 100) / 10;
-      rtSetStatus('사진에서 ' + parsed.count + '일 동선을 불러왔어요 (' + secs + '초)', '');
-      snack('사진에서 동선을 불러왔어요');
-    } catch (err) {
-      diag.err = String((err && err.message) || err).slice(0, 200);
-      rtSetStatus((err && err.message) ? err.message : '사진을 인식하지 못했어요', 'warn');
-    } finally {
-      diag.ms = Date.now() - t0;
-      try { diag.wb = ocrWasmBlocked(); } catch (e) {}
-      try { ocrSaveDiag(diag); } catch (e) {}
-      rt.busy = false;
-      if (btn) btn.classList.remove('is-busy');
-    }
-  }
-
   function rtInit() {
     rtLoad();
     rtRenderAll();
@@ -15083,24 +14686,6 @@
     }
     var lvEditBtn = $('rtLiveEditToggle');
     if (lvEditBtn) lvEditBtn.addEventListener('click', rtToggleEdit);
-    $('rtPasteBtn').addEventListener('click', function () {
-      var text = String($('rtPaste').value || '');
-      if (!text.trim()) { snack('붙여넣을 동선 텍스트를 먼저 넣어 주세요'); focusField($('rtPaste')); return; }
-      var parsed = rtParseText(text);
-      if (!parsed.count) {
-        rtSetStatus('요일(월~일) 줄을 찾지 못했어요. 예) 월 - 직출)안산L 오픈세팅', 'warn');
-        snack('요일(월~일) 줄을 찾지 못했어요');
-        return;
-      }
-      rtApplyParsed(parsed);
-      rtSetStatus('텍스트에서 ' + parsed.count + '일 동선을 불러왔어요', '');
-      snack('텍스트에서 동선을 불러왔어요');
-    });
-    $('rtPhotoFile').addEventListener('change', function () {
-      var f = this.files && this.files[0];
-      try { this.value = ''; } catch (e) {}
-      if (f) rtHandlePhoto(f);
-    });
     $('rtCopy').addEventListener('click', function () {
       var text = rtPreviewText();
       copyText(text).then(function (ok) {
@@ -15362,13 +14947,7 @@
   var TEAM_ORDER = ['박희광', '양은진', '정연우', '문수익', '김진오', '조승현'];
   var PRESENCE_EVERY = 60000;   // 최대 1분 간격으로만 갱신
   var wnShown = false;
-  var authGateNotified = false;   // v49c: 첫 인증 결과가 '로그인 안 됨'일 때 한 번만 알린다 (로그아웃 때는 안 알림)
   var presenceTimer = null, presenceLastAt = 0;
-  function notifyAuthGateShown() {
-    if (authGateNotified) return;
-    authGateNotified = true;
-    try { if (typeof window.__vgAuthGateShown === 'function') window.__vgAuthGateShown(); } catch (e) {}
-  }
 
   // ---------- What's New ----------
   function renderWhatsNew() {
@@ -15416,14 +14995,16 @@
     done.addEventListener('click', confirmWhatsNew);
   }
   function confirmWhatsNew() {
+    // v50c: 같은 세션에서 어떤 재렌더·동기화가 와도 절대 다시 열리지 않는다 — 메모리 플래그 + 즉시 로컬 저장 + 숨김
+    window.__vgWhatsNewDismissed = true;
+    wnShown = true;
     lset(K_SEEN, window.APP_VERSION || '');
     var bd = el('whatsNewBackdrop');
     if (bd) bd.hidden = true;
     document.body.classList.remove('modal-open');
-    wnShown = true;
   }
   function maybeShowWhatsNew() {
-    if (wnShown) return;
+    if (wnShown || window.__vgWhatsNewDismissed) return;
     if (!currentUser) return;                       // 로그인 후에만
     if (!window.APP_VERSION || !window.RELEASE_NOTES) return;
     if (document.documentElement.classList.contains('auth-locked')) return;
@@ -15441,13 +15022,10 @@
     if (btn && btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
   }
   function scheduleWhatsNew() {
-    if (wnShown) return;
+    if (wnShown || window.__vgWhatsNewDismissed) return;
     setTimeout(function () { try { maybeShowWhatsNew(); } catch (e) {} }, 450);
   }
   window.__vgMaybeShowWhatsNew = function () { try { maybeShowWhatsNew(); } catch (e) {} };
-  // v49: 폰 뒤로가기로 이 창들을 닫을 수 있게 닫기 함수를 밖으로 연다
-  window.__vgCloseWhatsNew = function () { try { confirmWhatsNew(); } catch (e) {} };
-  window.__vgCloseTeamStatus = function () { try { closeTeamStatus(); } catch (e) {} };
 
   // ---------- 접속 현황(presence) 갱신 ----------
   function touchPresence(force) {
@@ -15868,7 +15446,6 @@
       if (p && p.then) p.then(done, fail); else done();
     } catch (err) { fail(err); }
   }
-  window.__vgCloseNotice = function () { try { closeNoticeModal(); } catch (e) {} };
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') { try { renderHeroNotices(); } catch (e) {} }
   });
@@ -16336,7 +15913,6 @@
   }
   function onAuth(user) {
     if (user) {
-      authGateNotified = true;   // v49c: 로그인된 적이 있으면 뒤의 로그아웃에서는 알리지 않는다
       currentUser = user;
       var a = accountByEmail(user.email);
       currentName = a ? a.name : (user.email || '내 계정');
@@ -16359,7 +15935,6 @@
       wnShown = false;
       hideChip();
       showGate();
-      notifyAuthGateShown();
     }
   }
 
@@ -16401,7 +15976,6 @@
       else fbAuth.onAuthStateChanged(onAuth);
     }).catch(function (err) {
       try { console.warn('[v45] SDK load failed', err); } catch (e) {}
-      notifyAuthGateShown();
       if (hasOfflineData()) {
         gateMsg('인터넷에 연결되지 않았어요. 이 기기에 저장된 자료로 열 수 있어요.');
         showOfflineBtn();
