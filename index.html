@@ -4661,16 +4661,16 @@
      · 팀 일정 월간 달력 점: 8px 선명한 코랄 레드/오렌지 + 흰 테두리 (선택된 파란 날짜 위에서도 또렷)
      ========================================================================= */
   :root {
-    --rt-sat-ink: #5EB2FF;
-    --rt-sun-ink: #FF5C5C;
+    --rt-sat-ink: #7CC8FF;
+    --rt-sun-ink: #FF8A8A;
     --rt-hol-border: #FF6B6B;
     --rt-hol-badge: #E03131;
     --tcm-dot: #FF6B6B;
     --tcm-dot-mine: #FF8787;
   }
   :root[data-theme="light"] {
-    --rt-sat-ink: #1864AB;
-    --rt-sun-ink: #C92A2A;
+    --rt-sat-ink: #0D4A8A;
+    --rt-sun-ink: #A61B1B;
     --rt-hol-border: #D91E18;
     --rt-hol-badge: #C92A2A;
     --tcm-dot: #E03131;
@@ -4791,6 +4791,97 @@
   .auth-chip:active { transform: scale(.96); }
   .auth-chip:focus-visible { outline: 2px solid var(--b3-pink); outline-offset: 2px; }
   html.compact-mode .auth-chip { font-size: 11px; min-height: 22px; padding: 1px 8px; }
+
+  /* =========================================================================
+     v46 — 통일성·개선
+     · 상단 동선 도구 줄((수정) 표기 · 지난주 불러오기 · 휴무 설정) — 노안 배려 굵고 또렷하게
+     · 새 달 시작·동선 초기화·스페셜 문구 지우기·덮어쓰기 등 2단계 확인 공통 모양(is-armed)
+     · 미리보기 '확인 필요' 경고 · 오프라인 열기 버튼 · 홈 반품 줄 두 줄 허용
+     ========================================================================= */
+  .rt-top-acts { display: flex; align-items: center; gap: 5px; margin-top: 5px; min-width: 0; }
+  .rt-top-btn {
+    flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 36px; padding: 0 5px; border-radius: 999px;
+    border: 1.5px solid var(--box-border); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .rt-top-btn .glyph { width: 14px; height: 14px; flex: none; }
+  .rt-top-btn:active { transform: scale(.96); }
+  .rt-top-btn:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-top-btn.rt-live-edit { flex-grow: 1; }
+  .rt-top-btn.rt-live-edit[aria-pressed="true"] { background: var(--teal-tab); border-color: var(--teal-tab); color: var(--teal-tab-ink); }
+  .rt-top-btn.rt-prev-load { flex-grow: 1.45; border-color: var(--teal-tab); background: var(--teal-off); color: var(--teal-off-ink); }
+  .rt-top-btn.rt-hol-link { flex-grow: 1.05; border-color: var(--rt-hol-border); background: var(--card); color: var(--rt-hol-ink); }
+  .rt-top-btn.rt-prev-load.is-armed { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  :root { --rt-hol-ink: #FF8A8A; }
+  :root[data-theme="light"] { --rt-hol-ink: #B31414; }
+  html.compact-mode .rt-top-acts { margin-top: 4px; gap: 4px; }
+  html.compact-mode .rt-top-btn { min-height: 32px; font-size: 12px; padding: 0 4px; }
+  html.compact-mode .rt-top-btn .glyph { width: 13px; height: 13px; }
+  html.bigtext .rt-top-btn { font-size: 11.5px; min-height: 34px; padding: 0 4px; }
+  html.bigtext .rt-top-btn .glyph { width: 12px; height: 12px; }
+  html.bigtext.compact-mode .rt-top-btn { font-size: 11px; min-height: 30px; }
+  /* 기존 v18~v43 규칙(.rt-live-edit/.rt-live-toggle)보다 우선해 세 버튼 크기를 통일 */
+  html.compact-mode body[data-tab="route"] .rt-top-acts .rt-top-btn { min-height: 32px; padding: 0 4px; font-size: 12px; gap: 3px; }
+  html:not(.compact-mode) body[data-tab="route"] .rt-top-acts .rt-top-btn { min-height: 36px; padding: 0 5px; font-size: 13px; gap: 3px; }
+  html.bigtext body[data-tab="route"] .rt-top-acts .rt-top-btn { font-size: 11.5px; }
+  html.bigtext.compact-mode body[data-tab="route"] .rt-top-acts .rt-top-btn { font-size: 11px; min-height: 30px; }
+  @media (max-width: 760px) and (max-height: 740px) {
+    html:not(.compact-mode) body[data-tab="route"] .rt-top-acts .rt-top-btn { min-height: 30px; padding: 0 4px; font-size: 11.5px; }
+  }
+
+  /* 제목 입력칸 한 줄 슬림 */
+  .rt-title-wrap { margin-top: 6px; }
+  .rt-title-cap { font-size: 13.5px; font-weight: 800; color: var(--quiet); }
+  .rt-title-input { height: 42px; font-size: 15.5px; }
+  html.compact-mode .rt-title-wrap { margin-top: 4px; }
+  html.compact-mode .rt-title-input { height: 34px; font-size: 13.5px; border-radius: 10px; }
+  html.bigtext .rt-title-cap { font-size: 12px; }
+  html.bigtext .rt-title-input { font-size: 14px; }
+
+  /* 2단계 확인(같은 버튼 두 번) 공통 경고색 */
+  .btn-reset.is-armed, .rt-reset.is-armed, .form-save.is-armed {
+    background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); box-shadow: none;
+  }
+  .rt-reset.is-armed { min-width: 0; padding: 0 10px; }
+  .form-save.is-armed { white-space: normal; line-height: 1.25; }
+  .reset-hint { margin: 8px 2px 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); text-align: center; }
+  .reset-done { margin-top: 8px; }
+
+  /* 휴무 설정: 예측 · 공식 표시 */
+  .rt-hol-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
+  .rt-hol-tag { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+  .rt-hol-tag.is-pred { background: var(--amber-soft); color: var(--amber); }
+  .rt-hol-tag.is-official { background: var(--teal-off); color: var(--teal-off-ink); }
+  .rt-hol-tag.is-rule { background: var(--fill); color: var(--quiet); box-shadow: inset 0 0 0 1px var(--box-border); }
+  .rt-hol-meta { white-space: normal; line-height: 1.35; }
+
+  /* 미리보기 '확인 필요' 경고 */
+  .bulk-prev-kind.is-warn { background: var(--red-soft); color: var(--red); }
+  .bulk-prev-row.is-warn .bulk-prev-meta { color: var(--red); font-weight: 700; white-space: normal; }
+
+  /* 오프라인 열기 */
+  .auth-offline {
+    display: block; width: 100%; margin-top: 8px; min-height: 46px; border-radius: 14px;
+    border: 1.5px solid var(--box-border); background: var(--fill); color: var(--text);
+    font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .auth-offline[hidden] { display: none; }
+  .auth-offline:active { transform: scale(.98); }
+  .auth-offline:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+
+  /* 홈 '중요 일정·알림' 반품 줄 — 크게 모드에서도 제목이 잘리지 않게 두 줄 허용 */
+  @media (max-width: 760px) {
+    body[data-tab="home"] .summary .hero-split .sum-alert-task .sum-row-body { flex-wrap: wrap; row-gap: 1px; align-items: center; }
+    body[data-tab="home"] .summary .hero-split .sum-alert-task .sum-task-sep { display: none; }
+    body[data-tab="home"] .summary .hero-split .sum-alert-task .sum-task-title { flex: 1 1 0; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; line-height: 1.22; }
+    body[data-tab="home"] .summary .hero-split .sum-alert-task .sum-task-meta { flex: 1 0 100%; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; }
+  }
+
+  /* 팀 일정: 갱신 범위 밖 달 안내 */
+  .tcm-outrange { color: var(--quiet); font-weight: 700; }
 
 </style>
 </head>
@@ -5098,7 +5189,6 @@
         <button class="btn btn-key" type="button" id="copyKakao">보고 문구 복사하기</button>
         <button class="btn btn-soft" type="button" id="savePng">표 이미지 저장</button>
       </div>
-      <div class="toast" id="repToast" role="status" aria-live="polite"></div>
       <details class="kakao-box" id="kakaoBox">
         <summary>
           <span>카톡용 텍스트 보기</span>
@@ -5119,14 +5209,7 @@
     <div class="section-cap reset-cap">달성 초기화</div>
     <div class="card reset-card">
       <button class="btn-reset" type="button" id="resetBtn">새 달 시작 (달성 초기화)</button>
-      <div id="resetConfirm" hidden>
-        <div class="reset-q">정말 초기화할까요?</div>
-        <div class="reset-desc" id="resetDesc">담당 매장과 타 매장의 달성 수치만 0으로 돌아갑니다. 목표와 기준 설정은 그대로 유지돼요.</div>
-        <div class="reset-actions">
-          <button class="btn btn-fill" type="button" id="resetCancel">취소</button>
-          <button class="btn btn-danger" type="button" id="resetOk">초기화</button>
-        </div>
-      </div>
+      <div class="reset-hint" id="resetHint">버튼을 두 번 누르면 실행돼요 · 4초 안에 다시 누르지 않으면 취소돼요 · 목표와 기준 설정은 그대로 유지돼요</div>
       <div class="reset-done" id="resetDone" role="status" hidden>달성 수치를 0으로 초기화했어요.</div>
     </div>
     </div>
@@ -5461,7 +5544,7 @@
             <span class="ntc-btn-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg></span>
             <span>복사하기</span>
           </button>
-          <button class="sp-clear" id="spClear" type="button">텍스트 전체 삭제</button>
+          <button class="sp-clear" id="spClear" type="button">문구 지우기</button>
         </div>
 
         <div class="sp-label">
@@ -5763,8 +5846,12 @@
       <div class="rt-live" id="rtLive" aria-label="동선 실시간 미리보기">
         <div class="rt-live-head">
           <span class="rt-live-cap"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg><span>실시간 미리보기</span></span>
-          <button class="rt-edit-toggle rt-live-edit" id="rtLiveEditToggle" type="button" aria-pressed="false" title="제목 끝에 (수정) 표기" aria-label="제목에 (수정) 표기"><svg class="glyph rt-edit-ico-off" aria-hidden="true"><use href="#glyph-pencil"></use></svg><svg class="glyph rt-edit-ico-on" aria-hidden="true"><use href="#glyph-check"></use></svg><span>(수정) 표기</span></button>
           <button class="rt-live-toggle" id="rtLiveToggle" type="button" aria-expanded="true" aria-controls="rtLiveAll">접기 ▴</button>
+        </div>
+        <div class="rt-top-acts" id="rtTopActs" role="group" aria-label="동선 보고 도구">
+          <button class="rt-top-btn rt-live-edit" id="rtLiveEditToggle" type="button" aria-pressed="false" title="제목 끝에 (수정) 표기" aria-label="제목에 (수정) 표기"><svg class="glyph rt-edit-ico-off" aria-hidden="true"><use href="#glyph-pencil"></use></svg><svg class="glyph rt-edit-ico-on" aria-hidden="true"><use href="#glyph-check"></use></svg><span>(수정) 표기</span></button>
+          <button class="rt-top-btn rt-prev-load" id="rtPrevLoad" type="button" aria-label="지난주 동선 불러오기">지난주 불러오기</button>
+          <button class="rt-top-btn rt-hol-link" id="rtHolOpen" type="button" aria-label="매장별 정기휴무 설정">휴무 설정</button>
         </div>
         <div class="rt-live-current" id="rtLiveCurrent" aria-live="polite"></div>
         <div class="rt-live-all" id="rtLiveAll">
@@ -5781,6 +5868,10 @@
             <button class="rt-week-btn" id="rtNextWeek" type="button" aria-label="다음 주">▶</button>
           </div>
         </div>
+        <label class="rt-title-wrap" for="rtTitle">
+          <span class="rt-title-cap">제목</span>
+          <input class="rt-title-input" id="rtTitle" type="text" maxlength="60" autocomplete="off" placeholder="다음주 동선 일정 입니다" aria-label="동선 보고 제목">
+        </label>
         <label class="rt-memo-wrap" for="rtMemo">
           <span class="rt-memo-cap">직접 입력</span>
           <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예) 재고실사, 오픈세팅, 폐점실사 등">
@@ -5806,7 +5897,6 @@
         <div class="rt-store-head" id="rtStoreHead">
           <span class="rt-store-cap">매장명</span>
           <span class="rt-store-note" id="rtStoreNote">누른 순서대로 1, 2, 3… 들어가요</span>
-          <button class="rt-hol-link" id="rtHolOpen" type="button" aria-label="매장별 정기휴무 설정">휴무 설정</button>
         </div>
         <div class="rt-stores" id="rtStores" role="group" aria-label="매장명 선택"></div>
         <details class="rt-auto" id="rtAuto">
@@ -5832,13 +5922,6 @@
           <span class="rt-preview-cap">완성된 동선 <span class="rt-done-hint">· 위 실시간 미리보기와 같은 내용</span></span>
           <div class="rt-preview-tools">
             <button class="rt-reset" id="rtReset" type="button">초기화</button>
-          </div>
-        </div>
-        <div class="rt-reset-confirm" id="rtResetConfirm" hidden>
-          <span>작성한 동선을 모두 지울까요?</span>
-          <div class="rt-reset-acts">
-            <button class="rt-reset-yes" id="rtResetYes" type="button">지우기</button>
-            <button class="rt-reset-no" id="rtResetNo" type="button">취소</button>
           </div>
         </div>
         <div class="rt-actions">
@@ -5868,6 +5951,7 @@
     <input class="auth-pin" id="authPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" aria-label="숫자 4자리 입력">
     <div class="auth-msg" id="authMsg" role="status" aria-live="polite">연결 중…</div>
     <button class="auth-btn" id="authLogin" type="button" disabled>로그인</button>
+    <button class="auth-offline" id="authOffline" type="button" hidden>오프라인 열기</button>
     <p class="auth-foot">처음 한 번만 로그인하면 이 기기에서 자동으로 유지돼요.<br>카톡 · 크롬 · 새 폰에서 로그인해도 같은 자료가 이어져요.</p>
   </div>
 </div>
@@ -5881,7 +5965,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
-    <div class="rt-hol-sub">자동(기본)은 롯데마트·홈플러스·이마트 공식 휴무일이에요. 지자체·임시 변경 등 예외만 바꿔 주세요.</div>
+    <div class="rt-hol-sub">자동(기본)은 롯데마트·홈플러스·이마트 정기휴무예요. 12월·1월(이마트)은 공식 휴무일, 롯데마트·홈플러스 1월은 예측(공식 게시 전)이에요. 2월 이후는 규칙으로 계산한 값이에요. 지자체·임시 변경 등 예외만 바꿔 주세요.</div>
     <div class="rt-hol-list" id="rtHolList"></div>
   </div>
 </div>
@@ -6386,6 +6470,15 @@
   function $(id) { return document.getElementById(id); }
   function read(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
   function write(key, value) { try { window.localStorage.setItem(key, String(value)); } catch (e) {} }
+
+  // v46: 2단계 확인(같은 버튼 두 번 · 4초 자동 취소) 공통 — 화면을 옮기면 무장 상태를 모두 푼다
+  var __confirmDisarmers = [];
+  function onDisarmConfirm(fn) { if (typeof fn === 'function') __confirmDisarmers.push(fn); }
+  function disarmAllConfirms() {
+    __confirmDisarmers.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+  window.__vgDisarmAllConfirms = disarmAllConfirms;
+  window.__vgConfirmDisarmers = __confirmDisarmers;
 
   function icon(name) {
     return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
@@ -7045,7 +7138,7 @@
       var allocText = allocInfo(c.diff).text;
       $('sumAlloc').textContent = allocText.indexOf('배분') === 0 ? allocText : '배분 ' + allocText;
     }
-    $('resetDesc').textContent = '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다. 목표와 기준 설정은 그대로 유지돼요.';
+    if ($('resetHint')) $('resetHint').textContent = '담당 매장 ' + state.stores.length + '곳과 타 매장의 달성 수치만 0으로 돌아갑니다 · 버튼을 두 번 누르면 실행돼요 · 4초 안에 다시 누르지 않으면 취소돼요 · 목표와 기준 설정은 그대로 유지돼요';
     renderSumAlert();
     renderStoreTotals();
     renderHome();
@@ -7228,14 +7321,8 @@
     return Promise.resolve(p).then(function () { return true; }, function () { return false; });
   }
 
-  var toastTimer = null;
-  function toast(msg) {
-    var el = $('repToast');
-    el.textContent = msg;
-    el.classList.add('is-on');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 2800);
-  }
+  // v46: 방문목표 카드 안 전용 토스트 제거 — 모든 완료 알림은 전역 하단 스낵바 하나로 통일
+  function toast(msg, ms) { snack(msg, ms || 2800); }
 
   // ---- png sheet ----
   var pngUrl = null;
@@ -7381,7 +7468,7 @@
     var text = kakaoText();
     copyText(text).then(function (ok) {
       if (ok) {
-        toast('보고 문구를 복사했어요.');
+        snack('보고 문구를 복사했어요!');
       } else {
         $('kakaoPre').textContent = text;
         $('kakaoBox').open = true;
@@ -7794,7 +7881,7 @@
         if (modalCopyTimer) clearTimeout(modalCopyTimer);
         modalCopyTimer = setTimeout(function () { btn.classList.remove('is-copied'); if (sp) sp.textContent = '전체 복사하기'; modalCopyTimer = null; }, 1600);
         $('modalLive').textContent = '매장 정보를 전체 복사했어요';
-        snack('매장 정보를 전체 복사했어요');
+        snack('매장 정보를 복사했어요!');
       } else {
         $('modalLive').textContent = '복사가 안 됐어요. 화면의 글자를 길게 눌러 복사해 주세요.';
         snack('복사하지 못했어요. 화면 글자를 길게 눌러 복사해 주세요');
@@ -7851,19 +7938,33 @@
     renderSummary();
   });
 
-  var resetTimer = null;
+  // v46: 새 달 시작(달성 초기화) — 같은 버튼 두 번(4초 자동 취소) · 살구/빨강 경고색
+  var resetTimer = null, resetArmed = false, resetArmTimer = null;
+  var RESET_BTN_LABEL = '새 달 시작 (달성 초기화)', RESET_BTN_ARMED = '정말 초기화할까요? (한 번 더 누르면 실행)';
+  function resetBtnSync() {
+    var b = $('resetBtn');
+    if (!b) return;
+    b.textContent = resetArmed ? RESET_BTN_ARMED : RESET_BTN_LABEL;
+    b.classList.toggle('is-armed', resetArmed);
+    b.setAttribute('aria-pressed', resetArmed ? 'true' : 'false');
+  }
+  function disarmResetBtn() {
+    if (resetArmTimer) { clearTimeout(resetArmTimer); resetArmTimer = null; }
+    if (resetArmed) { resetArmed = false; resetBtnSync(); }
+  }
+  onDisarmConfirm(disarmResetBtn);
   $('resetBtn').addEventListener('click', function () {
-    $('resetBtn').hidden = true;
-    $('resetDone').hidden = true;
-    $('resetConfirm').hidden = false;
-    $('resetOk').focus();
-  });
-  $('resetCancel').addEventListener('click', function () {
-    $('resetConfirm').hidden = true;
-    $('resetBtn').hidden = false;
-    $('resetBtn').focus();
-  });
-  $('resetOk').addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      $('resetDone').hidden = true;
+      resetBtnSync();
+      if (resetArmTimer) clearTimeout(resetArmTimer);
+      resetArmTimer = setTimeout(function () { resetArmTimer = null; resetArmed = false; resetBtnSync(); }, 4000);
+      return;
+    }
+    if (resetArmTimer) { clearTimeout(resetArmTimer); resetArmTimer = null; }
+    resetArmed = false;
+    resetBtnSync();
     state.stores.forEach(function (s) {
       if (s.d !== 0) {
         s.d = 0;
@@ -7876,14 +7977,13 @@
       saveOther();
       renderOther();
     }
-    $('resetConfirm').hidden = true;
-    $('resetBtn').hidden = false;
     $('resetDone').hidden = false;
     if (resetTimer) clearTimeout(resetTimer);
     resetTimer = setTimeout(function () { $('resetDone').hidden = true; }, 3000);
     renderSummary();
     renderResults();
     applyFilter();
+    snack('달성 수치를 0으로 초기화했어요');
   });
 
   function setFilter(f) {
@@ -8108,6 +8208,8 @@
     if (!j || !j.ok || !Array.isArray(j.events)) throw new Error('bad-feed');
     tc.events = j.events.filter(function (ev) { return ev && rtParseYmd(String(ev.start || '')); });
     tc.eventsFrom = '0000-01-01'; tc.eventsTo = '9999-12-31';
+    tc.range = (j.range && /^\d{4}-\d{2}-\d{2}$/.test(String(j.range.from || '')) && /^\d{4}-\d{2}-\d{2}$/.test(String(j.range.to || '')))
+      ? { from: String(j.range.from), to: String(j.range.to) } : null;
     tc.busyOnly = !!j.busy_only || (tc.events.length > 0 && tc.events.every(function (ev) { return tcIsBusyWord(ev.summary); }));
     tc.feedUpdated = String(j.updated || '');
     tc.busy = false; tc.eventsError = ''; tc.lastFetch = Date.now();
@@ -8322,7 +8424,17 @@
       var ld = document.createElement('div'); ld.className = 'tcm-sel-empty'; ld.textContent = '팀 일정을 불러오는 중…'; sel.appendChild(ld);
     }
     var dayEvs = evs.filter(function (ev) { return tcEventCovers(ev, tc.selDate); });
-    if (!dayEvs.length) {
+    // v46: team-events.json 갱신 범위 밖 달은 '아직 갱신 전'으로 구분 표시
+    var rangeFrom = '', rangeTo = '';
+    if (tc.pub && tc.range) { rangeFrom = tc.range.from; rangeTo = tc.range.to; }
+    else if (!tc.pub && tc.eventsFrom && tc.eventsTo && /^\d{4}-\d{2}-\d{2}$/.test(tc.eventsFrom) && /^\d{4}-\d{2}-\d{2}$/.test(tc.eventsTo)) { rangeFrom = tc.eventsFrom; rangeTo = tc.eventsTo; }
+    var outOfRange = !!(rangeFrom && rangeTo && (rtYmd(new Date(y, m, 0)) < rangeFrom || rtYmd(first) > rangeTo));
+    if (outOfRange) {
+      var orEl = document.createElement('div');
+      orEl.className = 'tcm-sel-empty tcm-outrange';
+      orEl.textContent = m + '월은 아직 갱신 전이에요 · ' + rangeFrom.replace(/-/g, '.') + ' ~ ' + rangeTo.replace(/-/g, '.') + ' 일정만 들어 있어요';
+      sel.appendChild(orEl);
+    } else if (!dayEvs.length) {
       var em = document.createElement('div');
       em.className = 'tcm-sel-empty';
       em.textContent = (tc.selDate === today) ? '오늘 팀 일정이 없어요' : '이 날짜에는 팀 일정이 없어요.';
@@ -8665,6 +8777,7 @@
     var appCur = $('appNameCur');
     if (appCur) { appCur.textContent = tabTitle ? '· ' + tabTitle : ''; appCur.hidden = !tabTitle; }
     hideSnack();
+    disarmAllConfirms();       // v46: 화면을 옮기면 모든 2단계 확인 무장 상태를 바로 해제
     resetBulkDeleteAllArm();   // v35: 탭을 옮기면 '전체 삭제' 무장 상태를 바로 해제
     if (tab === 'notices') renderNotices();
     if (tab === 'codes') fitCodeNames();
@@ -8675,7 +8788,8 @@
     if (tab === 'home') renderHome();
     if (tab === 'bulk' && $('bulkCount')) { updateBulkCount(); applyBulkHelp(); }
     if (tab === 'goal') setGoalView(state.goalView);
-    var navKey = { home: 'home', goal: 'goal', codes: 'codes', notices: 'notices', route: 'route' }[tab] || '';
+    // v46: 하단 5탭에 없는 화면(팀 일정·스페셜·매니저 계약·매장 정보 등록)도 '홈'을 활성으로
+    var navKey = { home: 'home', goal: 'goal', codes: 'codes', notices: 'notices', route: 'route', teamcal: 'home', special: 'home', contract: 'home', bulk: 'home' }[tab] || '';
     Array.prototype.forEach.call(document.querySelectorAll('#homeTabbar .htb'), function (b) {
       var on = b.getAttribute('data-nav') === navKey;
       b.classList.toggle('is-active', on);
@@ -8884,6 +8998,7 @@
     if (snackTimer) { clearTimeout(snackTimer); snackTimer = null; }
     el.classList.remove('is-on');
   }
+
 
   // Rebuild both store views (tiles + code cards) from state.stores, then refresh all derived views.
   function refreshStoreUi() {
@@ -9325,13 +9440,34 @@
     return base || s;
   }
 
+  // v46: 가운데 빈 칸(예: 비밀번호가 빈 칸)을 지우지 않고 열 위치를 그대로 유지한다.
+  //      맨 끝의 빈 칸만 떼어 낸다.
   function splitCells(line, sep) {
-    var out = [];
-    line.split(sep).forEach(function (cell) {
-      var c = trimStr(cell);
-      if (c) out.push(c);
-    });
+    var out = line.split(sep).map(function (cell) { return trimStr(cell); });
+    while (out.length && out[out.length - 1] === '') out.pop();
     return out;
+  }
+  // v46: '월' 칸인지 (계약 날짜 2026-03-01 은 월 칸이 아니다)
+  function looksMonthOnly(v) {
+    return looksMonthCell(v) && !normalizeDateStr(v);
+  }
+  // v46: 줄 맨 앞 번호 칸('1' · '1.' · '1)')을 안전하게 떼어 낸다.
+  function stripRowNumber(parts) {
+    if (parts && parts.length >= 2 && /^\d{1,3}[.)]?$/.test(trimStr(parts[0]))) {
+      if (parts.length >= 3 || !(BULK_CODE_RE.test(String(parts[1] || '')) && !normalizeDateStr(parts[1]))) {
+        return parts.slice(1);
+      }
+    }
+    return parts;
+  }
+  // v46: 매장명 앞에 붙은 번호('1. 매장명' · '1 매장명' · '1) 매장명')를 떼어 낸다. 남는 이름이 있을 때만.
+  function stripNameNumber(name) {
+    var v = trimStr(name);
+    var m = v.match(/^\d{1,3}[.)]\s*(.+)$/);
+    if (m && !/^\d+([.,]\d+)?$/.test(m[1]) && /[0-9A-Za-z가-힣]/.test(m[1])) return trimStr(m[1]);
+    m = v.match(/^\d{1,3}\s+(.+)$/);
+    if (m && /[0-9A-Za-z가-힣]/.test(m[1])) return trimStr(m[1]);
+    return v;
   }
 
   // ---- Excel 실적표 한 줄 (월 매출 · 본사 · 수수료율 · 계약종료일) ----
@@ -9400,8 +9536,9 @@
     }
     var cell = function (i) { return cells[i] == null ? '' : cells[i]; };
     var isMoneyNum = function (v) { return typeof normalizeMoney(v) === 'number'; };
-    var firstIsNo = /^\d+\.?$/.test(first);
+    var firstIsNo = /^\d{1,3}\.?$/.test(first);
     var layout = null;
+    var needsCheck = false, warn = '';
     // 계약종료일이 비어 있어도(칸 수가 하나 줄어도) 알아서 찾아요.
     // 10칸 담당 가결산 표: NO. | 매장명 | 월 | 연 매출액 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
     //   월 매출액은 '연 매출액'(cell 3)이 아니라 '매출액'(cell 4)이에요.
@@ -9409,12 +9546,22 @@
         isMoneyNum(cell(3)) && isMoneyNum(cell(4)) && isMoneyNum(cell(6)) &&
         (cells.length >= 10 ? !!normalizeDateStr(stripClock(cell(9))) : cells.length === 9)) {
       layout = 10;
+    // v46: 연 매출액 칸이 빈 10칸 표 — 월 매출액(cell 4)으로 읽되 '확인 필요'
+    } else if (firstIsNo && looksPercentCell(cell(8)) && (looksMonthCell(cell(2)) || cell(2) === '') &&
+        cell(3) === '' && isMoneyNum(cell(4)) && isMoneyNum(cell(6)) &&
+        (cells.length >= 10 ? !!normalizeDateStr(stripClock(cell(9))) : cells.length === 9)) {
+      layout = 10; needsCheck = true; warn = '연 매출액 칸이 비어 있어요';
     // 9칸 담당 가결산 표(NO. 없음 · 연 매출액 포함): 매장명 | 월 | 연 매출액 | 매출액 | 감가상각비 | 본사 | 매니저 | 수수료율 | 계약종료일
     //   기존 9칸(NO. 포함 · 연 매출액 없음)과 칸 수가 같아서, NO.가 없고 매장명 다음 칸이 '월'인지로 구분해요.
     } else if (!firstIsNo && looksPercentCell(cell(7)) && looksMonthCell(cell(1)) &&
         isMoneyNum(cell(2)) && isMoneyNum(cell(3)) && isMoneyNum(cell(5)) &&
         (cells.length >= 9 ? !!normalizeDateStr(stripClock(cell(8))) : cells.length === 8)) {
       layout = '9y';
+    // v46: 연 매출액 칸이 빈 9칸 표(NO. 없음) — 매출액(cell 3)으로 읽되 '확인 필요'
+    } else if (!firstIsNo && looksPercentCell(cell(7)) && looksMonthCell(cell(1)) &&
+        cell(2) === '' && isMoneyNum(cell(3)) && isMoneyNum(cell(5)) &&
+        (cells.length >= 9 ? !!normalizeDateStr(stripClock(cell(8))) : cells.length === 8)) {
+      layout = '9y'; needsCheck = true; warn = '연 매출액 칸이 비어 있어요';
     } else if ((cells.length >= 9 || (cells.length === 8 && firstIsNo)) && looksPercentCell(cell(7)) &&
         (normalizeDateStr(stripClock(cell(8))) || (typeof normalizeMoney(cell(2)) === 'number' && typeof normalizeMoney(cell(3)) === 'number' && normalizeMoney(cell(5)) !== null))) {
       layout = 9;
@@ -9441,7 +9588,7 @@
     if (sales === null || profit === null) return null;
     var managerPay = normalizeMoney(managerRaw);
     if (managerPay === null) managerPay = '';
-    return {
+    var perfOut = {
       kind: 'perf',
       fullName: name,
       shortName: deriveShortName(name),
@@ -9452,6 +9599,31 @@
       commission: normalizeRateCell(rateRaw),
       contractStart: '',
       contractEnd: normalizeDateStr(endRaw) || ''
+    };
+    if (needsCheck) { perfOut.needsCheck = true; perfOut.warn = warn; }
+    return perfOut;
+  }
+
+  // v46: 실적표 모양(줄 앞 번호+매장명+월 칸 …)인데 숫자 칸이 빠져 parsePerfLine 이 못 읽은 줄.
+  //      그냥 두면 parseBulkLine 이 앞 번호('1')나 '11월'을 새 매장으로 만들기 때문에 '확인 필요'로 잡아 둔다.
+  function parsePerfLineLoose(s) {
+    var cells = null;
+    if (s.indexOf('\t') !== -1) cells = s.split('\t').map(trimStr);
+    else if (s.indexOf('|') !== -1) cells = s.split('|').map(trimStr);
+    if (!cells) return null;
+    while (cells.length && cells[cells.length - 1] === '') cells.pop();
+    if (cells.length < 7) return null;
+    var first = trimStr(cells[0]).replace(/\s+/g, '');
+    if (/^no\.?$/i.test(first) || first === '매장명') return null;
+    var no = /^\d{1,3}\.?$/.test(first);
+    var ni = no ? 1 : 0, mi = no ? 2 : 1;
+    var name = trimStr(cells[ni] || '');
+    if (!name || name.length > 80 || !/[0-9A-Za-z가-힣]/.test(name)) return null;
+    if (!looksMonthOnly(cells[mi])) return null;
+    return {
+      kind: 'perf', needsCheck: true, warn: '숫자 칸 누락 — 줄을 확인해 주세요',
+      fullName: name, shortName: deriveShortName(name), region: inferRegion(name),
+      monthlySales: '', hqProfit: '', managerPay: '', commission: '', contractStart: '', contractEnd: ''
     };
   }
 
@@ -9464,6 +9636,8 @@
 
     var perf = parsePerfLine(s);
     if (perf) return perf;
+    var perfLoose = parsePerfLineLoose(s);
+    if (perfLoose) return perfLoose;
 
     var parts = null;
     var seps = ['\t', '|', ','];
@@ -9497,14 +9671,19 @@
       }
     }
 
-    // Full 6-column line: 호점명 | 코드 | 비번 | 계약 시작일 | 계약 종료일 | 수수료
-    if (parts.length >= 6) {
+    // v46: 맨 앞 번호 칸('1' / '1.')을 먼저 떼어 낸다 — 번호가 매장명이 되지 않게
+    parts = stripRowNumber(parts);
+
+    // Full line: 호점명 | 코드 | 비번(빈 칸 가능) | 계약 시작일 | 계약 종료일 [| 수수료]
+    //   · 비밀번호 칸이 비어 있어도 자리(열)가 유지되므로 시작일이 비밀번호로 들어가지 않는다
+    //   · 수수료 칸이 빠져도(5칸) 코드·계약기간을 그대로 읽는다
+    if (parts.length >= 5) {
       var fStart = normalizeDateStr(parts[3]);
       var fEnd = normalizeDateStr(parts[4]);
       if (fStart && fEnd) {
-        var fFee = normalizeCommission(parts[5]);
+        var fFee = parts.length >= 6 ? normalizeCommission(parts[5]) : '';
         if (fFee === null) fFee = '';
-        var fName = trimStr(parts[0].replace(/\s+/g, ' '));
+        var fName = stripNameNumber(trimStr(parts[0].replace(/\s+/g, ' ')));
         if (!fName || fName.length > 80) return null;
         if (!/[0-9A-Za-z가-힣]/.test(fName)) return null;
         if (fStart > fEnd) return null;
@@ -9519,15 +9698,37 @@
         };
       }
     }
+    // v46: 호점명 | 코드 | 계약 시작일 | 계약 종료일 [| 수수료] (비밀번호 칸 자체가 없는 줄)
+    if (parts.length >= 4) {
+      var kStart = normalizeDateStr(parts[2]);
+      var kEnd = normalizeDateStr(parts[3]);
+      if (kStart && kEnd) {
+        var kFee = parts.length >= 5 ? normalizeCommission(parts[4]) : '';
+        if (kFee === null) kFee = '';
+        var kName = stripNameNumber(trimStr(parts[0].replace(/\s+/g, ' ')));
+        if (!kName || kName.length > 80) return null;
+        if (!/[0-9A-Za-z가-힣]/.test(kName)) return null;
+        if (kStart > kEnd) return null;
+        return {
+          kind: 'full',
+          fullName: kName,
+          code: trimStr(parts[1]).toUpperCase(),
+          password: '',
+          shortName: deriveShortName(kName),
+          region: inferRegion(kName),
+          contractStart: kStart, contractEnd: kEnd, commission: kFee
+        };
+      }
+    }
 
-    // Contract line: 호점명 | 계약 시작일 | 계약 종료일 | 수수료
+    // Contract line: 호점명 | 계약 시작일 | 계약 종료일 [| 수수료]
     if (parts.length >= 3) {
       var cStart = normalizeDateStr(parts[1]);
       var cEnd = normalizeDateStr(parts[2]);
       if (cStart && cEnd) {
         var cFee = parts.length >= 4 ? normalizeCommission(parts[3]) : '';
         if (cFee === null) cFee = '';
-        var cName = trimStr(parts[0].replace(/\s+/g, ' '));
+        var cName = stripNameNumber(trimStr(parts[0].replace(/\s+/g, ' ')));
         if (!cName || cName.length > 80) return null;
         if (!/[0-9A-Za-z가-힣]/.test(cName)) return null;
         if (cStart > cEnd) return null;
@@ -9561,7 +9762,7 @@
       fullName = parts[0];
     }
 
-    fullName = trimStr(fullName.replace(/\s+/g, ' '));
+    fullName = stripNameNumber(trimStr(String(fullName).replace(/\s+/g, ' ')));
     if (!fullName || fullName.length > 80) return null;
     if (!/[0-9A-Za-z가-힣]/.test(fullName)) return null;
 
@@ -9617,6 +9818,9 @@
   function bulkRowPreview(r, mode) {
     var kindText, meta = [];
     var name = r.shortName || r.fullName || '';
+    if (r.needsCheck) {
+      return { kind: '확인 필요', cls: 'is-warn', name: name, meta: (r.warn || '값을 확인해 주세요') + ' · 자동 등록하지 않아요' };
+    }
     if (r.kind === 'perf') {
       if (mode === 'replace') {
         kindText = '실적 반영';
@@ -9664,7 +9868,7 @@
     rows.slice(0, MAX).forEach(function (r) {
       var pv = bulkRowPreview(r, bulk.mode);
       var row = document.createElement('div');
-      row.className = 'bulk-prev-row';
+      row.className = 'bulk-prev-row' + (r.needsCheck ? ' is-warn' : '');
       var kind = document.createElement('span');
       kind.className = 'bulk-prev-kind' + (pv.cls ? ' ' + pv.cls : '');
       kind.textContent = pv.kind;
@@ -9692,7 +9896,9 @@
     var parsed = parseBulkText($('bulkInput').value || '');
     var el = $('bulkCount');
     var n = parsed.rows.length;
-    var text = n + '줄 인식됨';
+    var needCheck = parsed.rows.filter(function (r) { return r.needsCheck; }).length;
+    var text = (n - needCheck) + '줄 인식됨';
+    if (needCheck > 0) text += ' · 확인 필요 ' + needCheck + '줄';
     if (parsed.bad > 0) text += ' · ' + parsed.bad + '줄은 형식을 확인해 주세요';
     el.textContent = text;
     el.className = 'bulk-count' + (n > 0 ? ' is-on' : '');
@@ -9710,7 +9916,8 @@
     } else {
       hint.innerHTML = '새 매장은 <b>매장명(호점명)</b>을 맨 앞에 넣고 <b>코드 · 비번</b>이나 <b>계약 시작일 · 종료일 · 수수료(%)</b>를 함께 붙여넣어요. <b>월 매출 · 본사 · 매니저</b>까지 있으면 목록에 있는 매장의 실적 · 수수료 · 계약종료일을 같이 바꿔 넣고, 목록에 없는 매장은 건너뛰어요.';
     }
-    $('bulkSubmit').textContent = bulk.mode === 'replace' ? '새로 덮어쓰기' : '기존 목록에 추가 · 병합하기';
+    if (typeof disarmBulkSubmit === 'function') disarmBulkSubmit();
+    bulkSubmitSync();
     $('bulkResult').hidden = true;
     clearBulkError();
     if ($('bulkInput') && $('bulkInput').value) updateBulkCount();
@@ -9719,6 +9926,7 @@
   function openBulk() {
     hideSnack();
     resetBulkDeleteAllArm();   // v35: 화면을 다시 열면 '전체 삭제' 무장 상태 해제
+    if (typeof disarmAllConfirms === 'function') disarmAllConfirms();
     bulk.mode = 'add';
     $('bulkInput').value = '';
     $('bulkResult').hidden = true;
@@ -9862,6 +10070,22 @@
     return findStoreInList(state.stores, row);
   }
 
+  // v46: '새로 덮어쓰기' 2단계 확인 (같은 버튼 두 번 · 4초 자동 취소)
+  var bulkSubmitArmed = false, bulkSubmitTimer = null;
+  function bulkSubmitBaseLabel() { return bulk.mode === 'replace' ? '새로 덮어쓰기' : '기존 목록에 추가 · 병합하기'; }
+  function bulkSubmitSync() {
+    var b = $('bulkSubmit');
+    if (!b) return;
+    if (bulkSubmitArmed) b.textContent = '정말 덮어쓸까요? (한 번 더 누르면 실행 · 같은 매장 달성은 유지)';
+    else b.textContent = bulkSubmitBaseLabel();
+    b.classList.toggle('is-armed', bulkSubmitArmed);
+  }
+  function disarmBulkSubmit() {
+    if (bulkSubmitTimer) { clearTimeout(bulkSubmitTimer); bulkSubmitTimer = null; }
+    if (bulkSubmitArmed) { bulkSubmitArmed = false; bulkSubmitSync(); }
+  }
+  onDisarmConfirm(disarmBulkSubmit);
+
   function applyBulk() {
     var text = $('bulkInput').value || '';
     if (!trimStr(text)) {
@@ -9875,8 +10099,19 @@
       focusField($('bulkInput'));
       return;
     }
+    // v46: '확인 필요' 줄은 자동 등록하지 않는다
+    var checkRows = parsed.rows.filter(function (r) { return r.needsCheck; });
+    if (checkRows.length) {
+      parsed = { rows: parsed.rows.filter(function (r) { return !r.needsCheck; }), bad: parsed.bad };
+      if (!parsed.rows.length) {
+        showBulkError('확인 필요 ' + checkRows.length + '줄뿐이라 자동으로 등록하지 않았어요. 미리보기의 줄을 확인해 주세요.');
+        return;
+      }
+    }
 
     var mode = bulk.mode;
+    var oldStoresForReplace = (mode === 'replace') ? state.stores.slice() : [];
+    var preserved = 0;
     var now = Date.now();
     var added = 0;
     var updated = 0;
@@ -9899,6 +10134,13 @@
     if (mode === 'replace') {
       var fresh = [];
       var seenReplace = {};
+      // v46: 덮어쓰기라도 기존 매장과 같은 매장(호점명 또는 코드 일치)이면 목표(t)·달성(d) 등 기존 기록을 그대로 보존한다
+      function keepOld(r) {
+        var o = findStoreInList(oldStoresForReplace, r);
+        if (!o) return null;
+        preserved += 1;
+        return JSON.parse(JSON.stringify(o));
+      }
       parsed.rows.forEach(function (r, idx) {
         if (r.kind === 'perf') {
           var pmatch = findStoreInList(fresh, r);   // v36: 호점명 · 코드 기준
@@ -9909,7 +10151,15 @@
             if (r.contractEnd) pmatch.contractEnd = r.contractEnd;
             updated += 1;
           } else {
-            fresh.push({
+            var pOld = keepOld(r);
+            if (pOld) {
+              pOld.region = r.region || pOld.region; pOld.name = r.shortName; pOld.full = r.fullName;
+              pOld.monthlySales = r.monthlySales; pOld.hqProfit = r.hqProfit;
+              if (r.commission) pOld.commission = r.commission;
+              if (r.contractEnd) pOld.contractEnd = r.contractEnd;
+              if (r.managerPay !== '' && r.managerPay != null) pOld.managerPay = r.managerPay;
+              fresh.push(pOld);
+            } else fresh.push({
               id: nextId(idx), pos: fresh.length + 1, region: r.region,
               name: r.shortName, full: r.fullName, t: 2, d: 0,
               code: '', pw: '',
@@ -9926,7 +10176,13 @@
             match.contractStart = r.contractStart; match.contractEnd = r.contractEnd; match.commission = r.commission;
             updated += 1;
           } else {
-            fresh.push({
+            var cOld = keepOld(r);
+            if (cOld) {
+              cOld.region = r.region || cOld.region; cOld.name = r.shortName; cOld.full = r.fullName;
+              cOld.contractStart = r.contractStart; cOld.contractEnd = r.contractEnd;
+              if (r.commission) cOld.commission = r.commission;
+              fresh.push(cOld);
+            } else fresh.push({
               id: nextId(idx), pos: fresh.length + 1, region: r.region,
               name: r.shortName, full: r.fullName, t: 2, d: 0,
               code: '', pw: '',
@@ -9948,7 +10204,14 @@
           var fdup = fkeys.some(function (k) { return !!seenReplace[k]; });
           if (fdup) { skipped += 1; return; }
           fkeys.forEach(function (k) { seenReplace[k] = true; });
-          fresh.push({
+          var fOld = keepOld(r);
+          if (fOld) {
+            fOld.region = r.region || fOld.region; fOld.name = r.shortName; fOld.full = r.fullName;
+            if (r.code) fOld.code = r.code;
+            if (r.password) fOld.pw = r.password;
+            fOld.contractStart = r.contractStart; fOld.contractEnd = r.contractEnd; fOld.commission = r.commission;
+            fresh.push(fOld);
+          } else fresh.push({
             id: nextId(idx), pos: fresh.length + 1, region: r.region,
             name: r.shortName, full: r.fullName, t: 2, d: 0,
             code: r.code, pw: r.password,
@@ -9960,7 +10223,13 @@
         var dup = keys.some(function (k) { return !!seenReplace[k]; });
         if (dup) { skipped += 1; return; }
         keys.forEach(function (k) { seenReplace[k] = true; });
-        fresh.push({
+        var nOld = keepOld(r);
+        if (nOld) {
+          nOld.region = r.region || nOld.region; nOld.name = r.shortName; nOld.full = r.fullName;
+          if (r.code) nOld.code = r.code;
+          if (r.password) nOld.pw = r.password;
+          fresh.push(nOld);
+        } else fresh.push({
           id: nextId(idx), pos: fresh.length + 1, region: r.region,
           name: r.shortName, full: r.fullName, t: 2, d: 0,
           code: r.code, pw: r.password,
@@ -9970,7 +10239,7 @@
       var oldIds = state.stores.map(function (s) { return s.id; });
       state.stores = fresh;
       added = fresh.length;
-      state.stores.forEach(function (s) { saveStore(s); }); // vg_store_{id} = {"t":2,"d":0}
+      state.stores.forEach(function (s) { saveStore(s); }); // vg_store_{id} = {"t":..,"d":..} (기존 매장은 보존값)
       saveStoreList();
       oldIds.forEach(function (oid) {
         var still = state.stores.some(function (s) { return String(s.id) === String(oid); });
@@ -10082,6 +10351,7 @@
     var resultMsg;
     if (mode === 'replace') {
       resultMsg = '목록을 ' + added + '개 매장으로 새로 채웠어요.';
+      if (preserved > 0) resultMsg += ' 기존 매장 ' + preserved + '곳의 목표·달성 기록은 그대로 유지했어요.';
       if (updated > 0) resultMsg += ' 계약 정보 ' + updated + '곳을 넣었어요.';
       if (skipped > 0) resultMsg += ' 겹친 ' + skipped + '줄은 건너뛰었어요.';
     } else {
@@ -10096,6 +10366,7 @@
       }
       resultMsg = parts.join(' · ');
     }
+    if (checkRows.length) resultMsg += ' · 확인 필요 ' + checkRows.length + '줄은 자동 등록하지 않았어요';
     $('bulkInput').value = '';
     updateBulkCount();
     var resEl = $('bulkResult');
@@ -10104,7 +10375,26 @@
     snack(resultMsg, 4600);
   }
 
-  $('bulkSubmit').addEventListener('click', function () { applyBulk(); });
+  $('bulkSubmit').addEventListener('click', function () {
+    // v46: 새로 덮어쓰기는 같은 버튼 두 번(4초 자동 취소) 확인 후 실행
+    if (bulk.mode === 'replace' && !bulkSubmitArmed) {
+      var txt = $('bulkInput').value || '';
+      if (!trimStr(txt)) {
+        showBulkError('붙여넣은 내용이 없어요. 엑셀이나 카톡에서 복사한 매장 목록을 붙여넣어 주세요.');
+        focusField($('bulkInput'));
+        return;
+      }
+      bulkSubmitArmed = true;
+      bulkSubmitSync();
+      if (bulkSubmitTimer) clearTimeout(bulkSubmitTimer);
+      bulkSubmitTimer = setTimeout(function () { bulkSubmitTimer = null; bulkSubmitArmed = false; bulkSubmitSync(); }, 4000);
+      return;
+    }
+    if (bulkSubmitTimer) { clearTimeout(bulkSubmitTimer); bulkSubmitTimer = null; }
+    bulkSubmitArmed = false;
+    bulkSubmitSync();
+    applyBulk();
+  });
   $('bulkInput').addEventListener('input', function () {
     clearBulkError();
     $('bulkResult').hidden = true;
@@ -10502,8 +10792,15 @@
 
   // Shared phrase list: compact 2-column grid (left/right pairs) — slim 1-line title + × (2-tap delete) —
   // [+ 자주 쓰는 문구 등록] spans the full width below. Same on 취합·반품·전달 and 스페셜 요청.
+  var __phraseDisarms = [];
+  onDisarmConfirm(function () {
+    var list = __phraseDisarms.slice();
+    __phraseDisarms.length = 0;
+    list.forEach(function (fn) { try { fn(); } catch (e) {} });
+  });
   function renderSharedPhrases(host, onPick) {
     if (!host) return;
+    __phraseDisarms.length = 0;
     host.innerHTML = '';
     ntc.templates.forEach(function (tpl) {
       var row = document.createElement('div');
@@ -10527,24 +10824,28 @@
       del.innerHTML = icon('x');
       var armed = false, timer = null;
       function disarm() {
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (!armed) return;
         armed = false;
         del.classList.remove('is-armed');
         row.classList.remove('is-arming');
         del.innerHTML = icon('x');
         del.setAttribute('aria-label', tpl.name + ' 문구 삭제 (한 번 더 누르면 삭제)');
       }
+      __phraseDisarms.push(disarm);
       del.addEventListener('click', function (ev) {
         ev.stopPropagation();
         if (!armed) {
           armed = true;
           del.classList.add('is-armed');
           row.classList.add('is-arming');
-          del.textContent = '삭제';
-          del.setAttribute('aria-label', tpl.name + ' 문구 정말 삭제');
-          timer = setTimeout(disarm, 3000);
+          del.textContent = '정말 삭제할까요?';
+          del.setAttribute('aria-label', tpl.name + ' 문구 정말 삭제할까요? 한 번 더 누르면 삭제');
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(disarm, 4000);
           return;
         }
-        if (timer) clearTimeout(timer);
+        if (timer) { clearTimeout(timer); timer = null; }
         ntc.templates = ntc.templates.filter(function (x) { return x.id !== tpl.id; });
         saveTemplates();
         renderNotices();
@@ -11640,15 +11941,17 @@
       row.querySelector('.tpl-text-prev').textContent = tpl.text;
       var del = row.querySelector('.tpl-del');
       var armed = false, timer = null;
+      __phraseDisarms.push(function () { if (timer) { clearTimeout(timer); timer = null; } if (armed) { armed = false; del.textContent = '삭제'; del.classList.remove('is-armed'); } });
       del.addEventListener('click', function () {
         if (!armed) {
           armed = true;
-          del.textContent = '정말 삭제?';
+          del.textContent = '정말 삭제할까요?';
           del.classList.add('is-armed');
-          timer = setTimeout(function () { armed = false; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 3000);
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () { timer = null; armed = false; del.textContent = '삭제'; del.classList.remove('is-armed'); }, 4000);
           return;
         }
-        if (timer) clearTimeout(timer);
+        if (timer) { clearTimeout(timer); timer = null; }
         ntc.templates = ntc.templates.filter(function (x) { return x.id !== tpl.id; });
         saveTemplates();
         renderTplList();
@@ -12067,33 +12370,39 @@
       snack(ok ? '복사했어요!' : '복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.');
     });
   });
-  var SP_CLEAR_LABEL = '텍스트 전체 삭제';
+  // v46: 문구만 지운다(매장 선택은 유지) · 같은 버튼 두 번 · 4초 자동 취소
+  var SP_CLEAR_LABEL = '문구 지우기', SP_CLEAR_ARMED = '정말 지울까요?';
   var spClearArmed = false, spClearTimer = null;
-  $('spClear').addEventListener('click', function () {
+  function spClearSync() {
     var btn = $('spClear');
-    if (!sp.draft && !sp.stores.length) { snack('지울 문구가 없어요'); return; }
+    if (!btn) return;
+    btn.textContent = spClearArmed ? SP_CLEAR_ARMED : SP_CLEAR_LABEL;
+    btn.classList.toggle('is-armed', spClearArmed);
+    btn.setAttribute('aria-pressed', spClearArmed ? 'true' : 'false');
+    btn.setAttribute('aria-label', spClearArmed ? '한 번 더 누르면 상품 입력 문구를 지웁니다 (매장 선택은 유지)' : '상품 입력 문구 지우기 (매장 선택은 유지)');
+  }
+  function disarmSpClear() {
+    if (spClearTimer) { clearTimeout(spClearTimer); spClearTimer = null; }
+    if (spClearArmed) { spClearArmed = false; spClearSync(); }
+  }
+  onDisarmConfirm(disarmSpClear);
+  $('spClear').addEventListener('click', function () {
+    if (!String(sp.draft || '').trim()) { snack('지울 문구가 없어요'); return; }
     if (!spClearArmed) {
       spClearArmed = true;
-      btn.textContent = '정말 지울까요?';
-      btn.classList.add('is-armed');
-      spClearTimer = setTimeout(function () {
-        spClearArmed = false;
-        btn.textContent = SP_CLEAR_LABEL;
-        btn.classList.remove('is-armed');
-      }, 3000);
+      spClearSync();
+      if (spClearTimer) clearTimeout(spClearTimer);
+      spClearTimer = setTimeout(function () { spClearTimer = null; spClearArmed = false; spClearSync(); }, 4000);
       return;
     }
-    if (spClearTimer) clearTimeout(spClearTimer);
+    if (spClearTimer) { clearTimeout(spClearTimer); spClearTimer = null; }
     spClearArmed = false;
-    btn.textContent = SP_CLEAR_LABEL;
-    btn.classList.remove('is-armed');
+    spClearSync();
     sp.draft = '';
-    sp.stores = [];
     $('spMsg').value = '';
     spSaveDraft();
-    spSaveStores();
     renderSpecial();
-    snack('문구를 지웠어요');
+    snack('상품 입력 문구만 지웠어요 (매장 선택은 유지)');
   });
 
   // ---- section 5-b: 자주 쓰는 문구 탭 (5종 정형 업무 문구) ----
@@ -12843,7 +13152,7 @@
     });
     // ↺ 초기화 — 2단계 확인(1차 '정말 초기화?' · 4초 뒤 자동 복귀) · 날짜(오늘)·사용목적·사용시간만 비우고 차량·이름은 유지
     var carResetArmed = false, carResetTimer = null;
-    var QF_CAR_RESET_LABEL = '↺ 초기화', QF_CAR_RESET_ARMED = '정말 초기화?';
+    var QF_CAR_RESET_LABEL = '↺ 초기화', QF_CAR_RESET_ARMED = '정말 초기화할까요?';
     function qfCarResetBtnSync() {
       var btn = $('qfCarReset');
       if (!btn) return;
@@ -12856,6 +13165,7 @@
       if (carResetTimer) { clearTimeout(carResetTimer); carResetTimer = null; }
       if (carResetArmed) { carResetArmed = false; qfCarResetBtnSync(); }
     }
+    onDisarmConfirm(qfCarResetDisarm);
     function qfCarResetDo() {
       if (document.activeElement && document.activeElement.blur) { try { document.activeElement.blur(); } catch (e) {} }
       qp.date = qpTodayIso();
@@ -12883,7 +13193,7 @@
     });
     // v37: 매니저 계약 1~15번 입력·선택값 초기화 — 2단계 확인(1차 '정말 초기화?' · 4초 뒤 자동 복귀)
     var mcResetArmed = false, mcResetTimer = null;
-    var QF_MC_RESET_LABEL = '↺ 초기화', QF_MC_RESET_ARMED = '정말 초기화?';
+    var QF_MC_RESET_LABEL = '↺ 초기화', QF_MC_RESET_ARMED = '정말 초기화할까요?';
     function qfMcResetBtnSync() {
       var btn = $('qfMcReset');
       if (!btn) return;
@@ -12899,14 +13209,20 @@
       if (mcpSvTimer) { clearTimeout(mcpSvTimer); mcpSvTimer = null; }
       mcp.name = ''; mcp.phone = QP_MC_PHONE_DEFAULT; mcp.emailId = ''; mcp.emailDomain = QP_MC_EMAIL_DOMAIN_DEFAULT; mcp.emailCustom = '';
       mcp.start = ''; mcp.end = ''; mcp.fee = QP_MC_FEE_DEFAULT; mcp.cost = 1;
-      mcp.source = ''; mcp.training = ''; mcp.sv = ''; mcp.kind = ''; mcp.deposit = ''; mcp.medium = ''; mcp.memo = ''; mcp.pos = '';
+      mcp.source = ''; mcp.training = ''; mcp.kind = ''; mcp.deposit = ''; mcp.medium = ''; mcp.memo = ''; mcp.pos = '';
       qp.store = '';
       storageSet(NK.quickStore, '');
-      storageSet(NK.svName, '');
+      // v46: 담당SV 자동기억(vg_sv_name)은 초기화해도 유지 — 기억된 이름을 다시 채운다 (법인차량의 차량·이름 유지와 통일)
+      mcp.sv = qpSavedSv();
       qpRenderStores();
       qpRender();
-      snack('입력값을 초기화했어요');
+      snack('입력값을 초기화했어요 (담당SV는 유지)');
     }
+    function qfMcResetDisarm() {
+      if (mcResetTimer) { clearTimeout(mcResetTimer); mcResetTimer = null; }
+      if (mcResetArmed) { mcResetArmed = false; qfMcResetBtnSync(); }
+    }
+    onDisarmConfirm(qfMcResetDisarm);
     var mcResetBtn = $('qfMcReset');
     if (mcResetBtn) mcResetBtn.addEventListener('click', function () {
       if (!mcResetArmed) {
@@ -13016,23 +13332,31 @@
     var m = (vgHolData && vgHolData.publicHolidays) || {};
     return m[ymd] || '';
   }
-  function vgHolIsHoliday(store, ymd) {
-    if (!store || !ymd) return false;
+  // v46: 휴무 여부 + 근거(공식 / 예측 · 공식 게시 전 / 규칙 기준)를 함께 돌려준다
+  function vgHolStatus(store, ymd) {
+    if (!store || !ymd) return { hol: false, predicted: false, label: '' };
     var ov = vgHolOverrides()[String(store.id)];
     if (ov) {
-      if (ov === 'none') return false;
-      if (typeof ov === 'object') return (ov.mode === 'dates' && Array.isArray(ov.dates) && ov.dates.indexOf(ymd) >= 0);
-      if (ov === 'dates') return false;
-      return vgHolMatchPattern(ymd, String(ov));
+      if (ov === 'none') return { hol: false, predicted: false, label: '' };
+      if (typeof ov === 'object') return { hol: (ov.mode === 'dates' && Array.isArray(ov.dates) && ov.dates.indexOf(ymd) >= 0), predicted: false, label: '' };
+      if (ov === 'dates') return { hol: false, predicted: false, label: '' };
+      var hov = vgHolMatchPattern(ymd, String(ov));
+      return { hol: hov, predicted: hov, label: hov ? '규칙 기준' : '' };
     }
     var rec = vgHolRecFor(store);
-    if (!rec) return false;
-    if (rec.dates && rec.dates.indexOf(ymd) >= 0) return true;
-    var ym = ymd.slice(0, 7), monthKnown = false;
+    if (!rec) return { hol: false, predicted: false, label: '' };
+    var ym = ymd.slice(0, 7);
+    if (rec.dates && rec.dates.indexOf(ymd) >= 0) {
+      var predJan = !!rec.janPredicted && ym === '2027-01';
+      return { hol: true, predicted: predJan, label: predJan ? '예측 · 공식 게시 전' : '' };
+    }
+    var monthKnown = false;
     if (rec.dates) for (var i = 0; i < rec.dates.length; i++) if (String(rec.dates[i]).slice(0, 7) === ym) { monthKnown = true; break; }
-    if (monthKnown) return false;   // 그 달 날짜 목록(예외 포함)이 있으면 그것만 신뢰
-    return vgHolMatchPattern(ymd, rec.pattern);
+    if (monthKnown) return { hol: false, predicted: false, label: '' };   // 그 달 날짜 목록(예외 포함)이 있으면 그것만 신뢰
+    var hit = vgHolMatchPattern(ymd, rec.pattern);
+    return { hol: hit, predicted: hit, label: hit ? '규칙 기준' : '' };
   }
+  function vgHolIsHoliday(store, ymd) { return vgHolStatus(store, ymd).hol; }
   function vgHolRenderList() {
     var host = $('rtHolList');
     if (!host) return;
@@ -13055,6 +13379,16 @@
       var meta = document.createElement('div'); meta.className = 'rt-hol-meta';
       meta.textContent = rec ? (rec.name + ' · ' + (mode === 'auto' ? rec.pattern : (mode === 'none' ? '휴무 없음' : '직접 설정'))) : '대형마트 자동 정보 없음(직접 설정 가능)';
       info.appendChild(nm); info.appendChild(meta);
+      // v46: 어느 달이 공식이고 어느 달이 예측·규칙 계산인지 분명히
+      if (rec) {
+        var tags = document.createElement('div'); tags.className = 'rt-hol-tags';
+        function addTag(text, cls) { var tg = document.createElement('span'); tg.className = 'rt-hol-tag ' + cls; tg.textContent = text; tags.appendChild(tg); }
+        if (rec.decVerified) addTag('12월 공식', 'is-official');
+        if (rec.janVerified) addTag('2027년 1월 공식', 'is-official');
+        else if (rec.janPredicted) addTag('2027년 1월 예측 · 공식 게시 전', 'is-pred');
+        if (rec.pattern) addTag('2월~ 규칙 기준', 'is-rule');
+        if (tags.children.length) info.appendChild(tags);
+      }
       var sel = document.createElement('select'); sel.className = 'rt-hol-sel';
       sel.setAttribute('data-hol-id', String(s.id)); sel.setAttribute('aria-label', s.name + ' 정기휴무 설정');
       VG_HOL_OPTIONS.forEach(function (o) {
@@ -13170,6 +13504,68 @@
 
   var rt = { monday: '', title: RT_TITLE_DEFAULT, isEdit: false, days: rtEmptyDays(), sel: 0, busy: false };
 
+  // v46: 기준 주(월요일)별 동선 자동 보관 — 최근 8주치 (vg_route_history · vg_* 라서 클라우드 동기화됨)
+  var RT_HISTORY_KEY = 'vg_route_history';
+  var RT_HISTORY_KEEP = 8;
+  function rtWeekHasContent(days) {
+    return !!(days && days.some(function (d) { return d && (d.type || (d.stores && d.stores.length) || String(d.memo || '').trim()); }));
+  }
+  function rtCloneDays(days) {
+    var out = rtEmptyDays();
+    for (var i = 0; i < 7; i++) {
+      var d = (days && days[i]) || {};
+      var type = String(d.type || '');
+      if (RT_TYPES.indexOf(type) === -1) type = '';
+      out[i] = { type: type, stores: Array.isArray(d.stores) ? d.stores.map(String) : [], memo: String(d.memo == null ? '' : d.memo).slice(0, 80) };
+    }
+    return out;
+  }
+  function rtHistoryLoad() {
+    var raw = read(RT_HISTORY_KEY), o = null;
+    if (raw) { try { o = JSON.parse(raw); } catch (e) { o = null; } }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+    return o;
+  }
+  function rtSnapshot() { return { title: rt.title || RT_TITLE_DEFAULT, isEdit: !!rt.isEdit, days: rtCloneDays(rt.days), savedAt: Date.now() }; }
+  function rtHistoryPut(monday, snap) {
+    if (!rtParseYmd(monday)) return;
+    var h = rtHistoryLoad();
+    if (snap && rtWeekHasContent(snap.days)) h[monday] = snap; else delete h[monday];
+    var keys = Object.keys(h).filter(function (k) { return !!rtParseYmd(k); }).sort();
+    while (keys.length > RT_HISTORY_KEEP) { delete h[keys.shift()]; }
+    try {
+      if (keys.length) write(RT_HISTORY_KEY, JSON.stringify(h));
+      else window.localStorage.removeItem(RT_HISTORY_KEY);
+    } catch (e) {}
+  }
+  // 현재보다 앞선 주 중 가장 최근에 저장된 동선
+  function rtPrevWeekEntry() {
+    var h = rtHistoryLoad();
+    var keys = Object.keys(h).filter(function (k) { return !!rtParseYmd(k) && k < rt.monday && h[k] && rtWeekHasContent(h[k].days); }).sort();
+    if (!keys.length) return null;
+    var k = keys[keys.length - 1];
+    return { monday: k, snap: h[k] };
+  }
+  // 기준 주 이동: 지금 주를 저장하고, 옮긴 주에 저장된 동선이 있으면 그것을 보여 준다
+  function rtApplyWeek(monday) {
+    rtSave();
+    var d = rtParseYmd(monday) || rtKstToday();
+    rt.monday = rtYmd(rtMondayOf(d));
+    var h = rtHistoryLoad(), rec = h[rt.monday];
+    if (rec && rtWeekHasContent(rec.days)) {
+      rt.title = (typeof rec.title === 'string' && rec.title.trim()) ? rec.title.slice(0, 60) : RT_TITLE_DEFAULT;
+      rt.isEdit = rec.isEdit === true || rtHasEditMark(rt.title);
+      if (rt.isEdit && !rtHasEditMark(rt.title)) rt.title = rtWithEditMark(rt.title);
+      rt.days = rtCloneDays(rec.days);
+    } else {
+      rt.title = RT_TITLE_DEFAULT;
+      rt.isEdit = false;
+      rt.days = rtEmptyDays();
+    }
+    rt.sel = 0;
+    rtSave();
+    rtRenderAll();
+  }
   function rtLoad() {
     var raw = read(RT_KEY);
     var obj = null;
@@ -13197,9 +13593,11 @@
     rt.isEdit = isEdit;
     rt.days = days;
     rt.sel = 0;
+    rtHistoryPut(rt.monday, rtSnapshot());
   }
   function rtSave() {
     try { write(RT_KEY, JSON.stringify({ monday: rt.monday, title: rt.title, isEdit: !!rt.isEdit, days: rt.days })); } catch (e) {}
+    try { rtHistoryPut(rt.monday, rtSnapshot()); } catch (e) {}
   }
   function rtRenderEditToggle() {
     // v23: 상단 실시간 미리보기 헤더의 '(수정) 표기' 토글과 rt.isEdit 상태 연결
@@ -13283,6 +13681,7 @@
   }
   function rtPreviewText() {
     var title = String(rt.title || '').trim() || RT_TITLE_DEFAULT;
+    if (rt.isEdit) title = rtWithEditMark(title);
     var lines = [];
     for (var i = 0; i < 7; i++) lines.push(rtDayLine(i, rt.days[i]));
     return title + '\n\n' + lines.join('\n');
@@ -13342,15 +13741,18 @@
     state.stores.forEach(function (s) {
       var id = String(s.id);
       var idx = day.stores.indexOf(id);
-      var holHere = vgHolIsHoliday(s, rtYmd(rtDateOfDay(rt.sel)));
+      var hsHere = vgHolStatus(s, rtYmd(rtDateOfDay(rt.sel)));
+      var holHere = hsHere.hol;
+      var holTail = holHere ? ' · ' + rtDayDate(rt.sel) + ' 정기휴무' + (hsHere.label ? ' (' + hsHere.label + ')' : '') : '';
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'rt-store' + (idx >= 0 ? ' is-on' : '') + (holHere ? ' is-holiday' : '');
+      b.className = 'rt-store' + (idx >= 0 ? ' is-on' : '') + (holHere ? ' is-holiday' : '') + (holHere && hsHere.predicted ? ' is-pred-hol' : '');
       b.dataset.id = id;
       if (holHere) b.dataset.holiday = '1';
+      if (holHere && hsHere.predicted) b.dataset.holPredicted = hsHere.label;
       b.setAttribute('aria-pressed', idx >= 0 ? 'true' : 'false');
-      b.setAttribute('aria-label', s.name + ' 매장 선택' + (idx >= 0 ? ' (순서 ' + (idx + 1) + ')' : '') + (holHere ? ' · ' + rtDayDate(rt.sel) + ' 정기휴무' : ''));
-      b.title = s.name + (holHere ? ' · ' + rtDayDate(rt.sel) + ' 정기휴무' : '');
+      b.setAttribute('aria-label', s.name + ' 매장 선택' + (idx >= 0 ? ' (순서 ' + (idx + 1) + ')' : '') + holTail);
+      b.title = s.name + holTail;
       b.innerHTML = '<span class="rt-store-label"></span><span class="rt-store-num" aria-hidden="true"></span>' + (holHere ? '<span class="rt-store-hol" aria-hidden="true">휴</span>' : '');
       b.querySelector('.rt-store-label').textContent = rtStoreLabel(s);
       b.querySelector('.rt-store-num').textContent = idx >= 0 ? String(idx + 1) : '';
@@ -13647,7 +14049,10 @@
       if (pos >= 0) day.stores.splice(pos, 1);
       else day.stores.push(id);
       var stHit = rtStoreById(id);
-      if (stHit && vgHolIsHoliday(stHit, rtYmd(rtDateOfDay(rt.sel)))) snack('⚠ ' + rtStoreLabel(stHit) + '은 ' + rtDayDate(rt.sel) + ' 정기휴무예요');
+      if (stHit) {
+        var hsHit = vgHolStatus(stHit, rtYmd(rtDateOfDay(rt.sel)));
+        if (hsHit.hol) snack('⚠ ' + rtStoreLabel(stHit) + '은 ' + rtDayDate(rt.sel) + ' 정기휴무예요' + (hsHit.label ? ' (' + hsHit.label + ')' : ''));
+      }
       rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
     });
     $('rtMemo').addEventListener('input', function () {
@@ -13660,22 +14065,86 @@
     });
     $('rtWeekDate').addEventListener('change', function () {
       var d = rtParseYmd(this.value) || rtKstToday();
-      rt.monday = rtYmd(rtMondayOf(d));
-      rtSave(); rtRenderAll();
+      rtApplyWeek(rtYmd(rtMondayOf(d)));
     });
     $('rtPrevWeek').addEventListener('click', function () {
       var m = rtMondayDate();
-      rt.monday = rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() - 7));
-      rtSave(); rtRenderAll();
+      rtApplyWeek(rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() - 7)));
     });
     $('rtNextWeek').addEventListener('click', function () {
       var m = rtMondayDate();
-      rt.monday = rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7));
-      rtSave(); rtRenderAll();
+      rtApplyWeek(rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7)));
+    });
+
+    // v46: 제목 입력칸 — 직접 수정하면 실시간 미리보기·복사 문구에 바로 반영
+    var rtTiEl = $('rtTitle');
+    if (rtTiEl) {
+      rtTiEl.addEventListener('input', function () {
+        rt.title = String(this.value || '').slice(0, 60);
+        rtSave();
+        if (typeof rtRenderPreview === 'function') rtRenderPreview();
+      });
+      rtTiEl.addEventListener('blur', function () {
+        if (!String(this.value || '').trim()) {
+          rt.title = RT_TITLE_DEFAULT;
+          this.value = RT_TITLE_DEFAULT;
+        } else {
+          rt.title = String(this.value).trim().slice(0, 60);
+          this.value = rt.title;
+        }
+        rtSave(); rtRenderAll();
+      });
+    }
+
+    // v46: 지난주 불러오기 — 비어 있는 주는 1번 클릭으로 복사, 내용이 있는 주는 같은 버튼 두 번(4초 자동 취소)
+    var rtPrevArmed = false, rtPrevTimer = null;
+    function rtPrevSync() {
+      var b = $('rtPrevLoad');
+      if (!b) return;
+      b.textContent = rtPrevArmed ? '정말 불러올까요?' : '지난주 불러오기';
+      b.classList.toggle('is-armed', rtPrevArmed);
+      b.setAttribute('aria-pressed', rtPrevArmed ? 'true' : 'false');
+      b.setAttribute('aria-label', rtPrevArmed ? '한 번 더 누르면 지난주 동선으로 덮어씁니다' : '지난주 동선 불러오기');
+    }
+    function rtPrevDisarm() {
+      if (rtPrevTimer) { clearTimeout(rtPrevTimer); rtPrevTimer = null; }
+      if (rtPrevArmed) { rtPrevArmed = false; rtPrevSync(); }
+    }
+    onDisarmConfirm(rtPrevDisarm);
+    function rtPrevApply(entry) {
+      var sn = entry.snap || {};
+      rt.title = (typeof sn.title === 'string' && sn.title.trim()) ? sn.title.slice(0, 60) : RT_TITLE_DEFAULT;
+      rt.isEdit = sn.isEdit === true || rtHasEditMark(rt.title);
+      if (rt.isEdit && !rtHasEditMark(rt.title)) rt.title = rtWithEditMark(rt.title);
+      rt.days = rtCloneDays(sn.days);
+      rt.sel = 0;
+      var ti = $('rtTitle'); if (ti) ti.value = rt.title || RT_TITLE_DEFAULT;
+      rtSave();
+      rtRenderAll();
+      var dd = rtParseYmd(entry.monday) || rtKstToday();
+      snack('지난주(' + rtPad2(dd.getMonth() + 1) + '/' + rtPad2(dd.getDate()) + '주) 동선을 불러왔어요!');
+    }
+    var rtPrevBtn = $('rtPrevLoad');
+    if (rtPrevBtn) rtPrevBtn.addEventListener('click', function () {
+      var entry = rtPrevWeekEntry();
+      if (!entry) { snack('불러올 지난주 동선이 없어요'); return; }
+      if (!rtWeekHasContent(rt.days)) { rtPrevApply(entry); return; }   // 빈 주 → 1번 클릭으로 바로 복사
+      if (!rtPrevArmed) {
+        rtPrevArmed = true;
+        rtPrevSync();
+        if (rtPrevTimer) clearTimeout(rtPrevTimer);
+        rtPrevTimer = setTimeout(function () { rtPrevTimer = null; rtPrevArmed = false; rtPrevSync(); }, 4000);
+        return;
+      }
+      if (rtPrevTimer) { clearTimeout(rtPrevTimer); rtPrevTimer = null; }
+      rtPrevArmed = false;
+      rtPrevSync();
+      rtPrevApply(entry);
     });
     function rtToggleEdit() {
       rt.isEdit = !rt.isEdit;
       rt.title = rt.isEdit ? rtWithEditMark(rt.title) : rtWithoutEditMark(rt.title);
+      var tiEd = $('rtTitle'); if (tiEd) tiEd.value = rt.title || RT_TITLE_DEFAULT;
       rtSave(); rtRenderEditToggle(); rtRenderPreview();
       snack(rt.isEdit ? '제목 끝에 (수정)을 붙였어요' : '(수정) 표기' + '를 뗐어요');
     }
@@ -13702,17 +14171,38 @@
     $('rtCopy').addEventListener('click', function () {
       var text = rtPreviewText();
       copyText(text).then(function (ok) {
-        snack(ok ? '동선 텍스트를 복사했어요!' : '복사하지 못했어요. 미리보기를 길게 눌러 복사해 주세요.');
+        snack(ok ? '동선을 복사했어요!' : '복사하지 못했어요. 미리보기를 길게 눌러 복사해 주세요.');
       });
     });
-    $('rtReset').addEventListener('click', function () { $('rtResetConfirm').hidden = false; });
-    $('rtResetNo').addEventListener('click', function () { $('rtResetConfirm').hidden = true; });
-    $('rtResetYes').addEventListener('click', function () {
+    // v46: 동선 초기화 — 같은 버튼 두 번(4초 자동 취소)
+    var rtResetArmed = false, rtResetTimer = null;
+    function rtResetSync() {
+      var b = $('rtReset');
+      if (!b) return;
+      b.textContent = rtResetArmed ? '정말 초기화할까요?' : '초기화';
+      b.classList.toggle('is-armed', rtResetArmed);
+      b.setAttribute('aria-pressed', rtResetArmed ? 'true' : 'false');
+    }
+    function rtResetDisarm() {
+      if (rtResetTimer) { clearTimeout(rtResetTimer); rtResetTimer = null; }
+      if (rtResetArmed) { rtResetArmed = false; rtResetSync(); }
+    }
+    onDisarmConfirm(rtResetDisarm);
+    $('rtReset').addEventListener('click', function () {
+      if (!rtResetArmed) {
+        rtResetArmed = true;
+        rtResetSync();
+        if (rtResetTimer) clearTimeout(rtResetTimer);
+        rtResetTimer = setTimeout(function () { rtResetTimer = null; rtResetArmed = false; rtResetSync(); }, 4000);
+        return;
+      }
+      if (rtResetTimer) { clearTimeout(rtResetTimer); rtResetTimer = null; }
+      rtResetArmed = false;
+      rtResetSync();
       rt.days = rtEmptyDays();
       rt.title = RT_TITLE_DEFAULT;
       rt.isEdit = false;
       rt.sel = 0;
-      $('rtResetConfirm').hidden = true;
       var ti = $('rtTitle'); if (ti) ti.value = RT_TITLE_DEFAULT;
       rtSave(); rtRenderAll();
       snack('동선 작성을 초기화했어요');
@@ -13899,7 +14389,7 @@
   ];
   var PIN_PREFIX = 'vg-pin-';
   var SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup';
+  var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup', K_DIRTY = 'vgc_dirty';
   var SKIP = { vg_ocr_diag: 1 };
 
   var rawGet = Storage.prototype.getItem;
@@ -13915,8 +14405,8 @@
   var currentUser = null, currentName = '', docRef = null, unsubDoc = null;
   var selectedAcct = null, busy = false, ready = false;
   var applying = false, pending = {}, flushTimer = null, retryTimer = null, firstPendingAt = 0;
-  var lastPushedAt = 0, lastSeenAt = 0, lastCloudKv = {};
-  var chipArmed = false, chipTimer = null, reloadWaiting = false;
+  var lastPushedAt = 0, lastSeenAt = 0, lastCloudKv = {}, lastCloudSig = '';
+  var chipArmed = false, chipTimer = null, reloadWaiting = false, offlineMode = false;
 
   var deviceId = lget(K_DEV);
   if (!deviceId) {
@@ -13926,6 +14416,20 @@
 
   function isSyncKey(k) { return typeof k === 'string' && k.indexOf('vg_') === 0 && !SKIP[k]; }
   function toast(m) { try { if (typeof window.__vgToast === 'function') window.__vgToast(m); } catch (e) {} }
+  // v46: 아직 클라우드에 못 올린 이 기기의 변경(vgc_dirty) — 시계가 어긋나도 다른 기기 변경을 덮어쓰지 않게 키 단위로만 올린다
+  function dirtyLoad() {
+    try { var r = lget(K_DIRTY); var d = r ? JSON.parse(r) : null; return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {}; } catch (e) { return {}; }
+  }
+  function dirtySet(k, v) { try { var d = dirtyLoad(); d[k] = v; lset(K_DIRTY, JSON.stringify(d)); } catch (e) {} }
+  function dirtyClear(keys) {
+    try {
+      var d = dirtyLoad();
+      (keys || []).forEach(function (k) { delete d[k]; });
+      if (Object.keys(d).length) lset(K_DIRTY, JSON.stringify(d)); else ldel(K_DIRTY);
+    } catch (e) {}
+  }
+  // 다음 updatedAt 은 지금까지 본 클라우드 값보다 반드시 크게 (뒤처진 기기 시계 방어)
+  function nextStamp(base) { return Math.max(Date.now(), Math.max(lastSeenAt, base || 0) + 1); }
 
   function collectLocal() {
     var out = {};
@@ -13944,6 +14448,7 @@
     if (!isSyncKey(k)) return;
     if (!currentUser || !docRef) return;
     pending[k] = removed ? null : String(v);
+    dirtySet(k, removed ? null : String(v));
     lset(K_AT, Date.now());
     if (!firstPendingAt) firstPendingAt = Date.now();
     if (flushTimer) clearTimeout(flushTimer);
@@ -13962,7 +14467,7 @@
     rawClear.call(this);
     if (this === window.localStorage && currentUser && !applying) {
       try {
-        Object.keys(lastCloudKv).forEach(function (k) { if (isSyncKey(k)) pending[k] = null; });
+        Object.keys(lastCloudKv).forEach(function (k) { if (isSyncKey(k)) { pending[k] = null; dirtySet(k, null); } });
         lset(K_AT, Date.now());
         if (!firstPendingAt) firstPendingAt = Date.now();
         if (flushTimer) clearTimeout(flushTimer);
@@ -13977,7 +14482,7 @@
     var keys = Object.keys(pending);
     if (!keys.length) { firstPendingAt = 0; return; }
     var batch = pending; pending = {}; firstPendingAt = 0;
-    var now = Date.now();
+    var now = nextStamp(0);
     var update = { updatedAt: now, by: deviceId };
     keys.forEach(function (k) {
       if (batch[k] === null) update['kv.' + k] = FieldValue.delete();
@@ -13985,12 +14490,46 @@
     });
     lastPushedAt = now;
     lset(K_AT, String(now));
-    docRef.update(update).catch(function (err) {
+    docRef.update(update).then(function () {
+      lastSeenAt = Math.max(lastSeenAt, now);
+      dirtyClear(keys);
+    }, function (err) {
       if (err && (err.code === 'not-found' || /NOT_FOUND/i.test(String(err.code || '')))) {
         var kv = collectLocal();
-        return docRef.set({ kv: kv, updatedAt: now, by: deviceId }).catch(function (e2) { writeFailed(e2, batch); });
+        return docRef.set({ kv: kv, updatedAt: now, by: deviceId }).then(function () {
+          lastSeenAt = Math.max(lastSeenAt, now);
+          dirtyClear(keys);
+        }).catch(function (e2) { writeFailed(e2, batch); });
       }
       writeFailed(err, batch);
+    });
+  }
+  // 정해진 키만 골라 올린다 (동기화 시작 때 dirty 병합용)
+  function pushKeys(map, baseAt) {
+    var keys = Object.keys(map || {});
+    if (!keys.length) return Promise.resolve(lastSeenAt);
+    var now = nextStamp(baseAt || 0);
+    var update = { updatedAt: now, by: deviceId };
+    keys.forEach(function (k) {
+      if (map[k] === null) update['kv.' + k] = FieldValue.delete();
+      else update['kv.' + k] = map[k];
+    });
+    lastPushedAt = now;
+    lset(K_AT, String(now));
+    return docRef.update(update).then(function () {
+      lastSeenAt = Math.max(lastSeenAt, now);
+      dirtyClear(keys);
+      return now;
+    }, function (err) {
+      if (err && (err.code === 'not-found' || /NOT_FOUND/i.test(String(err.code || '')))) {
+        var kv = collectLocal();
+        return docRef.set({ kv: kv, updatedAt: now, by: deviceId }).then(function () {
+          lastSeenAt = Math.max(lastSeenAt, now);
+          dirtyClear(keys);
+          return now;
+        });
+      }
+      throw err;
     });
   }
   function writeFailed(err, batch) {
@@ -14052,17 +14591,18 @@
       if (!d || !d.kv) { lastCloudKv = {}; return; }
       lastCloudKv = d.kv || {};
       var serverAt = Number(d.updatedAt) || 0;
-      if (serverAt <= lastSeenAt) return;
-      lastSeenAt = serverAt;
-      if (d.by === deviceId && serverAt <= lastPushedAt) {
-        // 내가 방금 올린 내용이 되돌아온 것 — 다른 기기 변경분이 섞여 있을 수 있어 그대로 반영(변경분만 적용됨)
-        if (!Object.keys(pending).length) applyRemoteKv(lastCloudKv);
-        return;
-      }
+      // v46: 시계가 어긋난 기기가 쓴 updatedAt 이 뒤처져 있어도, 내용이 바뀌었으면 반영한다 (같은 스냅샷만 건너뜀)
+      var sig = serverAt + '|' + String(d.by || '') + '|' + JSON.stringify(lastCloudKv);
+      if (sig === lastCloudSig) return;
+      lastCloudSig = sig;
+      if (serverAt > lastSeenAt) lastSeenAt = serverAt;
+      var ownEcho = (d.by === deviceId && serverAt <= lastPushedAt && !Object.keys(pending).length);
       var kv = {};
       Object.keys(lastCloudKv).forEach(function (k) { kv[k] = lastCloudKv[k]; });
       Object.keys(pending).forEach(function (k) { if (pending[k] === null) delete kv[k]; else kv[k] = pending[k]; });
-      lset(K_AT, String(serverAt));
+      var dirty = dirtyLoad();
+      Object.keys(dirty).forEach(function (k) { if (!(k in pending)) { if (dirty[k] === null) delete kv[k]; else kv[k] = dirty[k]; } });
+      if (!ownEcho) lset(K_AT, String(serverAt));
       applyRemoteKv(kv);
     }, function (err) {
       try { console.warn('[v45] listener error', err); } catch (e) {}
@@ -14070,8 +14610,9 @@
   }
 
   function pushAll(kv) {
-    var now = Date.now();
+    var now = nextStamp(0);
     lastPushedAt = now;
+    lset(K_AT, String(now));
     return docRef.set({ kv: kv, updatedAt: now, by: deviceId }).then(function () {
       lastSeenAt = Math.max(lastSeenAt, now);
       return now;
@@ -14091,6 +14632,7 @@
 
   function syncStart(user) {
     stopListener();
+    lastCloudSig = '';
     docRef = fbDb.collection('users').doc(user.uid).collection('state').doc('main');
     docRef.get().then(function (snap) {
       var local = collectLocal();
@@ -14101,11 +14643,14 @@
       var serverKv = (d && d.kv) ? d.kv : {};
       var hasServer = Object.keys(serverKv).length > 0;
       var serverAt = d ? (Number(d.updatedAt) || 0) : 0;
+      var dirty = dirtyLoad();
+      var dirtyKeys = Object.keys(dirty);
 
       if (!hasServer) {
         if (hasLocal && (owner === '' || owner === user.uid)) {
           return pushAll(local).then(function (at) {
             lset(K_OWNER, user.uid); lset(K_AT, String(at)); lastSeenAt = at; lastPushedAt = at;
+            dirtyClear(dirtyKeys);
             toast('☁️ 이 기기에 있던 자료를 클라우드에 저장했어요');
           });
         }
@@ -14116,7 +14661,25 @@
         lset(K_OWNER, user.uid); lset(K_AT, '0');
         return;
       }
-      if (hasLocal && owner === user.uid && localAt > serverAt) {
+      // v46: 이 기기에 아직 못 올린 변경(dirty)이 있으면 — 클라우드 최신 자료 위에 그 키만 덮어써서 올린다.
+      //      기기 시계가 어긋나도 다른 기기가 바꾼 내용을 통째로 지우지 않는다.
+      if (dirtyKeys.length && owner === user.uid) {
+        backupLocal(local);
+        var mergedKv = {};
+        Object.keys(serverKv).forEach(function (k) { mergedKv[k] = serverKv[k]; });
+        var sendMap = {};
+        dirtyKeys.forEach(function (k) {
+          if (dirty[k] === null) { delete mergedKv[k]; sendMap[k] = null; }
+          else { mergedKv[k] = dirty[k]; sendMap[k] = dirty[k]; }
+        });
+        lset(K_OWNER, user.uid); lset(K_AT, String(serverAt)); lastSeenAt = serverAt; lastCloudSig = '';
+        applyRemoteKv(mergedKv);
+        return pushKeys(sendMap, serverAt).then(function (at) {
+          lset(K_OWNER, user.uid); lastSeenAt = Math.max(lastSeenAt, at);
+          toast('☁️ 이 기기의 최신 자료를 클라우드에 저장했어요');
+        });
+      }
+      if (hasLocal && owner === user.uid && localAt > serverAt && !dirtyKeys.length) {
         return pushAll(local).then(function (at) {
           lset(K_AT, String(at)); lset(K_OWNER, user.uid); lastSeenAt = at; lastPushedAt = at;
           toast('☁️ 이 기기의 최신 자료를 클라우드에 저장했어요');
@@ -14225,7 +14788,23 @@
       if (pinEl) { try { pinEl.focus(); } catch (e) {} }
     });
   }
+  function hasOfflineData() {
+    try { if (Object.keys(collectLocal()).length > 0) return true; } catch (e) {}
+    return !!(lget(K_OWNER) || lget(K_AT));
+  }
+  function showOfflineBtn() {
+    var b = el('authOffline');
+    if (b && hasOfflineData()) b.hidden = false;
+  }
+  function offlineOpen() {
+    offlineMode = true;
+    hideGate();
+    gateMsg('');
+    toast('오프라인으로 열었어요 · 인터넷이 연결되면 새로고침해 주세요');
+  }
   function wireLoginUi() {
+    var off = el('authOffline');
+    if (off) off.addEventListener('click', offlineOpen);
     var pin = el('authPin');
     var btn = el('authLogin');
     if (pin) {
@@ -14276,14 +14855,19 @@
       }
       chipArmed = true;
       chip.classList.add('is-armed');
-      if (act) act.textContent = '정말 로그아웃?';
+      if (act) act.textContent = '정말 로그아웃할까요?';
       if (chipTimer) clearTimeout(chipTimer);
-      chipTimer = setTimeout(function () {
-        chipArmed = false; chip.classList.remove('is-armed');
-        if (act) act.textContent = '로그아웃';
-        chipTimer = null;
-      }, 3200);
+      chipTimer = setTimeout(disarmChip, 4000);
     });
+    try { if (window.__vgConfirmDisarmers) window.__vgConfirmDisarmers.push(disarmChip); } catch (e) {}
+  }
+  function disarmChip() {
+    if (chipTimer) { clearTimeout(chipTimer); chipTimer = null; }
+    if (!chipArmed) return;
+    chipArmed = false;
+    var chip = el('authChip'), act = el('authChipAction');
+    if (chip) chip.classList.remove('is-armed');
+    if (act) act.textContent = '로그아웃';
   }
 
   // ---------- auth 상태 ----------
@@ -14347,7 +14931,14 @@
       else fbAuth.onAuthStateChanged(onAuth);
     }).catch(function (err) {
       try { console.warn('[v45] SDK load failed', err); } catch (e) {}
-      gateMsg('인터넷 연결을 확인한 뒤 새로고침해 주세요.');
+      if (hasOfflineData()) {
+        gateMsg('인터넷에 연결되지 않았어요. 이 기기에 저장된 자료로 열 수 있어요.');
+        showOfflineBtn();
+        var off = el('authOffline');
+        if (off && !off._vgWired) { off._vgWired = true; off.addEventListener('click', offlineOpen); }
+      } else {
+        gateMsg('인터넷 연결을 확인한 뒤 새로고침해 주세요.');
+      }
     });
   }
 
