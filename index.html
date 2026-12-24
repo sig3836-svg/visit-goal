@@ -7773,9 +7773,14 @@
 
   function buildDayRows() {
     var card = $('daysCard');
+    // v49: 클라우드 동기화 등으로 다시 불러올 때 이전에 그린 칸을 먼저 지운다
+    //   → 중복 없이 항상 '기준월 1칸 + 근무일 항목 7칸 = 8칸'만 남는다
+    Array.prototype.forEach.call(card.querySelectorAll('.calc-row[data-day-field]'), function (old) { old.remove(); });
+    dayRefs = {};
     DAY_FIELDS.forEach(function (f) {
       var row = document.createElement('div');
       row.className = 'calc-row';
+      row.setAttribute('data-day-field', f.key);
       row.innerHTML =
         '<div class="calc-label"></div>' +
         '<div class="stepper">' +
