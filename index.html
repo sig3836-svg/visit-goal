@@ -2130,10 +2130,10 @@
   .scc-amt.is-minus { color: var(--profit-red); }
   .scc-amt.is-none { color: var(--quiet); font-weight: 700; }
   html.compact-mode .scc-amt { font-size: 11px; }
+  /* v49c: 주황 점을 버튼 박스 안쪽 오른쪽 위로 — 어느 매장 버튼의 점인지 한눈에 분명하게 (테두리 안쪽 여유 5px) */
   .rt-store-prep {
-    position: absolute; top: -5px; right: -5px; width: 10px; height: 10px; border-radius: 50%;
+    position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
     background: #FF7A00;
-    box-shadow: 0 0 0 2px var(--card), 0 0 0 3px rgb(0 0 0 / .28);
     pointer-events: none; z-index: 1;
   }
   /* 챙길 것 있는 매장을 눌러 순번 배지가 생기면, 주황 점과 겹치지 않게 순번은 아래쪽 모서리로 */
@@ -9421,12 +9421,13 @@
     window.addEventListener('resize', updateSubBack);
     updateSubBack();
   })();
-  // ================= v49: 폰 하드웨어·제스처 뒤로가기 (history 1-depth) =================
-  //   · 앱 안 단계는 '홈(칸 0) → 하위 메뉴(칸 1) → 창/모달(칸 1~2)' 딱 한두 칸만 쌓는다.
-  //   · 하위 메뉴끼리 옮길 때는 replaceState (칸 안 늘림) · 모달은 한 번에 1개만 pushState (무한 트랩 금지)
-  //   · 폰 뒤로가기(popstate) 1번 = 열린 창 닫기 → 하위 화면에서 홈으로 → 홈에서는 앱 종료
-  //   · 앱 안 버튼(← 뒤로 · 🏠 홈 · X)으로 돌아가면 남은 칸은 history.go(-n) 으로 바로 정리 (유령 칸 0)
-  var vgH = { ready: false, busy: false, pending: false, timer: null };
+  // ================= v49c: 폰 하드웨어·제스처 뒤로가기 (1-depth · 누적 0) =================
+  //   · history 칸은 '홈(칸 0) → 하위 메뉴/창(칸 1)' 딱 한 칸만 쓴다. 홈 첫 화면에서는 pushState 0회.
+  //   · 하위 메뉴끼리 이동 · 하위 화면 위에서 창 열고 닫기는 replaceState (칸 안 늘림)
+  //   · popstate(폰 뒤로가기) 안에서는 절대 pushState 하지 않는다 — 화면을 홈으로 내리는 일만 한다
+  //   · 앱 안 버튼(← 뒤로 · 🏠 홈 · X)으로 홈까지 돌아오면 그 한 칸을 history.go(-1) 로 정리
+  //   · 새로고침·탭 복원으로 예전에 쌓아 둔 앱 칸 위에 올라가 있으면(history.state.d>0) 시작할 때 바로 되감는다
+  var vgH = { ready: false, busy: false, pending: false, timer: null, rewindTry: 0, rewindT: null, backFwd: false };
   var VG_MODAL_IDS = ['whatsNewBackdrop', 'firstRunBackdrop', 'manualBackdrop', 'teamStatusBackdrop', 'rtHolBackdrop', 'formBackdrop', 'tplBackdrop', 'ntcBackdrop', 'codeModal'];
   function vgHistKind(st) { return (st && st.vg) ? st.vg : 'home'; }
   function vgHistDepth(st) { return (st && typeof st.d === 'number') ? st.d : 0; }
@@ -9452,61 +9453,118 @@
     else if (id === 'codeModal') closeModal();
     return true;
   }
-  function vgHistWantedDepth(kind) {
-    if (kind === 'home') return 0;
-    if (kind === 'sub') return 1;
+  // 폰 뒤로가기로 홈 칸까지 내려왔을 때: 열린 창을 모두 닫는다 (삭제 확인 단계·편집 창을 닫으면 상세가 다시 열리는 경우까지 마저 닫아, 남은 창 때문에 다시 칸이 쌓이지 않게)
+  function vgCloseAllModalsForHome() {
+    for (var i = 0; i < 8; i++) {
+      if (!vgTopModalId()) return;
+      vgCloseTopModal();
+    }
+  }
+  function vgHistDesired() {
     var tab = (state && state.tab) || 'home';
-    return tab === 'home' ? 1 : 2;
+    if (vgAnyModalOpen()) return { kind: 'modal', d: 1 };
+    if (tab !== 'home') return { kind: 'sub', d: 1 };
+    return { kind: 'home', d: 0 };
+  }
+  function vgHistRewind(steps) {
+    if (!(steps > 0)) return;
+    if (vgH.busy) { vgH.pending = true; return; }
+    if (vgH.rewindTry >= 2) {
+      // 브라우저가 history.go 를 무시한 경우 — 상태 기록만 홈으로 맞추고 더 시도하지 않는다
+      vgH.rewindTry = 0;
+      try { history.replaceState({ vg: 'home', d: 0 }, ''); } catch (e) {}
+      return;
+    }
+    vgH.busy = true; vgH.rewindTry++;
+    try { history.go(-steps); } catch (e) { vgH.busy = false; vgH.rewindTry = 0; return; }
+    if (vgH.rewindT) clearTimeout(vgH.rewindT);
+    vgH.rewindT = setTimeout(function () {
+      vgH.rewindT = null;
+      if (!vgH.busy) return;
+      // popstate 가 오지 않았다(무시·지연) → 한 번 풀고 다시 맞춘다
+      vgH.busy = false;
+      vgHistSyncSoon();
+    }, 600);
   }
   function vgHistReconcile() {
     if (!vgH.ready) return;
     try {
       if (vgH.busy) { vgH.pending = true; return; }
       var cur = history.state || {};
-      var kind = vgAnyModalOpen() ? 'modal' : ((((state && state.tab) || 'home') === 'home') ? 'home' : 'sub');
-      var curKind = vgHistKind(cur), curD = vgHistDepth(cur), wantD = vgHistWantedDepth(kind);
-      if (curKind === kind && curD === wantD) return;
-      if (wantD > curD) { history.pushState({ vg: kind, d: wantD }, ''); return; }
-      if (wantD === curD) { history.replaceState({ vg: kind, d: wantD }, ''); return; }
-      // 지금 쌓인 칸을 한 번에 정리 — 남는 유령 칸 0
-      vgH.busy = true;
-      history.go(-(curD - wantD));
-    } catch (e) { vgH.busy = false; }
+      var curD = vgHistDepth(cur), curKind = vgHistKind(cur);
+      var want = vgHistDesired();
+      if (curD === want.d && curKind === want.kind) { vgH.rewindTry = 0; return; }
+      if (want.d > curD) { history.pushState({ vg: want.kind, d: want.d }, ''); vgH.rewindTry = 0; return; }
+      if (want.d === curD) { history.replaceState({ vg: want.kind, d: want.d }, ''); vgH.rewindTry = 0; return; }
+      vgHistRewind(curD - want.d);
+    } catch (e) {}
   }
   function vgHistSyncSoon() {
     if (vgH.timer) return;
     vgH.timer = setTimeout(function () { vgH.timer = null; vgHistReconcile(); }, 0);
   }
   function vgHistOnPop() {
-    var st = history.state || {};
-    var kind = vgHistKind(st);
     if (vgH.busy) {
-      // 앱이 직접 정리한 이동(history.go) — 화면은 이미 맞춰져 있다
-      vgH.busy = false;
+      // 앱이 직접 줄인 이동(history.go) — 화면은 이미 홈으로 맞춰져 있다
+      vgH.busy = false; vgH.rewindTry = 0;
+      if (vgH.rewindT) { clearTimeout(vgH.rewindT); vgH.rewindT = null; }
+      if (!vgH.ready) { vgH.ready = true; }
       if (vgH.pending) { vgH.pending = false; vgHistSyncSoon(); }
       return;
     }
-    // 폰 뒤로가기: 지금 history 칸에 맞춰 화면을 한 단계 내린다
-    if (vgAnyModalOpen()) vgCloseTopModal();
-    var tab = (state && state.tab) || 'home';
-    if (kind === 'home' && tab !== 'home') setTab('home');
-    vgHistSyncSoon();
+    vgH.rewindTry = 0;
+    // 폰 뒤로가기: 홈 칸으로 내려왔으면 열린 창을 모두 닫고 홈 화면으로 — 여기서 pushState 는 절대 하지 않는다
+    var d = vgHistDepth(history.state || {});
+    if (d === 0) {
+      vgCloseAllModalsForHome();
+      if (((state && state.tab) || 'home') !== 'home') setTab('home');
+    }
   }
   window.addEventListener('popstate', vgHistOnPop);
   (function initVgHist() {
     try {
-      // 페이지를 새로 열면 지금 칸을 '홈(0)' 기준으로 다시 잡는다 (앞으로 쌓일 칸은 항상 위로만)
-      history.replaceState({ vg: 'home', d: 0 }, '');
-      vgH.ready = true;
-    } catch (e) { vgH.ready = false; }
-    // 안전망: 어느 스크립트가 창을 열고 닫든 hidden 변화를 보고 history 칸을 맞춘다
+      var nt = '';
+      try {
+        var navs = (performance.getEntriesByType && performance.getEntriesByType('navigation')) || [];
+        nt = (navs[0] && navs[0].type) || '';
+      } catch (e2) {}
+      vgH.backFwd = (nt === 'back_forward');
+    } catch (e) {}
+    if (!vgH.backFwd) { try { sessionStorage.removeItem('vg_hist_skip'); } catch (e) {} }
+    window.__vgHistState = function () { var s = history.state || {}; return { vg: vgHistKind(s), d: vgHistDepth(s), len: history.length, busy: vgH.busy, ready: vgH.ready }; };
+    // 로그인 화면(SV 이름 선택)이 처음 뜬 것이 '뒤로가기로 들어온 칸'(back_forward)이면, 예전 방문이 남긴 같은 앱 칸을 이어서 되감아 한 번에 빠져나가게 한다
+    window.__vgAuthGateShown = function () {
+      if (!vgH.backFwd) return;
+      var n = 0;
+      try { n = parseInt(sessionStorage.getItem('vg_hist_skip') || '0', 10) || 0; } catch (e) {}
+      if (n >= 30) return;
+      try { sessionStorage.setItem('vg_hist_skip', String(n + 1)); } catch (e) {}
+      try { history.back(); } catch (e) {}
+    };
     try {
       if (typeof MutationObserver === 'function' && document.body) {
-        new MutationObserver(function () { vgHistSyncSoon(); })
+        new MutationObserver(function () { if (vgH.ready) vgHistSyncSoon(); })
           .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
       }
     } catch (e) {}
-    window.__vgHistState = function () { var s = history.state || {}; return { vg: vgHistKind(s), d: vgHistDepth(s), len: history.length, busy: vgH.busy, ready: vgH.ready }; };
+    var st0 = {};
+    try { st0 = history.state || {}; } catch (e) {}
+    var d0 = (st0 && st0.vg) ? vgHistDepth(st0) : 0;
+    if (d0 > 0) {
+      // 새로고침·탭 복원으로 예전에 쌓아 둔 앱 칸 위에 있다 → 그 칸만큼 바로 되감는다 (홈 기준 칸으로)
+      vgH.busy = true;
+      try { history.go(-d0); } catch (e) { vgH.busy = false; }
+      setTimeout(function () {
+        if (!vgH.busy) return;
+        vgH.busy = false;
+        try { history.replaceState({ vg: 'home', d: 0 }, ''); } catch (e) {}
+        vgH.ready = true;
+        vgHistSyncSoon();
+      }, 600);
+      return;
+    }
+    try { history.replaceState({ vg: 'home', d: 0 }, ''); } catch (e) { vgH.ready = false; }
+    vgH.ready = true;
   })();
 
   $('homeGoal').addEventListener('click', function () { setGoalView('stores'); setTab('goal'); });
@@ -15191,7 +15249,13 @@
   var TEAM_ORDER = ['박희광', '양은진', '정연우', '문수익', '김진오', '조승현'];
   var PRESENCE_EVERY = 60000;   // 최대 1분 간격으로만 갱신
   var wnShown = false;
+  var authGateNotified = false;   // v49c: 첫 인증 결과가 '로그인 안 됨'일 때 한 번만 알린다 (로그아웃 때는 안 알림)
   var presenceTimer = null, presenceLastAt = 0;
+  function notifyAuthGateShown() {
+    if (authGateNotified) return;
+    authGateNotified = true;
+    try { if (typeof window.__vgAuthGateShown === 'function') window.__vgAuthGateShown(); } catch (e) {}
+  }
 
   // ---------- What's New ----------
   function renderWhatsNew() {
@@ -15903,6 +15967,7 @@
   }
   function onAuth(user) {
     if (user) {
+      authGateNotified = true;   // v49c: 로그인된 적이 있으면 뒤의 로그아웃에서는 알리지 않는다
       currentUser = user;
       var a = accountByEmail(user.email);
       currentName = a ? a.name : (user.email || '내 계정');
@@ -15923,6 +15988,7 @@
       wnShown = false;
       hideChip();
       showGate();
+      notifyAuthGateShown();
     }
   }
 
@@ -15964,6 +16030,7 @@
       else fbAuth.onAuthStateChanged(onAuth);
     }).catch(function (err) {
       try { console.warn('[v45] SDK load failed', err); } catch (e) {}
+      notifyAuthGateShown();
       if (hasOfflineData()) {
         gateMsg('인터넷에 연결되지 않았어요. 이 기기에 저장된 자료로 열 수 있어요.');
         showOfflineBtn();
