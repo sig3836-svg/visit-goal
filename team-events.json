@@ -2,7 +2,7 @@
  "ok": true,
  "calendar": "SV팀일정",
  "source": "google-calendar-gog-sync",
- "updated": "2026-12-25 10:29 KST",
+ "updated": "2026-12-25 10:33 KST",
  "range": {
   "from": "2026-11-25",
   "to": "2027-03-25"
@@ -204,7 +204,7 @@
    "end": "2027-01-05",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 양은진, 경영, 윤새봄, 이시연\n비고: 일정 확정",
+   "description": "인원(4명): 양은진, 정장원, 김형준, 이시연\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MDhqZDI1djJobmRxa2VzaHYwdG84dmw4N2sgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -215,7 +215,7 @@
    "end": "2027-01-06",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 조승현, 조성재, 김형준, 정호영\n비고: 일정 확정",
+   "description": "인원(4명): 조승현/허정환, 조성재, 윤새봄, 정호영\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MTIxb2VybmpqZzZscDhwdjVxMDdva21uNGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -226,7 +226,7 @@
    "end": "2027-01-07",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 양은진, 경영, 전산, 박혜진\n비고: 일정 확정",
+   "description": "인원(4명): 양은진, 김민, 정승오, 기획팀\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=dmIxZjduOW8xMW04dnJ0YzlyYWZwMzRwZWcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -237,7 +237,7 @@
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 박희광, 조성민, 정서아, 권용범\n비고: 일정 확정",
+   "description": "인원(4명): 박희광/허정환, 조성민, 정서아, 권용범\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MGdncmt0c2xobGg0aDM5NWJmcHV1MGk1OGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -259,7 +259,7 @@
    "end": "2027-01-12",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 조승현, 경영, 백민지, 정호영\n비고: 일정 확정",
+   "description": "인원(4명): 조승현, 김태언, 정승오, 정호영\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=YzZrdWNrdXNnMXA1NG8waGV1a3VkczNzbTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -270,7 +270,7 @@
    "end": "2027-01-13",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 박희광, 양성호, 전산, 정호영\n비고: 일정 확정",
+   "description": "인원(4명): 박희광/허정환, 양성호, 백민지, 정호영\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=cTVwMDltdnNpcTg3MmFxYnJkY2o2cWNydHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -281,7 +281,7 @@
    "end": "2027-01-14",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 양은진, 경영, 윤새봄, 이시연\n비고: 일정 확정",
+   "description": "인원(4명): 양은진, 김영선/허정환, 박종일, 김윤수\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=cDNhcGhxbGJ0ZzUyOGtxbHI4dTBndTRqbzQgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -292,7 +292,7 @@
    "end": "2027-01-15",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 조승현, 김윤수, 전산, 권용범\n비고: 일정 확정",
+   "description": "인원(4명): 허정환, 이시연, 윤새봄, 권용범\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=YWFoZmthYTIwZzBhdjU3azQxMzF2NWowNWMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -303,7 +303,7 @@
    "end": "2027-01-16",
    "time": "",
    "allDay": true,
-   "description": "인원(5명+인테리어): 양은진, 박희광, 김형준, 유동희, 정서아, 인테리어\n비고: 일정 변동 가능성 있음",
+   "description": "인원(5명): 양은진, 박희광, 김형준, 유동희, 정서아\n비고: 일정 변동 가능성 있음",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=NzI5dHNvdnBrZm11NXBtOXUycGdwaWN2MHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -336,7 +336,7 @@
    "end": "2027-01-19",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 양은진, 경영, 윤새봄, 민연우\n비고: 일정 변동 가능성 있음",
+   "description": "인원(4명): 양은진, 경영, 정승오, 민연우\n비고: 매장 특정되지 못함 (변동 가능)",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=ajJycG1yZWYzMjQybzdzdTU5Y2M3MGFuZTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -347,7 +347,7 @@
    "end": "2027-01-20",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 박희광, 고대로, 전산, 권용범\n비고: 일정 변동 가능성 있음",
+   "description": "인원(4명): 박희광/허정환, 고대로, 윤새봄, 권용범\n비고: 매장 특정되지 못함 (변동 가능)",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=dm5qdXFnM3JtcTBoYmQ3MjJxajRzNWlxc2cgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -369,7 +369,7 @@
    "end": "2027-01-21",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 문수익, 김진오, 정연우, 안상욱\n비고: 일정 확정",
+   "description": "인원(4명): 문수익, 김진오, 정연우, 안상욱/허정환\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=OW9idnF1c2c4NnZwNTYwdW4zc2JpMm03ZXMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -380,7 +380,7 @@
    "end": "2027-01-22",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 문수익, 김진오, 정연우, 안상욱\n비고: 일정 확정",
+   "description": "인원(4명): 문수익, 김진오, 정연우, 안상욱/허정환\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=dTU3ajdqYzdoZTB0dDVtZWNlZWJndHVzZ2MgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -391,7 +391,7 @@
    "end": "2027-01-28",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 박희광, 경영, 정서아, 민연우\n비고: 일정 확정",
+   "description": "인원(4명): 박희광/허정환, 경영, 정서아, 기획팀\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=dTFtaDAycnVoZjV2a2I4ajhqb2cxMzUxOG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -402,7 +402,7 @@
    "end": "2027-01-29",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 조승현, 최동창, 백민지, 정호영\n비고: 일정 확정",
+   "description": "인원(4명): 조승현/허정환, 최동창, 백민지, 정호영\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MGdqZWQ1MXFjcnU4MnVpa2gwbnJvaDdmZGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   }
