@@ -784,6 +784,13 @@
     font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap;
   }
   .calc-next-badge[hidden] { display: none; }
+  .calc-next-note {
+    margin: -3px auto 8px; padding: 0 8px; text-align: center;
+    font-size: 12px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4;
+    color: var(--quiet); word-break: keep-all;
+  }
+  .calc-next-note .calc-next-keep { white-space: nowrap; }
+  .calc-next-note[hidden] { display: none; }
   .days-grid .calc-row.is-next .step { display: none; }
   .days-grid .calc-row.is-next .calc-val { font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
   .btn-reset:disabled { opacity: .45; cursor: default; }
@@ -5487,6 +5494,7 @@
       <button class="cm-btn" type="button" id="calcMonthNext" data-cm="next" aria-pressed="false">다음 달 <span class="cm-num" id="calcMonthNextNum"></span></button>
     </div>
     <div class="calc-next-badge" id="calcNextBadge" hidden>다음 달 미리 설정</div>
+    <div class="calc-next-note" id="calcNextNote" hidden>공휴일 · 정기휴무는 달력 기준으로 자동 계산됩니다 <span class="calc-next-keep">(직접 수정 가능)</span></div>
     <div class="calc-grid">
       <div class="calc-col">
         <div class="section-cap">기준 설정</div>
@@ -7999,6 +8007,7 @@
     if (bt) { bt.classList.toggle('is-active', !next); bt.setAttribute('aria-pressed', next ? 'false' : 'true'); }
     if (bn) { bn.classList.toggle('is-active', next); bn.setAttribute('aria-pressed', next ? 'true' : 'false'); }
     if ($('calcNextBadge')) $('calcNextBadge').hidden = !next;
+    if ($('calcNextNote')) $('calcNextNote').hidden = !next;
     var rb = $('resetBtn');
     if (rb) { rb.disabled = next; rb.setAttribute('aria-disabled', next ? 'true' : 'false'); }
     if ($('resetHint')) {
