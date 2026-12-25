@@ -2,13 +2,13 @@
  "ok": true,
  "calendar": "SV팀일정",
  "source": "google-calendar-gog-sync",
- "updated": "2026-12-24 07:10 KST",
+ "updated": "2026-12-25 10:29 KST",
  "range": {
-  "from": "2026-11-24",
-  "to": "2027-03-24"
+  "from": "2026-11-25",
+  "to": "2027-03-25"
  },
  "busy_only": false,
- "count": 31,
+ "count": 36,
  "events": [
   {
    "id": "5rc6ma1taofn2ko739tofjm3t4@google.com",
@@ -176,6 +176,28 @@
    "htmlLink": "https://www.google.com/calendar/event?eid=cTdoOWIwczEwdTE1a3RjMWM1Ym90YThxMTggZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
+   "id": "hg9riq3vs0k7i07gsbl5etg29g@google.com",
+   "summary": "천안 이마트 매장 근무",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "time": "",
+   "allDay": true,
+   "description": "인원: 박희광",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=aGc5cmlxM3ZzMGs3aTA3Z3NibDVldGcyOWcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "ibd2js5rnar2vi573p3jpl4o40@google.com",
+   "summary": "천안 이마트 매장 근무",
+   "start": "2027-01-03",
+   "end": "2027-01-04",
+   "time": "",
+   "allDay": true,
+   "description": "인원: 조승현",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=aWJkMmpzNXJuYXIydmk1NzNwM2pwbDRvNDAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
    "id": "08jd25v2hndqkeshv0to8vl87k@google.com",
    "summary": "북수원H · 철수 사전작업",
    "start": "2027-01-04",
@@ -218,6 +240,17 @@
    "description": "인원(4명): 박희광, 조성민, 정서아, 권용범\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MGdncmt0c2xobGg0aDM5NWJmcHV1MGk1OGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "op6ik07u1gm6ibi42uqtm135tk@google.com",
+   "summary": "천안 이마트 매장 근무",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "time": "",
+   "allDay": true,
+   "description": "인원: 정연우",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=b3A2aWswN3UxZ202aWJpNDJ1cXRtMTM1dGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "c6kuckusg1p54o0heukuds3sm0@google.com",
@@ -273,6 +306,28 @@
    "description": "인원(5명+인테리어): 양은진, 박희광, 김형준, 유동희, 정서아, 인테리어\n비고: 일정 변동 가능성 있음",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=NzI5dHNvdnBrZm11NXBtOXUycGdwaWN2MHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "vg792gi9nh4bc6snd92m35990k@google.com",
+   "summary": "천안 이마트 매장 근무",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "time": "",
+   "allDay": true,
+   "description": "인원: 김진오",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=dmc3OTJnaTluaDRiYzZzbmQ5Mm0zNTk5MGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "5t353cqob6dskik171g1mhoivo@google.com",
+   "summary": "천안 이마트 매장 근무",
+   "start": "2027-01-17",
+   "end": "2027-01-18",
+   "time": "",
+   "allDay": true,
+   "description": "인원: 문수익",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=NXQzNTNjcW9iNmRza2lrMTcxZzFtaG9pdm8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "j2rpmref3242o7su59cc70ane0@google.com",
