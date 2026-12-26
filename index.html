@@ -2961,6 +2961,115 @@
   .tcm-sel { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-top: 4px; border-top: 1px solid var(--b3-divider); }
   .tcm-sel-cap { font-size: 12px; font-weight: 800; color: var(--quiet); }
   .tcm-sel-empty { font-size: 12.5px; font-weight: 600; color: var(--quiet); padding: 2px 0; }
+  /* ---- v57: 월간 달력 상단 도구 [🗓 A4 달력 보기·저장] · [📋 A4 일정표 보기·저장] ---- */
+  .tcm-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-width: 0; }
+  .tcm-tool {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 0; min-height: 46px;
+    padding: 0 4px; border: 1.5px solid #0E7490; border-radius: 12px;
+    background: #FFFFFF; color: #0E7490;
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.04em;
+    line-height: 1.15; white-space: nowrap; cursor: pointer; overflow: hidden;
+  }
+  .tcm-tool.is-primary { background: var(--seg-on-teal); border-color: var(--seg-on-teal); color: #FFFFFF; }
+  :root[data-theme="dark"] .tcm-tool:not(.is-primary) { background: rgb(34 211 238 / .12); border-color: #2A7F96; color: #7DE3F5; }
+  .tcm-tool:active { transform: scale(.97); }
+  .tcm-tool:focus-visible { outline: 2px solid var(--seg-on-teal); outline-offset: 2px; }
+  html.compact-mode .tcm-tool { min-height: 42px; font-size: 14px; }
+  @media (max-width: 400px) { .tcm-tool { font-size: 14.5px; } html.compact-mode .tcm-tool { font-size: 13.5px; } }
+  @media (max-width: 374px) { .tcm-tool { font-size: 14px; padding: 0 2px; } html.compact-mode .tcm-tool { font-size: 13px; } }
+  html.bigtext .tcm-tool { font-size: 12.5px; }
+  html.bigtext.compact-mode .tcm-tool { font-size: 11.5px; }
+
+  /* ---- v57: A4 달력 · A4 일정표 미리보기 모달 ---- */
+  .tc-a4-modal, .tc-paper-modal { display: flex; flex-direction: column; gap: 8px; }
+  .tc-a4-modal { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .tc-a4-sub { margin: 0 2px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+  .tc-a4-shot { overflow: auto; -webkit-overflow-scrolling: touch; padding: 3px; border-radius: 12px; border: 1px solid var(--b3-tile-border); background: #FFFFFF; }
+  .tc-a4-canvas { display: block; width: 100%; height: auto; }
+  .tc-a4-shot.is-zoom .tc-a4-canvas { width: 230%; max-width: none; }
+  .tc-a4-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tc-a4-btn {
+    min-width: 0; min-height: 48px; padding: 4px 6px; border: 1.5px solid #0E7490; border-radius: 13px;
+    background: #FFFFFF; color: #0E7490; font-family: inherit; font-size: 14px; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  }
+  .tc-a4-btn.is-primary { border-color: var(--seg-on-teal); background: var(--seg-on-teal); color: #FFFFFF; }
+  .tc-a4-btn:active, .tc-a4-close:active { transform: scale(.98); }
+  .tc-a4-btn:focus-visible, .tc-a4-close:focus-visible { outline: 2px solid var(--seg-on-teal); outline-offset: 2px; }
+  :root[data-theme="dark"] .tc-a4-modal .tc-a4-btn:not(.is-primary) { border-color: #2A7F96; background: rgb(34 211 238 / .12); color: #7DE3F5; }
+  .tc-paper-modal .tc-a4-close { background: #E7F1FB; color: #16324F; }
+  .tc-a4-close { min-height: 46px; border: 0; border-radius: 13px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+  html.compact-mode .tc-a4-btn, html.compact-mode .tc-a4-close { min-height: 44px; font-size: 13.5px; }
+  body.modal-subnav #tcA4Backdrop .sheet-modal,
+  body.modal-subnav #tcTblBackdrop .sheet-modal { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+  /* A4 일정표 — 다크 모드에서도 순백 인쇄용 종이 · 폰 폭에 꽉 차게 타이트하게 */
+  .tc-paper-modal {
+    padding: 8px 7px calc(10px + env(safe-area-inset-bottom)); background: #FFFFFF !important; color: #1B2A3A !important;
+    border: 1px solid #C9D7E5 !important; max-height: calc(100dvh - 12px); overflow: hidden;
+  }
+  .tc-paper-modal .form-head { padding: 0 3px; }
+  .tc-paper-modal .form-title { color: #16324F; font-size: 17.5px; }
+  .tc-paper-modal .form-close { width: 40px; height: 40px; background: #E7F1FB; color: #16324F; }
+  .tc-paper-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .tc-paper-pad { padding: 3px 0 6px; }
+  .tc-paper-headline { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: #16324F; line-height: 1.2; }
+  .tc-paper-meta { margin-top: 1px; font-size: 11.5px; font-weight: 700; color: #3F4F63; }
+  .tc-sched { width: 100%; margin-top: 6px; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 1.3; }
+  .tc-sched col.tc-c1 { width: 18%; }
+  .tc-sched col.tc-c2 { width: 31%; }
+  .tc-sched col.tc-c3 { width: 27%; }
+  .tc-sched col.tc-c4 { width: 24%; }
+  .tc-sched th {
+    padding: 5px 1px; border: 1px solid #A9C2DB; background: #E7F1FB; color: #1B3A5B;
+    font-size: 11px; font-weight: 800; letter-spacing: -0.05em; text-align: center; line-height: 1.2;
+  }
+  .tc-sched td { padding: 5px 2px; border: 1px solid #C9D7E5; vertical-align: top; color: #1F2937; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+  .tc-sched td.tc-sc1 { text-align: center; }
+  .tc-sched .tc-sd-md { display: block; font-size: 14px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: #111827; font-variant-numeric: tabular-nums; }
+  .tc-sched .tc-sd-dow { display: block; font-size: 12px; font-weight: 800; line-height: 1.2; color: #334155; }
+  .tc-sched tr.is-sat .tc-sd-md, .tc-sched tr.is-sat .tc-sd-dow { color: #1D4ED8; }
+  .tc-sched tr.is-sun .tc-sd-md, .tc-sched tr.is-sun .tc-sd-dow { color: #C81E1E; }
+  .tc-sched td.tc-sc2 { font-weight: 800; color: #111827; }
+  .tc-sched td.tc-sc4 { color: #2C3B4F; font-weight: 600; }
+  .tc-sched tr.is-mine td.tc-sc3 { color: #9D174D; font-weight: 800; }
+  .tc-sched .tc-rm { display: block; }
+  .tc-sched .tc-rm + .tc-rm { margin-top: 2px; }
+  .tc-sched tr.tc-empty td { padding: 18px 6px; text-align: center; color: #475569; font-weight: 700; }
+  .tc-paper-foot { margin-top: 6px; font-size: 11px; font-weight: 600; color: #3F4F63; line-height: 1.4; word-break: keep-all; }
+  .tc-paper-modal .tc-a4-acts { flex: none; }
+
+  /* ---- v57: A4 인쇄 / PDF (@page 는 인쇄 버튼이 종류별로 넣는다) ---- */
+  @media print {
+    html, body { background: #FFFFFF !important; height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body > *:not(#tcA4Backdrop):not(#tcTblBackdrop) { display: none !important; }
+    #tcA4Backdrop[hidden], #tcTblBackdrop[hidden] { display: none !important; }
+    #tcA4Backdrop, #tcTblBackdrop { position: static !important; display: block !important; inset: auto !important; padding: 0 !important; margin: 0 !important; background: #FFFFFF !important; }
+    #tcA4Backdrop .sheet-modal, #tcTblBackdrop .sheet-modal {
+      position: static !important; display: block !important; width: 100% !important; max-width: none !important;
+      max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+      border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; background: #FFFFFF !important;
+    }
+    #tcA4Backdrop .form-head, #tcTblBackdrop .form-head,
+    #tcA4Backdrop .tc-a4-sub, #tcA4Backdrop .tc-a4-acts, #tcA4Backdrop .tc-a4-close,
+    #tcTblBackdrop .tc-a4-acts, #tcTblBackdrop .tc-a4-close { display: none !important; }
+    #tcA4Backdrop .tc-a4-shot { display: block !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: #FFFFFF !important; }
+    #tcA4Backdrop .tc-a4-canvas { display: block !important; width: auto !important; height: 194mm !important; max-width: 100% !important; margin: 0 auto !important; }
+    #tcTblBackdrop .tc-paper-scroll { overflow: visible !important; max-height: none !important; display: block !important; }
+    #tcTblBackdrop .tc-paper-pad { padding: 4mm 0 0 !important; }
+    #tcTblBackdrop .tc-sched .tc-sd-md, #tcTblBackdrop .tc-sched .tc-sd-dow { display: inline !important; }
+    #tcTblBackdrop .tc-sched .tc-sd-dow::before { content: ' '; }
+    #tcTblBackdrop .tc-paper-headline { font-size: 17pt !important; }
+    #tcTblBackdrop .tc-paper-meta { font-size: 9pt !important; }
+    #tcTblBackdrop .tc-sched { font-size: 9.6pt !important; margin-top: 3mm !important; }
+    #tcTblBackdrop .tc-sched th { font-size: 9.4pt !important; padding: 1.8mm 1mm !important; }
+    #tcTblBackdrop .tc-sched td { padding: 1.7mm 1.6mm !important; }
+    #tcTblBackdrop .tc-sched .tc-sd-md { font-size: 11pt !important; }
+    #tcTblBackdrop .tc-sched .tc-sd-dow { font-size: 9.4pt !important; }
+    #tcTblBackdrop .tc-sched tr { break-inside: avoid; page-break-inside: avoid; }
+    #tcTblBackdrop .tc-paper-foot { font-size: 8.4pt !important; }
+    #tcA4Backdrop .tc-a4-shot.is-zoom .tc-a4-canvas { width: auto !important; }
+  }
 
   .tca { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .tca-msg { padding: 14px 10px; border-radius: 14px; background: var(--card); border: 1px solid var(--b3-tile-border); text-align: center; font-size: 13.5px; font-weight: 700; color: var(--quiet); }
@@ -6433,6 +6542,10 @@
           <div class="tcm-title" id="tcMonthTitle"></div>
           <button class="tcm-nav" id="tcMonthNext" type="button" aria-label="다음 달">▶</button>
         </div>
+        <div class="tcm-tools" id="tcMonthTools" role="group" aria-label="월간 달력 A4 보기·저장">
+          <button class="tcm-tool is-primary" id="tcA4CalOpen" type="button" aria-label="A4 달력 보기·저장">🗓 A4 달력 보기·저장</button>
+          <button class="tcm-tool" id="tcA4TblOpen" type="button" aria-label="A4 일정표 보기·저장">📋 A4 일정표 보기·저장</button>
+        </div>
         <div class="tcm-grid" id="tcMonthGrid"></div>
         <div class="tcm-sel" id="tcMonthSel"></div>
       </div>
@@ -6569,6 +6682,56 @@
     </div>
     <div class="rt-hol-sub">자동(기본)은 롯데마트·홈플러스·이마트 정기휴무예요. 12월·1월(이마트)은 공식 휴무일, 롯데마트·홈플러스 1월은 예측(공식 게시 전)이에요. 2월 이후는 규칙으로 계산한 값이에요. 지자체·임시 변경 등 예외만 바꿔 주세요.</div>
     <div class="rt-hol-list" id="rtHolList"></div>
+  </div>
+</div>
+
+<!-- v57: 월간 달력 [🗓 A4 달력 보기·저장] — A4 가로 달력 미리보기 -->
+<div class="modal-backdrop sheet-backdrop" id="tcA4Backdrop" hidden>
+  <div class="sheet-modal tc-a4-modal" role="dialog" aria-modal="true" aria-labelledby="tcA4Title">
+    <div class="form-head">
+      <div class="form-title" id="tcA4Title">A4 달력 미리보기</div>
+      <button class="form-close" id="tcA4CloseX" type="button" aria-label="A4 달력 미리보기 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="tc-a4-sub" id="tcA4Sub"></div>
+    <div class="tc-a4-shot" id="tcA4Shot" title="탭하면 크게 보기">
+      <canvas class="tc-a4-canvas" id="tcA4Canvas" width="2480" height="1754" aria-label="A4 가로 달력 미리보기"></canvas>
+    </div>
+    <div class="tc-a4-acts">
+      <button class="tc-a4-btn is-primary" id="tcA4Png" type="button">PNG 이미지 저장</button>
+      <button class="tc-a4-btn" id="tcA4Print" type="button">A4 가로 인쇄 / PDF</button>
+    </div>
+    <button class="tc-a4-close" id="tcA4Close" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- v57: 월간 달력 [📋 A4 일정표 보기·저장] — 화이트 인쇄용 A4 표 미리보기 -->
+<div class="modal-backdrop sheet-backdrop" id="tcTblBackdrop" hidden>
+  <div class="sheet-modal tc-paper-modal" role="dialog" aria-modal="true" aria-labelledby="tcTblTitle">
+    <div class="form-head">
+      <div class="form-title" id="tcTblTitle">A4 일정표 미리보기</div>
+      <button class="form-close" id="tcTblCloseX" type="button" aria-label="A4 일정표 미리보기 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="tc-paper-scroll" id="tcTblScroll">
+      <div class="tc-paper-pad" id="tcTblPaper">
+        <div class="tc-paper-headline" id="tcTblHead"></div>
+        <div class="tc-paper-meta" id="tcTblMeta"></div>
+        <table class="tc-sched" id="tcTblTable" aria-label="SV 팀 일정 A4 일정표">
+          <colgroup><col class="tc-c1"><col class="tc-c2"><col class="tc-c3"><col class="tc-c4"></colgroup>
+          <thead><tr><th>날짜 · 요일</th><th>작업 내용</th><th>인원 전체</th><th>비고</th></tr></thead>
+          <tbody id="tcTblBody"></tbody>
+        </table>
+        <div class="tc-paper-foot" id="tcTblFoot"></div>
+      </div>
+    </div>
+    <div class="tc-a4-acts">
+      <button class="tc-a4-btn is-primary" id="tcTblPng" type="button">PNG 이미지 저장</button>
+      <button class="tc-a4-btn" id="tcTblPrint" type="button">A4 인쇄 / PDF</button>
+    </div>
+    <button class="tc-a4-close" id="tcTblClose" type="button">닫기</button>
   </div>
 </div>
 
@@ -9568,6 +9731,550 @@
     if (capRow) { /* keep */ }
   }
 
+  // ===== v57: 월간 달력 상단 도구 — [🗓 A4 달력 보기·저장] · [📋 A4 일정표 보기·저장] =====
+  var TC_A4_W = 2480, TC_A4_H = 1754, TC_TBL_W = 2480;
+  var TC_A4_FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
+  var tcA4State = { returnFocus: null };
+
+  function tcPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function tcEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function tcYmInfo() {
+    var key = tc.month || tcMonthKey(tcTodayYmd());
+    var y = parseInt(key.slice(0, 4), 10), m = parseInt(key.slice(5, 7), 10);
+    if (!y || !m) { var t = rtKstToday(); y = t.getFullYear(); m = t.getMonth() + 1; }
+    return {
+      key: y + '-' + tcPad2(m), y: y, m: m, label: y + '년 ' + m + '월',
+      monthStart: y + '-' + tcPad2(m) + '-01',
+      monthEnd: y + '-' + tcPad2(m) + '-' + tcPad2(new Date(y, m, 0).getDate())
+    };
+  }
+  function tcTodayLabel() {
+    var ymd = rtYmd(rtKstToday());
+    return ymd.slice(0, 4) + '.' + ymd.slice(5, 7) + '.' + ymd.slice(8, 10) + ' (' + tcDowKor(ymd) + ')';
+  }
+  function tcShortMd(ymd) {
+    var d = rtParseYmd(ymd);
+    return d ? ((d.getMonth() + 1) + '/' + d.getDate()) : String(ymd || '');
+  }
+
+  // 이 달에 보이는 모든 일정(팀 + 내 일정)을 표 행 모델로 — A4 달력과 A4 일정표가 같은 모델을 쓴다
+  function tcMonthRows() {
+    var mi = tcYmInfo();
+    var all = tcAllEvents('all');
+    var out = [];
+    all.forEach(function (ev) {
+      var rg = tcEventDates(ev);
+      if (rg.last < mi.monthStart || rg.start > mi.monthEnd) return;
+      var eff = ev.date < mi.monthStart ? mi.monthStart : ev.date;   // 이 달에 처음 보이는 날
+      var d = rtParseYmd(eff);
+      if (!d) return;
+      var di = (d.getDay() + 6) % 7;                                 // 0=월 … 5=토 6=일
+      var p = tcAgParseDesc(ev.memo);
+      var people = [], remarks = [], summary = '';
+      if (ev.src === 'mine') {
+        people = ['내 일정'];
+        summary = [ev.time, ev.memo].filter(function (x) { return !!x; }).join(' · ') || '내 일정';
+        if (ev.time) remarks.push('시간: ' + ev.time);
+        if (ev.memo) remarks.push(ev.memo);
+      } else {
+        people = p.people.slice();
+        if (!people.length && p.peopleMissing) people = ['인원 미정'];
+        summary = tcAgSummary(p);
+        var hasTimeK = false, hasLocK = false;
+        p.extra.forEach(function (x) {
+          if (x.k === '시간') hasTimeK = true;
+          if (x.k === '장소') hasLocK = true;
+          remarks.push(x.k === '비고' ? x.v : x.k + ': ' + x.v);
+        });
+        if (rg.last !== rg.start) remarks.push('기간: ' + tcShortMd(rg.start) + ' ~ ' + tcShortMd(rg.last));
+        if (ev.time && !hasTimeK) remarks.push('시간: ' + ev.time);
+        if (ev.location && !hasLocK) remarks.push('장소: ' + ev.location);
+        p.notes.forEach(function (s) { remarks.push(s); });
+        if (!summary) summary = ev.time || '';
+      }
+      out.push({
+        src: ev.src, id: ev.id, date: eff, md: (d.getMonth() + 1) + '/' + d.getDate(),
+        dow: RT_DAYS[di], di: di, title: ev.title, time: ev.time || '',
+        summary: summary, people: people, peopleText: people.join(', '),
+        remarks: remarks, remarksText: remarks.join(' / '),
+        start: rg.start, last: rg.last
+      });
+    });
+    out.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      var at = a.time || '00:00', bt = b.time || '00:00';
+      if (at !== bt) return at < bt ? -1 : 1;
+      if (a.src !== b.src) return a.src === 'team' ? -1 : 1;
+      return String(a.title).localeCompare(String(b.title));
+    });
+    return out;
+  }
+
+  function tcA4RoundRect(g, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + rr, y);
+    g.arcTo(x + w, y, x + w, y + h, rr);
+    g.arcTo(x + w, y + h, x, y + h, rr);
+    g.arcTo(x, y + h, x, y, rr);
+    g.arcTo(x, y, x + w, y, rr);
+    g.closePath();
+  }
+  // 한글은 띄어쓰기 단위로 접고, 한 단어가 한 줄보다 길면 글자 단위로 쪼갠다
+  function tcA4WrapLines(g, text, maxW) {
+    var s = String(text == null ? '' : text);
+    if (!s) return [''];
+    var out = [];
+    s.split('\n').forEach(function (para) {
+      var words = para.split(' ');
+      var cur = '';
+      words.forEach(function (w) {
+        var cand = cur ? (cur + ' ' + w) : w;
+        if (g.measureText(cand).width <= maxW) { cur = cand; return; }
+        if (cur) { out.push(cur); cur = ''; }
+        if (g.measureText(w).width <= maxW) { cur = w; return; }
+        var piece = '';
+        for (var i = 0; i < w.length; i++) {
+          var t = piece + w.charAt(i);
+          if (piece && g.measureText(t).width > maxW) { out.push(piece); piece = w.charAt(i); }
+          else piece = t;
+        }
+        cur = piece;
+      });
+      out.push(cur);
+    });
+    return out.length ? out : [''];
+  }
+
+  // ---- A4 가로 달력 (2480 × 1754, 흰 종이 · 인쇄용) ----
+  function tcA4DrawCellEvent(g, r, x, y, w, h, nrows, setFont) {
+    var BODY = '#1F2937', QUIET = '#4B5563';
+    var color = r.src === 'mine' ? '#BE185D' : '#0E7490';
+    var title = r.title, sub = r.summary || '';
+    var maxTs = nrows >= 6 ? 30 : 36, minTs = 14;
+    var pick = null, ts, ps, tl, sl, tlh, slh, need;
+    for (ts = maxTs; ts >= minTs; ts--) {
+      ps = Math.max(12, Math.round(ts * 0.72));
+      setFont(800, ts); tl = tcA4WrapLines(g, title, w - 18);
+      setFont(500, ps); sl = sub ? tcA4WrapLines(g, sub, w - 18) : [];
+      tlh = Math.round(ts * 1.24); slh = Math.round(ps * 1.28);
+      need = tl.length * tlh + (sl.length ? Math.round(ts * 0.22) + sl.length * slh : 0);
+      if (need <= h && tl.length <= 4 && sl.length <= 3) { pick = { ts: ts, ps: ps, tl: tl, sl: sl, tlh: tlh, slh: slh }; break; }
+    }
+    if (!pick) {
+      ts = minTs; ps = Math.max(12, Math.round(minTs * 0.72));
+      setFont(800, ts); tl = tcA4WrapLines(g, title, w - 18);
+      setFont(500, ps); sl = sub ? tcA4WrapLines(g, sub, w - 18) : [];
+      pick = { ts: ts, ps: ps, tl: tl, sl: sl, tlh: Math.round(ts * 1.24), slh: Math.round(ps * 1.28) };
+    }
+    g.save();
+    g.beginPath(); g.rect(x - 2, y - 2, w + 4, h + 4); g.clip();
+    g.fillStyle = color;
+    tcA4RoundRect(g, x, y + Math.round(pick.ts * 0.14), 6, Math.round(pick.ts * 0.92), 3);
+    g.fill();
+    var tx = x + 16, ty = y;
+    g.textAlign = 'left';
+    setFont(800, pick.ts);
+    g.fillStyle = BODY;
+    pick.tl.forEach(function (ln) {
+      g.fillText(ln, tx, ty + Math.round(pick.ts * 0.84));
+      ty += pick.tlh;
+    });
+    if (pick.sl.length) {
+      ty += Math.round(pick.ts * 0.2);
+      setFont(500, pick.ps);
+      g.fillStyle = QUIET;
+      pick.sl.forEach(function (ln) {
+        g.fillText(ln, tx, ty + Math.round(pick.ps * 0.86));
+        ty += pick.slh;
+      });
+    }
+    g.restore();
+  }
+
+  function tcA4RenderCal() {
+    var cv = $('tcA4Canvas');
+    if (!cv) return null;
+    if (cv.width !== TC_A4_W) cv.width = TC_A4_W;
+    if (cv.height !== TC_A4_H) cv.height = TC_A4_H;
+    var g = cv.getContext('2d');
+    if (!g) return null;
+    var W = TC_A4_W, H = TC_A4_H;
+    var mi = tcYmInfo();
+    var today = tcTodayYmd();
+    var rows = tcMonthRows();
+    var INK = '#0F172A', BODY = '#1F2937', QUIET = '#4B5563', LINE = '#C7D0DB', SOFTLINE = '#E3E8EF';
+    var RED = '#C81E1E', BLUE = '#1D4ED8', TEAM = '#0E7490', MINE = '#BE185D';
+    function setFont(w, s) { g.font = w + ' ' + s + 'px ' + TC_A4_FONT; }
+
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.textBaseline = 'alphabetic';
+
+    var PAD = 56;
+    var x0 = PAD, x1 = W - PAD, innerW = x1 - x0;
+
+    // 제목 + 생성일
+    setFont(800, 62); g.fillStyle = INK; g.textAlign = 'left';
+    g.fillText('SV 팀 일정 · ' + mi.label, x0, 116);
+    setFont(600, 28); g.fillStyle = QUIET; g.textAlign = 'right';
+    g.fillText('생성일 ' + tcTodayLabel(), x1, 114);
+    g.fillStyle = INK; g.fillRect(x0, 138, innerW, 4);
+
+    // 요일 헤더 (일 → 토)
+    var cols = 7, gap = 8;
+    var cw = (innerW - gap * (cols - 1)) / cols;
+    var wdTop = 150;
+    var wdLabels = ['일', '월', '화', '수', '목', '금', '토'];
+    for (var c = 0; c < cols; c++) {
+      setFont(800, 34);
+      g.fillStyle = c === 0 ? RED : (c === 6 ? BLUE : '#334155');
+      g.textAlign = 'center';
+      g.fillText(wdLabels[c], x0 + c * (cw + gap) + cw / 2, wdTop + 42);
+    }
+
+    var gridTop = 204;
+    var legendH = 44;
+    var legendY = H - PAD + 6 - legendH;
+    var gridBottom = legendY - 14;
+    var gridH = gridBottom - gridTop;
+
+    var first = new Date(mi.y, mi.m - 1, 1);
+    var lead = first.getDay();                                       // 0=일요일
+    var dim = new Date(mi.y, mi.m, 0).getDate();
+    var nrows = Math.ceil((lead + dim) / 7);
+    var rh = (gridH - gap * (nrows - 1)) / nrows;
+
+    for (var i = 0; i < nrows * 7; i++) {
+      var rr = Math.floor(i / 7), cc = i % 7;
+      var dt = new Date(mi.y, mi.m - 1, 1 - lead + i);
+      var ymd = rtYmd(dt);
+      var inM = dt.getMonth() === mi.m - 1;
+      var cx = x0 + cc * (cw + gap), cy = gridTop + rr * (rh + gap);
+      var isToday = inM && ymd === today;
+
+      tcA4RoundRect(g, cx + 1.5, cy + 1.5, cw - 3, rh - 3, 16);
+      g.fillStyle = isToday ? '#E6F6FA' : (inM ? '#FFFFFF' : '#FAFBFC');
+      g.fill();
+      g.lineWidth = isToday ? 4 : 2;
+      g.strokeStyle = isToday ? TEAM : (inM ? LINE : SOFTLINE);
+      g.stroke();
+
+      var dnum = String(dt.getDate());
+      var dsz = (nrows >= 6) ? 46 : 56;
+      var dTop = (nrows >= 6) ? 10 : 13;
+      setFont(800, dsz);
+      g.textAlign = 'left';
+      g.fillStyle = !inM ? '#B3BBC6' : (cc === 0 ? RED : (cc === 6 ? BLUE : INK));
+      g.fillText(dnum, cx + 16, cy + dTop + dsz);
+      if (isToday) {
+        var dw = g.measureText(dnum).width;
+        setFont(800, 21);
+        g.fillStyle = TEAM;
+        g.fillText('오늘', cx + 16 + dw + 10, cy + dTop + dsz);
+      }
+      if (!inM) continue;
+
+      var dayEvs = rows.filter(function (r) { return r.start <= ymd && ymd <= r.last; });
+      if (!dayEvs.length) continue;
+      var evTop = cy + dTop + dsz + 8;
+      var evLeft = cx + 14, evW = cw - 28;
+      var availH = (cy + rh - 10) - evTop;
+      if (availH < 18) continue;
+      var egap = 8;
+      var each = (availH - egap * (dayEvs.length - 1)) / dayEvs.length;
+      for (var k = 0; k < dayEvs.length; k++) {
+        tcA4DrawCellEvent(g, dayEvs[k], evLeft, evTop + k * (each + egap), evW, each, nrows, setFont);
+      }
+    }
+
+    // 하단 범례
+    var ly = legendY + Math.round(legendH / 2);
+    var lx = x0;
+    function legendItem(lxp, col, label) {
+      g.fillStyle = col;
+      tcA4RoundRect(g, lxp, ly - 12, 22, 22, 6); g.fill();
+      setFont(700, 26); g.textAlign = 'left'; g.fillStyle = INK;
+      g.fillText(label, lxp + 30, ly + 9);
+      return lxp + 30 + g.measureText(label).width;
+    }
+    lx = legendItem(lx, TEAM, '팀 일정') + 34;
+    lx = legendItem(lx, MINE, '내 일정');
+    setFont(500, 24); g.fillStyle = QUIET; g.textAlign = 'right';
+    g.fillText('인원이 3명 이상이면 첫 이름 외 N명으로 표시', x1, ly + 8);
+    return cv;
+  }
+
+  // ---- A4 일정표 (화면·인쇄용 HTML 표) ----
+  function tcTblRowsHtml(rows, mi) {
+    if (!rows.length) {
+      return '<tr class="tc-empty"><td colspan="4">' + tcEsc(mi.label) + '에 등록된 일정이 없어요.</td></tr>';
+    }
+    return rows.map(function (r) {
+      var cls = [];
+      if (r.src === 'mine') cls.push('is-mine');
+      if (r.di === 5) cls.push('is-sat');
+      if (r.di === 6) cls.push('is-sun');
+      var rm = r.remarks.map(function (x) { return '<span class="tc-rm">' + tcEsc(x) + '</span>'; }).join('');
+      return '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' +
+        '<td class="tc-sc1"><span class="tc-sd-md">' + tcEsc(r.md) + '</span><span class="tc-sd-dow">(' + tcEsc(r.dow) + ')</span></td>' +
+        '<td class="tc-sc2">' + tcEsc(r.title) + '</td>' +
+        '<td class="tc-sc3">' + tcEsc(r.peopleText || '-') + '</td>' +
+        '<td class="tc-sc4">' + rm + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function tcRenderTbl() {
+    var mi = tcYmInfo();
+    var rows = tcMonthRows();
+    var teamN = 0;
+    rows.forEach(function (r) { if (r.src !== 'mine') teamN++; });
+    if ($('tcTblHead')) $('tcTblHead').textContent = 'SV 팀 일정 · ' + mi.label;
+    if ($('tcTblMeta')) $('tcTblMeta').textContent = '생성일 ' + tcTodayLabel() + ' · 팀 일정 ' + teamN + '건' + (rows.length > teamN ? ' · 내 일정 ' + (rows.length - teamN) + '건' : '');
+    if ($('tcTblBody')) $('tcTblBody').innerHTML = tcTblRowsHtml(rows, mi);
+    if ($('tcTblFoot')) $('tcTblFoot').textContent = '※ 토요일 파랑 · 일요일 빨강 · 여러 날 일정은 기간을 비고에 표시 · 인원과 지원은 팀 캘린더 원문 그대로 줄이지 않고 적었습니다.';
+    return rows;
+  }
+
+  // ---- A4 일정표 PNG 캔버스 (폭 2480px · 세로 높이는 내용에 맞춰 자동) ----
+  function tcA4BuildTableCanvas() {
+    var W = TC_TBL_W;
+    var mi = tcYmInfo();
+    var rows = tcMonthRows();
+    var M = 40, TW = W - M * 2;
+    var c1 = 330, c2 = 770, c3 = 690, c4 = TW - c1 - c2 - c3;
+    var colX = [M, M + c1, M + c1 + c2, M + c1 + c2 + c3];
+    var colW = [c1, c2, c3, c4];
+    var FS = 46, FS2 = 44;
+    var PADX = 18, PADY = 22;
+    var TITLE_H = 144, HEAD_H = 96, FOOT_H = 72, TOP = 24;
+
+    var mc = document.createElement('canvas');
+    var mg = mc.getContext('2d');
+    function mfont(w, s) { mg.font = w + ' ' + s + 'px ' + TC_A4_FONT; }
+
+    function dateText(md, dow) {
+      var txt = md + ' (' + dow + ')';
+      var ds = 48;
+      mfont(900, ds);
+      while (ds > 30 && mg.measureText(txt).width > colW[0] - PADX * 2) { ds -= 2; mfont(900, ds); }
+      return { text: txt, size: ds };
+    }
+
+    var laid = rows.map(function (r) {
+      var dt = dateText(r.md, r.dow);
+      mfont(800, FS); var tl = tcA4WrapLines(mg, r.title, colW[1] - PADX * 2);
+      mfont(600, FS); var pl = tcA4WrapLines(mg, r.peopleText || '-', colW[2] - PADX * 2);
+      var rl = [];
+      if (r.remarks.length) {
+        mfont(500, FS2);
+        r.remarks.forEach(function (x) {
+          tcA4WrapLines(mg, x, colW[3] - PADX * 2).forEach(function (ln) { rl.push(ln); });
+        });
+      }
+      var lh = Math.round(FS * 1.28), lh2 = Math.round(FS2 * 1.26);
+      var h = Math.max(Math.round(dt.size * 1.2), tl.length * lh, pl.length * lh, rl.length * lh2) + PADY * 2;
+      return { r: r, dt: dt, tl: tl, pl: pl, rl: rl, lh: lh, lh2: lh2, h: Math.max(h, 100) };
+    });
+
+    var rowsH = 0;
+    laid.forEach(function (L) { rowsH += L.h; });
+    if (!laid.length) rowsH = 132;
+    var H = TOP + TITLE_H + HEAD_H + rowsH + FOOT_H + 20;
+
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    function setFont(w, s) { g.font = w + ' ' + s + 'px ' + TC_A4_FONT; }
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.textBaseline = 'alphabetic';
+
+    var y = TOP;
+    // 제목 띠
+    g.fillStyle = '#D8E6F5'; g.fillRect(M, y, TW, TITLE_H);
+    setFont(800, 66); g.fillStyle = '#16324F'; g.textAlign = 'left';
+    g.fillText('SV 팀 일정 · ' + mi.label, M + 30, y + Math.round(TITLE_H / 2) + 22);
+    setFont(600, 30); g.fillStyle = '#33557A'; g.textAlign = 'right';
+    g.fillText('A4 일정표 · 생성일 ' + tcTodayLabel(), M + TW - 30, y + Math.round(TITLE_H / 2) + 10);
+    y += TITLE_H;
+
+    // 열 헤더
+    g.fillStyle = '#E7F1FB'; g.fillRect(M, y, TW, HEAD_H);
+    setFont(800, 40); g.fillStyle = '#1B3A5B'; g.textAlign = 'center';
+    ['날짜 · 요일', '작업 내용', '인원 전체', '비고'].forEach(function (h, i) {
+      g.fillText(h, colX[i] + colW[i] / 2, y + Math.round(HEAD_H / 2) + 14);
+    });
+    y += HEAD_H;
+
+    if (!laid.length) {
+      setFont(600, 42); g.fillStyle = '#475569'; g.textAlign = 'center';
+      g.fillText(mi.label + '에 등록된 일정이 없어요.', M + TW / 2, y + 82);
+      y += 132;
+    }
+    laid.forEach(function (L) {
+      var r = L.r;
+      setFont(900, L.dt.size);
+      g.textAlign = 'center';
+      g.fillStyle = r.di === 6 ? '#C81E1E' : (r.di === 5 ? '#1D4ED8' : '#0F172A');
+      g.fillText(L.dt.text, colX[0] + colW[0] / 2, y + PADY + Math.round(L.dt.size * 0.88));
+
+      setFont(800, FS); g.fillStyle = '#0F172A'; g.textAlign = 'left';
+      var ty = y + PADY;
+      L.tl.forEach(function (ln) { g.fillText(ln, colX[1] + PADX, ty + Math.round(FS * 0.86)); ty += L.lh; });
+
+      setFont(600, FS); g.fillStyle = r.src === 'mine' ? '#9D174D' : '#1F2937';
+      ty = y + PADY;
+      L.pl.forEach(function (ln) { g.fillText(ln, colX[2] + PADX, ty + Math.round(FS * 0.86)); ty += L.lh; });
+
+      setFont(500, FS2); g.fillStyle = '#334155';
+      ty = y + PADY;
+      L.rl.forEach(function (ln) { g.fillText(ln, colX[3] + PADX, ty + Math.round(FS2 * 0.86)); ty += L.lh2; });
+
+      y += L.h;
+    });
+
+    var tableBottom = y;
+    g.strokeStyle = '#AFC3D8'; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(M, TOP + TITLE_H); g.lineTo(M + TW, TOP + TITLE_H);
+    g.moveTo(M, TOP + TITLE_H + HEAD_H); g.lineTo(M + TW, TOP + TITLE_H + HEAD_H);
+    var gy = TOP + TITLE_H + HEAD_H;
+    laid.forEach(function (L) { gy += L.h; g.moveTo(M, gy); g.lineTo(M + TW, gy); });
+    if (!laid.length) { gy += 132; g.moveTo(M, gy); g.lineTo(M + TW, gy); }
+    for (var v = 1; v < 4; v++) { g.moveTo(colX[v], TOP + TITLE_H); g.lineTo(colX[v], tableBottom); }
+    g.stroke();
+    g.strokeStyle = '#8EA7C0'; g.lineWidth = 3;
+    g.strokeRect(M, TOP, TW, tableBottom - TOP);
+
+    // 꼬리말
+    var fy = tableBottom + 44;
+    var teamN = rows.filter(function (r) { return r.src !== 'mine'; }).length;
+    setFont(600, 26); g.fillStyle = '#475569'; g.textAlign = 'left';
+    g.fillText('※ 토요일 파랑 · 일요일 빨강 · 여러 날 일정은 기간을 비고에 표시 · 인원 전체는 팀 일정 원문 그대로', M + 4, fy);
+    g.textAlign = 'right';
+    g.fillText('팀 일정 ' + teamN + '건', M + TW - 4, fy);
+    return cv;
+  }
+
+  function tcSaveCanvasPng(cv, name) {
+    if (!cv) { snack('이미지를 만들지 못했어요'); return false; }
+    var url = '';
+    try { url = cv.toDataURL('image/png'); } catch (e) { url = ''; }
+    if (!url || url.length < 100) { snack('이미지를 만들지 못했어요'); return false; }
+    var a = document.createElement('a');
+    a.setAttribute('download', name);
+    a.href = url;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 2500);
+    snack('PNG 이미지로 저장했어요 · ' + name, 3000);
+    return true;
+  }
+
+  function tcFileName(kind) {
+    var mi = tcYmInfo();
+    return kind === 'tbl' ? ('SV팀일정표_' + mi.key + '.png') : ('SV팀일정_' + mi.key + '_A4.png');
+  }
+  function tcSetPrintPage(rule) {
+    var st = document.getElementById('tcPageStyle');
+    if (!st) { st = document.createElement('style'); st.id = 'tcPageStyle'; document.head.appendChild(st); }
+    st.textContent = '@media print { @page { ' + rule + ' } }';
+  }
+  function tcPrintOpen(kind) {
+    tcSetPrintPage(kind === 'tbl' ? 'size: A4 portrait; margin: 10mm 8mm;' : 'size: A4 landscape; margin: 8mm;');
+    var prev = document.title;
+    var done = false;
+    function restore() {
+      if (done) return; done = true;
+      document.title = prev;
+      window.removeEventListener('afterprint', restore);
+    }
+    document.title = tcFileName(kind).replace(/\.png$/, '');
+    window.addEventListener('afterprint', restore);
+    try { window.print(); } catch (e) {}
+    setTimeout(restore, 1500);
+  }
+
+  function openTcA4Cal(fromEl) {
+    var bk = $('tcA4Backdrop');
+    if (!bk) return;
+    if (tcA4State.returnFocus == null) tcA4State.returnFocus = fromEl || null;
+    tcA4RenderCal();
+    var mi = tcYmInfo();
+    if ($('tcA4Sub')) $('tcA4Sub').textContent = mi.label + ' · 2480 × 1754px (A4 가로) · 미리보기를 탭하면 크게 볼 수 있어요';
+    var shot = $('tcA4Shot'); if (shot) shot.classList.remove('is-zoom');
+    bk.hidden = false;
+    document.body.classList.add('modal-open');
+    var sheet = bk.querySelector('.sheet-modal'); if (sheet) sheet.scrollTop = 0;
+    if (typeof updateSubBack === 'function') updateSubBack();
+  }
+  function closeTcA4() {
+    var bk = $('tcA4Backdrop');
+    if (!bk || bk.hidden) return;
+    bk.hidden = true;
+    var ret = tcA4State.returnFocus;
+    tcA4State.returnFocus = null;
+    if (!document.querySelector('.modal-backdrop:not([hidden])')) document.body.classList.remove('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+    if (ret && ret.focus && document.body.contains(ret)) { try { ret.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function openTcA4Tbl(fromEl) {
+    var bk = $('tcTblBackdrop');
+    if (!bk) return;
+    tcA4State.returnFocus = fromEl || null;
+    tcRenderTbl();
+    bk.hidden = false;
+    document.body.classList.add('modal-open');
+    var sc = $('tcTblScroll'); if (sc) sc.scrollTop = 0;
+    if (typeof updateSubBack === 'function') updateSubBack();
+  }
+  function closeTcTbl() {
+    var bk = $('tcTblBackdrop');
+    if (!bk || bk.hidden) return;
+    bk.hidden = true;
+    var ret = tcA4State.returnFocus;
+    tcA4State.returnFocus = null;
+    if (!document.querySelector('.modal-backdrop:not([hidden])')) document.body.classList.remove('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+    if (ret && ret.focus && document.body.contains(ret)) { try { ret.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  window.__tcA4 = {
+    rows: tcMonthRows, info: tcYmInfo, renderCal: tcA4RenderCal, buildTbl: tcA4BuildTableCanvas,
+    tblHtml: tcRenderTbl, fileName: tcFileName, save: tcSaveCanvasPng
+  };
+
+  (function initTcA4Tools() {
+    var b1 = $('tcA4CalOpen'), b2 = $('tcA4TblOpen');
+    if (b1) b1.addEventListener('click', function () { openTcA4Cal(b1); });
+    if (b2) b2.addEventListener('click', function () { openTcA4Tbl(b2); });
+    var bk1 = $('tcA4Backdrop'), c1 = $('tcA4Close'), cx1 = $('tcA4CloseX'), shot = $('tcA4Shot');
+    if (c1) c1.addEventListener('click', closeTcA4);
+    if (cx1) cx1.addEventListener('click', closeTcA4);
+    if (bk1) bk1.addEventListener('click', function (ev) { if (ev.target === bk1) closeTcA4(); });
+    if (shot) shot.addEventListener('click', function () { shot.classList.toggle('is-zoom'); });
+    var p1 = $('tcA4Png'); if (p1) p1.addEventListener('click', function () { tcSaveCanvasPng($('tcA4Canvas'), tcFileName('cal')); });
+    var pr1 = $('tcA4Print'); if (pr1) pr1.addEventListener('click', function () { tcPrintOpen('cal'); });
+
+    var bk2 = $('tcTblBackdrop'), c2 = $('tcTblClose'), cx2 = $('tcTblCloseX');
+    if (c2) c2.addEventListener('click', closeTcTbl);
+    if (cx2) cx2.addEventListener('click', closeTcTbl);
+    if (bk2) bk2.addEventListener('click', function (ev) { if (ev.target === bk2) closeTcTbl(); });
+    var p2 = $('tcTblPng'); if (p2) p2.addEventListener('click', function () { tcSaveCanvasPng(tcA4BuildTableCanvas(), tcFileName('tbl')); });
+    var pr2 = $('tcTblPrint'); if (pr2) pr2.addEventListener('click', function () { tcPrintOpen('tbl'); });
+
+    window.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      if (bk2 && !bk2.hidden) closeTcTbl();
+      else if (bk1 && !bk1.hidden) closeTcA4();
+    });
+  })();
+
   function tcSyncControls() {
     // v23: 팀 일정 상단 한 줄 3탭(월간 달력 | 일정 목록 | 일정 추가) 상태 표시
     Array.prototype.forEach.call(document.querySelectorAll('#tc3Tabs .tctab'), function (b) {
@@ -9955,6 +10662,8 @@
     if (modalBoxOpen('codeModal')) return { aria: '매장 상세 닫기', action: 'code-close' };
     if (modalBoxOpen('formBackdrop')) return { aria: '매장 정보 창 닫기', action: 'form-close' };
     if (modalBoxOpen('tplBackdrop')) return { aria: '문구 등록 창 닫기', action: 'tpl-close' };
+    if (modalBoxOpen('tcA4Backdrop')) return { aria: 'A4 달력 미리보기 닫기', action: 'tca4-close' };
+    if (modalBoxOpen('tcTblBackdrop')) return { aria: 'A4 일정표 닫기', action: 'tctbl-close' };
     if (tab === 'home') return null;
     if (tab === 'notices' && ntc && ntc.openId) return { aria: '목록으로 돌아가기', action: 'list' };
     if (tab === 'goal' && state.goalView === 'calc') return { aria: '매장별 달성율로 뒤로 가기', action: 'goal-stores' };
@@ -9964,7 +10673,7 @@
     var bar = $('subBack');
     if (!bar) return;
     var sheetOpen = ntcSheetOpen();
-    var subModal = modalBoxOpen('codeModal') || modalBoxOpen('formBackdrop') || modalBoxOpen('tplBackdrop') || modalBoxOpen('firstRunBackdrop') || modalBoxOpen('manualBackdrop');
+    var subModal = modalBoxOpen('codeModal') || modalBoxOpen('formBackdrop') || modalBoxOpen('tplBackdrop') || modalBoxOpen('firstRunBackdrop') || modalBoxOpen('manualBackdrop') || modalBoxOpen('tcA4Backdrop') || modalBoxOpen('tcTblBackdrop');
     document.body.classList.toggle('modal-subnav', subModal);
     var modalOpen = document.body.classList.contains('modal-open');
     var st = subBackGet();
@@ -10005,6 +10714,8 @@
     if (st.action === 'code-close') { closeModal(); return; }
     if (st.action === 'form-close') { if (form.confirming) cancelDelete(); else closeForm(); return; }
     if (st.action === 'tpl-close') { closeTplMgr(); return; }
+    if (st.action === 'tca4-close') { closeTcA4(); return; }
+    if (st.action === 'tctbl-close') { closeTcTbl(); return; }
     if (st.action === 'manual-close') { closeManual(true); return; }
     if (st.action === 'firstrun-close') { closeFirstRunGuide(true); return; }
     if (st.action === 'list') {
@@ -10035,6 +10746,8 @@
       if (modalBoxOpen('codeModal')) closeModal();
       if (form.open) { form.backToDetail = false; closeForm(); }
       if (modalBoxOpen('tplBackdrop')) closeTplMgr();
+      if (modalBoxOpen('tcA4Backdrop')) closeTcA4();
+      if (modalBoxOpen('tcTblBackdrop')) closeTcTbl();
       if (modalBoxOpen('firstRunBackdrop')) closeFirstRunGuide(false);
       if (modalBoxOpen('manualBackdrop')) closeManual(false);
       setTab('home');
