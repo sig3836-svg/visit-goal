@@ -6449,6 +6449,40 @@
     box-shadow: none !important;
   }
 
+  /* =========================================================================
+     v64 — 박희광님 전용: 팀 현황 '새 접속' 숫자 배지(#teamBadge) + 모달 NEW 배지
+     · 소프트 레드: 라이트 #fee2e2 / #f87171 테두리 / #991b1b 글씨 · 다크 #3a1c22 / #f87171 / #fecaca
+     · 다른 동료 계정에서는 DOM 자체가 만들어지지 않는다 (공개 웹 인증 스크립트 isOwner 가드)
+     ========================================================================= */
+  :root, :root[data-theme="light"] {
+    --v64-badge-bg: #fee2e2; --v64-badge-border: #f87171; --v64-badge-ink: #991b1b;
+  }
+  :root[data-theme="dark"] {
+    --v64-badge-bg: #3a1c22; --v64-badge-border: #f87171; --v64-badge-ink: #fecaca;
+  }
+  .team-chip { position: relative; }
+  #teamBadge {
+    position: absolute; top: -6px; right: -6px; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box;
+    border-radius: 999px; background: var(--v64-badge-bg); color: var(--v64-badge-ink);
+    box-shadow: inset 0 0 0 1.5px var(--v64-badge-border);
+    font-family: inherit; font-size: 10.5px; font-weight: 900; line-height: 1; letter-spacing: 0;
+    font-variant-numeric: tabular-nums; pointer-events: none;
+  }
+  #teamBadge[hidden] { display: none; }
+  #teamStatusBtn.has-team-new { padding-right: 22px; }
+  .team-nmcell { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .team-new {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 19px; padding: 0 6px; box-sizing: border-box; border-radius: 999px;
+    background: var(--v64-badge-bg); color: var(--v64-badge-ink);
+    box-shadow: inset 0 0 0 1.5px var(--v64-badge-border);
+    font-size: 10.5px; font-weight: 900; line-height: 1; letter-spacing: .04em;
+  }
+  html.compact-mode #teamBadge { top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 10px; }
+  html.compact-mode #teamStatusBtn.has-team-new { padding-right: 19px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -11639,6 +11673,8 @@
     if (tab === 'ref') renderRef();
     // v47: 로그인 후 홈에 들어오면 아직 안 본 버전의 업데이트 안내를 한 번 띄운다 (함수는 공개 웹 인증 스크립트가 정의)
     if (tab === 'home') { try { if (typeof window.__vgMaybeShowWhatsNew === 'function') window.__vgMaybeShowWhatsNew(); } catch (e) {} }
+    // v64: 홈에 들어오면 박희광님 전용 '팀 현황' 새 접속 배지를 조용히 1회 확인 (오너 계정에서만 동작)
+    if (tab === 'home') { try { if (typeof window.__vgTeamBadgeOnHome === 'function') window.__vgTeamBadgeOnHome(); } catch (e) {} }
     if (tab === 'bulk' && $('bulkCount')) { updateBulkCount(); applyBulkHelp(); }
     if (tab === 'goal') setGoalView(state.goalView);
     // v46: 하단 5탭에 없는 화면(팀 일정·스페셜·매니저 계약·매장 정보 등록)도 '홈'을 활성으로
@@ -17403,7 +17439,7 @@
   var SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup', K_DIRTY = 'vgc_dirty';
   // v47: vg_last_seen_version 은 기기별 UI 상태 — 클라우드 동기화에서 제외(기기마다 업데이트 안내를 한 번씩 봄)
-  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1 };
+  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1, vg_team_seen_map: 1 };   // v64: 팀 현황 '새 접속' 기준점 — 기기별 UI 상태라 클라우드 동기화에서 제외
 
   var rawGet = Storage.prototype.getItem;
   var rawSet = Storage.prototype.setItem;
@@ -17440,6 +17476,11 @@
   var PRESENCE_EVERY = 60000;   // 최대 1분 간격으로만 갱신
   var wnShown = false;
   var presenceTimer = null, presenceLastAt = 0;
+  // v64: 팀 현황 '새 접속' 알림 배지 — 박희광님 전용 (isOwner 가드)
+  var K_TEAM_SEEN = 'vg_team_seen_map';    // { "양은진": lastSeenAt(ms), ... } 마지막으로 팀 현황에서 본 값
+  var TEAM_SELF = '박희광';                // 본인은 새 접속 카운트에서 제외
+  var TEAM_BADGE_EVERY = 5 * 60 * 1000;    // visibilitychange 확인은 5분에 1번만
+  var teamBadgeLastAt = 0, teamBadgeBusy = false, teamNewNames = [];
 
   // ---------- What's New ----------
   function renderWhatsNew() {
@@ -17551,7 +17592,9 @@
     presenceLastAt = 0;
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && currentUser) touchPresence(false);
+    if (document.visibilityState !== 'visible' || !currentUser) return;
+    touchPresence(false);
+    checkTeamBadge(false);   // v64: 오너 계정에서만 5분 간격으로 1회 조용히 확인 (함수 안 isOwner 가드)
   });
 
   // ---------- 박희광 전용: 팀 현황 버튼 · 창 ----------
@@ -17562,6 +17605,7 @@
     var oldNoticeBtn = el('noticeBtn');
     if (!owner) {
       // 다른 계정에서는 버튼·창을 DOM 에 남기지 않는다
+      resetTeamBadge();       // v64: 배지 상태도 비운다 (조회·배지 없음)
       if (oldBtn) oldBtn.remove();
       if (oldNoticeBtn) oldNoticeBtn.remove();
       var oldBd = el('teamStatusBackdrop');
@@ -17582,9 +17626,10 @@
       var btn = document.createElement('button');
       btn.type = 'button'; btn.id = 'teamStatusBtn'; btn.className = 'auth-chip team-chip';
       btn.setAttribute('aria-label', '팀 현황 열기');
-      btn.innerHTML = '<span aria-hidden="true">👥</span><span>팀 현황</span>';
+      btn.innerHTML = '<span aria-hidden="true">👥</span><span>팀 현황</span><span class="team-num" id="teamBadge" aria-hidden="true" hidden></span>';
       btn.addEventListener('click', function () { openTeamStatus(); });
       side.insertBefore(btn, el('authChip'));
+      if (teamNewNames.length) setTeamBadge(teamNewNames.length);   // 버튼이 다시 만들어져도 배지 복원
     }
     if (!oldNoticeBtn) {
       // v50: 박희광님 전용 팀 공지 버튼 — 다른 5명 화면에는 만들지 않는다
@@ -17595,6 +17640,7 @@
       nb.addEventListener('click', function () { openNoticeModal(); });
       side.insertBefore(nb, el('authChip'));
     }
+    checkTeamBadge(true);   // v64: 로그인 직후 오너 계정에서만 1회 조용히 확인
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtHM(ms) { var d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
@@ -17614,6 +17660,110 @@
     if (typeof v.seconds === 'number') return v.seconds * 1000;
     var t = Date.parse(v); return isNaN(t) ? 0 : t;
   }
+  // ---------- v64: 팀 현황 '새 접속' 알림 배지 (박희광님 전용) ----------
+  //   · 기준: localStorage vg_team_seen_map = { 이름: 마지막으로 팀 현황 모달에서 본 lastSeenAt(ms) }
+  //   · 본인(박희광)은 카운트에서 제외 · 최초 실행(키 없음)은 지금 presence 스냅샷을 기준점으로 저장
+  //   · 오너 계정이 아니면 조회·DOM·배지 모두 실행하지 않는다 (isOwner 가드)
+  function teamPresenceByName(snap) {
+    var byName = {};
+    snap.forEach(function (doc) {
+      var d = doc.data() || {};
+      if (!d.name) return;
+      byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '' };
+    });
+    return byName;
+  }
+  function teamSeenRead() {
+    var raw = lget(K_TEAM_SEEN);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object' && !(o instanceof Array)) return o;
+    } catch (e) {}
+    return null;
+  }
+  function teamSeenWrite(map) {
+    try { lset(K_TEAM_SEEN, JSON.stringify(map)); } catch (e) {}
+  }
+  function teamSeenAt(map, name) {
+    if (!map) return 0;
+    var n = typeof map[name] === 'number' ? map[name] : Number(map[name]);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+  function teamSeenSnapshot(byName) {
+    var m = {};
+    TEAM_ORDER.forEach(function (name) {
+      if (name === TEAM_SELF) return;
+      var at = byName[name] ? byName[name].at : 0;
+      m[name] = (at && at > 0) ? at : 0;
+    });
+    return m;
+  }
+  function teamNewNamesFrom(seen, byName) {
+    var out = [];
+    TEAM_ORDER.forEach(function (name) {
+      if (name === TEAM_SELF) return;
+      var at = byName[name] ? byName[name].at : 0;
+      if (at > teamSeenAt(seen, name)) out.push(name);
+    });
+    return out;
+  }
+  function teamSeenAdvance(seen, byName) {
+    var m = {};
+    TEAM_ORDER.forEach(function (name) {
+      if (name === TEAM_SELF) return;
+      var prev = teamSeenAt(seen, name);
+      var at = byName[name] ? byName[name].at : 0;
+      m[name] = Math.max(prev, at > 0 ? at : 0);
+    });
+    return m;
+  }
+  function setTeamBadge(n) {
+    n = (n > 0) ? Math.floor(n) : 0;
+    var b = el('teamBadge');
+    if (b) {
+      if (n > 0) { b.textContent = String(n); b.hidden = false; }
+      else { b.textContent = ''; b.hidden = true; }
+    }
+    var btn = el('teamStatusBtn');
+    if (btn) {
+      btn.classList.toggle('has-team-new', n > 0);
+      btn.setAttribute('aria-label', n > 0 ? ('팀 현황 열기 — 새 접속 ' + n + '명') : '팀 현황 열기');
+    }
+  }
+  function resetTeamBadge() {
+    teamNewNames = [];
+    teamBadgeLastAt = 0;
+    teamBadgeBusy = false;
+    setTeamBadge(0);
+  }
+  // 로그인/홈 진입(force) · visibilitychange(5분 제한) — 조용히 1회 조회
+  function checkTeamBadge(force) {
+    if (!isOwner(currentUser) || !fbDb) return;     // 엄격 가드: 오너 계정이 아니면 조회 자체를 하지 않는다
+    if (teamBadgeBusy) return;
+    var now = Date.now();
+    if (!force && now - teamBadgeLastAt < TEAM_BADGE_EVERY) return;
+    teamBadgeBusy = true;
+    teamBadgeLastAt = now;
+    fbDb.collection('presence').get().then(function (snap) {
+      teamBadgeBusy = false;
+      if (!isOwner(currentUser)) return;
+      var byName = teamPresenceByName(snap);
+      var seen = teamSeenRead();
+      if (!seen || !Object.keys(seen).length) {
+        teamSeenWrite(teamSeenSnapshot(byName));    // 최초 실행: 지금 스냅샷을 기준점으로 (첫날 빨간 점 노이즈 방지)
+        teamNewNames = [];
+      } else {
+        teamNewNames = teamNewNamesFrom(seen, byName);
+      }
+      setTeamBadge(teamNewNames.length);
+    }).catch(function (err) {
+      teamBadgeBusy = false;
+      teamBadgeLastAt = 0;
+      try { console.warn('[v64] team badge read failed', err); } catch (e) {}
+    });
+  }
+  window.__vgTeamBadgeOnHome = function () { try { checkTeamBadge(true); } catch (e) {} };
   function ensureTeamModal() {
     var bd = el('teamStatusBackdrop');
     if (bd) return bd;
@@ -17660,13 +17810,21 @@
     TEAM_ORDER.forEach(function (name) {
       var rec = byName[name] || null;
       var st = teamStatusOf(rec ? rec.at : 0, now);
+      var isNew = teamNewNames.indexOf(name) !== -1;       // v64: 새 접속 동료만 NEW
       var row = document.createElement('div');
-      row.className = 'team-row';
+      row.className = 'team-row' + (isNew ? ' is-new' : '');
       row.setAttribute('data-name', name);
+      var nmCell = document.createElement('span'); nmCell.className = 'team-nmcell';
       var nm = document.createElement('span'); nm.className = 'team-name'; nm.textContent = name;
+      nmCell.appendChild(nm);
+      if (isNew) {
+        var nw = document.createElement('span'); nw.className = 'team-new'; nw.textContent = 'NEW';
+        nw.setAttribute('aria-label', '새 접속');
+        nmCell.appendChild(nw);
+      }
       var badge = document.createElement('span'); badge.className = 'team-badge ' + st.cls; badge.textContent = st.label;
       var ver = document.createElement('span'); ver.className = 'team-ver'; ver.textContent = (rec && rec.ver) ? rec.ver : '-';
-      row.appendChild(nm); row.appendChild(badge); row.appendChild(ver);
+      row.appendChild(nmCell); row.appendChild(badge); row.appendChild(ver);
       list.appendChild(row);
     });
   }
@@ -17682,14 +17840,21 @@
       return;
     }
     fbDb.collection('presence').get().then(function (snap) {
-      var byName = {};
-      snap.forEach(function (doc) {
-        var d = doc.data() || {};
-        if (!d.name) return;
-        byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '' };
-      });
-      renderTeamStatus(byName);
+      if (!isOwner(currentUser)) return;                 // v64: 오너 계정에서만
+      var byName = teamPresenceByName(snap);
+      var seen = teamSeenRead();
+      if (!seen || !Object.keys(seen).length) {
+        teamSeenWrite(teamSeenSnapshot(byName));         // 최초 실행(키 없음): 지금 스냅샷을 기준점으로
+        teamNewNames = [];
+      } else {
+        teamNewNames = teamNewNamesFrom(seen, byName);
+      }
+      renderTeamStatus(byName);                          // 새 접속 동료 행에 NEW 배지
       if (btn) btn.textContent = '↻ 새로고침';
+      // v64 자동 확인 처리: NEW 를 띄운 뒤 지금 본 값으로 기준을 올리고 홈 배지(#teamBadge)를 바로 숨긴다
+      teamSeenWrite(teamSeenAdvance(teamSeenRead(), byName));
+      teamNewNames = [];
+      setTeamBadge(0);
     }).catch(function (err) {
       try { console.warn('[v47] team status read failed', err); } catch (e) {}
       var l = el('teamList');
