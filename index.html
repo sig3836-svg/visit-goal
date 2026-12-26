@@ -645,6 +645,7 @@
   .home-tile-notices .home-tile-ico { background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%); color: #FFFFFF; }
   .home-tile-special .home-tile-ico { background: linear-gradient(145deg, #FB923C 0%, #E11D48 100%); color: #FFFFFF; }
   .home-tile-teamcal .home-tile-ico { background: linear-gradient(145deg, #2DD4BF 0%, #0E7490 100%); color: #FFFFFF; }
+  .home-tile-ref .home-tile-ico { background: linear-gradient(145deg, #FBBF24 0%, #B45309 100%); color: #FFFFFF; }
   .home-tile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; width: 100%; margin-bottom: 4px; }
   .home-tile-top .home-tile-ico { margin-bottom: 0; }
   .home-tile-badge {
@@ -2768,6 +2769,7 @@
   .home-tile-teamcal .home-tile-ico { background: linear-gradient(145deg, #2DD4BF 0%, #0891B2 100%); }
   .home-tile-route .home-tile-ico { background: linear-gradient(145deg, #A3E635 0%, #4D7C0F 100%); }
   .home-tile-contract .home-tile-ico { background: linear-gradient(145deg, #818CF8 0%, #4338CA 100%); }
+  .home-tile-ref .home-tile-ico { background: linear-gradient(145deg, #FBBF24 0%, #B45309 100%); }
   .home-tile-big {
     display: block; max-width: 100%; margin-top: 1px;
     font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
@@ -5574,6 +5576,122 @@
     html.bigtext.compact-mode body[data-tab="route"] .rt-edit-pill { font-size: 11px; padding: 0 4px; }
     html.bigtext:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { font-size: 11px; padding: 0 3px; }
   }
+  /* =========================================================================
+     v58: 📚 참고 자료 (#panelRef) — 탭별 현장 참고 자료 + 위탁매장 정보(#panelCodes) 맨 아래 매장 등록 버튼
+     ========================================================================= */
+  body[data-tab="ref"] {
+    --accent-fill: var(--amber-tab); --accent-ink: var(--amber-tab-ink);
+    --accent-soft: var(--amber-off); --accent-soft-ink: var(--amber-off-ink);
+    --accent-strong: var(--amber-strong); --accent-bright: var(--amber-bright);
+    --accent-seg: var(--seg-on-amber); --accent-seg-ink: #FFFFFF;
+  }
+  .ref-head { display: flex; align-items: center; gap: 8px; margin: 2px 2px 10px; min-width: 0; }
+  .ref-head-ico { flex: none; width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #FBBF24 0%, #B45309 100%); color: #FFFFFF; box-shadow: 0 3px 8px rgb(0 0 0 / .18); }
+  .ref-head-ico .glyph { width: 20px; height: 20px; }
+  .ref-head-title { flex: none; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+  .ref-head-sub { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ref-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 4px; margin: 0 0 10px;
+    background: var(--track); border-radius: 16px; }
+  .ref-tabs .ref-tab { min-width: 0; min-height: 46px; padding: 0 3px; border-radius: 12px; font-size: clamp(13px, 3.7vw, 15px); letter-spacing: -0.03em; }
+  html.compact-mode .ref-tabs .ref-tab { min-height: 44px; font-size: 13px; }
+  html.bigtext .ref-tabs .ref-tab { font-size: 12.5px; }
+  .ref-pane { min-width: 0; }
+  .ref-colors-bar { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .ref-search { width: 100%; }
+  .ref-img-open { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 46px; padding: 0 10px;
+    border: 1.5px solid var(--rule); border-radius: 13px; background: var(--card); color: var(--text);
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
+  .ref-img-open:active { transform: scale(.985); background: var(--fill); }
+  .ref-img-open:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .ref-subcap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 3px 6px; }
+  .ref-subcap-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+  .ref-subcap-count { font-size: 13px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+  .ref-color-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ref-color-cell { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 46px; padding: 6px 9px;
+    border: 1.5px solid var(--box-border); border-radius: 12px; background: var(--card); color: var(--text); }
+  .ref-code { flex: none; min-width: 38px; padding: 3px 2px; border-radius: 8px; background: var(--fill); color: var(--text);
+    text-align: center; font-size: 16px; font-weight: 900; line-height: 1.2; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .ref-cname { flex: 1 1 auto; min-width: 0; font-size: clamp(14.5px, 4vw, 17px); font-weight: 800; line-height: 1.18; letter-spacing: -0.03em;
+    color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+  html.compact-mode .ref-color-grid { gap: 5px; }
+  html.compact-mode .ref-color-cell { min-height: 40px; padding: 4px 7px; gap: 6px; border-radius: 10px; }
+  html.compact-mode .ref-code { min-width: 33px; font-size: 14px; }
+  html.compact-mode .ref-cname { font-size: 13.5px; }
+  html.bigtext .ref-cname { font-size: 13.5px; }
+  .ref-note { margin: 0 3px 8px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .ref-notice { padding: 0; overflow: hidden; }
+  .ref-notice + .ref-notice { margin-top: 8px; }
+  .ref-notice-head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%;
+    min-height: 60px; padding: 11px 42px 11px 13px; border: 0; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+  .ref-notice-head:active { background: var(--fill); }
+  .ref-notice-head:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+  .ref-notice-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .ref-notice-tag { flex: none; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    background: var(--blue-off); color: var(--blue-off-ink); font-size: 12.5px; font-weight: 900; letter-spacing: -0.01em; }
+  .ref-notice-name { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
+  .ref-notice-meta { font-size: 14.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
+  .ref-notice-chev { position: absolute; right: 12px; top: 50%; width: 22px; height: 22px; color: var(--quiet); transform: translateY(-50%); transition: transform 160ms ease-out; }
+  .ref-notice.is-open .ref-notice-chev { transform: translateY(-50%) rotate(180deg); }
+  .ref-notice-body { padding: 2px 12px 12px; border-top: 1px solid var(--rule); }
+  .ref-codes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 10px 0; }
+  .ref-code-chip { display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 2px 4px; border-radius: 8px;
+    background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html.compact-mode .ref-code-chip { min-height: 30px; font-size: 11.5px; }
+  .ref-copy-all { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 50px; padding: 0 8px;
+    border: 0; border-radius: 13px; background: var(--accent-fill); color: var(--accent-ink); font-size: 16px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; }
+  .ref-copy-all span { font-size: 13.5px; font-weight: 800; opacity: .9; }
+  .ref-copy-all:active { transform: scale(.985); filter: brightness(.95); }
+  .ref-copy-all:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+  .ref-notice-foot { margin-top: 7px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .ref-link-card { padding: 14px 14px 13px; }
+  .ref-link-title { font-size: 17.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; color: var(--text); word-break: keep-all; }
+  .ref-link-desc { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--quiet); }
+  .ref-link-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+  .ref-link-go, .ref-link-copy { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 50px; padding: 0 5px;
+    border-radius: 13px; font-size: clamp(13.5px, 3.8vw, 15px); font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; text-decoration: none; cursor: pointer; }
+  .ref-link-go { border: 0; background: var(--accent-fill); color: var(--accent-ink); }
+  .ref-link-copy { border: 1.5px solid var(--rule); background: var(--card); color: var(--text); }
+  .ref-link-go:active, .ref-link-copy:active { transform: scale(.98); }
+  .ref-link-go:focus-visible, .ref-link-copy:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .ref-foot { margin: 14px 4px 0; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+
+  /* 색상코드표 이미지 모달 */
+  .ref-img-modal { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .ref-img-scroll { overflow: auto; -webkit-overflow-scrolling: touch; padding: 3px; border-radius: 12px; border: 1px solid var(--b3-tile-border); background: #FFFFFF; }
+  .ref-img { display: block; width: 100%; height: auto; }
+  .ref-img-scroll.is-zoom .ref-img { width: 210%; max-width: none; }
+  .ref-img-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ref-img-save, .ref-img-close { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 48px; padding: 0 6px;
+    border: 0; border-radius: 13px; font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .ref-img-save { background: var(--amber-tab); color: var(--amber-tab-ink); }
+  .ref-img-close { background: var(--fill); color: var(--text); }
+  .ref-img-save:active, .ref-img-close:active { transform: scale(.98); }
+  .ref-img-save:focus-visible, .ref-img-close:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .ref-img-cap { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  body.modal-subnav #refImgBackdrop .sheet-modal { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+  /* 위탁매장 정보(#panelCodes) 맨 아래 — 매장 정보 등록 · 가결산 입력 전체 폭 카드 버튼 */
+  .ref-bulk-entry { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; margin: 16px 0 4px; padding: 10px 12px 10px 13px;
+    border: 0; border-radius: 16px; background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color: #FFFFFF;
+    box-shadow: 0 4px 14px rgb(37 99 235 / .30); text-align: left; cursor: pointer;
+    transition: transform 120ms ease-out, filter 140ms ease-out; }
+  .ref-bulk-entry:active { transform: scale(.985); filter: brightness(.95); }
+  .ref-bulk-entry:focus-visible { outline: 3px solid var(--blue-strong); outline-offset: 2px; }
+  .ref-bulk-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: rgb(255 255 255 / .20); }
+  .ref-bulk-ico .glyph { width: 21px; height: 21px; color: #FFFFFF; }
+  .ref-bulk-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .ref-bulk-title { font-size: clamp(15.5px, 4.3vw, 17px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.22; word-break: keep-all; }
+  .ref-bulk-sub { font-size: 12.5px; font-weight: 700; color: rgb(255 255 255 / .88); line-height: 1.25; word-break: keep-all; }
+  .ref-bulk-chev { flex: none; width: 20px; height: 20px; transform: rotate(-90deg); color: #FFFFFF; }
+  html.compact-mode .ref-bulk-entry { min-height: 54px; padding: 7px 10px 7px 11px; gap: 8px; }
+  html.compact-mode .ref-bulk-ico { width: 34px; height: 34px; border-radius: 10px; }
+  html.compact-mode .ref-bulk-title { font-size: 15px; }
+  html.compact-mode .ref-bulk-sub { font-size: 11.5px; }
+  @media (min-width: 800px) {
+    .ref-head, .ref-foot, .ref-tabs, .ref-body { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .ref-bulk-entry { max-width: 640px; margin: 16px auto 4px; }
+  }
 </style>
 </head>
 <body data-tab="home">
@@ -5587,6 +5705,7 @@
   <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="glyph-bulk" viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h6M18 15v6M15 18h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M12 6.4C10.3 5.1 8 4.7 4 4.9v13.2c4-.2 6.3.2 8 1.5 1.7-1.3 4-1.7 8-1.5V4.9c-4-.2-6.3.2-8 1.5zM12 6.4v13.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8 8.4 8.4 0 1 0 20.2 14.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="glyph-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -5763,10 +5882,10 @@
           <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         </span>
       </button>
-      <button class="home-tile home-tile-bulk" id="homeBulk" type="button">
+      <button class="home-tile home-tile-ref" id="homeRef" type="button">
         <span class="home-tile-top">
-          <span class="home-tile-title">매장 정보 등록</span>
-          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg></span>
+          <span class="home-tile-title">참고 자료</span>
+          <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg></span>
         </span>
       </button>
     </div>
@@ -5948,12 +6067,46 @@
     </div>
     <div class="card empty-card code-empty-card" id="codeEmptyState" hidden>
       <div class="empty-title">아직 등록된 매장이 없어요</div>
-      <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 홈의 <b>매장 정보 등록</b>에 붙여넣으면 한 번에 들어가요!</div>
+      <div class="empty-desc">ERP에서 매장명·코드·비번을 복사해 이 화면 맨 아래 <b>📥 매장 정보 등록 · 가결산 입력</b>에 붙여넣으면 한 번에 들어가요!</div>
       <button class="empty-go" id="emptyGoBulk" type="button">매장 정보 등록으로 가기</button>
     </div>
     <div class="code-list" id="codeList" aria-label="매장 코드·비밀번호·계약 정보"></div>
     <div class="empty" id="codeEmpty" hidden>검색 결과가 없어요</div>
     <div class="code-note" id="codeNote">매장을 탭하면 코드·비밀번호·계약 정보를 크게 볼 수 있어요.</div>
+    <!-- v58: 매장 정보 등록은 위탁매장 정보 화면 맨 아래 큰 전체 폭 버튼으로 이동 (#panelBulk 기능 그대로) -->
+    <button class="ref-bulk-entry" id="codesBulkEntry" type="button">
+      <span class="ref-bulk-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-bulk"></use></svg></span>
+      <span class="ref-bulk-text">
+        <span class="ref-bulk-title">📥 매장 정보 등록 · 가결산 입력</span>
+        <span class="ref-bulk-sub">최초 등록 · ERP/엑셀 붙여넣기 · 가결산 추가</span>
+      </span>
+      <svg class="glyph ref-bulk-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+    </button>
+  </section>
+
+  <section class="panel" id="panelRef" role="region" aria-label="참고 자료" hidden>
+    <div class="ref-head">
+      <span class="ref-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg></span>
+      <span class="ref-head-title">참고 자료</span>
+      <span class="ref-head-sub">현장에서 바로 보는 표 · 안내</span>
+    </div>
+    <div class="ref-tabs" id="refTabs" role="group" aria-label="참고 자료 분류"></div>
+    <div class="ref-body" id="refBody">
+      <div class="ref-pane" id="refPaneColors" role="region" aria-label="색상코드표"></div>
+      <div class="ref-pane" id="refPaneReturns" role="region" aria-label="반품 안내" hidden></div>
+      <!-- 바코드·장비 탭 — 새 영상·자료는 이 카드 + REF_TABS.equip.items 를 함께 추가 (영상 링크는 파일에 직접 적은 <a href>여야 미니앱에서 열려요) -->
+      <div class="ref-pane" id="refPaneEquip" role="region" aria-label="바코드 · 장비" hidden>
+        <div class="card ref-link-card">
+          <div class="ref-link-title">바코드 라벨 프린터 — 리본(심) 교체 방법</div>
+          <div class="ref-link-desc">매장 매니저님 전달용 쇼츠 영상</div>
+          <div class="ref-link-acts">
+            <a class="ref-link-go" href="https://youtube.com/shorts/lmI25RAKoos" target="_blank" rel="noopener">▶ 영상 바로 보기</a>
+            <button class="ref-link-copy" type="button" data-ref-copytext="equip-ribbon">📋 카톡 링크 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ref-foot">※ 추가 참고 표·사진을 올리실 때는 피클(머니)에게 보내 주시면 여기에 계속 쌓아 드려요.</div>
   </section>
 
   <section class="panel" id="panelBulk" role="region" aria-label="매장 정보 등록" hidden>
@@ -6735,6 +6888,26 @@
   </div>
 </div>
 
+<!-- v58: 참고 자료 — N.CAT 색상코드표 이미지 보기/저장 -->
+<div class="modal-backdrop sheet-backdrop" id="refImgBackdrop" hidden>
+  <div class="sheet-modal ref-img-modal" role="dialog" aria-modal="true" aria-labelledby="refImgTitle">
+    <div class="form-head">
+      <div class="form-title" id="refImgTitle">N.CAT 색상코드표 (75종)</div>
+      <button class="form-close" id="refImgCloseX" type="button" aria-label="색상코드표 이미지 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="ref-img-scroll" id="refImgShot" title="탭하면 크게 보기">
+      <img class="ref-img" id="refImg" src="ref/ncat-colors-75.png" alt="N.CAT 색상코드표 75종 — 코드별 색상명 표" loading="lazy">
+    </div>
+    <div class="ref-img-acts">
+      <a class="ref-img-save" id="refImgSave" href="ref/ncat-colors-75.png" download="N.CAT_색상코드표_75종.png">PNG로 저장</a>
+      <button class="ref-img-close" id="refImgClose" type="button">닫기</button>
+    </div>
+    <div class="ref-img-cap">이미지를 길게 눌러 저장할 수도 있어요.</div>
+  </div>
+</div>
+
 <nav class="sub-back" id="subBack" aria-label="화면 이동" hidden>
   <button class="sub-back-btn" id="subBackBtn" type="button" aria-label="이전 화면으로 돌아가기">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-back"></use></svg>
@@ -7115,7 +7288,7 @@
         <summary class="manual-sum"><span class="manual-num">1</span><span class="manual-sum-t">매장 정보 등록 (최초 1회)</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
         <div class="manual-body">
           <ul>
-            <li>홈 <b>매장 정보 등록</b> 타일 → <b>1. 등록 방식</b>에서 <b>기존 목록에 추가 · 병합</b>(기본) 또는 <b>새로 덮어쓰기</b>를 골라요.</li>
+            <li>홈 <b>위탁매장 정보</b> 맨 아래 <b>📥 매장 정보 등록 · 가결산 입력</b> 버튼 → <b>1. 등록 방식</b>에서 <b>기존 목록에 추가 · 병합</b>(기본) 또는 <b>새로 덮어쓰기</b>를 골라요.</li>
             <li><b>2. 매장 목록 붙여넣기</b>에 엑셀 · ERP · 카톡 표를 그대로 붙여넣어요. 한 줄에 매장 하나, 맨 앞에 <b>매장명 (호점명)</b>이 필수예요.</li>
             <li>함께 넣을 수 있는 항목: <b>매장코드 · 비밀번호</b>, <b>계약 시작일 · 종료일 · 수수료(%)</b>, <b>월 매출 · 본사 · 매니저</b>(실적표).</li>
             <li>붙여넣으면 <b>N줄 인식됨</b>과 <b>미리보기</b>가 떠요 → 확인 후 <b>기존 목록에 추가 · 병합하기</b>.</li>
@@ -7201,7 +7374,19 @@
             <li>홈 <b>위탁매장 정보</b> 타일 → 검색창에 매장명 · 코드 · 수수료 검색.</li>
             <li><b>기본순 / 계약 만료순</b> 정렬. <b>계약 만료순</b>에서는 카드에 만료 <b>D-day</b>가 보여요.</li>
             <li>카드를 누르면 상세: <b>매장코드 · 비밀번호 · 계약 정보 · 월 매출 · 본사 · 매니저</b> → <b>전체 복사하기</b> · <b>정보 수정</b> · <b>닫기</b>.</li>
+            <li>맨 아래 큰 <b>📥 매장 정보 등록 · 가결산 입력</b> 버튼 → 최초 등록 · 가결산을 한 번에 붙여넣어요.</li>
             <li><b>+ 추가</b>로 매장을 직접 추가해요.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="manual-item">
+        <summary class="manual-sum"><span class="manual-num">9</span><span class="manual-sum-t">참고 자료</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
+        <div class="manual-body">
+          <ul>
+            <li>홈 <b>참고 자료</b> 타일 → 위쪽 <b>분류 탭</b>(색상코드표 · 반품 안내 · 바코드 · 장비)으로 나뉘어 있어요.</li>
+            <li><b>색상코드표</b>: 검색창에 코드(<b>08</b>) 또는 색상(<b>네이비</b>)을 넣으면 75종 중 바로 찾아요. <b>이미지로 보기 / 저장</b>으로 코드표 이미지도 볼 수 있어요.</li>
+            <li><b>반품 안내</b>: N.CAT 공지별 반품 카드를 누르면 상품코드가 펼쳐지고, <b>전체 복사</b>로 코드를 한 번에 복사해요.</li>
+            <li><b>바코드 · 장비</b>: 매장 매니저님 전달용 영상은 <b>영상 바로 보기</b>, 카톡으로 보낼 땐 <b>카톡 링크 복사</b>.</li>
           </ul>
         </div>
       </details>
@@ -10592,7 +10777,7 @@
   function setTab(tab) {
     if (tab === 'stores') { setGoalView('stores'); tab = 'goal'; }
     else if (tab === 'calc') { setGoalView('calc'); tab = 'goal'; }
-    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial'), contract: $('panelContract'), route: $('panelRoute'), teamcal: $('panelTeamCal') };
+    var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), ref: $('panelRef'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial'), contract: $('panelContract'), route: $('panelRoute'), teamcal: $('panelTeamCal') };
     if (!panels[tab]) tab = 'home';
     var prevTab = state.tab || 'home';
     if (navPushing && prevTab !== tab) {
@@ -10605,7 +10790,7 @@
     }
     state.tab = tab;
     Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab; });
-    var tiles = { goal: $('homeGoal'), route: $('homeRoute'), codes: $('homeCodes'), bulk: $('homeBulk'), notices: $('homeNotices'), special: $('homeSpecial'), contract: $('homeContract'), teamcal: $('homeTeamCal') };
+    var tiles = { goal: $('homeGoal'), route: $('homeRoute'), codes: $('homeCodes'), ref: $('homeRef'), notices: $('homeNotices'), special: $('homeSpecial'), contract: $('homeContract'), teamcal: $('homeTeamCal') };
     Object.keys(tiles).forEach(function (k) {
       if (!tiles[k]) return;
       var on = k === tab;
@@ -10614,7 +10799,7 @@
     });
     document.body.setAttribute('data-tab', tab);
     // v31: 헤더에 현재 화면 이름 병기 (SV 업무 · 동선 보고)
-    var tabTitle = { home: '', goal: '방문목표', codes: '위탁매장 정보', bulk: '매장 정보 등록', notices: '취합·반품', special: '스페셜 및 반복 업무', contract: '매니저 계약', route: '동선 보고', teamcal: '팀 일정' }[tab] || '';
+    var tabTitle = { home: '', goal: '방문목표', codes: '위탁매장 정보', ref: '참고 자료', bulk: '매장 정보 등록', notices: '취합·반품', special: '스페셜 및 반복 업무', contract: '매니저 계약', route: '동선 보고', teamcal: '팀 일정' }[tab] || '';
     var appCur = $('appNameCur');
     if (appCur) { appCur.textContent = tabTitle ? '· ' + tabTitle : ''; appCur.hidden = !tabTitle; }
     hideSnack();
@@ -10627,12 +10812,13 @@
     if (tab === 'route') rtRenderAll();
     if (tab === 'teamcal') onTeamCalOpen();
     if (tab === 'home') renderHome();
+    if (tab === 'ref') renderRef();
     // v47: 로그인 후 홈에 들어오면 아직 안 본 버전의 업데이트 안내를 한 번 띄운다 (함수는 공개 웹 인증 스크립트가 정의)
     if (tab === 'home') { try { if (typeof window.__vgMaybeShowWhatsNew === 'function') window.__vgMaybeShowWhatsNew(); } catch (e) {} }
     if (tab === 'bulk' && $('bulkCount')) { updateBulkCount(); applyBulkHelp(); }
     if (tab === 'goal') setGoalView(state.goalView);
     // v46: 하단 5탭에 없는 화면(팀 일정·스페셜·매니저 계약·매장 정보 등록)도 '홈'을 활성으로
-    var navKey = { home: 'home', goal: 'goal', codes: 'codes', notices: 'notices', route: 'route', teamcal: 'home', special: 'home', contract: 'home', bulk: 'home' }[tab] || '';
+    var navKey = { home: 'home', goal: 'goal', codes: 'codes', notices: 'notices', route: 'route', teamcal: 'home', special: 'home', contract: 'home', bulk: 'home', ref: 'home' }[tab] || '';
     Array.prototype.forEach.call(document.querySelectorAll('#homeTabbar .htb'), function (b) {
       var on = b.getAttribute('data-nav') === navKey;
       b.classList.toggle('is-active', on);
@@ -10664,6 +10850,7 @@
     if (modalBoxOpen('tplBackdrop')) return { aria: '문구 등록 창 닫기', action: 'tpl-close' };
     if (modalBoxOpen('tcA4Backdrop')) return { aria: 'A4 달력 미리보기 닫기', action: 'tca4-close' };
     if (modalBoxOpen('tcTblBackdrop')) return { aria: 'A4 일정표 닫기', action: 'tctbl-close' };
+    if (modalBoxOpen('refImgBackdrop')) return { aria: '색상코드표 이미지 닫기', action: 'refimg-close' };
     if (tab === 'home') return null;
     if (tab === 'notices' && ntc && ntc.openId) return { aria: '목록으로 돌아가기', action: 'list' };
     if (tab === 'goal' && state.goalView === 'calc') return { aria: '매장별 달성율로 뒤로 가기', action: 'goal-stores' };
@@ -10673,7 +10860,7 @@
     var bar = $('subBack');
     if (!bar) return;
     var sheetOpen = ntcSheetOpen();
-    var subModal = modalBoxOpen('codeModal') || modalBoxOpen('formBackdrop') || modalBoxOpen('tplBackdrop') || modalBoxOpen('firstRunBackdrop') || modalBoxOpen('manualBackdrop') || modalBoxOpen('tcA4Backdrop') || modalBoxOpen('tcTblBackdrop');
+    var subModal = modalBoxOpen('codeModal') || modalBoxOpen('formBackdrop') || modalBoxOpen('tplBackdrop') || modalBoxOpen('firstRunBackdrop') || modalBoxOpen('manualBackdrop') || modalBoxOpen('tcA4Backdrop') || modalBoxOpen('tcTblBackdrop') || modalBoxOpen('refImgBackdrop');
     document.body.classList.toggle('modal-subnav', subModal);
     var modalOpen = document.body.classList.contains('modal-open');
     var st = subBackGet();
@@ -10716,6 +10903,7 @@
     if (st.action === 'tpl-close') { closeTplMgr(); return; }
     if (st.action === 'tca4-close') { closeTcA4(); return; }
     if (st.action === 'tctbl-close') { closeTcTbl(); return; }
+    if (st.action === 'refimg-close') { closeRefImg(); return; }
     if (st.action === 'manual-close') { closeManual(true); return; }
     if (st.action === 'firstrun-close') { closeFirstRunGuide(true); return; }
     if (st.action === 'list') {
@@ -10748,6 +10936,7 @@
       if (modalBoxOpen('tplBackdrop')) closeTplMgr();
       if (modalBoxOpen('tcA4Backdrop')) closeTcA4();
       if (modalBoxOpen('tcTblBackdrop')) closeTcTbl();
+      if (modalBoxOpen('refImgBackdrop')) closeRefImg();
       if (modalBoxOpen('firstRunBackdrop')) closeFirstRunGuide(false);
       if (modalBoxOpen('manualBackdrop')) closeManual(false);
       setTab('home');
@@ -10759,7 +10948,7 @@
   $('homeGoal').addEventListener('click', function () { setGoalView('stores'); setTab('goal'); });
   $('homeRoute').addEventListener('click', function () { openRoute(); });
   $('homeCodes').addEventListener('click', function () { setTab('codes'); });
-  $('homeBulk').addEventListener('click', function () { openBulk(); });
+  $('homeRef').addEventListener('click', function () { setTab('ref'); });
   // v33: 첫 진입 [중요] 박스 · 상세 안내 모달 · 메뉴별 사용 설명서 (열 때만 표시 · 저장값 키 추가 없음)
   $('firstRunBox').addEventListener('click', function () { openFirstRunGuide(this); });
   $('firstRunGo').addEventListener('click', function () { closeFirstRunGuide(false); openBulk(); });
@@ -11805,6 +11994,223 @@
     bulkHelpOpen = null;   // v31 A6: 매장이 있으면 사용법 접힘으로 시작
     setTab('bulk');
   }
+
+  // =========================================================================
+  // v58: 📚 참고 자료 (#panelRef) — REF_TABS 데이터 배열로 탭별 현장 자료를 계속 추가
+  // ⚠ 공개 웹(GitHub Pages)에도 그대로 올라가는 자료 → 팀 전체 공유 가능한 내용만 넣어요.
+  //    (매출·수수료·개인정보 등 금지. 새 자료는 REF_TABS · 아래 팬에 쌓아요.)
+  // =========================================================================
+  // 75종 색상코드 — 순서 그대로(00→99→A0). 원본 표 순서 유지용 배열 + 빠른 조회용 맵
+  var REF_COLOR_PAIRS = [["00","블랙"],["01","화이트"],["02","아이보리"],["03","레드"],["04","오렌지"],["05","옐로우"],["06","그린"],["07","블루"],["08","네이비"],["09","바이올렛"],["10","와인"],["11","골드"],["12","실버"],["13","로즈골드"],["14","푸치시아"],["15","브라운"],["16","핑크"],["17","카키"],["18","그레이"],["19","스카이블루"],["20","아쿠아"],["21","라이트그레이"],["22","라이트핑크"],["23","다크그레이"],["24","베이지"],["25","스킨"],["26","다크 브라운"],["27","라이트브라운"],["28","민트"],["29","크리스탈"],["30","옐로위시그린"],["31","머스타드"],["32","오트밀"],["33","코코아"],["34","블루그린"],["35","혼합"],["36","AB"],["37","펄"],["38","블렉니켈"],["40","라이트퍼플"],["41","블랙다이아"],["43","피치"],["44","딥 그린"],["45","플러쉬 그린"],["46","제트블랙"],["48","투명"],["49","퍼플"],["50","랜덤"],["51","커피색"],["52","살구색"],["53","원실버"],["54","다크레드"],["55","진청"],["56","연청"],["57","중청"],["58","인디핑크"],["59","호피"],["60","카멜"],["61","다크 바이올렛"],["63","라이트옐로우"],["64","레드오렌지"],["65","블랙믹스"],["66","핑크믹스"],["69","엔틱골드"],["70","핫핑크"],["72","라이트베이지"],["74","무지개"],["75","다크베이지"],["79","로지브라운"],["81","오션블루"],["83","크림"],["84","오로라"],["88","혼합구성"],["99","컬러없음"],["A0","믹스"]];
+  var REF_COLOR_MAP = {};
+  REF_COLOR_PAIRS.forEach(function (p) { REF_COLOR_MAP[p[0]] = p[1]; });
+
+  var REF_TABS = [
+    { id: 'colors', label: '색상코드표', type: 'colors', title: 'N.CAT 색상코드표', placeholder: '코드(08) 또는 색상(네이비) 검색' },
+    { id: 'returns', label: '반품 안내', type: 'returns',
+      note: 'N.CAT 본사 공지 사진 2건에서 뽑은 위탁 반품 목록이에요. 카드를 누르면 상품코드가 펼쳐져요.',
+      items: [
+        { id: 'ret-1008', tag: '10/08 공지', name: '판매 부진 반품', due: '2026-10-23 (금)', note: '본사 도착분', codes: ["1078C363","1078D259","1078D260","1078E079","1078E085","1078E095","1078E103","1078G002","1078G003","1114F020","1114F156","1114F157","1411D026","1300G001","1300G007","1300G008","1300G014","1300G015","1300G016","1300G147","1300G151","1300G191","1300G192","1300G199","1300G200","1300G201","1300G202","1300G203","1300G223","1435G072","1435G116","1435G117","1435G122","1435G127","1435G138","1435G139","1435G140","1435G074","1435G075","1435G128","1435G153","1435G155"] },
+        { id: 'ret-1126', tag: '11/26 공지', name: '완구 반품', due: '2026-12-04 (금)', note: '본사 도착분', codes: ["1069E007","1078E097","1078E098","1078E100","1078E121","1078E126","1078E127","1078E128","1078E129","1078E130","1078E131","1078E135","1078E136","1078E137","1078E138","1078E139","1078E140","1078E141","1078E142","1078E145","1078E146","1078E147","1078E148","1078E154","1078E155","1078E157","1078E158","1078E159","1078E163","1078E168","1078F001","1078F002","1078F003","1078F005","1078F053","1078F055","1078F056","1078F057","1078F058","1078F059","1078F060","1078F061","1078F062","1078F067","1078F068","1078F069","1078G007","1300F628","1300G013","1300G017","1300G018","1300G019","1300G020","1300G021","1300G022","1300G145","1300G148","1300G209","1435E011","1435F025","1435F064","1435F065","1435F066","1435F067","1435F068","1435F069","1435F070","1435F074","1435F077","1435G103","1435G104","1435G105"] }
+      ] },
+    { id: 'equip', label: '바코드 · 장비', type: 'equip',
+      items: [
+        { id: 'equip-ribbon', title: '바코드 라벨 프린터 — 리본(심) 교체 방법', desc: '매장 매니저님 전달용 쇼츠 영상',
+          url: 'https://youtube.com/shorts/lmI25RAKoos',
+          shareText: '바코드 라벨 프린터 리본 교체 방법\nhttps://youtube.com/shorts/lmI25RAKoos' }
+      ] }
+  ];
+
+  var refState = { tab: 'colors', query: '', open: {}, inited: false };
+
+  function refEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function refFindTab(id) {
+    for (var i = 0; i < REF_TABS.length; i++) if (REF_TABS[i].id === id) return REF_TABS[i];
+    return REF_TABS[0];
+  }
+  function refFindItem(tab, id) {
+    var items = (tab && tab.items) || [];
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+    return null;
+  }
+  function refColorEntries() {
+    return REF_COLOR_PAIRS.map(function (p) { return { code: p[0], name: p[1] }; });
+  }
+  function refInitTabs() {
+    if (refState.inited) return;
+    refState.inited = true;
+    var host = $('refTabs');
+    if (host) {
+      host.innerHTML = REF_TABS.map(function (t) {
+        return '<button class="goal-pill ref-tab" type="button" data-ref-tab="' + t.id + '" aria-pressed="false">' + refEsc(t.label) + '</button>';
+      }).join('');
+    }
+    var panel = $('panelRef');
+    if (panel) panel.addEventListener('click', refOnClick);
+  }
+  function refOnClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var tb = t.closest('[data-ref-tab]');
+    if (tb) { refState.tab = tb.getAttribute('data-ref-tab'); renderRef(); return; }
+    var tg = t.closest('[data-ref-toggle]');
+    if (tg) {
+      var id = tg.getAttribute('data-ref-toggle');
+      refState.open[id] = !refState.open[id];
+      renderRef();
+      return;
+    }
+    var cp = t.closest('[data-ref-copy]');
+    if (cp) {
+      var tab = refFindTab(refState.tab);
+      var it = refFindItem(tab, cp.getAttribute('data-ref-copy'));
+      if (!it) return;
+      copyText(it.codes.join('\n')).then(function (ok) {
+        snack(ok ? it.tag + ' 반품 상품코드 ' + it.codes.length + '개를 복사했어요!' : '복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.');
+      });
+      return;
+    }
+    var ct = t.closest('[data-ref-copytext]');
+    if (ct) {
+      var it2 = refFindItem(refFindTab('equip'), ct.getAttribute('data-ref-copytext'));
+      if (!it2) return;
+      copyText(it2.shareText || (it2.title + '\n' + it2.url)).then(function (ok) {
+        snack(ok ? '링크를 복사했어요!' : '링크를 복사하지 못했어요. 영상 바로 보기를 눌러 주세요.');
+      });
+      return;
+    }
+  }
+  function applyRefColorFilter() {
+    var q = String(refState.query || '').trim().toLowerCase().replace(/\s+/g, '');
+    var cards = document.querySelectorAll('#refColorGrid .ref-color-cell');
+    var shown = 0;
+    Array.prototype.forEach.call(cards, function (el) {
+      var code = (el.getAttribute('data-code') || '').toLowerCase();
+      var name = (el.getAttribute('data-name') || '').toLowerCase().replace(/\s+/g, '');
+      var hit = !q || code.indexOf(q) >= 0 || name.indexOf(q) >= 0;
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    var grid = $('refColorGrid'), empty = $('refColorEmpty'), cnt = $('refColorCount');
+    if (grid) grid.hidden = shown === 0;
+    if (empty) empty.hidden = shown !== 0;
+    if (cnt) cnt.textContent = (q ? shown + ' / ' : '') + REF_COLOR_PAIRS.length + '종';
+  }
+  function renderRefColors(tab) {
+    var host = $('refPaneColors');
+    if (!host) return;
+    var list = refColorEntries();
+    var cells = list.map(function (r) {
+      return '<div class="ref-color-cell" role="listitem" data-code="' + refEsc(r.code) + '" data-name="' + refEsc(r.name) + '">' +
+        '<span class="ref-code">' + refEsc(r.code) + '</span><span class="ref-cname">' + refEsc(r.name) + '</span></div>';
+    }).join('');
+    host.innerHTML =
+      '<div class="ref-colors-bar">' +
+        '<input class="ref-search code-search" id="refColorSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + refEsc(tab.placeholder || '코드 또는 색상 검색') + '" aria-label="색상코드 또는 색상명 검색">' +
+        '<button class="ref-img-open" id="refColorImgBtn" type="button"><span aria-hidden="true">🖼️</span> 이미지로 보기 / 저장</button>' +
+      '</div>' +
+      '<div class="ref-subcap"><span class="ref-subcap-title">' + refEsc(tab.title || '색상코드표') + '</span><span class="ref-subcap-count" id="refColorCount"></span></div>' +
+      '<div class="ref-color-grid" id="refColorGrid" role="list" aria-label="색상코드 ' + list.length + '종">' + cells + '</div>' +
+      '<div class="empty" id="refColorEmpty" hidden>검색 결과가 없어요</div>';
+    var inp = $('refColorSearch');
+    if (inp) {
+      inp.value = refState.query || '';
+      inp.addEventListener('input', function () { refState.query = this.value; applyRefColorFilter(); });
+    }
+    var ib = $('refColorImgBtn');
+    if (ib) ib.addEventListener('click', openRefImg);
+    applyRefColorFilter();
+  }
+  function renderRefReturns(tab) {
+    var host = $('refPaneReturns');
+    if (!host) return;
+    var items = tab.items || [];
+    var html = '<div class="ref-note">' + refEsc(tab.note || '') + '</div>';
+    items.forEach(function (it) {
+      var open = !!refState.open[it.id];
+      html +=
+        '<div class="card ref-notice' + (open ? ' is-open' : '') + '" data-ref-notice="' + refEsc(it.id) + '">' +
+          '<button class="ref-notice-head" type="button" data-ref-toggle="' + refEsc(it.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+            '<span class="ref-notice-top"><span class="ref-notice-tag">' + refEsc(it.tag) + '</span><span class="ref-notice-name">' + refEsc(it.name) + '</span></span>' +
+            '<span class="ref-notice-meta">' + refEsc(it.due) + ' 마감 · ' + it.codes.length + '종</span>' +
+            '<svg class="glyph ref-notice-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
+          '</button>' +
+          '<div class="ref-notice-body"' + (open ? '' : ' hidden') + '>' +
+            '<div class="ref-codes" role="list" aria-label="' + refEsc(it.tag) + ' 반품 상품코드">' +
+              it.codes.map(function (c) { return '<span class="ref-code-chip" role="listitem">' + refEsc(c) + '</span>'; }).join('') +
+            '</div>' +
+            '<button class="ref-copy-all" type="button" data-ref-copy="' + refEsc(it.id) + '">📋 전체 복사 <span>(' + it.codes.length + '개)</span></button>' +
+            '<div class="ref-notice-foot">' + refEsc(it.due) + ' 마감 · ' + refEsc(it.note || '') + '</div>' +
+          '</div>' +
+        '</div>';
+    });
+    host.innerHTML = html;
+  }
+  function renderRef() {
+    refInitTabs();
+    var tab = refFindTab(refState.tab);
+    refState.tab = tab.id;
+    Array.prototype.forEach.call(document.querySelectorAll('#refTabs .ref-tab'), function (b) {
+      var on = b.getAttribute('data-ref-tab') === tab.id;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var panes = { colors: $('refPaneColors'), returns: $('refPaneReturns'), equip: $('refPaneEquip') };
+    Object.keys(panes).forEach(function (k) { if (panes[k]) panes[k].hidden = k !== tab.id; });
+    if (tab.type === 'colors') renderRefColors(tab);
+    else if (tab.type === 'returns') renderRefReturns(tab);
+  }
+  function openRefImg() {
+    var bk = $('refImgBackdrop');
+    if (!bk) return;
+    var shot = $('refImgShot'); if (shot) shot.classList.remove('is-zoom');
+    bk.hidden = false;
+    document.body.classList.add('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+  }
+  function closeRefImg() {
+    var bk = $('refImgBackdrop');
+    if (!bk || bk.hidden) return;
+    bk.hidden = true;
+    if (!document.querySelector('.modal-backdrop:not([hidden])')) document.body.classList.remove('modal-open');
+    if (typeof updateSubBack === 'function') updateSubBack();
+  }
+  function saveRefImg(ev) {
+    var a = $('refImgSave');
+    if (!a) return;
+    var href = a.getAttribute('href') || 'ref/ncat-colors-75.png';
+    if (ev) ev.preventDefault();
+    if (typeof fetch !== 'function' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
+      try { var w = window.open(href, '_blank'); if (!w) window.location.href = href; } catch (e) {}
+      return;
+    }
+    fetch(href).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }).then(function (blob) {
+      var u = URL.createObjectURL(blob);
+      var tmp = document.createElement('a');
+      tmp.href = u; tmp.download = 'N.CAT_색상코드표_75종.png';
+      document.body.appendChild(tmp); tmp.click();
+      setTimeout(function () { try { document.body.removeChild(tmp); URL.revokeObjectURL(u); } catch (e) {} }, 4000);
+      snack('이미지 저장을 시작했어요!');
+    }).catch(function () {
+      snack('이미지를 저장하지 못했어요. 이미지를 길게 눌러 저장해 주세요.');
+    });
+  }
+  (function initRefUi() {
+    var bk = $('refImgBackdrop');
+    if (bk) bk.addEventListener('click', function (ev) { if (ev.target === bk) closeRefImg(); });
+    var c1 = $('refImgClose'), c2 = $('refImgCloseX');
+    if (c1) c1.addEventListener('click', closeRefImg);
+    if (c2) c2.addEventListener('click', closeRefImg);
+    var sv = $('refImgSave');
+    if (sv) sv.addEventListener('click', saveRefImg);
+    var shot = $('refImgShot');
+    if (shot) shot.addEventListener('click', function () { shot.classList.toggle('is-zoom'); });
+    var be = $('codesBulkEntry');
+    if (be) be.addEventListener('click', function () { openBulk(); });
+  })();
+
 
   // v31 A6: 매장이 이미 1곳 이상이면 '처음 쓸 때' 사용법 카드를 기본 접힘으로 (0곳이면 펼쳐서 안내)
   var bulkHelpOpen = null;
