@@ -6483,6 +6483,14 @@
   html.compact-mode #teamBadge { top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 10px; }
   html.compact-mode #teamStatusBtn.has-team-new { padding-right: 19px; }
 
+  /* =========================================================================
+     v65 — 박희광님 전용 시크릿 '동료 화면 보기(데모 모드)'
+     · 화면에 버튼·문구 0 — 상단 왼쪽 'SV 업무' 브랜드를 1.2초 안에 3번 연속 탭하면 토글
+     · 토글 상태 localStorage vg_owner_stealth ('1' = 팀 현황·공지 숨김 · '0'/없음 = 기존)
+     · 브랜드 글자는 선택·더블탭 확대를 막아 3연속 탭이 끊기지 않게 한다 (외형 변화 없음)
+     ========================================================================= */
+  .app-name { -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -17379,7 +17387,7 @@
       if (bd && !bd.hidden && typeof vgHolRenderList === 'function') vgHolRenderList();
     } catch (e) {}
   };
-  window.__vgToast = function (m) { try { snack(m, 3400); } catch (e) {} };
+  window.__vgToast = function (m, ms) { try { snack(m, ms || 3400); } catch (e) {} };   // v65: 짧은 토스트용 ms 선택 인자(기존 호출은 그대로 3400)
 
   // ---- init ----
   (function detectBigText() {
@@ -17439,7 +17447,7 @@
   var SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup', K_DIRTY = 'vgc_dirty';
   // v47: vg_last_seen_version 은 기기별 UI 상태 — 클라우드 동기화에서 제외(기기마다 업데이트 안내를 한 번씩 봄)
-  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1, vg_team_seen_map: 1 };   // v64: 팀 현황 '새 접속' 기준점 — 기기별 UI 상태라 클라우드 동기화에서 제외
+  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1, vg_team_seen_map: 1, vg_owner_stealth: 1 };   // v64: 팀 현황 '새 접속' 기준점 — 기기별 UI 상태라 클라우드 동기화에서 제외 · v65: 동료 화면 보기(시크릿) 토글도 기기별 UI 상태
 
   var rawGet = Storage.prototype.getItem;
   var rawSet = Storage.prototype.setItem;
@@ -17464,7 +17472,7 @@
   }
 
   function isSyncKey(k) { return typeof k === 'string' && k.indexOf('vg_') === 0 && !SKIP[k]; }
-  function toast(m) { try { if (typeof window.__vgToast === 'function') window.__vgToast(m); } catch (e) {} }
+  function toast(m, ms) { try { if (typeof window.__vgToast === 'function') window.__vgToast(m, ms); } catch (e) {} }
 
   // ================= v47 =================
   // 1) 업데이트 안내(What's New): vg_last_seen_version !== APP_VERSION 이면 로그인 후 홈에 1회
@@ -17481,6 +17489,10 @@
   var TEAM_SELF = '박희광';                // 본인은 새 접속 카운트에서 제외
   var TEAM_BADGE_EVERY = 5 * 60 * 1000;    // visibilitychange 확인은 5분에 1번만
   var teamBadgeLastAt = 0, teamBadgeBusy = false, teamNewNames = [];
+  // v65: 박희광님 전용 시크릿 '동료 화면 보기(데모 모드)' — 'SV 업무' 3연속 탭으로만 토글 (화면 표시 0)
+  var K_STEALTH = 'vg_owner_stealth';      // '1' = 팀 현황·#teamBadge·공지·모달 숨김(동료 화면과 동일) · '0'/없음 = 기존
+  var STEALTH_TAP_MS = 1200;               // 이 시간 안에 3번 연속 탭
+  var stealthTapCount = 0, stealthTapFirstAt = 0;
 
   // ---------- What's New ----------
   function renderWhatsNew() {
@@ -17599,11 +17611,37 @@
 
   // ---------- 박희광 전용: 팀 현황 버튼 · 창 ----------
   function isOwner(user) { return !!(user && user.uid === OWNER_UID); }
+  // ---------- v65: 박희광님 전용 시크릿 '동료 화면 보기' — 'SV 업무' 브랜드 3연속 탭(1.2초) ----------
+  function stealthIsOn() { return lget(K_STEALTH) === '1'; }
+  function toggleOwnerStealth() {
+    if (!isOwner(currentUser)) return;       // 엄격 가드: 오너 계정에서만
+    var on = !stealthIsOn();
+    lset(K_STEALTH, on ? '1' : '0');         // vg_owner_stealth — SKIP 에 있어 클라우드 동기화 제외
+    applyOwnerUi(currentUser);               // ON: 버튼·배지·모달 전부 제거 · OFF: 다시 생성
+    toast(on ? '동료 화면과 동일하게 숨김' : '관리자 버튼 다시 표시', 1200);   // 아주 짧고 조용한 토스트 1.2초
+  }
+  function wireOwnerStealthTap() {
+    var brand = document.querySelector('.app-head .app-name');
+    if (!brand) return;
+    brand.addEventListener('click', function () {
+      if (!isOwner(currentUser)) return;     // 비오너: 토스트·DOM 변화·로컬스토리지 저장 전부 0
+      var now = Date.now();
+      if (!stealthTapCount || now - stealthTapFirstAt > STEALTH_TAP_MS) {
+        stealthTapCount = 0; stealthTapFirstAt = now;
+      }
+      stealthTapCount++;
+      if (stealthTapCount < 3) return;
+      stealthTapCount = 0; stealthTapFirstAt = 0;
+      toggleOwnerStealth();
+    });
+  }
+  wireOwnerStealthTap();
   function applyOwnerUi(user) {
     var owner = isOwner(user);
     var oldBtn = el('teamStatusBtn');
     var oldNoticeBtn = el('noticeBtn');
-    if (!owner) {
+    if (!owner || stealthIsOn()) {
+      // v65: 오너가 '동료 화면 보기(시크릿)'를 켜 두면 버튼·배지·모달을 만들지도 남기지도 않는다 — 동료 계정과 100% 동일한 화면
       // 다른 계정에서는 버튼·창을 DOM 에 남기지 않는다
       resetTeamBadge();       // v64: 배지 상태도 비운다 (조회·배지 없음)
       if (oldBtn) oldBtn.remove();
