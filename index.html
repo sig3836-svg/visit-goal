@@ -5591,9 +5591,9 @@
   .ref-head-ico .glyph { width: 20px; height: 20px; }
   .ref-head-title { flex: none; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
   .ref-head-sub { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ref-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 4px; margin: 0 0 10px;
+  .ref-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; margin: 0 0 10px;
     background: var(--track); border-radius: 16px; }
-  .ref-tabs .ref-tab { min-width: 0; min-height: 46px; padding: 0 3px; border-radius: 12px; font-size: clamp(13px, 3.7vw, 15px); letter-spacing: -0.03em; }
+  .ref-tabs .ref-tab { min-width: 0; min-height: 46px; padding: 0 6px; border-radius: 12px; font-size: clamp(14.5px, 3.9vw, 16px); letter-spacing: -0.03em; }
   html.compact-mode .ref-tabs .ref-tab { min-height: 44px; font-size: 13px; }
   html.bigtext .ref-tabs .ref-tab { font-size: 12.5px; }
   .ref-pane { min-width: 0; }
@@ -5619,31 +5619,6 @@
   html.compact-mode .ref-code { min-width: 33px; font-size: 14px; }
   html.compact-mode .ref-cname { font-size: 13.5px; }
   html.bigtext .ref-cname { font-size: 13.5px; }
-  .ref-note { margin: 0 3px 8px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
-  .ref-notice { padding: 0; overflow: hidden; }
-  .ref-notice + .ref-notice { margin-top: 8px; }
-  .ref-notice-head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%;
-    min-height: 60px; padding: 11px 42px 11px 13px; border: 0; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
-  .ref-notice-head:active { background: var(--fill); }
-  .ref-notice-head:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
-  .ref-notice-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
-  .ref-notice-tag { flex: none; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
-    background: var(--blue-off); color: var(--blue-off-ink); font-size: 12.5px; font-weight: 900; letter-spacing: -0.01em; }
-  .ref-notice-name { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
-  .ref-notice-meta { font-size: 14.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
-  .ref-notice-chev { position: absolute; right: 12px; top: 50%; width: 22px; height: 22px; color: var(--quiet); transform: translateY(-50%); transition: transform 160ms ease-out; }
-  .ref-notice.is-open .ref-notice-chev { transform: translateY(-50%) rotate(180deg); }
-  .ref-notice-body { padding: 2px 12px 12px; border-top: 1px solid var(--rule); }
-  .ref-codes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 10px 0; }
-  .ref-code-chip { display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 2px 4px; border-radius: 8px;
-    background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  html.compact-mode .ref-code-chip { min-height: 30px; font-size: 11.5px; }
-  .ref-copy-all { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 50px; padding: 0 8px;
-    border: 0; border-radius: 13px; background: var(--accent-fill); color: var(--accent-ink); font-size: 16px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; }
-  .ref-copy-all span { font-size: 13.5px; font-weight: 800; opacity: .9; }
-  .ref-copy-all:active { transform: scale(.985); filter: brightness(.95); }
-  .ref-copy-all:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
-  .ref-notice-foot { margin-top: 7px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
   .ref-link-card { padding: 14px 14px 13px; }
   .ref-link-title { font-size: 17.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; color: var(--text); word-break: keep-all; }
   .ref-link-desc { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--quiet); }
@@ -5654,6 +5629,16 @@
   .ref-link-copy { border: 1.5px solid var(--rule); background: var(--card); color: var(--text); }
   .ref-link-go:active, .ref-link-copy:active { transform: scale(.98); }
   .ref-link-go:focus-visible, .ref-link-copy:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  /* v59: 바코드 · 장비 — 안내 카드 (POS USB 테더링 / TOSHIBA B-FV4 센서 보정) */
+  .ref-guide-card { margin-top: 10px; padding: 14px 14px 13px; }
+  .ref-guide-steps { margin: 10px 2px 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 6px; }
+  .ref-guide-steps li { font-size: clamp(14.5px, 3.9vw, 16px); font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+  .ref-guide-steps li::marker { font-weight: 900; color: var(--amber-strong); }
+  .ref-guide-steps b { font-weight: 900; }
+  html.compact-mode .ref-guide-steps { gap: 4px; margin-top: 8px; }
+  html.compact-mode .ref-guide-steps li { font-size: 13.5px; }
+  html.bigtext .ref-guide-steps li { font-size: 13.5px; }
+  .ref-link-acts.ref-acts-stack { grid-template-columns: 1fr; }
   .ref-foot { margin: 14px 4px 0; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
 
   /* 색상코드표 이미지 모달 */
@@ -6093,7 +6078,6 @@
     <div class="ref-tabs" id="refTabs" role="group" aria-label="참고 자료 분류"></div>
     <div class="ref-body" id="refBody">
       <div class="ref-pane" id="refPaneColors" role="region" aria-label="색상코드표"></div>
-      <div class="ref-pane" id="refPaneReturns" role="region" aria-label="반품 안내" hidden></div>
       <!-- 바코드·장비 탭 — 새 영상·자료는 이 카드 + REF_TABS.equip.items 를 함께 추가 (영상 링크는 파일에 직접 적은 <a href>여야 미니앱에서 열려요) -->
       <div class="ref-pane" id="refPaneEquip" role="region" aria-label="바코드 · 장비" hidden>
         <div class="card ref-link-card">
@@ -6102,6 +6086,31 @@
           <div class="ref-link-acts">
             <a class="ref-link-go" href="https://youtube.com/shorts/lmI25RAKoos" target="_blank" rel="noopener">▶ 영상 바로 보기</a>
             <button class="ref-link-copy" type="button" data-ref-copytext="equip-ribbon">📋 카톡 링크 복사</button>
+          </div>
+        </div>
+        <!-- v59: 인터넷 안 될 시 — POS USB 테더링 연결법 -->
+        <div class="card ref-link-card ref-guide-card">
+          <div class="ref-link-title">인터넷 안 될 시 — POS USB 테더링 연결법</div>
+          <ol class="ref-guide-steps">
+            <li>POS에 연결된 <b>LAN선을 제거</b></li>
+            <li>폰과 POS를 <b>USB 데이터 케이블</b>로 연결</li>
+            <li>폰 <b>설정 → 연결 → 모바일 핫스팟 및 테더링 → USB 테더링</b> 켜기</li>
+          </ol>
+          <div class="ref-link-acts ref-acts-stack">
+            <button class="ref-link-go" type="button" data-ref-img="pos">🖼️ 안내 사진 크게 보기 / 저장</button>
+            <button class="ref-link-copy" type="button" data-ref-copytext="equip-pos">📋 카톡 문구 복사</button>
+          </div>
+        </div>
+        <!-- v59: 바코드 프린터 오작동 시 — 센서 보정 · 초기화 (TOSHIBA B-FV4) -->
+        <div class="card ref-link-card ref-guide-card">
+          <div class="ref-link-title">바코드 프린터 오작동 시 — 센서 보정 · 초기화 (TOSHIBA B-FV4)</div>
+          <ul class="ref-guide-steps">
+            <li><b>센서 자동 보정</b>: 전원 OFF → <b>[FEED] 누른 채 전원 ON</b> → 하단 <b>STATUS 1</b> 주황색 때 손 떼기 → 라벨 2~3장 나오고 녹색 되면 완료</li>
+            <li><b>공장 초기화</b>: 전원 OFF → <b>[FEED] 누른 채 전원 ON</b> → 주황 지나 빨간색 될 때 손 떼기</li>
+          </ul>
+          <div class="ref-link-acts ref-acts-stack">
+            <button class="ref-link-go" type="button" data-ref-img="toshiba">🖼️ 안내 사진 크게 보기 / 저장</button>
+            <button class="ref-link-copy" type="button" data-ref-copytext="equip-toshiba">📋 카톡 문구 복사</button>
           </div>
         </div>
       </div>
@@ -7383,10 +7392,9 @@
         <summary class="manual-sum"><span class="manual-num">9</span><span class="manual-sum-t">참고 자료</span><span class="manual-chev" aria-hidden="true">▾</span></summary>
         <div class="manual-body">
           <ul>
-            <li>홈 <b>참고 자료</b> 타일 → 위쪽 <b>분류 탭</b>(색상코드표 · 반품 안내 · 바코드 · 장비)으로 나뉘어 있어요.</li>
+            <li>홈 <b>참고 자료</b> 타일 → 위쪽 <b>분류 탭</b>(색상코드표 · 바코드 · 장비)으로 나뉘어 있어요.</li>
             <li><b>색상코드표</b>: 검색창에 코드(<b>08</b>) 또는 색상(<b>네이비</b>)을 넣으면 75종 중 바로 찾아요. <b>이미지로 보기 / 저장</b>으로 코드표 이미지도 볼 수 있어요.</li>
-            <li><b>반품 안내</b>: N.CAT 공지별 반품 카드를 누르면 상품코드가 펼쳐지고, <b>전체 복사</b>로 코드를 한 번에 복사해요.</li>
-            <li><b>바코드 · 장비</b>: 매장 매니저님 전달용 영상은 <b>영상 바로 보기</b>, 카톡으로 보낼 땐 <b>카톡 링크 복사</b>.</li>
+            <li><b>바코드 · 장비</b>: 리본(심) 교체 영상은 <b>영상 바로 보기</b>·<b>카톡 링크 복사</b>, POS USB 테더링 연결법과 TOSHIBA B-FV4 센서 보정 안내는 <b>안내 사진 크게 보기 / 저장</b>·<b>카톡 문구 복사</b>로 보내요.</li>
           </ul>
         </div>
       </details>
@@ -10850,7 +10858,7 @@
     if (modalBoxOpen('tplBackdrop')) return { aria: '문구 등록 창 닫기', action: 'tpl-close' };
     if (modalBoxOpen('tcA4Backdrop')) return { aria: 'A4 달력 미리보기 닫기', action: 'tca4-close' };
     if (modalBoxOpen('tcTblBackdrop')) return { aria: 'A4 일정표 닫기', action: 'tctbl-close' };
-    if (modalBoxOpen('refImgBackdrop')) return { aria: '색상코드표 이미지 닫기', action: 'refimg-close' };
+    if (modalBoxOpen('refImgBackdrop')) return { aria: (REF_IMGS[refImgCur] || REF_IMGS.colors).closeLabel, action: 'refimg-close' };
     if (tab === 'home') return null;
     if (tab === 'notices' && ntc && ntc.openId) return { aria: '목록으로 돌아가기', action: 'list' };
     if (tab === 'goal' && state.goalView === 'calc') return { aria: '매장별 달성율로 뒤로 가기', action: 'goal-stores' };
@@ -11999,6 +12007,7 @@
   // v58: 📚 참고 자료 (#panelRef) — REF_TABS 데이터 배열로 탭별 현장 자료를 계속 추가
   // ⚠ 공개 웹(GitHub Pages)에도 그대로 올라가는 자료 → 팀 전체 공유 가능한 내용만 넣어요.
   //    (매출·수수료·개인정보 등 금지. 새 자료는 REF_TABS · 아래 팬에 쌓아요.)
+  // v59: 반품 안내 탭 제거 — 반품 코드 공지(10/08 · 11/26)는 오프라인 재고 실사 점검기 전용
   // =========================================================================
   // 75종 색상코드 — 순서 그대로(00→99→A0). 원본 표 순서 유지용 배열 + 빠른 조회용 맵
   var REF_COLOR_PAIRS = [["00","블랙"],["01","화이트"],["02","아이보리"],["03","레드"],["04","오렌지"],["05","옐로우"],["06","그린"],["07","블루"],["08","네이비"],["09","바이올렛"],["10","와인"],["11","골드"],["12","실버"],["13","로즈골드"],["14","푸치시아"],["15","브라운"],["16","핑크"],["17","카키"],["18","그레이"],["19","스카이블루"],["20","아쿠아"],["21","라이트그레이"],["22","라이트핑크"],["23","다크그레이"],["24","베이지"],["25","스킨"],["26","다크 브라운"],["27","라이트브라운"],["28","민트"],["29","크리스탈"],["30","옐로위시그린"],["31","머스타드"],["32","오트밀"],["33","코코아"],["34","블루그린"],["35","혼합"],["36","AB"],["37","펄"],["38","블렉니켈"],["40","라이트퍼플"],["41","블랙다이아"],["43","피치"],["44","딥 그린"],["45","플러쉬 그린"],["46","제트블랙"],["48","투명"],["49","퍼플"],["50","랜덤"],["51","커피색"],["52","살구색"],["53","원실버"],["54","다크레드"],["55","진청"],["56","연청"],["57","중청"],["58","인디핑크"],["59","호피"],["60","카멜"],["61","다크 바이올렛"],["63","라이트옐로우"],["64","레드오렌지"],["65","블랙믹스"],["66","핑크믹스"],["69","엔틱골드"],["70","핫핑크"],["72","라이트베이지"],["74","무지개"],["75","다크베이지"],["79","로지브라운"],["81","오션블루"],["83","크림"],["84","오로라"],["88","혼합구성"],["99","컬러없음"],["A0","믹스"]];
@@ -12007,21 +12016,23 @@
 
   var REF_TABS = [
     { id: 'colors', label: '색상코드표', type: 'colors', title: 'N.CAT 색상코드표', placeholder: '코드(08) 또는 색상(네이비) 검색' },
-    { id: 'returns', label: '반품 안내', type: 'returns',
-      note: 'N.CAT 본사 공지 사진 2건에서 뽑은 위탁 반품 목록이에요. 카드를 누르면 상품코드가 펼쳐져요.',
-      items: [
-        { id: 'ret-1008', tag: '10/08 공지', name: '판매 부진 반품', due: '2026-10-23 (금)', note: '본사 도착분', codes: ["1078C363","1078D259","1078D260","1078E079","1078E085","1078E095","1078E103","1078G002","1078G003","1114F020","1114F156","1114F157","1411D026","1300G001","1300G007","1300G008","1300G014","1300G015","1300G016","1300G147","1300G151","1300G191","1300G192","1300G199","1300G200","1300G201","1300G202","1300G203","1300G223","1435G072","1435G116","1435G117","1435G122","1435G127","1435G138","1435G139","1435G140","1435G074","1435G075","1435G128","1435G153","1435G155"] },
-        { id: 'ret-1126', tag: '11/26 공지', name: '완구 반품', due: '2026-12-04 (금)', note: '본사 도착분', codes: ["1069E007","1078E097","1078E098","1078E100","1078E121","1078E126","1078E127","1078E128","1078E129","1078E130","1078E131","1078E135","1078E136","1078E137","1078E138","1078E139","1078E140","1078E141","1078E142","1078E145","1078E146","1078E147","1078E148","1078E154","1078E155","1078E157","1078E158","1078E159","1078E163","1078E168","1078F001","1078F002","1078F003","1078F005","1078F053","1078F055","1078F056","1078F057","1078F058","1078F059","1078F060","1078F061","1078F062","1078F067","1078F068","1078F069","1078G007","1300F628","1300G013","1300G017","1300G018","1300G019","1300G020","1300G021","1300G022","1300G145","1300G148","1300G209","1435E011","1435F025","1435F064","1435F065","1435F066","1435F067","1435F068","1435F069","1435F070","1435F074","1435F077","1435G103","1435G104","1435G105"] }
-      ] },
     { id: 'equip', label: '바코드 · 장비', type: 'equip',
       items: [
         { id: 'equip-ribbon', title: '바코드 라벨 프린터 — 리본(심) 교체 방법', desc: '매장 매니저님 전달용 쇼츠 영상',
           url: 'https://youtube.com/shorts/lmI25RAKoos',
-          shareText: '바코드 라벨 프린터 리본 교체 방법\nhttps://youtube.com/shorts/lmI25RAKoos' }
+          shareText: '바코드 라벨 프린터 리본 교체 방법\nhttps://youtube.com/shorts/lmI25RAKoos' },
+        { id: 'equip-pos', title: '인터넷 안 될 시 — POS USB 테더링 연결법',
+          shareText: '인터넷 안 될 시 — POS USB 테더링 연결법\n1. POS에 연결된 LAN선을 제거\n2. 폰과 POS를 USB 데이터 케이블로 연결\n3. 폰 설정 → 연결 → 모바일 핫스팟 및 테더링 → USB 테더링 켜기',
+          snack: '카톡 문구를 복사했어요!',
+          failSnack: '문구를 복사하지 못했어요. 내용을 길게 눌러 직접 복사해 주세요.' },
+        { id: 'equip-toshiba', title: '바코드 프린터 오작동 시 — 센서 보정 · 초기화 (TOSHIBA B-FV4)',
+          shareText: '바코드 프린터 오작동 시 — 센서 보정 · 초기화 (TOSHIBA B-FV4)\n• 센서 자동 보정: 전원 OFF → [FEED] 누른 채 전원 ON → 하단 STATUS 1 주황색 때 손 떼기 → 라벨 2~3장 나오고 녹색 되면 완료\n• 공장 초기화: 전원 OFF → [FEED] 누른 채 전원 ON → 주황 지나 빨간색 될 때 손 떼기',
+          snack: '카톡 문구를 복사했어요!',
+          failSnack: '문구를 복사하지 못했어요. 내용을 길게 눌러 직접 복사해 주세요.' }
       ] }
   ];
 
-  var refState = { tab: 'colors', query: '', open: {}, inited: false };
+  var refState = { tab: 'colors', query: '', inited: false };
 
   function refEsc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -12055,29 +12066,14 @@
     if (!t || !t.closest) return;
     var tb = t.closest('[data-ref-tab]');
     if (tb) { refState.tab = tb.getAttribute('data-ref-tab'); renderRef(); return; }
-    var tg = t.closest('[data-ref-toggle]');
-    if (tg) {
-      var id = tg.getAttribute('data-ref-toggle');
-      refState.open[id] = !refState.open[id];
-      renderRef();
-      return;
-    }
-    var cp = t.closest('[data-ref-copy]');
-    if (cp) {
-      var tab = refFindTab(refState.tab);
-      var it = refFindItem(tab, cp.getAttribute('data-ref-copy'));
-      if (!it) return;
-      copyText(it.codes.join('\n')).then(function (ok) {
-        snack(ok ? it.tag + ' 반품 상품코드 ' + it.codes.length + '개를 복사했어요!' : '복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.');
-      });
-      return;
-    }
+    var imk = t.closest('[data-ref-img]');
+    if (imk) { openRefImg(imk.getAttribute('data-ref-img')); return; }
     var ct = t.closest('[data-ref-copytext]');
     if (ct) {
       var it2 = refFindItem(refFindTab('equip'), ct.getAttribute('data-ref-copytext'));
       if (!it2) return;
       copyText(it2.shareText || (it2.title + '\n' + it2.url)).then(function (ok) {
-        snack(ok ? '링크를 복사했어요!' : '링크를 복사하지 못했어요. 영상 바로 보기를 눌러 주세요.');
+        snack(ok ? (it2.snack || '링크를 복사했어요!') : (it2.failSnack || '링크를 복사하지 못했어요. 영상 바로 보기를 눌러 주세요.'));
       });
       return;
     }
@@ -12123,31 +12119,6 @@
     if (ib) ib.addEventListener('click', openRefImg);
     applyRefColorFilter();
   }
-  function renderRefReturns(tab) {
-    var host = $('refPaneReturns');
-    if (!host) return;
-    var items = tab.items || [];
-    var html = '<div class="ref-note">' + refEsc(tab.note || '') + '</div>';
-    items.forEach(function (it) {
-      var open = !!refState.open[it.id];
-      html +=
-        '<div class="card ref-notice' + (open ? ' is-open' : '') + '" data-ref-notice="' + refEsc(it.id) + '">' +
-          '<button class="ref-notice-head" type="button" data-ref-toggle="' + refEsc(it.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-            '<span class="ref-notice-top"><span class="ref-notice-tag">' + refEsc(it.tag) + '</span><span class="ref-notice-name">' + refEsc(it.name) + '</span></span>' +
-            '<span class="ref-notice-meta">' + refEsc(it.due) + ' 마감 · ' + it.codes.length + '종</span>' +
-            '<svg class="glyph ref-notice-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
-          '</button>' +
-          '<div class="ref-notice-body"' + (open ? '' : ' hidden') + '>' +
-            '<div class="ref-codes" role="list" aria-label="' + refEsc(it.tag) + ' 반품 상품코드">' +
-              it.codes.map(function (c) { return '<span class="ref-code-chip" role="listitem">' + refEsc(c) + '</span>'; }).join('') +
-            '</div>' +
-            '<button class="ref-copy-all" type="button" data-ref-copy="' + refEsc(it.id) + '">📋 전체 복사 <span>(' + it.codes.length + '개)</span></button>' +
-            '<div class="ref-notice-foot">' + refEsc(it.due) + ' 마감 · ' + refEsc(it.note || '') + '</div>' +
-          '</div>' +
-        '</div>';
-    });
-    host.innerHTML = html;
-  }
   function renderRef() {
     refInitTabs();
     var tab = refFindTab(refState.tab);
@@ -12157,14 +12128,33 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var panes = { colors: $('refPaneColors'), returns: $('refPaneReturns'), equip: $('refPaneEquip') };
+    var panes = { colors: $('refPaneColors'), equip: $('refPaneEquip') };
     Object.keys(panes).forEach(function (k) { if (panes[k]) panes[k].hidden = k !== tab.id; });
     if (tab.type === 'colors') renderRefColors(tab);
-    else if (tab.type === 'returns') renderRefReturns(tab);
   }
-  function openRefImg() {
+  // v59: 참고 자료 이미지 모달은 그림 종류별로 재사용한다
+  //      (colors = 색상코드표 / pos = POS USB 테더링 안내 사진 / toshiba = TOSHIBA B-FV4 센서 보정 안내 사진)
+  var REF_IMGS = {
+    colors: { src: 'ref/ncat-colors-75.png', title: 'N.CAT 색상코드표 (75종)', alt: 'N.CAT 색상코드표 75종 — 코드별 색상명 표',
+      saveName: 'N.CAT_색상코드표_75종.png', saveLabel: 'PNG로 저장', closeLabel: '색상코드표 이미지 닫기' },
+    pos: { src: 'ref/pos-tethering-guide.jpg', title: '인터넷 안 될 시 — POS USB 테더링 연결법', alt: '인터넷 안 될 시 POS USB 테더링 연결법 안내 사진',
+      saveName: 'POS_USB_테더링_연결법.jpg', saveLabel: '사진 저장', closeLabel: 'POS 테더링 안내 사진 닫기' },
+    toshiba: { src: 'ref/toshiba-bfv4-guide.jpg', title: '바코드 프린터 오작동 시 — 센서 보정 · 초기화 (TOSHIBA B-FV4)', alt: 'TOSHIBA B-FV4 조작 패널 LED 직관 가이드 — 센서 보정 · 공장 초기화 안내',
+      saveName: 'TOSHIBA_B-FV4_센서보정_초기화.jpg', saveLabel: '사진 저장', closeLabel: 'TOSHIBA B-FV4 안내 사진 닫기' }
+  };
+  var refImgCur = 'colors';
+  function applyRefImg(kind) {
+    var cfg = REF_IMGS[kind] || REF_IMGS.colors;
+    refImgCur = REF_IMGS[kind] ? kind : 'colors';
+    var tl = $('refImgTitle'); if (tl) tl.textContent = cfg.title;
+    var im = $('refImg'); if (im) { im.setAttribute('src', cfg.src); im.setAttribute('alt', cfg.alt); }
+    var sv = $('refImgSave'); if (sv) { sv.setAttribute('href', cfg.src); sv.setAttribute('download', cfg.saveName); sv.textContent = cfg.saveLabel; }
+    var cx = $('refImgCloseX'); if (cx) cx.setAttribute('aria-label', cfg.closeLabel);
+  }
+  function openRefImg(kind) {
     var bk = $('refImgBackdrop');
     if (!bk) return;
+    applyRefImg(typeof kind === 'string' ? kind : 'colors');
     var shot = $('refImgShot'); if (shot) shot.classList.remove('is-zoom');
     bk.hidden = false;
     document.body.classList.add('modal-open');
@@ -12180,7 +12170,8 @@
   function saveRefImg(ev) {
     var a = $('refImgSave');
     if (!a) return;
-    var href = a.getAttribute('href') || 'ref/ncat-colors-75.png';
+    var cfg = REF_IMGS[refImgCur] || REF_IMGS.colors;
+    var href = a.getAttribute('href') || cfg.src;
     if (ev) ev.preventDefault();
     if (typeof fetch !== 'function' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
       try { var w = window.open(href, '_blank'); if (!w) window.location.href = href; } catch (e) {}
@@ -12189,7 +12180,7 @@
     fetch(href).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }).then(function (blob) {
       var u = URL.createObjectURL(blob);
       var tmp = document.createElement('a');
-      tmp.href = u; tmp.download = 'N.CAT_색상코드표_75종.png';
+      tmp.href = u; tmp.download = (a.getAttribute('download') || cfg.saveName);
       document.body.appendChild(tmp); tmp.click();
       setTimeout(function () { try { document.body.removeChild(tmp); URL.revokeObjectURL(u); } catch (e) {} }, 4000);
       snack('이미지 저장을 시작했어요!');
