@@ -1196,20 +1196,23 @@
   .code-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
   .code-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; min-width: 0; flex-wrap: nowrap; }
-  /* v48: 정렬 칩 5개 — 기본 · 계약 · 매출 · 본사 · 매니저 (390·큰글씨에서도 균등 5칸 1줄) */
+  /* v62: 정렬 칩 5개 — 기본순 · 계약순 · 매출순 · 본사순 · 매니저순 (동그란 알약 → 네모 박스 · 390/360 균등 5칸 1줄) */
   .sort-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; min-width: 0; }
   .code-tools .add-store {
-    flex: none; width: auto; min-height: 44px; margin-top: 0; padding: 0 12px; gap: 3px;
-    border-radius: 999px; font-size: 14px; letter-spacing: -0.01em;
+    flex: none; width: auto; min-height: 44px; margin-top: 0; padding: 0 10px; gap: 3px;
+    border-radius: 10px; font-size: 14px; letter-spacing: -0.01em;
   }
   .code-tools .add-store .glyph { width: 14px; height: 14px; }
   .sort-chip {
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    min-width: 0; min-height: 44px; padding: 0 2px;
-    border: 0; border-radius: 999px;
+    min-width: 0; min-height: 44px; padding: 0 1px;
+    border: 0; border-radius: 10px;
     background: var(--card); color: var(--quiet);
-    font-size: 14px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; cursor: pointer;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.05em; white-space: nowrap; cursor: pointer;
     transition: transform 120ms ease-out, background-color 140ms ease-out;
+  }
+  @media (max-width: 374px) {
+    .sort-chip { font-size: 11.8px; letter-spacing: -0.055em; }
   }
   .sort-chip:active { transform: scale(.97); }
   .sort-chip[aria-pressed="true"] { background: var(--green-tab); color: var(--green-tab-ink); }
@@ -3740,8 +3743,8 @@
   html.compact-mode .code-search-wrap { margin-bottom: 4px; }
   html.compact-mode .code-search { min-height: 40px; font-size: 14.5px; border-radius: 11px; }
   html.compact-mode .code-tools { margin-bottom: 4px; }
-  html.compact-mode .sort-chip { min-height: 36px; padding: 0 2px; font-size: 12.5px; }
-  html.compact-mode .code-tools .add-store { min-height: 36px; padding: 0 10px; font-size: 12.5px; border-radius: 999px; }
+  html.compact-mode .sort-chip { min-height: 36px; padding: 0 1px; font-size: 12px; letter-spacing: -0.05em; }
+  html.compact-mode .code-tools .add-store { min-height: 36px; padding: 0 8px; font-size: 12.5px; border-radius: 10px; }
   html.compact-mode .add-row { margin-bottom: 4px; }
   html.compact-mode .add-store { min-height: 40px; font-size: 13.5px; border-radius: 13px; }
   html.compact-mode .code-list { gap: 4px; }
@@ -5372,7 +5375,7 @@
   html.compact-mode .team-name { font-size: 14px; }
   html.bigtext .wn-summary li { line-height: 1.38; }
   /* v48 큰 글씨: 정렬 칩 5개 · 카드 금액 · 챙길 것 카드가 한 줄 안에 들어오게 */
-  html.bigtext .sort-chip { padding: 0 1px; font-size: 12px; letter-spacing: -0.06em; }
+  html.bigtext .sort-chip { padding: 0 0; font-size: 11.5px; letter-spacing: -0.06em; }
   html.bigtext .scc-amt { font-size: 11px; }
   html.bigtext .rt-prep-text { font-size: 13px; }
   html.bigtext .prep-title { font-size: 13.5px; }
@@ -5816,27 +5819,39 @@
     body[data-tab="goal"] #storesToolbar .edit-toggle, body[data-tab="goal"] .toolbar.goal-toolbar .edit-toggle { flex: 0 1 auto; padding: 0 14px; font-size: 14.5px; }
   }
 
+
+
   /* =========================================================================
-     v61 — 1안 색상 체계로 앱 전체 통일
-     · 선택·활성 탭·핵심 액션 = 연한 코랄 레드 (#f87171 / #fb7185) + 진한 먹색 글씨
-     · 100% 달성·완료 = 쨍한 노랑 (#fde047 / #fef08a) + 진한 검정 글씨
-     · 진행 중·편집·보조 액션 = 깔끔한 블루 (#1e3a8a·#dbeafe·#3b82f6)
-     · 대기·미달성·비활성 = 차분한 회색 / 경고·초기화 = 선명한 레드
+     v62 — 눈 편안한 소프트 틴트 색상 체계로 앱 전체 통일 (Apple / Toss 스타일)
+     · 선택·활성 탭·핵심 버튼 = 다크 #1d3557 / #60a5fa / #f1f5f9 · 라이트 #dbeafe / #3b82f6 / #1e3a8a
+     · 주요 CTA(복사·저장·등록) = 다크 #2b5ca8 · 라이트 #2563eb + 흰 글씨 (작은 면적만)
+     · 100% 달성·완료 타일 = 다크 #292718 / #d4b13a / #f7e282 · 라이트 #fef9c3 / #eab308 / #422006
+     · 진행 중(1~99%) 타일 = 다크 #172536 / #4f83cc / #dbeafe · 라이트 #eff6ff / #93c5fd / #1e3a8a
+     · 0% 미달성 타일 = 다크 #1f242c / #3f4754 / #cbd5e1 · 라이트 #f8fafc / #cbd5e1 / #475569
+     · 위험·초기화 = 소프트 레드 테두리 #f87171 (2단계 확인 때만 강조)
+     · 코랄 레드 채움(#f87171 / #fb7185) · 형광 노랑 채움(#fde047) 완전 제거
      ========================================================================= */
   :root,
   :root[data-theme="light"] {
-    --v61-coral-bg: #fb7185; --v61-coral-border: #ef4444; --v61-coral-ink: #111827;
-    --v61-coral-soft: #ffe4e6; --v61-coral-soft-ink: #9f1239;
-    --v61-yellow-bg: #fef08a; --v61-yellow-border: #eab308; --v61-yellow-ink: #111827;
-    --v61-yellow-soft: #fef9c3; --v61-yellow-soft-ink: #111827;
-    --v61-blue-bg: #dbeafe; --v61-blue-border: #3b82f6; --v61-blue-ink: #1e3a8a;
-    --v61-blue-soft: #eff6ff; --v61-blue-cta: #2563eb; --v61-blue-cta-border: #1d4ed8;
-    --v61-blue-cta-ink: #ffffff; --v61-blue-bright: #3b82f6;
-    --v61-gray-bg: #f1f5f9; --v61-gray-border: #cbd5e1; --v61-gray-ink: #334155;
-    --v61-gray-quiet: #475569;
-    --v61-danger: #dc2626; --v61-danger-border: #ef4444; --v61-danger-soft: #fee2e2;
-    --v61-danger-ink: #991b1b; --v61-done-text: #a16207;
-    --v61-elev: 0 1px 2px rgb(15 23 42 / .05), 0 3px 10px rgb(15 23 42 / .05);
+    /* v62 소프트 틴트 — 선택·활성 탭·핵심 버튼 (라이트: 맑은 파스텔 블루) */
+    --v62-coral-bg: #dbeafe; --v62-coral-border: #3b82f6; --v62-coral-ink: #1e3a8a;
+    --v62-coral-soft: #dbeafe; --v62-coral-soft-ink: #1e3a8a;
+    /* v62 100% 달성·완료 — 은은한 파스텔 레몬 (#fef9c3) + 진한 갈색 글씨 */
+    --v62-yellow-bg: #fef9c3; --v62-yellow-border: #eab308; --v62-yellow-ink: #422006;
+    --v62-yellow-soft: #fef3c7; --v62-yellow-soft-ink: #713f12;
+    --v62-done-step-press: #fde68a;
+    /* v62 진행 중·편집·보조 — 연한 블루 / 주요 CTA — 차분한 블루 */
+    --v62-blue-bg: #eff6ff; --v62-blue-border: #93c5fd; --v62-blue-ink: #1e3a8a;
+    --v62-blue-soft: #eff6ff; --v62-blue-cta: #2563eb; --v62-blue-cta-border: #1d4ed8;
+    --v62-blue-cta-ink: #ffffff; --v62-blue-bright: #60a5fa;
+    --v62-prog-step-press: #dbeafe;
+    /* v62 0% 미달성·대기 — 차분한 슬레이트 */
+    --v62-gray-bg: #f1f5f9; --v62-gray-border: #cbd5e1; --v62-gray-ink: #475569;
+    --v62-gray-quiet: #475569;
+    /* v62 위험·초기화 — 소프트 레드 테두리 (#f87171) · 2단계 확인 때만 강조 */
+    --v62-danger: #b91c1c; --v62-danger-border: #f87171; --v62-danger-soft: #fee2e2;
+    --v62-danger-ink: #991b1b; --v62-done-text: #713f12;
+    --v62-elev: 0 1px 2px rgb(15 23 42 / .05), 0 3px 10px rgb(15 23 42 / .05);
 
     --ground: #f4f6fa; --card: #ffffff; --fill: #f1f5f9; --track: #e2e8f0;
     --text: #0f172a; --quiet: #475569; --faint: #64748b; --key: #000000; --on-key: #ffffff;
@@ -5845,104 +5860,111 @@
     --b3-hero-solid: #ffffff; --b3-hero-bg: none; --b3-hero-border: #cbd5e1;
     --b3-hero-shadow: 0 1px 2px rgb(15 23 42 / .05), 0 4px 14px rgb(15 23 42 / .06);
     --b3-tile-solid: #ffffff; --b3-tile-bg: none; --b3-tile-border: #cbd5e1;
-    --b3-tile-ink: #0f172a; --b3-tile-sub: #475569; --b3-tile-shadow: var(--v61-elev);
+    --b3-tile-ink: #0f172a; --b3-tile-sub: #475569; --b3-tile-shadow: var(--v62-elev);
     --b3-divider: #e2e8f0; --b3-pill-bg: #f1f5f9; --b3-pill-ink: #334155; --b3-track: #e2e8f0;
     --b3-nav-bg: #ffffff; --b3-nav-border: #e2e8f0; --b3-nav-ink: #64748b;
-    --b3-nav-on: var(--v61-coral-ink); --b3-nav-on-bg: #fca5a5;
-    --b3-pink: var(--v61-coral-bg); --b3-teal: var(--v61-blue-border); --b3-pink-border: var(--v61-coral-border);
+    --b3-nav-on: var(--v62-coral-ink); --b3-nav-on-bg: var(--v62-coral-bg);
+    --b3-pink: var(--v62-coral-bg); --b3-teal: var(--v62-blue-border); --b3-pink-border: var(--v62-coral-border);
     --b3-input-bg: #ffffff; --b3-input-border: #cbd5e1;
-    --b3-expired-bg: #fee2e2; --b3-expired-border: #dc2626; --b3-expired-ink: #991b1b;
-    --b3-tag-rose-bg: #ffe4e6; --b3-tag-rose-ink: #9f1239;
+    --b3-expired-bg: #fee2e2; --b3-expired-border: #f87171; --b3-expired-ink: #991b1b;
+    --b3-tag-rose-bg: #fee2e2; --b3-tag-rose-ink: #991b1b;
     --b3-tag-violet-bg: #dbeafe; --b3-tag-violet-ink: #1e3a8a;
-    --b3-tag-orange-bg: #ffe4e6; --b3-tag-orange-ink: #9f1239;
+    --b3-tag-orange-bg: #fef9c3; --b3-tag-orange-ink: #713f12;
     --b3-tag-blue-bg: #dbeafe; --b3-tag-blue-ink: #1e3a8a;
-    --b3-tag-amber-bg: #dbeafe; --b3-tag-amber-ink: #1e3a8a;
-    --b3-tag-teal-bg: #dbeafe; --b3-tag-teal-ink: #1e3a8a;
-    --b3-tag-pink-bg: #ffe4e6; --b3-tag-pink-ink: #9f1239;
+    --b3-tag-amber-bg: #fef9c3; --b3-tag-amber-ink: #713f12;
+    --b3-tag-teal-bg: #eff6ff; --b3-tag-teal-ink: #1e3a8a;
+    --b3-tag-pink-bg: #fee2e2; --b3-tag-pink-ink: #991b1b;
     --b3-pink-text: #b91c1c;
-    --seg-track: #e2e8f0; --seg-off-bg: #f1f5f9; --seg-off-ink: #334155;
-    --seg-on-amber: var(--v61-coral-bg); --seg-on-blue: var(--v61-coral-bg);
-    --seg-on-green: var(--v61-coral-bg); --seg-on-violet: var(--v61-coral-bg);
-    --seg-on-coral: var(--v61-coral-bg); --seg-on-teal: var(--v61-coral-bg);
-    --qf-tpl-bg: #f1f5f9; --qf-tpl-border: #cbd5e1; --qf-tpl-ink: #334155;
-    --qf-tpl-on-bg: var(--v61-coral-bg); --qf-tpl-on-border: var(--v61-coral-border);
-    --qf-tpl-on-ink: var(--v61-coral-ink);
+    --seg-track: #e2e8f0; --seg-off-bg: #f1f5f9; --seg-off-ink: #475569;
+    --seg-on-amber: var(--v62-coral-bg); --seg-on-blue: var(--v62-coral-bg);
+    --seg-on-green: var(--v62-coral-bg); --seg-on-violet: var(--v62-coral-bg);
+    --seg-on-coral: var(--v62-coral-bg); --seg-on-teal: var(--v62-coral-bg);
+    --qf-tpl-bg: #f1f5f9; --qf-tpl-border: #cbd5e1; --qf-tpl-ink: #475569;
+    --qf-tpl-on-bg: var(--v62-coral-bg); --qf-tpl-on-border: var(--v62-coral-border);
+    --qf-tpl-on-ink: var(--v62-coral-ink);
     --ntc-done-border: #eab308; --ntc-done-bg: #fffef2; --ntc-done-bg-press: #fefce8;
-    --ntc-done-badge-bg: #fef08a; --ntc-done-badge-ink: #111827;
-    --ntc-done-ico-bg: #fef08a; --ntc-done-ico-ink: #111827;
+    --ntc-done-badge-bg: #fef9c3; --ntc-done-badge-ink: #422006;
+    --ntc-done-ico-bg: #fef9c3; --ntc-done-ico-ink: #422006;
     --ntc-done-ring: rgb(234 179 8 / .22);
-    --sp-clear-bg: #dc2626; --sp-clear-bg-press: #b91c1c; --sp-clear-bg-armed: #991b1b;
-    --sp-clear-border: #b91c1c; --sp-clear-armed-border: #fca5a5;
-    --sp-clear-glow: rgb(220 38 38 / .32); --sp-clear-ink: #ffffff;
-    --green: #1e3a8a; --green-soft: #dbeafe; --amber: #9f1239; --amber-soft: #ffe4e6;
+    --sp-clear-bg: #fee2e2; --sp-clear-bg-press: #fecaca; --sp-clear-bg-armed: #fecaca;
+    --sp-clear-border: #f87171; --sp-clear-armed-border: #f87171;
+    --sp-clear-glow: rgb(248 113 113 / .18); --sp-clear-ink: #991b1b;
+    --green: #1e3a8a; --green-soft: #dbeafe; --amber: #713f12; --amber-soft: #fef9c3;
     --red: #b91c1c; --red-soft: #fee2e2; --profit-red: #b91c1c;
-    --danger-bg: #dc2626; --on-danger: #ffffff;
+    --danger-bg: #fee2e2; --on-danger: #991b1b;
     --step-bg: #f1f5f9; --step-border: #cbd5e1; --step-ink: #0f172a; --step-active-bg: #e2e8f0;
     --step-disabled-opacity: 1; --step-disabled-bg: #f8fafc; --step-disabled-border: #e2e8f0;
     --step-disabled-ink: #64748b;
-    --amber-tab: var(--v61-coral-bg); --amber-tab-ink: var(--v61-coral-ink);
-    --amber-off: var(--v61-blue-bg); --amber-off-ink: var(--v61-blue-ink);
-    --amber-strong: var(--v61-coral-border); --amber-bright: var(--v61-coral-bg);
-    --blue-tab: var(--v61-blue-cta); --blue-tab-ink: var(--v61-blue-cta-ink);
-    --blue-off: var(--v61-blue-bg); --blue-off-ink: var(--v61-blue-ink);
-    --blue-strong: var(--v61-blue-cta-border); --blue-bright: var(--v61-blue-bright);
-    --green-tab: var(--v61-coral-bg); --green-tab-ink: var(--v61-coral-ink);
-    --green-off: var(--v61-blue-bg); --green-off-ink: var(--v61-blue-ink);
-    --green-strong: var(--v61-coral-border); --green-bright: var(--v61-coral-bg);
-    --violet-tab: var(--v61-coral-bg); --violet-tab-ink: var(--v61-coral-ink);
-    --violet-off: var(--v61-blue-bg); --violet-off-ink: var(--v61-blue-ink);
-    --violet-strong: var(--v61-coral-border); --violet-bright: var(--v61-coral-bg);
-    --rose-tab: var(--v61-coral-bg); --rose-tab-ink: var(--v61-coral-ink);
-    --rose-off: var(--v61-blue-bg); --rose-off-ink: var(--v61-blue-ink);
-    --rose-strong: var(--v61-coral-border); --rose-bright: var(--v61-coral-bg);
-    --coral-tab: var(--v61-coral-bg); --coral-tab-ink: var(--v61-coral-ink);
-    --coral-off: var(--v61-blue-bg); --coral-off-ink: var(--v61-blue-ink);
-    --coral-strong: var(--v61-coral-border); --coral-bright: var(--v61-coral-bg);
-    --teal-tab: var(--v61-coral-bg); --teal-tab-ink: var(--v61-coral-ink);
-    --teal-off: var(--v61-blue-bg); --teal-off-ink: var(--v61-blue-ink);
-    --teal-strong: var(--v61-coral-border); --teal-bright: var(--v61-coral-bg);
-    --home-nav-bg: #1e293b; --home-nav-ink: #ffffff;
-    --tile-done-bg: #fef08a; --tile-done-border: #eab308; --tile-done-ink: #111827;
-    --tile-done-sub: #1f2937; --tile-done-step-bg: #fffef2; --tile-done-step-border: #eab308;
-    --tile-done-step-ink: #111827; --tile-done-track: rgb(17 24 39 / .18);
-    --tile-done-fill: #111827; --tile-done-shadow: 0 2px 7px rgb(234 179 8 / .24);
-    --tile-prog-bg: #dbeafe; --tile-prog-border: #3b82f6; --tile-prog-ink: #1e3a8a;
-    --tile-prog-sub: #1d4ed8; --tile-prog-step-bg: #eff6ff; --tile-prog-step-border: #3b82f6;
-    --tile-prog-step-ink: #1e3a8a; --tile-prog-track: rgb(30 64 175 / .20);
-    --tile-prog-fill: #3b82f6; --tile-prog-shadow: 0 2px 7px rgb(59 130 246 / .20);
-    --tile-miss-bg: #f1f5f9; --tile-miss-border: #cbd5e1; --tile-miss-quiet: #334155;
-    --tile-progress-ink: #1d4ed8; --tile-progress-fill: #3b82f6;
-    --goal-pct-done: var(--v61-done-text); --goal-pct-prog: #1d4ed8;
-    --tcl-date: #1e3a8a; --tcl-wd: #1e3a8a; --tcl-sat: #1d4ed8; --tcl-sun: #b91c1c;
-    --tcl-today: #9f1239; --tcl-today-bg: #ffe4e6; --tcl-today-border: #fb7185;
-    --tcl-datebg: #f1f5f9; --tcl-dday-bg: #f1f5f9; --tcl-dday-ink: #334155;
-    --tcl-soon-bg: #fee2e2; --tcl-soon-ink: #991b1b;
-    --tcl-today-badge-bg: #fb7185; --tcl-today-badge-ink: #111827;
+    --amber-tab: var(--v62-coral-bg); --amber-tab-ink: var(--v62-coral-ink);
+    --amber-off: var(--v62-blue-bg); --amber-off-ink: var(--v62-blue-ink);
+    --amber-strong: var(--v62-coral-border); --amber-bright: var(--v62-coral-bg);
+    --blue-tab: var(--v62-coral-bg); --blue-tab-ink: var(--v62-coral-ink);
+    --blue-off: var(--v62-blue-bg); --blue-off-ink: var(--v62-blue-ink);
+    --blue-strong: var(--v62-coral-border); --blue-bright: var(--v62-blue-bright);
+    --green-tab: var(--v62-coral-bg); --green-tab-ink: var(--v62-coral-ink);
+    --green-off: var(--v62-blue-bg); --green-off-ink: var(--v62-blue-ink);
+    --green-strong: var(--v62-coral-border); --green-bright: var(--v62-coral-bg);
+    --violet-tab: var(--v62-coral-bg); --violet-tab-ink: var(--v62-coral-ink);
+    --violet-off: var(--v62-blue-bg); --violet-off-ink: var(--v62-blue-ink);
+    --violet-strong: var(--v62-coral-border); --violet-bright: var(--v62-coral-bg);
+    --rose-tab: var(--v62-coral-bg); --rose-tab-ink: var(--v62-coral-ink);
+    --rose-off: var(--v62-blue-bg); --rose-off-ink: var(--v62-blue-ink);
+    --rose-strong: var(--v62-coral-border); --rose-bright: var(--v62-coral-bg);
+    --coral-tab: var(--v62-coral-bg); --coral-tab-ink: var(--v62-coral-ink);
+    --coral-off: var(--v62-blue-bg); --coral-off-ink: var(--v62-blue-ink);
+    --coral-strong: var(--v62-coral-border); --coral-bright: var(--v62-coral-bg);
+    --teal-tab: var(--v62-coral-bg); --teal-tab-ink: var(--v62-coral-ink);
+    --teal-off: var(--v62-blue-bg); --teal-off-ink: var(--v62-blue-ink);
+    --teal-strong: var(--v62-coral-border); --teal-bright: var(--v62-coral-bg);
+    --home-nav-bg: #334155; --home-nav-ink: #f1f5f9;
+    --tile-done-bg: #fef9c3; --tile-done-border: #eab308; --tile-done-ink: #422006;
+    --tile-done-sub: #713f12; --tile-done-step-bg: #fffef0; --tile-done-step-border: #eab308;
+    --tile-done-step-ink: #713f12; --tile-done-track: rgb(66 32 6 / .14);
+    --tile-done-fill: #713f12; --tile-done-shadow: 0 1px 3px rgb(66 32 6 / .08);
+    --tile-prog-bg: #eff6ff; --tile-prog-border: #93c5fd; --tile-prog-ink: #1e3a8a;
+    --tile-prog-sub: #1e3a8a; --tile-prog-step-bg: #ffffff; --tile-prog-step-border: #93c5fd;
+    --tile-prog-step-ink: #1e3a8a; --tile-prog-track: rgb(30 58 138 / .12);
+    --tile-prog-fill: #60a5fa; --tile-prog-shadow: 0 1px 3px rgb(30 58 138 / .06);
+    --tile-miss-bg: #f8fafc; --tile-miss-border: #cbd5e1; --tile-miss-quiet: #475569;
+    --tile-progress-ink: #1e3a8a; --tile-progress-fill: #60a5fa;
+    --goal-pct-done: var(--v62-done-text); --goal-pct-prog: #1e3a8a;
+    --tcl-date: #1e3a8a; --tcl-wd: #1e3a8a; --tcl-sat: #1e40af; --tcl-sun: #b91c1c;
+    --tcl-today: #1e3a8a; --tcl-today-bg: #dbeafe; --tcl-today-border: #3b82f6;
+    --tcl-datebg: #f1f5f9; --tcl-dday-bg: #e2e8f0; --tcl-dday-ink: #475569;
+    --tcl-soon-bg: #fef9c3; --tcl-soon-ink: #713f12;
+    --tcl-today-badge-bg: #dbeafe; --tcl-today-badge-ink: #1e3a8a;
     --rt-day-bg: #f1f5f9; --rt-day-border: #cbd5e1;
     --rt-type-bg: #f1f5f9; --rt-type-border: #cbd5e1;
-    --fr-bg: #ffe4e6; --fr-border: #ef4444; --fr-ink: #9f1239; --fr-more: #9f1239;
-    --fr-badge-bg: #fb7185; --fr-badge-ink: #111827;
-    --fr-shadow: 0 4px 14px rgb(239 68 68 / .14);
-    --rt-sat-ink: #1d4ed8; --rt-sun-ink: #b91c1c; --rt-hol-border: #dc2626;
-    --rt-hol-badge: #b91c1c; --rt-hol-ink: #b91c1c;
-    --tcm-dot: #3b82f6; --tcm-dot-mine: #fb7185;
+    --fr-bg: #eff6ff; --fr-border: #93c5fd; --fr-ink: #1e3a8a; --fr-more: #1e3a8a;
+    --fr-badge-bg: #dbeafe; --fr-badge-ink: #1e3a8a;
+    --fr-shadow: 0 4px 14px rgb(59 130 246 / .10);
+    --rt-sat-ink: #1e40af; --rt-sun-ink: #b91c1c; --rt-hol-border: #f87171;
+    --rt-hol-badge: #b91c1c; --rt-hol-ink: #991b1b;
+    --tcm-dot: #60a5fa; --tcm-dot-mine: #3b82f6;
     --rt-edit-off-bg: #dbeafe; --rt-edit-off-border: #3b82f6; --rt-edit-off-ink: #1e3a8a;
     --rt-edit-on-bg: #2563eb; --rt-edit-on-border: #1d4ed8; --rt-edit-on-ink: #ffffff;
-    --rt-edit-on-glow: rgb(37 99 235 / .30);
+    --rt-edit-on-glow: rgb(37 99 235 / .22);
   }
   :root[data-theme="dark"] {
-    --v61-coral-bg: #f87171; --v61-coral-border: #ef4444; --v61-coral-ink: #0f172a;
-    --v61-coral-soft: rgb(248 113 113 / .16); --v61-coral-soft-ink: #fecaca;
-    --v61-yellow-bg: #fde047; --v61-yellow-border: #facc15; --v61-yellow-ink: #111827;
-    --v61-yellow-soft: rgb(253 224 71 / .16); --v61-yellow-soft-ink: #fde047;
-    --v61-blue-bg: #1e3a8a; --v61-blue-border: #60a5fa; --v61-blue-ink: #e0f2fe;
-    --v61-blue-soft: rgb(59 130 246 / .16); --v61-blue-cta: #2563eb; --v61-blue-cta-border: #60a5fa;
-    --v61-blue-cta-ink: #ffffff; --v61-blue-bright: #60a5fa;
-    --v61-gray-bg: #1f2937; --v61-gray-border: #4b5563; --v61-gray-ink: #e2e8f0;
-    --v61-gray-quiet: #cbd5e1;
-    --v61-danger: #fca5a5; --v61-danger-border: #f87171; --v61-danger-soft: rgb(239 68 68 / .20);
-    --v61-danger-ink: #fecaca; --v61-done-text: #fde047;
-    --v61-elev: 0 4px 14px rgb(2 6 18 / .32);
+    /* v62 소프트 틴트 — 선택·활성 탭·핵심 버튼 (다크: 눈 안 부신 딥 틴트 + 또렷한 테두리) */
+    --v62-coral-bg: #1d3557; --v62-coral-border: #60a5fa; --v62-coral-ink: #f1f5f9;
+    --v62-coral-soft: rgb(96 165 250 / .14); --v62-coral-soft-ink: #dbeafe;
+    /* v62 100% 달성·완료 — 차분한 웜 다크 (#292718) · 형광 노랑 채움 금지 */
+    --v62-yellow-bg: #292718; --v62-yellow-border: #d4b13a; --v62-yellow-ink: #f7e282;
+    --v62-yellow-soft: #3b3720; --v62-yellow-soft-ink: #fef08a;
+    --v62-done-step-press: #4a4526;
+    /* v62 진행 중·편집·보조 — 딥 틴트 / 주요 CTA — 채도 눌러 차분한 블루 */
+    --v62-blue-bg: #172536; --v62-blue-border: #4f83cc; --v62-blue-ink: #dbeafe;
+    --v62-blue-soft: #172536; --v62-blue-cta: #2b5ca8; --v62-blue-cta-border: #4f83cc;
+    --v62-blue-cta-ink: #ffffff; --v62-blue-bright: #60a5fa;
+    --v62-prog-step-press: #27456a;
+    /* v62 0% 미달성·대기 */
+    --v62-gray-bg: #1f242c; --v62-gray-border: #3f4754; --v62-gray-ink: #cbd5e1;
+    --v62-gray-quiet: #cbd5e1;
+    /* v62 위험·초기화 — 소프트 레드 테두리 (#f87171) */
+    --v62-danger: #fca5a5; --v62-danger-border: #f87171; --v62-danger-soft: rgb(248 113 113 / .16);
+    --v62-danger-ink: #fecaca; --v62-done-text: #f7e282;
+    --v62-elev: 0 4px 14px rgb(2 6 18 / .32);
 
     --ground: #0f172a; --card: #1e293b; --fill: rgb(148 163 184 / .14); --track: rgb(148 163 184 / .20);
     --text: #f8fafc; --quiet: #cbd5e1; --faint: #94a3b8; --key: #f8fafc; --on-key: #0f172a;
@@ -5960,107 +5982,107 @@
     --b3-divider: #334155; --b3-pill-bg: rgb(148 163 184 / .16); --b3-pill-ink: #e2e8f0;
     --b3-track: rgb(148 163 184 / .22); --b3-nav-bg: rgb(15 23 42 / .97);
     --b3-nav-border: #334155; --b3-nav-ink: #94a3b8;
-    --b3-nav-on: var(--v61-coral-ink); --b3-nav-on-bg: var(--v61-coral-bg);
-    --b3-pink: var(--v61-coral-bg); --b3-teal: var(--v61-blue-border);
-    --b3-pink-border: var(--v61-coral-border);
+    --b3-nav-on: var(--v62-coral-ink); --b3-nav-on-bg: var(--v62-coral-bg);
+    --b3-pink: var(--v62-coral-bg); --b3-teal: var(--v62-blue-border);
+    --b3-pink-border: var(--v62-coral-border);
     --b3-input-bg: rgb(148 163 184 / .12); --b3-input-border: #475569;
-    --b3-expired-bg: rgb(239 68 68 / .20); --b3-expired-border: #f87171; --b3-expired-ink: #fecaca;
-    --b3-tag-rose-bg: rgb(248 113 113 / .18); --b3-tag-rose-ink: #fecaca;
-    --b3-tag-violet-bg: rgb(59 130 246 / .22); --b3-tag-violet-ink: #bfdbfe;
-    --b3-tag-orange-bg: rgb(248 113 113 / .18); --b3-tag-orange-ink: #fecaca;
-    --b3-tag-blue-bg: rgb(59 130 246 / .22); --b3-tag-blue-ink: #bfdbfe;
-    --b3-tag-amber-bg: rgb(59 130 246 / .22); --b3-tag-amber-ink: #bfdbfe;
-    --b3-tag-teal-bg: rgb(59 130 246 / .22); --b3-tag-teal-ink: #bfdbfe;
-    --b3-tag-pink-bg: rgb(248 113 113 / .18); --b3-tag-pink-ink: #fecaca;
+    --b3-expired-bg: rgb(248 113 113 / .14); --b3-expired-border: #f87171; --b3-expired-ink: #fecaca;
+    --b3-tag-rose-bg: rgb(248 113 113 / .14); --b3-tag-rose-ink: #fecaca;
+    --b3-tag-violet-bg: rgb(96 165 250 / .14); --b3-tag-violet-ink: #bfdbfe;
+    --b3-tag-orange-bg: rgb(212 177 58 / .16); --b3-tag-orange-ink: #f7e282;
+    --b3-tag-blue-bg: rgb(96 165 250 / .14); --b3-tag-blue-ink: #bfdbfe;
+    --b3-tag-amber-bg: rgb(212 177 58 / .16); --b3-tag-amber-ink: #f7e282;
+    --b3-tag-teal-bg: rgb(96 165 250 / .14); --b3-tag-teal-ink: #bfdbfe;
+    --b3-tag-pink-bg: rgb(248 113 113 / .14); --b3-tag-pink-ink: #fecaca;
     --b3-pink-text: #fca5a5;
     --seg-track: rgb(148 163 184 / .16); --seg-off-bg: rgb(148 163 184 / .10);
     --seg-off-ink: #e2e8f0;
-    --seg-on-amber: var(--v61-coral-bg); --seg-on-blue: var(--v61-coral-bg);
-    --seg-on-green: var(--v61-coral-bg); --seg-on-violet: var(--v61-coral-bg);
-    --seg-on-coral: var(--v61-coral-bg); --seg-on-teal: var(--v61-coral-bg);
-    --qf-tpl-bg: #1e3a8a; --qf-tpl-border: #60a5fa; --qf-tpl-ink: #e0f2fe;
-    --qf-tpl-on-bg: var(--v61-coral-bg); --qf-tpl-on-border: var(--v61-coral-border);
-    --qf-tpl-on-ink: var(--v61-coral-ink);
-    --ntc-done-border: #facc15; --ntc-done-bg: rgb(253 224 71 / .12);
-    --ntc-done-bg-press: rgb(253 224 71 / .20);
-    --ntc-done-badge-bg: #fde047; --ntc-done-badge-ink: #111827;
-    --ntc-done-ico-bg: #fde047; --ntc-done-ico-ink: #111827;
-    --ntc-done-ring: rgb(250 204 21 / .35);
-    --sp-clear-bg: #dc2626; --sp-clear-bg-press: #b91c1c; --sp-clear-bg-armed: #991b1b;
-    --sp-clear-border: #b91c1c; --sp-clear-armed-border: #fca5a5;
-    --sp-clear-glow: rgb(220 38 38 / .32); --sp-clear-ink: #ffffff;
-    --green: #93c5fd; --green-soft: rgb(59 130 246 / .18);
-    --amber: #fca5a5; --amber-soft: rgb(248 113 113 / .16);
-    --red: #fca5a5; --red-soft: rgb(239 68 68 / .20); --profit-red: #f87171;
-    --danger-bg: #dc2626; --on-danger: #ffffff;
-    --step-bg: #1e3a8a; --step-border: #60a5fa; --step-ink: #e0f2fe; --step-active-bg: #2563eb;
-    --step-disabled-opacity: .45; --step-disabled-bg: #1e3a8a; --step-disabled-border: #334155;
-    --step-disabled-ink: #bfdbfe;
-    --amber-tab: var(--v61-coral-bg); --amber-tab-ink: var(--v61-coral-ink);
-    --amber-off: var(--v61-blue-bg); --amber-off-ink: var(--v61-blue-ink);
-    --amber-strong: var(--v61-coral-border); --amber-bright: var(--v61-coral-bg);
-    --blue-tab: var(--v61-blue-cta); --blue-tab-ink: var(--v61-blue-cta-ink);
-    --blue-off: var(--v61-blue-bg); --blue-off-ink: var(--v61-blue-ink);
-    --blue-strong: var(--v61-blue-border); --blue-bright: var(--v61-blue-bright);
-    --green-tab: var(--v61-coral-bg); --green-tab-ink: var(--v61-coral-ink);
-    --green-off: var(--v61-blue-bg); --green-off-ink: var(--v61-blue-ink);
-    --green-strong: var(--v61-coral-border); --green-bright: var(--v61-coral-bg);
-    --violet-tab: var(--v61-coral-bg); --violet-tab-ink: var(--v61-coral-ink);
-    --violet-off: var(--v61-blue-bg); --violet-off-ink: var(--v61-blue-ink);
-    --violet-strong: var(--v61-coral-border); --violet-bright: var(--v61-coral-bg);
-    --rose-tab: var(--v61-coral-bg); --rose-tab-ink: var(--v61-coral-ink);
-    --rose-off: var(--v61-blue-bg); --rose-off-ink: var(--v61-blue-ink);
-    --rose-strong: var(--v61-coral-border); --rose-bright: var(--v61-coral-bg);
-    --coral-tab: var(--v61-coral-bg); --coral-tab-ink: var(--v61-coral-ink);
-    --coral-off: var(--v61-blue-bg); --coral-off-ink: var(--v61-blue-ink);
-    --coral-strong: var(--v61-coral-border); --coral-bright: var(--v61-coral-bg);
-    --teal-tab: var(--v61-coral-bg); --teal-tab-ink: var(--v61-coral-ink);
-    --teal-off: var(--v61-blue-bg); --teal-off-ink: var(--v61-blue-ink);
-    --teal-strong: var(--v61-coral-border); --teal-bright: var(--v61-coral-bg);
+    --seg-on-amber: var(--v62-coral-bg); --seg-on-blue: var(--v62-coral-bg);
+    --seg-on-green: var(--v62-coral-bg); --seg-on-violet: var(--v62-coral-bg);
+    --seg-on-coral: var(--v62-coral-bg); --seg-on-teal: var(--v62-coral-bg);
+    --qf-tpl-bg: #172536; --qf-tpl-border: #4f83cc; --qf-tpl-ink: #dbeafe;
+    --qf-tpl-on-bg: var(--v62-coral-bg); --qf-tpl-on-border: var(--v62-coral-border);
+    --qf-tpl-on-ink: var(--v62-coral-ink);
+    --ntc-done-border: #d4b13a; --ntc-done-bg: rgb(212 177 58 / .10);
+    --ntc-done-bg-press: rgb(212 177 58 / .16);
+    --ntc-done-badge-bg: #3b3720; --ntc-done-badge-ink: #fef08a;
+    --ntc-done-ico-bg: #3b3720; --ntc-done-ico-ink: #fef08a;
+    --ntc-done-ring: rgb(212 177 58 / .30);
+    --sp-clear-bg: rgb(248 113 113 / .14); --sp-clear-bg-press: rgb(248 113 113 / .22); --sp-clear-bg-armed: rgb(248 113 113 / .28);
+    --sp-clear-border: #f87171; --sp-clear-armed-border: #f87171;
+    --sp-clear-glow: rgb(248 113 113 / .14); --sp-clear-ink: #fecaca;
+    --green: #bfdbfe; --green-soft: rgb(96 165 250 / .14);
+    --amber: #f7e282; --amber-soft: rgb(212 177 58 / .14);
+    --red: #fca5a5; --red-soft: rgb(248 113 113 / .14); --profit-red: #fca5a5;
+    --danger-bg: rgb(248 113 113 / .18); --on-danger: #fecaca;
+    --step-bg: #172536; --step-border: #4f83cc; --step-ink: #dbeafe; --step-active-bg: #1d3557;
+    --step-disabled-opacity: .55; --step-disabled-bg: #172536; --step-disabled-border: #334155;
+    --step-disabled-ink: #94a3b8;
+    --amber-tab: var(--v62-coral-bg); --amber-tab-ink: var(--v62-coral-ink);
+    --amber-off: var(--v62-blue-bg); --amber-off-ink: var(--v62-blue-ink);
+    --amber-strong: var(--v62-coral-border); --amber-bright: var(--v62-coral-bg);
+    --blue-tab: var(--v62-coral-bg); --blue-tab-ink: var(--v62-coral-ink);
+    --blue-off: var(--v62-blue-bg); --blue-off-ink: var(--v62-blue-ink);
+    --blue-strong: var(--v62-coral-border); --blue-bright: var(--v62-blue-bright);
+    --green-tab: var(--v62-coral-bg); --green-tab-ink: var(--v62-coral-ink);
+    --green-off: var(--v62-blue-bg); --green-off-ink: var(--v62-blue-ink);
+    --green-strong: var(--v62-coral-border); --green-bright: var(--v62-coral-bg);
+    --violet-tab: var(--v62-coral-bg); --violet-tab-ink: var(--v62-coral-ink);
+    --violet-off: var(--v62-blue-bg); --violet-off-ink: var(--v62-blue-ink);
+    --violet-strong: var(--v62-coral-border); --violet-bright: var(--v62-coral-bg);
+    --rose-tab: var(--v62-coral-bg); --rose-tab-ink: var(--v62-coral-ink);
+    --rose-off: var(--v62-blue-bg); --rose-off-ink: var(--v62-blue-ink);
+    --rose-strong: var(--v62-coral-border); --rose-bright: var(--v62-coral-bg);
+    --coral-tab: var(--v62-coral-bg); --coral-tab-ink: var(--v62-coral-ink);
+    --coral-off: var(--v62-blue-bg); --coral-off-ink: var(--v62-blue-ink);
+    --coral-strong: var(--v62-coral-border); --coral-bright: var(--v62-coral-bg);
+    --teal-tab: var(--v62-coral-bg); --teal-tab-ink: var(--v62-coral-ink);
+    --teal-off: var(--v62-blue-bg); --teal-off-ink: var(--v62-blue-ink);
+    --teal-strong: var(--v62-coral-border); --teal-bright: var(--v62-coral-bg);
     --home-nav-bg: #e2e8f0; --home-nav-ink: #0f172a;
-    --tile-done-bg: #fde047; --tile-done-border: #facc15; --tile-done-ink: #111827;
-    --tile-done-sub: #1f2937; --tile-done-step-bg: #fefce8; --tile-done-step-border: #facc15;
-    --tile-done-step-ink: #111827; --tile-done-track: rgb(17 24 39 / .22);
-    --tile-done-fill: #111827; --tile-done-shadow: 0 2px 9px rgb(250 204 21 / .30);
-    --tile-prog-bg: #1e3a8a; --tile-prog-border: #60a5fa; --tile-prog-ink: #e0f2fe;
-    --tile-prog-sub: #bfdbfe; --tile-prog-step-bg: #eff6ff; --tile-prog-step-border: #93c5fd;
-    --tile-prog-step-ink: #1e3a8a; --tile-prog-track: rgb(224 242 254 / .24);
-    --tile-prog-fill: #60a5fa; --tile-prog-shadow: 0 2px 8px rgb(59 130 246 / .30);
-    --tile-miss-bg: #1f2937; --tile-miss-border: #4b5563; --tile-miss-quiet: #cbd5e1;
-    --tile-progress-ink: #93c5fd; --tile-progress-fill: #60a5fa;
-    --goal-pct-done: #fde047; --goal-pct-prog: #93c5fd;
-    --tcl-date: #e0f2fe; --tcl-wd: #e0f2fe; --tcl-sat: #93c5fd; --tcl-sun: #fca5a5;
-    --tcl-today: #fecaca; --tcl-today-bg: rgb(248 113 113 / .18); --tcl-today-border: #ef4444;
-    --tcl-datebg: rgb(148 163 184 / .12); --tcl-dday-bg: rgb(148 163 184 / .14);
-    --tcl-dday-ink: #e2e8f0; --tcl-soon-bg: rgb(239 68 68 / .20); --tcl-soon-ink: #fecaca;
-    --tcl-today-badge-bg: #f87171; --tcl-today-badge-ink: #0f172a;
-    --rt-day-bg: #1f2937; --rt-day-border: #4b5563;
-    --rt-type-bg: #1f2937; --rt-type-border: #4b5563;
-    --fr-bg: rgb(248 113 113 / .14); --fr-border: #ef4444; --fr-ink: #fecaca; --fr-more: #fecaca;
-    --fr-badge-bg: #f87171; --fr-badge-ink: #0f172a;
-    --fr-shadow: 0 6px 18px rgb(239 68 68 / .18);
-    --rt-sat-ink: #60a5fa; --rt-sun-ink: #fca5a5; --rt-hol-border: #f87171;
-    --rt-hol-badge: #ef4444; --rt-hol-ink: #fca5a5;
-    --tcm-dot: #60a5fa; --tcm-dot-mine: #f87171;
-    --rt-edit-off-bg: rgb(59 130 246 / .18); --rt-edit-off-border: #60a5fa; --rt-edit-off-ink: #e0f2fe;
-    --rt-edit-on-bg: #3b82f6; --rt-edit-on-border: #60a5fa; --rt-edit-on-ink: #ffffff;
-    --rt-edit-on-glow: rgb(59 130 246 / .45);
+    --tile-done-bg: #292718; --tile-done-border: #d4b13a; --tile-done-ink: #f7e282;
+    --tile-done-sub: #f7e282; --tile-done-step-bg: #3b3720; --tile-done-step-border: #d4b13a;
+    --tile-done-step-ink: #fef08a; --tile-done-track: rgb(247 226 130 / .16);
+    --tile-done-fill: #d4b13a; --tile-done-shadow: 0 1px 3px rgb(0 0 0 / .28);
+    --tile-prog-bg: #172536; --tile-prog-border: #4f83cc; --tile-prog-ink: #dbeafe;
+    --tile-prog-sub: #bfdbfe; --tile-prog-step-bg: #1e3350; --tile-prog-step-border: #4f83cc;
+    --tile-prog-step-ink: #dbeafe; --tile-prog-track: rgb(219 234 254 / .14);
+    --tile-prog-fill: #4f83cc; --tile-prog-shadow: 0 1px 3px rgb(0 0 0 / .28);
+    --tile-miss-bg: #1f242c; --tile-miss-border: #3f4754; --tile-miss-quiet: #cbd5e1;
+    --tile-progress-ink: #dbeafe; --tile-progress-fill: #4f83cc;
+    --goal-pct-done: #f7e282; --goal-pct-prog: #dbeafe;
+    --tcl-date: #dbeafe; --tcl-wd: #dbeafe; --tcl-sat: #93c5fd; --tcl-sun: #fca5a5;
+    --tcl-today: #f1f5f9; --tcl-today-bg: #1d3557; --tcl-today-border: #60a5fa;
+    --tcl-datebg: #1f242c; --tcl-dday-bg: #1f242c; --tcl-dday-ink: #cbd5e1;
+    --tcl-soon-bg: #3b3720; --tcl-soon-ink: #fef08a;
+    --tcl-today-badge-bg: #1d3557; --tcl-today-badge-ink: #f1f5f9;
+    --rt-day-bg: #1f242c; --rt-day-border: #3f4754;
+    --rt-type-bg: #1f242c; --rt-type-border: #3f4754;
+    --fr-bg: rgb(96 165 250 / .12); --fr-border: #4f83cc; --fr-ink: #dbeafe; --fr-more: #dbeafe;
+    --fr-badge-bg: #1d3557; --fr-badge-ink: #f1f5f9;
+    --fr-shadow: 0 6px 18px rgb(0 0 0 / .25);
+    --rt-sat-ink: #93c5fd; --rt-sun-ink: #fca5a5; --rt-hol-border: #f87171;
+    --rt-hol-badge: #b91c1c; --rt-hol-ink: #fca5a5;
+    --tcm-dot: #4f83cc; --tcm-dot-mine: #60a5fa;
+    --rt-edit-off-bg: #1d3557; --rt-edit-off-border: #60a5fa; --rt-edit-off-ink: #f1f5f9;
+    --rt-edit-on-bg: #2b5ca8; --rt-edit-on-border: #4f83cc; --rt-edit-on-ink: #ffffff;
+    --rt-edit-on-glow: rgb(43 92 168 / .30);
   }
 
-  /* 공통: 모든 탭·화면의 강조를 1안 코랄 하나로 통일 */
+  /* 공통: 모든 탭·화면의 강조를 소프트 틴트 블루(선택) 하나로 통일 */
   html body,
   html body[data-tab] {
-    --accent-fill: var(--v61-coral-bg);
-    --accent-ink: var(--v61-coral-ink);
-    --accent-soft: var(--v61-blue-soft);
-    --accent-soft-ink: var(--v61-blue-ink);
-    --accent-strong: var(--v61-coral-border);
-    --accent-bright: var(--v61-coral-bg);
-    --accent-seg: var(--v61-coral-bg);
-    --accent-seg-ink: var(--v61-coral-ink);
+    --accent-fill: var(--v62-coral-bg);
+    --accent-ink: var(--v62-coral-ink);
+    --accent-soft: var(--v62-blue-soft);
+    --accent-soft-ink: var(--v62-blue-ink);
+    --accent-strong: var(--v62-coral-border);
+    --accent-bright: var(--v62-coral-border);
+    --accent-seg: var(--v62-coral-bg);
+    --accent-seg-ink: var(--v62-coral-ink);
   }
 
-  /* 선택·활성 탭·칩: 연한 코랄 배경 + 진한 먹색 글씨 */
+  /* 선택·활성 탭·칩: 소프트 틴트 블루 배경 + 선명한 남색 글씨 */
   .goal-pill.is-active, .tctab.is-active, .tc-pill.is-active,
   .chip.is-active, #storesToolbar .chip.is-active, .toolbar.goal-toolbar .chip.is-active,
   .sort-chip[aria-pressed="true"], .bulk-pill[aria-pressed="true"], .pill[aria-pressed="true"],
@@ -6072,138 +6094,155 @@
   .qf-car-pick.is-active, .qf-sv-pick.is-active, .sp-hq-btn.is-active,
   .rt-top-btn.rt-next-plan[aria-pressed="true"], .tcm-day.is-sel,
   .ref-tab.is-active, .density-btn.is-active, .htb.is-active {
-    background: var(--v61-coral-bg) !important;
-    border-color: var(--v61-coral-border) !important;
-    color: var(--v61-coral-ink) !important;
+    background: var(--v62-coral-bg) !important;
+    border-color: var(--v62-coral-border) !important;
+    color: var(--v62-coral-ink) !important;
     box-shadow: none !important;
   }
   .goal-pill.is-active .glyph, .tctab.is-active .glyph, .tc-pill.is-active .glyph,
   .rt-store.is-on .glyph, .rt-day.is-active .rt-day-date, .rt-day.is-active .rt-day-name,
   .tcm-day.is-sel .tcm-day-num, .htb.is-active .glyph {
-    color: var(--v61-coral-ink) !important;
+    color: var(--v62-coral-ink) !important;
   }
-  .tcm-day.is-sel .tcm-dot { box-shadow: 0 0 0 1.5px var(--v61-coral-ink) !important; }
+  .tcm-day.is-sel .tcm-dot { box-shadow: 0 0 0 1.5px var(--v62-coral-ink) !important; }
 
-  /* 활성 탭 안의 부가 글씨(예: 전체 20)도 먹색 유지 */
+  /* 활성 탭 안의 부가 글씨(예: 전체 20)도 진한 글씨 유지 */
   #storesToolbar .chip.is-active .chip-n, .toolbar.goal-toolbar .chip.is-active .chip-n { opacity: .78; }
 
   /* 편집·보조 액션: 블루 */
   #storesToolbar .edit-toggle, .toolbar.goal-toolbar .edit-toggle {
-    border-color: var(--v61-blue-border) !important;
-    background: var(--v61-blue-bg) !important;
-    color: var(--v61-blue-ink) !important;
+    border-color: var(--v62-blue-border) !important;
+    background: var(--v62-blue-bg) !important;
+    color: var(--v62-blue-ink) !important;
     box-shadow: none !important;
   }
   #storesToolbar .edit-toggle[aria-pressed="true"], .toolbar.goal-toolbar .edit-toggle[aria-pressed="true"] {
-    background: var(--v61-blue-cta) !important;
-    border-color: var(--v61-blue-cta-border) !important;
-    color: var(--v61-blue-cta-ink) !important;
+    background: var(--v62-blue-cta) !important;
+    border-color: var(--v62-blue-cta-border) !important;
+    color: var(--v62-blue-cta-ink) !important;
   }
-  .rt-edit-toggle[aria-pressed="true"] { background: var(--v61-blue-cta) !important; color: var(--v61-blue-cta-ink) !important; }
+  .rt-edit-toggle[aria-pressed="true"] { background: var(--v62-blue-cta) !important; color: var(--v62-blue-cta-ink) !important; }
   .modal-edit, .rt-edit-pill, .tcm-tool:not(.is-primary), .tc-a4-btn:not(.is-primary) {
-    background: var(--v61-blue-bg) !important;
-    border-color: var(--v61-blue-border) !important;
-    color: var(--v61-blue-ink) !important;
+    background: var(--v62-blue-bg) !important;
+    border-color: var(--v62-blue-border) !important;
+    color: var(--v62-blue-ink) !important;
     box-shadow: none !important;
   }
   .rt-edit-pill[aria-pressed="true"] {
-    background: var(--v61-blue-cta) !important;
-    border-color: var(--v61-blue-cta-border) !important;
-    color: var(--v61-blue-cta-ink) !important;
+    background: var(--v62-blue-cta) !important;
+    border-color: var(--v62-blue-cta-border) !important;
+    color: var(--v62-blue-cta-ink) !important;
   }
   .rt-top-btn.rt-prev-load, .rt-top-btn.rt-next-plan, .rt-live-toggle, .rt-live-row.is-cur {
-    background: var(--v61-blue-bg) !important;
-    border-color: var(--v61-blue-border) !important;
-    color: var(--v61-blue-ink) !important;
+    background: var(--v62-blue-bg) !important;
+    border-color: var(--v62-blue-border) !important;
+    color: var(--v62-blue-ink) !important;
   }
-  .rt-live { border-color: var(--v61-blue-border) !important; }
-  .rt-live-cap, .rt-live-title, .rt-live-row.is-cur { color: var(--v61-blue-ink) !important; }
-  .rt-suggest { background: var(--v61-blue-bg) !important; border-color: var(--v61-blue-border) !important; color: var(--v61-blue-ink) !important; }
-  .rt-suggest-seq, .rt-suggest-tail { color: var(--v61-blue-ink) !important; }
-  .ntc-autopick { background: var(--v61-blue-bg) !important; border-color: var(--v61-blue-border) !important; color: var(--v61-blue-ink) !important; }
-  .tcm-tool.is-primary, .tc-a4-btn.is-primary { background: var(--v61-coral-bg) !important; border-color: var(--v61-coral-border) !important; color: var(--v61-coral-ink) !important; }
+  .rt-live { border-color: var(--v62-blue-border) !important; }
+  .rt-live-cap, .rt-live-title, .rt-live-row.is-cur { color: var(--v62-blue-ink) !important; }
+  .rt-suggest { background: var(--v62-blue-bg) !important; border-color: var(--v62-blue-border) !important; color: var(--v62-blue-ink) !important; }
+  .rt-suggest-seq, .rt-suggest-tail { color: var(--v62-blue-ink) !important; }
+  .ntc-autopick { background: var(--v62-blue-bg) !important; border-color: var(--v62-blue-border) !important; color: var(--v62-blue-ink) !important; }
+  .tcm-tool.is-primary, .tc-a4-btn.is-primary { background: var(--v62-blue-cta) !important; border-color: var(--v62-blue-cta-border) !important; color: var(--v62-blue-cta-ink) !important; }
 
-  /* 완료·달성: 쨍한 노랑 */
-  .tile.is-done .step { --step-active-bg: var(--v61-yellow-border); }
-  .tile.is-progress .step { --step-active-bg: #bfdbfe; }
+  /* 완료·달성: 은은한 파스텔 레몬(라이트) / 차분한 웜 다크(다크) — 형광 노랑 채움 없음 */
+  .tile.is-done .step { --step-active-bg: var(--v62-done-step-press); }
+  .tile.is-progress .step { --step-active-bg: var(--v62-prog-step-press); }
   .ntc-tog-done[aria-pressed="true"], .prep-done {
-    background: var(--v61-yellow-bg) !important;
-    border-color: var(--v61-yellow-border) !important;
-    color: var(--v61-yellow-ink) !important;
+    background: var(--v62-yellow-bg) !important;
+    border-color: var(--v62-yellow-border) !important;
+    color: var(--v62-yellow-ink) !important;
   }
   .ntc-badge.is-done {
-    background: var(--v61-yellow-soft) !important;
-    color: var(--v61-yellow-soft-ink) !important;
+    background: var(--v62-yellow-soft) !important;
+    color: var(--v62-yellow-soft-ink) !important;
   }
   .ntc-tog-miss[aria-pressed="true"] {
-    background: var(--v61-gray-bg) !important;
-    border-color: var(--v61-gray-border) !important;
-    color: var(--v61-gray-ink) !important;
+    background: var(--v62-gray-bg) !important;
+    border-color: var(--v62-gray-border) !important;
+    color: var(--v62-gray-ink) !important;
   }
   .team-badge.is-on {
-    background: var(--v61-blue-bg) !important; color: var(--v61-blue-ink) !important;
-    border-color: var(--v61-blue-border) !important;
+    background: var(--v62-blue-bg) !important; color: var(--v62-blue-ink) !important;
+    border-color: var(--v62-blue-border) !important;
   }
-  .team-badge.is-today { background: var(--v61-coral-soft) !important; color: var(--v61-coral-soft-ink) !important; border-color: var(--v61-coral-border) !important; }
-  .team-badge.is-old, .team-badge.is-off { background: var(--v61-gray-bg) !important; color: var(--v61-gray-ink) !important; border-color: var(--v61-gray-border) !important; }
+  .team-badge.is-today { background: var(--v62-coral-soft) !important; color: var(--v62-coral-soft-ink) !important; border-color: var(--v62-coral-border) !important; }
+  .team-badge.is-old, .team-badge.is-off { background: var(--v62-gray-bg) !important; color: var(--v62-gray-ink) !important; border-color: var(--v62-gray-border) !important; }
 
-  /* 홈 8칸 아이콘: 의미별 3색(달성=노랑 · 기본/진행=블루 · 핵심=코랄) */
-  .home-tile-ico { box-shadow: none !important; }
+  /* 홈 8칸 아이콘: 원색 덩어리 제거 → 소프트 틴트 3색 + 은은한 테두리
+     (달성=파스텔 레몬 · 핵심=틴트 블루 · 기본/진행=연한 블루) */
+  .home-tile-ico { box-shadow: none !important; border: 1.5px solid transparent; }
   .home-tile-goal .home-tile-ico, .home-tile-ref .home-tile-ico {
-    background: var(--v61-yellow-bg) !important; color: var(--v61-yellow-ink) !important;
+    background: var(--v62-yellow-bg) !important; color: var(--v62-yellow-ink) !important;
+    border-color: var(--v62-yellow-border) !important;
   }
   .home-tile-codes .home-tile-ico, .home-tile-special .home-tile-ico {
-    background: var(--v61-coral-bg) !important; color: var(--v61-coral-ink) !important;
+    background: var(--v62-coral-bg) !important; color: var(--v62-coral-ink) !important;
+    border-color: var(--v62-coral-border) !important;
   }
   .home-tile-bulk .home-tile-ico, .home-tile-notices .home-tile-ico, .home-tile-teamcal .home-tile-ico,
   .home-tile-route .home-tile-ico, .home-tile-contract .home-tile-ico {
-    background: var(--v61-blue-cta) !important; color: #ffffff !important;
+    background: var(--v62-blue-bg) !important; color: var(--v62-blue-ink) !important;
+    border-color: var(--v62-blue-border) !important;
   }
   .home-tile-goal .home-tile-badge, .home-tile-ref .home-tile-badge {
-    background: var(--v61-yellow-soft) !important; color: var(--v61-yellow-soft-ink) !important;
+    background: var(--v62-yellow-soft) !important; color: var(--v62-yellow-soft-ink) !important;
   }
   .home-tile-codes .home-tile-badge, .home-tile-special .home-tile-badge {
-    background: var(--v61-coral-soft) !important; color: var(--v61-coral-soft-ink) !important;
+    background: var(--v62-coral-bg) !important; color: var(--v62-coral-ink) !important;
   }
-  .home-tile-bar-fill { background: var(--v61-coral-bg) !important; }
-  .app-head-ico { background: var(--v61-coral-bg) !important; color: var(--v61-coral-ink) !important; }
-  .ref-head-ico { background: var(--v61-yellow-bg) !important; color: var(--v61-yellow-ink) !important; box-shadow: none !important; }
-
-  /* 홈 원형 게이지: 진행 블루 / 100% 달성 노랑 */
-  .hero-seg-fill { stroke: var(--v61-blue-bright); }
-  .hero-gauge.is-done .hero-seg-fill { stroke: var(--v61-yellow-bg); }
-  .hero-ring-fill { stroke: var(--v61-blue-bright); }
-
-  /* 홈 공지 2칸: 팀 공지=블루, 매월 고정 알림=노랑 (탁한 갈색 제거) */
-  .hn-team { background: var(--v61-blue-bg) !important; border-color: var(--v61-blue-border) !important; color: var(--v61-blue-ink) !important; }
-  .hn-team .hn-tag { background: var(--v61-blue-cta) !important; color: #ffffff !important; }
-  .hn-fixed { background: var(--v61-yellow-bg) !important; border-color: var(--v61-yellow-border) !important; color: var(--v61-yellow-ink) !important; }
-  .hn-fixed .hn-tag { background: var(--v61-yellow-ink) !important; color: var(--v61-yellow-bg) !important; }
-  .hn-fixed .hn-when { color: #1f2937 !important; }
-  @keyframes v61YellowBlink {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(250 204 21 / .80), 0 0 12px rgb(250 204 21 / .35); filter: brightness(1); }
-    50% { box-shadow: 0 0 0 7px rgb(250 204 21 / 0), 0 0 22px rgb(250 204 21 / .80); filter: brightness(1.06); }
+  .home-tile-bar-fill { background: var(--v62-coral-border) !important; }
+  .app-head-ico {
+    background: var(--v62-coral-bg) !important; color: var(--v62-coral-ink) !important;
+    border: 1.5px solid var(--v62-coral-border) !important; box-shadow: none !important;
   }
-  .hn-fixed:not([hidden]) { animation: v61YellowBlink 1.35s ease-in-out infinite; }
+  .ref-head-ico {
+    background: var(--v62-yellow-bg) !important; color: var(--v62-yellow-ink) !important;
+    border: 1.5px solid var(--v62-yellow-border) !important; box-shadow: none !important;
+  }
 
-  /* 주요 코랄 버튼·보조 블루 버튼 (구역별 제각각 색 → 1안 통일) */
-  .ref-bulk-entry { background: var(--v61-coral-bg) !important; color: var(--v61-coral-ink) !important; box-shadow: none !important; }
-  .ref-bulk-ico { background: rgb(17 24 39 / .12) !important; }
-  .ref-bulk-ico .glyph, .ref-bulk-chev { color: var(--v61-coral-ink) !important; }
-  .ref-bulk-sub { color: var(--v61-coral-ink) !important; opacity: .82; }
-  .sub-back-btn { background: var(--v61-blue-bg) !important; border-color: var(--v61-blue-border) !important; color: var(--v61-blue-ink) !important; }
-  .sub-back-btn .glyph { color: var(--v61-blue-ink) !important; }
-  .sub-back-home { background: var(--v61-coral-bg) !important; border-color: var(--v61-coral-border) !important; color: var(--v61-coral-ink) !important; }
-  .sub-back-home .glyph { color: var(--v61-coral-ink) !important; }
-  .snack-act { background: var(--v61-coral-bg) !important; color: var(--v61-coral-ink) !important; }
-  .scc-prep-dot, .rt-store-prep, .rt-prep-mark { background: var(--v61-coral-bg) !important; }
-  .rt-prep-mark { box-shadow: 0 0 0 2px var(--v61-coral-soft) !important; }
+  /* 홈 원형 게이지: 진행 블루 / 100% 달성 골드 테두리색 */
+  .hero-seg-fill { stroke: var(--v62-blue-bright); }
+  .hero-gauge.is-done .hero-seg-fill { stroke: var(--v62-yellow-border); }
+  .hero-ring-fill { stroke: var(--v62-blue-bright); }
+
+  /* 홈 공지 2칸: 팀 공지=연한 블루, 매월 고정 알림=파스텔 레몬/웜 다크 (형광 채움·강한 깜빡임 제거) */
+  .hn-team { background: var(--v62-blue-bg) !important; border-color: var(--v62-blue-border) !important; color: var(--v62-blue-ink) !important; }
+  .hn-team .hn-tag { background: var(--v62-coral-bg) !important; color: var(--v62-coral-ink) !important; border: 1px solid var(--v62-coral-border) !important; }
+  .hn-fixed { background: var(--v62-yellow-bg) !important; border-color: var(--v62-yellow-border) !important; color: var(--v62-yellow-ink) !important; }
+  .hn-fixed .hn-tag { background: var(--v62-yellow-soft) !important; color: var(--v62-yellow-soft-ink) !important; border: 1px solid var(--v62-yellow-border) !important; }
+  .hn-fixed .hn-when { color: var(--v62-yellow-soft-ink) !important; }
+  @keyframes v62SoftPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(212 177 58 / .28); }
+    50% { box-shadow: 0 0 0 4px rgb(212 177 58 / 0); }
+  }
+  .hn-fixed:not([hidden]) { animation: v62SoftPulse 1.8s ease-in-out infinite; }
+
+  /* 주요 CTA 버튼(복사·저장·등록·보기) = 차분한 블루 + 흰 글씨 · 보조 버튼 = 연한 블루 */
+  .ntc-copy, .form-save, .btn-key, .ref-link-go, .ref-img-open, .ref-bulk-entry, .prep-save, .auth-btn, .rt-copy, .modal-copyall {
+    background: var(--v62-blue-cta) !important;
+    border-color: var(--v62-blue-cta-border) !important;
+    color: var(--v62-blue-cta-ink) !important;
+    box-shadow: none !important;
+  }
+  .ref-bulk-entry { box-shadow: none !important; }
+  .ref-bulk-ico { background: rgb(255 255 255 / .18) !important; }
+  .ref-bulk-ico .glyph, .ref-bulk-chev { color: var(--v62-blue-cta-ink) !important; }
+  .ref-bulk-sub { color: var(--v62-blue-cta-ink) !important; opacity: .9; }
+  .ntc-btn-ico { background: rgb(255 255 255 / .18) !important; color: var(--v62-blue-cta-ink) !important; }
+  .sub-back-btn { background: var(--v62-blue-bg) !important; border-color: var(--v62-blue-border) !important; color: var(--v62-blue-ink) !important; }
+  .sub-back-btn .glyph { color: var(--v62-blue-ink) !important; }
+  .sub-back-home { background: var(--v62-coral-bg) !important; border-color: var(--v62-coral-border) !important; color: var(--v62-coral-ink) !important; }
+  .sub-back-home .glyph { color: var(--v62-coral-ink) !important; }
+  .snack-act { background: var(--v62-coral-bg) !important; border-color: var(--v62-coral-border) !important; color: var(--v62-coral-ink) !important; }
+  .scc-prep-dot, .rt-store-prep, .rt-prep-mark { background: var(--v62-coral-border) !important; }
+  .rt-prep-mark { box-shadow: 0 0 0 2px var(--v62-coral-soft) !important; }
 
   /* 오늘·선택 날짜 강조, 미리보기 등 */
-  .rt-hol-link { color: var(--v61-coral-border) !important; }
-  .rt-hol-tag.is-pred { background: var(--v61-coral-soft) !important; color: var(--v61-coral-soft-ink) !important; }
-  .rt-hol-tag.is-official { background: var(--v61-blue-bg) !important; color: var(--v61-blue-ink) !important; }
-  .rt-store-hol { background: var(--v61-danger) !important; color: #ffffff !important; }
+  .rt-hol-link { color: var(--v62-blue-ink) !important; }
+  .rt-hol-tag.is-pred { background: var(--v62-yellow-soft) !important; color: var(--v62-yellow-soft-ink) !important; }
+  .rt-hol-tag.is-official { background: var(--v62-blue-bg) !important; color: var(--v62-blue-ink) !important; }
+  .rt-store-hol { background: var(--v62-danger-soft) !important; color: var(--v62-danger-ink) !important; box-shadow: inset 0 0 0 1px var(--v62-danger-border) !important; }
   .rt-day:not(.is-active), .rt-type:not([aria-pressed="true"]) { color: var(--text); }
   .tc-paper-modal, .tc-a4-modal { --unused: 0; }
 
@@ -6223,7 +6262,7 @@
   :root[data-theme="light"] .sheet-modal, :root[data-theme="light"] .store-code-card,
   :root[data-theme="light"] .auth-card {
     background: var(--card) !important; border: 1.5px solid var(--box-border) !important;
-    box-shadow: var(--v61-elev) !important;
+    box-shadow: var(--v62-elev) !important;
   }
   :root[data-theme="light"] .hero-split, :root[data-theme="light"] .hero-next { border-color: var(--b3-divider) !important; }
   :root[data-theme="light"] .home-tabbar { background: var(--b3-nav-bg) !important; border-top-color: var(--b3-nav-border) !important; }
@@ -6235,143 +6274,172 @@
   :root[data-theme="light"] .bulk-input, :root[data-theme="light"] .f-input,
   :root[data-theme="light"] .rt-memo, :root[data-theme="light"] .rt-date { border-color: var(--box-border) !important; }
 
-  /* 로그인 화면 */
-  .auth-logo, .auth-btn, .auth-name.is-on {
-    background: var(--v61-coral-bg) !important; border-color: var(--v61-coral-border) !important;
-    color: var(--v61-coral-ink) !important; box-shadow: none !important;
+  /* 로그인 화면 — 로고·선택 이름 = 소프트 틴트, 로그인 버튼 = 차분한 CTA 블루 */
+  .auth-logo, .auth-name.is-on {
+    background: var(--v62-coral-bg) !important; border-color: var(--v62-coral-border) !important;
+    color: var(--v62-coral-ink) !important; box-shadow: none !important;
   }
-  .auth-pin:focus { border-color: var(--v61-coral-border) !important; box-shadow: 0 0 0 3px rgb(239 68 68 / .20) !important; }
+  .auth-btn { color: var(--v62-blue-cta-ink) !important; }
+  .auth-pin:focus { border-color: var(--v62-coral-border) !important; box-shadow: 0 0 0 3px rgb(59 130 246 / .18) !important; }
 
   /* 대기·미달성·비활성 회색 */
-  .tile:not(.is-done):not(.is-progress) { background: var(--tile-miss-bg); border-color: var(--tile-miss-border); color: var(--v61-gray-ink); }
-  .tile:not(.is-done):not(.is-progress) .t-done { color: var(--v61-gray-ink); }
+  .tile:not(.is-done):not(.is-progress) { background: var(--tile-miss-bg); border-color: var(--tile-miss-border); color: var(--v62-gray-ink); }
+  .tile:not(.is-done):not(.is-progress) .t-done { color: var(--v62-gray-ink); }
   .tile:not(.is-done):not(.is-progress) .t-pct,
   .tile:not(.is-done):not(.is-progress) .t-slash,
   .tile:not(.is-done):not(.is-progress) .t-target,
-  .tile:not(.is-done):not(.is-progress) .t-count { color: var(--v61-gray-quiet); }
+  .tile:not(.is-done):not(.is-progress) .t-count { color: var(--v62-gray-quiet); }
 
   /* 위탁매장·자주 쓰는 문구 셀렉트 표면 */
-  .qf-opt[aria-pressed="true"] { background: var(--v61-coral-soft) !important; border-color: var(--v61-coral-border) !important; color: var(--v61-coral-soft-ink) !important; }
+  .qf-opt[aria-pressed="true"] { background: var(--v62-coral-soft) !important; border-color: var(--v62-coral-border) !important; color: var(--v62-coral-soft-ink) !important; }
   .qf-date-preview, .qf-mc-num, .qf-store-toggle-badge, .sp-ocr-btn, .qf-mc-foot, .sp-top-title {
-    background: var(--v61-coral-soft) !important; border-color: var(--v61-coral-border) !important; color: var(--v61-coral-soft-ink) !important;
+    background: var(--v62-coral-soft) !important; border-color: var(--v62-coral-border) !important; color: var(--v62-coral-soft-ink) !important;
     box-shadow: none !important;
   }
   #spTopTitle { background: transparent !important; border: 0 !important; color: var(--text) !important; }
-  #spTopTitle .glyph { color: var(--v61-coral-border) !important; }
-  .sp-label .glyph, .mcp-top-cap .glyph, .mcp-top-tog, .mcp-top-cap { color: var(--v61-coral-border) !important; }
-  #mcpTop { border-color: var(--v61-coral-border) !important; }
+  #spTopTitle .glyph { color: var(--v62-coral-border) !important; }
+  .sp-label .glyph, .mcp-top-cap .glyph, .mcp-top-tog, .mcp-top-cap { color: var(--v62-coral-border) !important; }
+  #mcpTop { border-color: var(--v62-coral-border) !important; }
 
   /* 캘린더 미리보기(팀 일정) — 제각각 색 최소화 */
-  .tcm-wd.is-sun { color: var(--v61-danger) !important; }
-  .tcm-wd.is-sat { color: var(--v61-blue-border) !important; }
-  .tcm-day.is-today { border-color: var(--v61-coral-border) !important; }
+  .tcm-wd.is-sun { color: var(--v62-danger) !important; }
+  .tcm-wd.is-sat { color: var(--v62-blue-border) !important; }
+  .tcm-day.is-today { border-color: var(--v62-coral-border) !important; }
 
 
-  /* v61 보정 1: 활성 '이번 달'·계산 숫자·도우미 칩의 색 역할 정리 */
+  /* v62 보정 1: 활성 '이번 달'·계산 숫자·도우미 칩의 색 역할 정리 */
   .cm-btn.is-active {
-    background: var(--v61-coral-bg) !important;
-    color: var(--v61-coral-ink) !important;
+    background: var(--v62-coral-bg) !important;
+    color: var(--v62-coral-ink) !important;
     box-shadow: none !important;
     font-weight: 800;
   }
-  .days-grid .calc-val, .res-cell-hero .res-val { color: var(--v61-blue-cta-border) !important; }
-  .qf-tpl-desc { color: var(--v61-blue-ink) !important; }
+  .days-grid .calc-val, .res-cell-hero .res-val { color: var(--v62-blue-cta-border) !important; }
+  .qf-tpl-desc { color: var(--v62-blue-ink) !important; }
 
   /* 도우미·정보 칩은 와인빛 대신 맑은 블루 소프트 */
   .qf-mc-num, .qf-date-preview, .qf-store-toggle-badge, .qf-mc-foot, .sp-ocr-btn {
-    background: var(--v61-blue-bg) !important;
-    border-color: var(--v61-blue-border) !important;
-    color: var(--v61-blue-ink) !important;
+    background: var(--v62-blue-bg) !important;
+    border-color: var(--v62-blue-border) !important;
+    color: var(--v62-blue-ink) !important;
     box-shadow: none !important;
   }
   .qf-opt[aria-pressed="true"] {
-    background: var(--v61-coral-bg) !important;
-    border-color: var(--v61-coral-border) !important;
-    color: var(--v61-coral-ink) !important;
+    background: var(--v62-coral-bg) !important;
+    border-color: var(--v62-coral-border) !important;
+    color: var(--v62-coral-ink) !important;
   }
-  #mcpTop { border-color: var(--v61-blue-border) !important; }
-  .mcp-top-cap, .mcp-top-cap .glyph, .mcp-top-tog { color: var(--v61-blue-ink) !important; }
+  #mcpTop { border-color: var(--v62-blue-border) !important; }
+  .mcp-top-cap, .mcp-top-cap .glyph, .mcp-top-tog { color: var(--v62-blue-ink) !important; }
 
   /* 참고 자료: 이미지 보기/저장 = 주요 코랄 버튼 */
-  .ref-img-open { background: var(--v61-coral-bg) !important; border-color: var(--v61-coral-border) !important; color: var(--v61-coral-ink) !important; }
+  .ref-img-open { background: var(--v62-blue-cta) !important; border-color: var(--v62-blue-cta-border) !important; color: var(--v62-blue-cta-ink) !important; }
 
   /* 위탁매장 + 추가는 보조 블루 박스 */
-  .code-tools .add-store { background: var(--v61-blue-bg) !important; border-color: var(--v61-blue-border) !important; border-style: solid !important; color: var(--v61-blue-ink) !important; }
+  .code-tools .add-store { background: var(--v62-blue-bg) !important; border-color: var(--v62-blue-border) !important; border-style: solid !important; color: var(--v62-blue-ink) !important; }
 
   /* 홈 대시보드 태그: 계약=코랄(진한 먹색), 반품·업무=블루 */
   body[data-tab] .summary .hero-split .sum-alert-contract .sum-alert-tag,
   body[data-tab] .summary .hero-split .sum-alert-contract.is-urgent .sum-alert-tag,
   body[data-tab] .summary .hero-split .sum-alert-tag {
-    background: var(--v61-coral-bg) !important; color: var(--v61-coral-ink) !important;
+    background: var(--v62-coral-bg) !important; color: var(--v62-coral-ink) !important;
   }
   body[data-tab] .summary .hero-split .sum-alert-tag.is-task,
   body[data-tab] .summary .hero-split .sum-alert-tag.is-task.is-register,
   body[data-tab] .summary .hero-split .sum-alert-tag.is-task.is-notice,
   body[data-tab] .summary .hero-split .sum-alert-tag.is-task.is-pickup {
-    background: var(--v61-blue-bg) !important; color: var(--v61-blue-ink) !important;
+    background: var(--v62-blue-bg) !important; color: var(--v62-blue-ink) !important;
   }
   body[data-tab] .summary .hero-split .sum-alert-task.is-soon .sum-alert-tag.is-task {
-    background: var(--v61-danger-border) !important; color: #ffffff !important;
+    background: var(--v62-danger-soft) !important; color: var(--v62-danger-ink) !important;
+    box-shadow: inset 0 0 0 1px var(--v62-danger-border) !important;
   }
 
-  /* 코랄 버튼 안 아이콘은 먹색으로 (흰 아이콘 저대비 제거) */
-  .ntc-add .ntc-ico, .ntc-btn-ico { background: rgb(17 24 39 / .12) !important; color: var(--v61-coral-ink) !important; }
+  /* 선택 틴트 안 아이콘은 진한 남색 / CTA 블루 안 아이콘은 흰색 */
+  .ntc-add .ntc-ico { background: rgb(59 130 246 / .14) !important; color: var(--v62-coral-ink) !important; }
 
-  /* 팀 공지 태그는 밝은 블루 + 진한 남색 글씨 */
-  .hn-team .hn-tag { background: #dbeafe !important; color: #1e3a8a !important; }
+  /* 팀 공지 태그는 소프트 틴트 + 진한 글씨 */
+  .hn-team .hn-tag { background: var(--v62-coral-bg) !important; color: var(--v62-coral-ink) !important; border: 1px solid var(--v62-coral-border) !important; }
 
   /* 동선: 휴무 설정·미리보기 요약은 보조 블루 */
-  .rt-top-btn.rt-hol-link { border-color: var(--v61-blue-border) !important; background: var(--v61-blue-bg) !important; color: var(--v61-blue-ink) !important; }
-  .rt-hol-link { color: var(--v61-blue-ink) !important; border-color: var(--v61-blue-border) !important; }
+  .rt-top-btn.rt-hol-link { border-color: var(--v62-blue-border) !important; background: var(--v62-blue-bg) !important; color: var(--v62-blue-ink) !important; }
+  .rt-hol-link { color: var(--v62-blue-ink) !important; border-color: var(--v62-blue-border) !important; }
 
-  /* v61 보정 2: 팀 일정 목록(.tcl) · 완료 카드 · 챙길 것 메모 색 정리 */
+  /* v62 보정 2: 팀 일정 목록(.tcl) · 완료 카드 · 챙길 것 메모 색 정리 */
   .tcl, :root[data-theme="light"] .tcl {
-    --tcl-date: #1e3a8a; --tcl-wd: #1e3a8a; --tcl-sat: #1d4ed8; --tcl-sun: #b91c1c;
-    --tcl-today: var(--v61-coral-ink); --tcl-today-bg: var(--v61-coral-bg);
-    --tcl-today-border: var(--v61-coral-border); --tcl-datebg: #f1f5f9;
-    --tcl-dday-bg: #e2e8f0; --tcl-dday-ink: #334155;
-    --tcl-soon-bg: #dbeafe; --tcl-soon-ink: #1e3a8a;
-    --tcl-today-badge-bg: var(--v61-coral-bg); --tcl-today-badge-ink: var(--v61-coral-ink);
+    --tcl-date: #1e3a8a; --tcl-wd: #1e3a8a; --tcl-sat: #1e40af; --tcl-sun: #b91c1c;
+    --tcl-today: var(--v62-coral-ink); --tcl-today-bg: var(--v62-coral-bg);
+    --tcl-today-border: var(--v62-coral-border); --tcl-datebg: #f1f5f9;
+    --tcl-dday-bg: #e2e8f0; --tcl-dday-ink: #475569;
+    --tcl-soon-bg: #fef9c3; --tcl-soon-ink: #713f12;
+    --tcl-today-badge-bg: var(--v62-coral-bg); --tcl-today-badge-ink: var(--v62-coral-ink);
   }
   :root[data-theme="dark"] .tcl {
-    --tcl-date: #e0f2fe; --tcl-wd: #e0f2fe; --tcl-sat: #93c5fd; --tcl-sun: #fca5a5;
-    --tcl-today: var(--v61-coral-ink); --tcl-today-bg: var(--v61-coral-bg);
-    --tcl-today-border: var(--v61-coral-border); --tcl-datebg: #334155;
-    --tcl-dday-bg: #334155; --tcl-dday-ink: #e2e8f0;
-    --tcl-soon-bg: #1e3a8a; --tcl-soon-ink: #e0f2fe;
-    --tcl-today-badge-bg: var(--v61-coral-bg); --tcl-today-badge-ink: var(--v61-coral-ink);
+    --tcl-date: #dbeafe; --tcl-wd: #dbeafe; --tcl-sat: #93c5fd; --tcl-sun: #fca5a5;
+    --tcl-today: var(--v62-coral-ink); --tcl-today-bg: var(--v62-coral-bg);
+    --tcl-today-border: var(--v62-coral-border); --tcl-datebg: #1f242c;
+    --tcl-dday-bg: #1f242c; --tcl-dday-ink: #cbd5e1;
+    --tcl-soon-bg: #3b3720; --tcl-soon-ink: #fef08a;
+    --tcl-today-badge-bg: var(--v62-coral-bg); --tcl-today-badge-ink: var(--v62-coral-ink);
   }
   .tcl-dday.is-today { box-shadow: none !important; }
-  .tcl-item.is-mine { border-color: var(--v61-coral-border) !important; }
+  .tcl-item.is-mine { border-color: var(--v62-coral-border) !important; }
 
-  /* 완료 카드(노랑 테두리 + 노란 배지) — 어두운 바탕에서 올리브/겨자색 틴트 제거 */
+  /* 완료 카드(파스텔 레몬/골드 테두리 + 완료 배지) — 어두운 바탕에서 형광 노랑 제거 */
   :root[data-theme="dark"] { --ntc-done-bg: #1e293b; --ntc-done-bg-press: #273449; }
   :root[data-theme="light"] { --ntc-done-bg: #ffffff; --ntc-done-bg-press: #f8fafc; }
-  .ntc-badge.is-done { background: var(--v61-yellow-bg) !important; color: var(--v61-yellow-ink) !important; }
+  .ntc-badge.is-done { background: var(--v62-yellow-bg) !important; color: var(--v62-yellow-ink) !important; }
   .ntc-card.is-complete { box-shadow: 0 0 0 1px var(--ntc-done-ring), var(--tile-shadow) !important; }
   .mc-cell.mc-fee { border-top-color: rgb(59 130 246 / .25) !important; }
 
   /* '다음 방문 챙길 것' 메모: 보조 블루 박스 / 완료는 노랑 */
   .prep-box, .rt-prep-row {
-    background: var(--v61-blue-soft) !important;
-    box-shadow: inset 0 0 0 1.5px var(--v61-blue-border) !important;
+    background: var(--v62-blue-soft) !important;
+    box-shadow: inset 0 0 0 1.5px var(--v62-blue-border) !important;
   }
-  .prep-title, .prep-msg { color: var(--v61-blue-ink) !important; }
-  .prep-input { border-color: var(--v61-blue-border) !important; }
-  .prep-input:focus { border-color: var(--v61-blue-cta-border) !important; }
-  .prep-save { background: var(--v61-blue-cta) !important; color: var(--v61-blue-cta-ink) !important; }
-  .prep-reopen { background: var(--card) !important; color: var(--v61-blue-ink) !important; box-shadow: inset 0 0 0 1.5px var(--v61-blue-border) !important; }
-  .prep-done, .rt-prep-done { background: var(--v61-yellow-bg) !important; color: var(--v61-yellow-ink) !important; }
-  .prep-chip { background: var(--v61-yellow-bg) !important; color: var(--v61-yellow-ink) !important; }
-  .rt-prep-mark { box-shadow: 0 0 0 2px var(--v61-blue-soft) !important; }
+  .prep-title, .prep-msg { color: var(--v62-blue-ink) !important; }
+  .prep-input { border-color: var(--v62-blue-border) !important; }
+  .prep-input:focus { border-color: var(--v62-blue-cta-border) !important; }
+  .prep-save { background: var(--v62-blue-cta) !important; color: var(--v62-blue-cta-ink) !important; }
+  .prep-reopen { background: var(--card) !important; color: var(--v62-blue-ink) !important; box-shadow: inset 0 0 0 1.5px var(--v62-blue-border) !important; }
+  .prep-done, .rt-prep-done { background: var(--v62-yellow-bg) !important; color: var(--v62-yellow-ink) !important; }
+  .prep-chip { background: var(--v62-yellow-bg) !important; color: var(--v62-yellow-ink) !important; }
+  .rt-prep-mark { box-shadow: 0 0 0 2px var(--v62-blue-soft) !important; }
 
-  /* v61 보정 3: 라이트 모드에서 카드 상태 테두리(완료 노랑 · 열림 코랄)가 덮이지 않게 */
-  :root[data-theme="light"] .ntc-card.is-open { border-color: var(--v61-coral-border) !important; }
+  /* v62 보정 3: 라이트 모드에서 카드 상태 테두리(완료 노랑 · 열림 코랄)가 덮이지 않게 */
+  :root[data-theme="light"] .ntc-card.is-open { border-color: var(--v62-coral-border) !important; }
   :root[data-theme="light"] .ntc-card.is-complete,
   :root[data-theme="light"] .ntc-card.is-complete.is-open { border-color: var(--ntc-done-border) !important; border-width: 2px !important; }
 
-  /* v61 보정 4: 미달성(0%) 타일 퍼센트 글씨는 #334155 / #e2e8f0 */
-  .tile:not(.is-done):not(.is-progress) .t-pct { color: var(--v61-gray-ink) !important; }
+  /* v62 보정 4: 미달성(0%) 타일 퍼센트 글씨는 #334155 / #e2e8f0 */
+  .tile:not(.is-done):not(.is-progress) .t-pct { color: var(--v62-gray-ink) !important; }
+
+  /* v62 보정 1: 2단계 확인(무장) 상태만 소프트 레드 테두리 #f87171로 강조 — 평소 초기화는 은은한 테두리 */
+  .top-reset:not(.is-armed) {
+    background: transparent !important; border-color: var(--v62-danger-border) !important;
+    color: var(--v62-danger) !important;
+  }
+  .btn-reset.is-armed, .rt-reset.is-armed, .form-save.is-armed,
+  .top-reset.is-armed, .sp-clear.is-armed, .ph-del.is-armed, .tpl-del.is-armed,
+  .notice-del.is-armed, .bulk-delall.is-armed, .tca-btn.is-del.is-armed,
+  .rt-top-btn.rt-prev-load.is-armed, .qf-mc-reset.is-armed, .qf-car-reset.is-armed,
+  .rt-reset-yes, .btn-danger, .dday.is-urgent, .dday.is-expired,
+  .auth-chip.is-armed, .rt-edit-pill.is-armed {
+    border-color: var(--v62-danger-border) !important;
+  }
+  .sp-clear:not(.is-armed) {
+    background: var(--v62-danger-soft) !important; border-color: var(--v62-danger-border) !important;
+    color: var(--v62-danger-ink) !important; box-shadow: none !important;
+  }
+
+  /* v62 보정 2: 주요 CTA 안 아이콘·부가 글씨는 흰색 유지 */
+  .ntc-copy .ntc-btn-ico, .form-save .glyph, .btn-key .glyph, .ref-link-go .glyph, .auth-btn .glyph {
+    color: var(--v62-blue-cta-ink) !important;
+  }
+  .edit-toggle[aria-pressed="true"], .rt-edit-toggle[aria-pressed="true"], .rt-edit-pill[aria-pressed="true"] {
+    box-shadow: none !important;
+  }
+
 </style>
 </head>
 <body data-tab="home">
@@ -6742,11 +6810,11 @@
     </div>
     <div class="code-tools" id="codeTools">
       <div class="sort-chips" id="codeSort" role="group" aria-label="매장 정렬">
-        <button class="sort-chip" type="button" data-sort="default" aria-pressed="true" aria-label="기본 순서">기본</button>
-        <button class="sort-chip" type="button" data-sort="end" aria-pressed="false" aria-label="계약 만료순">계약</button>
-        <button class="sort-chip" type="button" data-sort="sales" aria-pressed="false" aria-label="월 매출 높은 순">매출</button>
-        <button class="sort-chip" type="button" data-sort="hq" aria-pressed="false" aria-label="본사 이익 높은 순">본사</button>
-        <button class="sort-chip" type="button" data-sort="mgr" aria-pressed="false" aria-label="매니저 수령액 높은 순">매니저</button>
+        <button class="sort-chip" type="button" data-sort="default" aria-pressed="true" aria-label="기본순">기본순</button>
+        <button class="sort-chip" type="button" data-sort="end" aria-pressed="false" aria-label="계약 만료순">계약순</button>
+        <button class="sort-chip" type="button" data-sort="sales" aria-pressed="false" aria-label="월 매출 높은 순">매출순</button>
+        <button class="sort-chip" type="button" data-sort="hq" aria-pressed="false" aria-label="본사 이익 높은 순">본사순</button>
+        <button class="sort-chip" type="button" data-sort="mgr" aria-pressed="false" aria-label="매니저 수령액 높은 순">매니저순</button>
       </div>
       <button class="add-store code-add-inline" id="addStoreCodes" type="button">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
@@ -8085,7 +8153,7 @@
         <div class="manual-body">
           <ul>
             <li>홈 <b>위탁매장 정보</b> 타일 → 검색창에 매장명 · 코드 · 수수료 검색.</li>
-            <li><b>기본순 / 계약 만료순</b> 정렬. <b>계약 만료순</b>에서는 카드에 만료 <b>D-day</b>가 보여요.</li>
+            <li><b>기본순 / 계약순 / 매출순 / 본사순 / 매니저순</b> 정렬. <b>계약순</b>에서는 카드에 만료 <b>D-day</b>가 보여요.</li>
             <li>카드를 누르면 상세: <b>매장코드 · 비밀번호 · 계약 정보 · 월 매출 · 본사 · 매니저</b> → <b>전체 복사하기</b> · <b>정보 수정</b> · <b>닫기</b>.</li>
             <li>맨 아래 큰 <b>📥 매장 정보 등록 · 가결산 입력</b> 버튼 → 최초 등록 · 가결산을 한 번에 붙여넣어요.</li>
             <li><b>+ 추가</b>로 매장을 직접 추가해요.</li>
