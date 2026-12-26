@@ -2990,6 +2990,128 @@
   .tca-btn.is-del.is-armed { background: var(--danger-bg); color: var(--on-danger); }
   .tca-btn:active { transform: scale(.96); }
 
+  /* ---- 팀 일정 '일정 목록' 슬림 1열 아코디언 (v56) — 날짜·요일 먼저 크게 ---- */
+  .tcl {
+    --tcl-date: #1D4ED8;
+    --tcl-wd: #155E75;
+    --tcl-sat: #2563EB;
+    --tcl-sun: #B91C1C;
+    --tcl-today: #C2410C;
+    --tcl-today-bg: #FFF1E2;
+    --tcl-today-border: #F59E0B;
+    --tcl-datebg: #F1F4F8;
+    --tcl-dday-bg: #EDF1F6;
+    --tcl-dday-ink: #3F4B5E;
+    --tcl-soon-bg: #FDE2E8;
+    --tcl-soon-ink: #9F1239;
+    --tcl-today-badge-bg: #C2410C;
+    --tcl-today-badge-ink: #FFFFFF;
+  }
+  :root[data-theme="dark"] .tcl {
+    --tcl-date: #7DD3FC;
+    --tcl-wd: #A5F3FC;
+    --tcl-sat: #60A5FA;
+    --tcl-sun: #F87171;
+    --tcl-today: #FDBA74;
+    --tcl-today-bg: rgb(251 146 60 / .18);
+    --tcl-today-border: rgb(251 146 60 / .65);
+    --tcl-datebg: rgb(148 163 184 / .10);
+    --tcl-dday-bg: rgb(148 163 184 / .16);
+    --tcl-dday-ink: #D7DFEC;
+    --tcl-soon-bg: rgb(244 63 110 / .20);
+    --tcl-soon-ink: #FECDD3;
+    --tcl-today-badge-bg: #C2410C;
+    --tcl-today-badge-ink: #FFFFFF;
+  }
+  #tcAgendaList { gap: 5px; }
+  .tcl-sep {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+    margin: 5px 2px 0; font-size: 12.5px; font-weight: 800; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--quiet); white-space: nowrap;
+  }
+  .tcl-sep:first-child { margin-top: 0; }
+  .tcl-sep::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--b3-divider); }
+  .tcl-item {
+    border-radius: 13px; border: 1px solid var(--b3-tile-border); background: var(--card);
+    box-shadow: var(--tile-shadow); min-width: 0; overflow: hidden;
+  }
+  .tcl-item.is-mine { border-color: var(--b3-pink-border); }
+  .tcl-item.is-today { border-color: var(--tcl-today-border); }
+  .tcl-item.is-open { border-color: var(--b3-teal); }
+  .tcl-row {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 54px;
+    padding: 6px 10px 6px 7px; border: 0; background: transparent; color: var(--text);
+    font-family: inherit; text-align: left; cursor: pointer; min-width: 0;
+  }
+  .tcl-row:active { background: var(--seg-off-bg); }
+  .tcl-row:focus-visible { outline: 2px solid var(--b3-teal); outline-offset: -2px; border-radius: 12px; }
+  .tcl-date {
+    flex: none; width: 76px; min-width: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1px; padding: 4px 2px;
+    border-radius: 10px; background: var(--tcl-datebg); line-height: 1.05;
+  }
+  .tcl-date.is-today { background: var(--tcl-today-bg); box-shadow: inset 0 0 0 1.5px var(--tcl-today-border); }
+  .tcl-md {
+    font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--tcl-date);
+    font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.08;
+  }
+  .tcl-wd { font-size: 13.5px; font-weight: 800; color: var(--tcl-wd); white-space: nowrap; line-height: 1.15; }
+  .tcl-wd.is-sat { color: var(--tcl-sat); }
+  .tcl-wd.is-sun { color: var(--tcl-sun); }
+  .tcl-date.is-today .tcl-md, .tcl-date.is-today .tcl-wd { color: var(--tcl-today); }
+  .tcl-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .tcl-title {
+    font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.28; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tcl-sub {
+    font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tcl-dday {
+    flex: none; min-width: 44px; padding: 4px 6px; border-radius: 999px;
+    background: var(--tcl-dday-bg); color: var(--tcl-dday-ink);
+    font-size: 12px; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .tcl-dday.is-soon { background: var(--tcl-soon-bg); color: var(--tcl-soon-ink); }
+  .tcl-dday.is-today { background: var(--tcl-today-badge-bg); color: var(--tcl-today-badge-ink); box-shadow: 0 1px 4px rgb(194 65 12 / .35); }
+  .tcl-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }
+  .tcl-item.is-open .tcl-detail { grid-template-rows: 1fr; }
+  .tcl-detail-in { overflow: hidden; min-height: 0; }
+  .tcl-detail-box {
+    display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    padding: 8px 11px 10px; border-top: 1px solid var(--b3-divider);
+  }
+  .tcl-dl { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 13px; line-height: 1.45; }
+  .tcl-dl-k { flex: none; min-width: 46px; font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; white-space: nowrap; }
+  .tcl-dl-v { flex: 1 1 auto; min-width: 0; font-weight: 700; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tcl-note { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tcl-acts { display: flex; gap: 6px; margin-top: 3px; }
+  .tcl-acts .tca-btn { min-height: 44px; padding: 0 14px; }
+  /* 크게(기본) 모드: 날짜·요일을 더 크게 — 행 높이는 60px 안팎 유지 */
+  html:not(.compact-mode) .tcl-row { min-height: 58px; padding: 7px 10px 7px 8px; gap: 9px; }
+  html:not(.compact-mode) .tcl-date { width: 82px; }
+  html:not(.compact-mode) .tcl-md { font-size: 19.5px; }
+  html:not(.compact-mode) .tcl-wd { font-size: 14.5px; }
+  html:not(.compact-mode) .tcl-title { font-size: 15.5px; }
+  html:not(.compact-mode) .tcl-sub { font-size: 13px; }
+  html:not(.compact-mode) .tcl-dday { font-size: 12.5px; min-width: 46px; }
+  /* 시스템 글꼴 확대(bigtext)에서도 넘침 없이만 키움 */
+  html.bigtext .tcl-md { font-size: 18px; }
+  html.bigtext:not(.compact-mode) .tcl-md { font-size: 20px; }
+  html.bigtext .tcl-title { font-size: 14.5px; }
+  html.bigtext:not(.compact-mode) .tcl-title { font-size: 15px; }
+  html.bigtext .tcl-sub { font-size: 12px; }
+  @media (max-width: 369.98px) {
+    .tcl-row { gap: 6px; padding-left: 6px; padding-right: 8px; }
+    .tcl-date { width: 74px; }
+    html:not(.compact-mode) .tcl-date { width: 76px; }
+    .tcl-dday { min-width: 40px; padding-left: 5px; padding-right: 5px; }
+    html:not(.compact-mode) .tcl-dday { min-width: 42px; }
+  }
+
+
   /* ---- 동선 보고: (수정) 토글 ---- */
   .rt-edit-toggle {
     flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -6314,7 +6436,7 @@
         <div class="tcm-grid" id="tcMonthGrid"></div>
         <div class="tcm-sel" id="tcMonthSel"></div>
       </div>
-      <div class="tca" id="tcAgendaApp" hidden>
+      <div class="tca tcl" id="tcAgendaApp" hidden>
         <div class="tca-msg" id="tcAgendaMsg" hidden></div>
         <div class="tca-list" id="tcAgendaList"></div>
       </div>
@@ -8994,7 +9116,7 @@
     return (tc.events || []).map(function (ev) {
       return {
         src: 'team', id: String(ev.id || ''), date: String(ev.start || ''), end: String(ev.end || ''),
-        time: String(ev.time || ''), title: tcTeamTitle(ev), memo: String(ev.description || '')
+        time: String(ev.time || ''), title: tcTeamTitle(ev), memo: String(ev.description || ''), location: String(ev.location || '')
       };
     }).filter(function (ev) { return !!rtParseYmd(ev.date); });
   }
@@ -9121,7 +9243,165 @@
     if (next) next.setAttribute('aria-label', '다가오는 일정 ' + all.length + '건 — 팀 일정 보기');
   }
 
-  // ---- 일정 목록 / 월간 달력 (앱 내장) ----
+  // ---- 일정 목록(슬림 1열 아코디언, v56) / 월간 달력(기존 카드 tcBuildRow) ----
+  var tcAgOpen = {};
+  function tcAgParseDesc(desc) {
+    var out = { people: [], peopleLabel: '', peopleMissing: false, extra: [], notes: [] };
+    String(desc || '').split(/\r?\n/).forEach(function (ln) {
+      var s = ln.trim();
+      if (!s) return;
+      var m = s.match(/^(인원(?:\s*\(\s*\d+\s*명\s*\))?|지원|비고|장소|메모|시간)\s*[:：]\s*(.+)$/);
+      if (m) {
+        var k = m[1].replace(/\s+/g, ' ').trim();
+        var v = m[2].trim();
+        if (/^인원/.test(k)) {
+          out.peopleLabel = k.replace(/\s*\(\s*(\d+)\s*명\s*\)/, ' $1명');
+          out.people = v.split(/\s*,\s*/).filter(function (x) { return !!x; });
+        } else out.extra.push({ k: k, v: v });
+      } else if (/인원\s*미정/.test(s)) {
+        out.peopleMissing = true;
+      } else {
+        out.notes.push(s);
+      }
+    });
+    return out;
+  }
+  function tcAgSummary(p) {
+    if (p.people.length === 1) return p.people[0];
+    if (p.people.length === 2) return p.people.join(', ');
+    if (p.people.length > 2) return p.people[0] + ' 외 ' + (p.people.length - 1) + '명';
+    if (p.peopleMissing) return '인원 미정';
+    if (p.notes.length) return p.notes[0].replace(/^\(\s*|\s*\)$/g, '');
+    if (p.extra.length) return p.extra[0].k + ': ' + p.extra[0].v;
+    return '';
+  }
+  function tcAgDateLabel(ymd) {
+    var d = rtParseYmd(ymd);
+    if (!d) return ymd || '';
+    return (d.getMonth() + 1) + '/' + d.getDate() + '(' + tcDowKor(ymd) + ')';
+  }
+  function tcAgDetailDl(k, v) {
+    var row = document.createElement('div');
+    row.className = 'tcl-dl';
+    var kk = document.createElement('span'); kk.className = 'tcl-dl-k'; kk.textContent = k;
+    var vv = document.createElement('span'); vv.className = 'tcl-dl-v'; vv.textContent = v;
+    row.appendChild(kk); row.appendChild(vv);
+    return row;
+  }
+  function tcAgSetOpen(item, open) {
+    item.classList.toggle('is-open', !!open);
+    var btn = item.querySelector('.tcl-row');
+    var det = item.querySelector('.tcl-detail');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (det) {
+      det.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) det.removeAttribute('inert'); else det.setAttribute('inert', '');
+    }
+  }
+  function tcBuildSlimRow(ev, today) {
+    var key = ev.src + ':' + ev.id;
+    var open = !!tcAgOpen[key];
+    var item = document.createElement('div');
+    item.className = 'tcl-item' + (ev.src === 'mine' ? ' is-mine' : '') + (ev.date === today ? ' is-today' : '');
+    item.setAttribute('data-ev', key);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tcl-row';
+    btn.setAttribute('data-key', key);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+    var dte = document.createElement('span');
+    dte.className = 'tcl-date' + (ev.date === today ? ' is-today' : '');
+    var md = document.createElement('span');
+    md.className = 'tcl-md';
+    var d = rtParseYmd(ev.date);
+    md.textContent = d ? ((d.getMonth() + 1) + '/' + d.getDate()) : String(ev.date || '');
+    var di = tcDowIdx(ev.date);
+    var wd = document.createElement('span');
+    wd.className = 'tcl-wd' + (di === 5 ? ' is-sat' : (di === 6 ? ' is-sun' : ''));
+    wd.textContent = tcDowKor(ev.date);
+    dte.appendChild(md); dte.appendChild(wd);
+    btn.appendChild(dte);
+
+    var main = document.createElement('span');
+    main.className = 'tcl-main';
+    var title = document.createElement('span');
+    title.className = 'tcl-title';
+    title.textContent = ev.title;
+    main.appendChild(title);
+
+    var p = tcAgParseDesc(ev.memo);
+    var subText = '';
+    if (ev.src === 'mine') {
+      var bits = [];
+      if (ev.time) bits.push(ev.time);
+      if (ev.memo) bits.push(ev.memo);
+      subText = bits.length ? bits.join(' · ') : '내 일정';
+    } else {
+      subText = tcAgSummary(p);
+      if (!subText && ev.time) subText = ev.time;
+    }
+    if (subText) {
+      var sub = document.createElement('span');
+      sub.className = 'tcl-sub';
+      sub.textContent = subText;
+      main.appendChild(sub);
+    }
+    btn.appendChild(main);
+
+    var ddText = tcDday(ev.date);
+    if (ddText) {
+      var dd = document.createElement('span');
+      dd.className = 'tcl-dday' + (ddText === '오늘' ? ' is-today' : (ev.date <= tcAddDays(today, 3) ? ' is-soon' : ''));
+      dd.textContent = ddText;
+      btn.appendChild(dd);
+    }
+    item.appendChild(btn);
+
+    var det = document.createElement('div');
+    det.className = 'tcl-detail';
+    var din = document.createElement('div');
+    din.className = 'tcl-detail-in';
+    var box = document.createElement('div');
+    box.className = 'tcl-detail-box';
+
+    if (ev.src === 'mine') {
+      if (ev.time) box.appendChild(tcAgDetailDl('시간', ev.time));
+      if (ev.memo) box.appendChild(tcAgDetailDl('메모', ev.memo));
+      var acts = document.createElement('div');
+      acts.className = 'tcl-acts';
+      var edit = document.createElement('button');
+      edit.type = 'button'; edit.className = 'tca-btn';
+      edit.setAttribute('data-act', 'edit'); edit.setAttribute('data-id', ev.id);
+      edit.setAttribute('aria-label', ev.title + ' 수정'); edit.textContent = '수정';
+      var del = document.createElement('button');
+      var armed = tc.delArmed === ev.id;
+      del.type = 'button'; del.className = 'tca-btn is-del' + (armed ? ' is-armed' : '');
+      del.setAttribute('data-act', 'del'); del.setAttribute('data-id', ev.id);
+      del.setAttribute('aria-label', ev.title + ' 삭제'); del.textContent = armed ? '확인' : '삭제';
+      acts.appendChild(edit); acts.appendChild(del);
+      box.appendChild(acts);
+    } else {
+      if (p.people.length) box.appendChild(tcAgDetailDl(p.peopleLabel || '인원', p.people.join(', ')));
+      else if (p.peopleMissing) box.appendChild(tcAgDetailDl('인원', '미정'));
+      p.extra.forEach(function (x) { box.appendChild(tcAgDetailDl(x.k, x.v)); });
+      p.notes.forEach(function (s) {
+        var nt = document.createElement('div');
+        nt.className = 'tcl-note';
+        nt.textContent = s;
+        box.appendChild(nt);
+      });
+      var rr = tcEventDates(ev);
+      if (rr.last !== rr.start) box.appendChild(tcAgDetailDl('기간', tcAgDateLabel(rr.start) + ' ~ ' + tcAgDateLabel(rr.last)));
+      if (ev.time) box.appendChild(tcAgDetailDl('시간', ev.time));
+      if (ev.location) box.appendChild(tcAgDetailDl('장소', ev.location));
+    }
+    din.appendChild(box); det.appendChild(din); item.appendChild(det);
+    tcAgSetOpen(item, open);
+    return item;
+  }
+
   function tcBuildRow(ev) {
     var row = document.createElement('div');
     row.className = 'tca-row' + (ev.src === 'mine' ? ' is-mine' : '');
@@ -9196,19 +9476,18 @@
       return;
     }
     if (m && tc.scope !== 'mine' && tc.eventsError) { msg.hidden = false; msg.textContent = m; } else msg.hidden = true;
-    var cur = '', grp = null;
+    // v56: 슬림 1열 — 연도·월이 바뀔 때만 얇은 구분선, 각 일정은 날짜·요일(왼쪽) + 제목·인원(가운데) + D-day(오른쪽) 한 행
+    var curMk = '';
     list.forEach(function (ev) {
-      if (ev.date !== cur) {
-        cur = ev.date;
-        grp = document.createElement('div');
-        grp.className = 'tca-group';
-        var dh = document.createElement('div');
-        dh.className = 'tca-date' + (ev.date === today ? ' is-today' : '');
-        dh.textContent = tcDateLabel(ev.date);
-        grp.appendChild(dh);
-        host.appendChild(grp);
+      var mk = ev.date.slice(0, 7);
+      if (mk !== curMk) {
+        curMk = mk;
+        var sep = document.createElement('div');
+        sep.className = 'tcl-sep';
+        sep.textContent = ev.date.slice(0, 4) + '년 ' + parseInt(ev.date.slice(5, 7), 10) + '월';
+        host.appendChild(sep);
       }
-      grp.appendChild(tcBuildRow(ev));
+      host.appendChild(tcBuildSlimRow(ev, today));
     });
   }
 
@@ -9448,17 +9727,29 @@
     var agList = $('tcAgendaList');
     if (agList) agList.addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('.tca-btn') : null;
-      if (!b) {
-        if (tc.delArmed) { tc.delArmed = null; tcRenderApp(); }
+      if (b) {
+        var id = b.getAttribute('data-id') || '';
+        var act = b.getAttribute('data-act') || '';
+        if (act === 'edit') { myOpenForm(id); return; }
+        if (act === 'del') {
+          if (tc.delArmed === id) { myDelete(id); }
+          else { tc.delArmed = id; tcRenderApp(); }
+        }
         return;
       }
-      var id = b.getAttribute('data-id') || '';
-      var act = b.getAttribute('data-act') || '';
-      if (act === 'edit') { myOpenForm(id); return; }
-      if (act === 'del') {
-        if (tc.delArmed === id) { myDelete(id); }
-        else { tc.delArmed = id; tcRenderApp(); }
+      // v56: 슬림 행 탭 → 아코디언 펼침/접힘 (전체 인원 · 지원 · 비고 · 시간 · 장소 등 상세)
+      var row = ev.target && ev.target.closest ? ev.target.closest('.tcl-row') : null;
+      if (row) {
+        var key = row.getAttribute('data-key') || '';
+        var item = row.closest ? row.closest('.tcl-item') : null;
+        if (key && item) {
+          if (tcAgOpen[key]) delete tcAgOpen[key]; else tcAgOpen[key] = true;
+          tcAgSetOpen(item, !!tcAgOpen[key]);
+          if (typeof updateSubBack === 'function') updateSubBack();
+        }
+        return;
       }
+      if (tc.delArmed) { tc.delArmed = null; tcRenderApp(); }
     });
     var mg = $('tcMonthGrid');
     if (mg) mg.addEventListener('click', function (ev) {
