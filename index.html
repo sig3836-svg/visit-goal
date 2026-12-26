@@ -5240,48 +5240,108 @@
      · 제목 입력칸·[제목 ▾] 토글 제거 — 제목은 '다음주 동선 일정 입니다' 고정 (수정 ON 이면 끝에 ' (수정)')
      · 기준 주 줄 왼쪽 [기준 주] [수정] — 누르면 미리보기·복사 첫 줄에 ' (수정)'이 붙고/떨어짐 (ON: 청록 채움 + ✓ 배지)
      ========================================================================= */
-  .rt-week-lead { flex: none; display: flex; align-items: center; gap: 5px; min-width: 0; }
+  /* v55 — '수정 표시' 버튼 확대·강조
+     · 기준 주 줄의 남는 빈칸을 버튼이 채워 크게 (flex) — 청록 UI 와 구별되는 주황/호박색
+     · OFF: 주황 점선 테두리 + 연한 주황 배경 / ON: 진한 주황 채움 + '✓ 수정 표시'
+     · 좁은 화면에선 날짜 칸(12/21/2026 📅)이 잘리지 않는 선에서만 폭을 살짝 줄인다 */
+  :root {
+    --rt-edit-off-bg: #FFF4D6;
+    --rt-edit-off-border: #B45309;
+    --rt-edit-off-ink: #7C2D12;
+    --rt-edit-on-bg: #F59E0B;
+    --rt-edit-on-border: #B45309;
+    --rt-edit-on-ink: #111827;
+    --rt-edit-on-glow: rgb(245 158 11 / .38);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --rt-edit-off-bg: rgb(245 158 11 / .18);
+      --rt-edit-off-border: #F59E0B;
+      --rt-edit-off-ink: #FDE68A;
+      --rt-edit-on-bg: #F59E0B;
+      --rt-edit-on-border: #FDE68A;
+      --rt-edit-on-ink: #111827;
+      --rt-edit-on-glow: rgb(245 158 11 / .5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --rt-edit-off-bg: rgb(245 158 11 / .18);
+    --rt-edit-off-border: #F59E0B;
+    --rt-edit-off-ink: #FDE68A;
+    --rt-edit-on-bg: #F59E0B;
+    --rt-edit-on-border: #FDE68A;
+    --rt-edit-on-ink: #111827;
+    --rt-edit-on-glow: rgb(245 158 11 / .5);
+  }
+  .rt-week-lead { flex: 1 1 auto; display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .rt-week-ctl { flex: none; }
   .rt-edit-pill {
-    position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
-    height: 36px; padding: 0 9px; border-radius: 999px;
-    border: 1.5px solid var(--teal-tab); background: var(--teal-off); color: var(--teal-off-ink);
-    font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
+    flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; max-width: 168px; height: 44px; padding: 0 12px; border-radius: 12px;
+    border: 2px dashed var(--rt-edit-off-border); background: var(--rt-edit-off-bg); color: var(--rt-edit-off-ink);
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
     white-space: nowrap; cursor: pointer;
-    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out, border-color 140ms ease-out;
   }
   .rt-edit-pill[aria-pressed="true"] {
-    background: var(--teal-tab); border-color: var(--teal-tab); color: var(--teal-tab-ink);
-    box-shadow: 0 3px 9px rgb(14 116 144 / .38);
+    background: var(--rt-edit-on-bg); border-style: solid; border-color: var(--rt-edit-on-border); color: var(--rt-edit-on-ink);
+    box-shadow: 0 2px 10px var(--rt-edit-on-glow);
   }
-  .rt-edit-pill[aria-pressed="true"]::after {
-    content: '✓'; position: absolute; top: -6px; right: -2px;
-    width: 16px; height: 16px; border-radius: 50%;
-    background: var(--amber-tab); color: var(--amber-tab-ink); border: 1.5px solid var(--card);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 9.5px; font-weight: 900; line-height: 1;
-  }
-  .rt-edit-pill:active { transform: scale(.96); }
-  .rt-edit-pill:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-edit-pill:active { transform: scale(.97); }
+  .rt-edit-pill:focus-visible { outline: 2px solid var(--amber-strong); outline-offset: 2px; }
 
-  html.compact-mode .rt-edit-pill { height: 32px; padding: 0 8px; font-size: 11.5px; }
-  html.bigtext .rt-edit-pill { height: 30px; padding: 0 7px; font-size: 11px; }
-  @media (max-width: 400px) {
-    /* '크게' 모드 좁은 폭 — 수정 버튼·간격을 살짝 줄여 날짜 칸(12/21/2026 📅)이 잘리지 않게 */
-    html:not(.compact-mode) .rt-week-row { gap: 4px; }
-    html:not(.compact-mode) .rt-edit-pill { padding: 0 7px; font-size: 12px; }
+  /* 작게 */
+  html.compact-mode .rt-edit-pill { height: 36px; padding: 0 10px; font-size: 14px; }
+
+  /* 크게 · 440px 이하 — 버튼 자리를 만들려고 기준 주 라벨·날짜 칸을 살짝 줄임 (날짜 12/21/2026 은 끝까지 보임) */
+  @media (max-width: 440px) {
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-row { gap: 4px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-label { font-size: 12px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-ctl { gap: 3px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-date { width: 108px; font-size: 13px; padding: 0 4px 0 8px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { font-size: 13.5px; padding: 0 9px; }
   }
+  /* 작게 · 375px 이하 */
+  @media (max-width: 375.98px) {
+    html.compact-mode body[data-tab="route"] .rt-date { width: 114px; padding: 0 4px 0 8px; }
+    html.compact-mode body[data-tab="route"] .rt-edit-pill { padding: 0 8px; }
+  }
+  /* 크게 · 389px 이하 */
+  @media (max-width: 389.98px) {
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-row { gap: 3px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-btn { width: 38px; height: 38px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { height: 40px; font-size: 13px; padding: 0 4px; }
+  }
+  /* 크게 · 359.98px 이하 (340×740) */
   @media (max-width: 359.98px) {
-    .rt-edit-pill { padding: 0 7px; font-size: 11.5px; }
-    html:not(.compact-mode) .rt-edit-pill { height: 32px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-label { font-size: 11.5px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-btn { width: 36px; height: 36px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-date { width: 106px; font-size: 12.5px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { font-size: 12px; padding: 0 3px; }
   }
-  @media (max-width: 339.98px) {
-    /* 340px 미만 '크게' 모드 보정 — 날짜 글자를 살짝 줄여 12/21/2026 이 잘리지 않게 */
-    html:not(.compact-mode) .rt-date { font-size: 13.5px; }
-    html:not(.compact-mode) .rt-edit-pill { padding: 0 6px; font-size: 11px; }
+  /* 작게 · 359.98px 이하 (340×740) */
+  @media (max-width: 359.98px) {
+    html.compact-mode body[data-tab="route"] .rt-date { width: 106px; }
+    html.compact-mode body[data-tab="route"] .rt-edit-pill { font-size: 13px; padding: 0 4px; }
   }
+  /* 아주 좁은 화면 (320대) */
   @media (max-width: 329.98px) {
     .rt-week-lead { gap: 4px; }
-    .rt-edit-pill { padding: 0 6px; font-size: 10.5px; }
+    html.compact-mode body[data-tab="route"] .rt-week-btn { width: 28px; height: 30px; }
+    html.compact-mode body[data-tab="route"] .rt-week-ctl { gap: 3px; }
+    html.compact-mode body[data-tab="route"] .rt-date { width: 104px; font-size: 12px; }
+    html.compact-mode body[data-tab="route"] .rt-edit-pill { font-size: 11.5px; padding: 0 4px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-label { font-size: 11px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-week-btn { width: 32px; height: 32px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-date { width: 100px; font-size: 12px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { font-size: 11px; padding: 0 4px; }
+  }
+  /* 큰글씨(안드로이드 글자 확대) — 한 화면에 들어가도록 살짝 압축 */
+  html.bigtext.compact-mode body[data-tab="route"] .rt-edit-pill { height: 34px; padding: 0 6px; font-size: 12px; }
+  html.bigtext:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { height: 38px; padding: 0 6px; font-size: 12px; }
+  @media (max-width: 359.98px) {
+    html.bigtext.compact-mode body[data-tab="route"] .rt-edit-pill { font-size: 11px; padding: 0 4px; }
+    html.bigtext:not(.compact-mode) body[data-tab="route"] .rt-edit-pill { font-size: 11px; padding: 0 3px; }
   }
 </style>
 </head>
@@ -6291,7 +6351,7 @@
           <div class="rt-week-lead">
             <label class="rt-week-label" for="rtWeekDate">기준 주</label>
             <!-- v54: 제목은 고정 — (수정) 표기 토글을 기준 주 바로 옆으로 이동 (ON 이면 미리보기·복사 문구 첫 줄에 ' (수정)') -->
-            <button class="rt-edit-pill" id="rtLiveEditToggle" type="button" aria-pressed="false" title="미리보기·복사 문구 제목 끝에 (수정) 표기" aria-label="제목에 (수정) 표기">수정</button>
+            <button class="rt-edit-pill" id="rtLiveEditToggle" type="button" aria-pressed="false" title="수정 표시 — 미리보기·복사 문구 제목 끝에 (수정) 표기" aria-label="수정 표시 — 제목에 (수정) 표기">수정 표시</button>
           </div>
           <div class="rt-week-ctl">
             <button class="rt-week-btn" id="rtPrevWeek" type="button" aria-label="이전 주">◀</button>
@@ -6798,7 +6858,7 @@
             <li>홈 <b>동선 보고</b> 타일. 화면 맨 위 <b>실시간 미리보기</b>는 항상 고정되어 있고 <b>접기 ▴ / 전체 보기 ▾</b>로 접고 펼쳐요.</li>
             <li><b>기준 주</b> 날짜를 ◀ ▶ 로 옮기고, <b>직접 입력</b>에 메모(예: 재고실사, 오픈세팅)를 적어요.</li>
             <li><b>요일 → 구분 → 매장 순서</b>로 눌러요. 구분은 <b>연차 · 오전반차 · 오후반차 · 직출 · 본사 · 정기휴무 · 대체휴무</b>, 매장은 누른 순서대로 1, 2, 3… 들어가요.</li>
-            <li>제목 끝에 <b>(수정)</b>을 붙이려면 <b>기준 주</b> 옆의 <b>수정</b>을 눌러요. <b>다음 주 미리 짜기</b>를 누르면 다음 주 동선을 미리 짜 둘 수 있어요(주마다 따로 저장돼요).</li>
+            <li>제목 끝에 <b>(수정)</b>을 붙이려면 <b>기준 주</b> 옆의 주황색 <b>수정 표시</b> 버튼을 눌러요. 켜지면 <b>✓ 수정 표시</b> 로 바뀌어요. <b>다음 주 미리 짜기</b>를 누르면 다음 주 동선을 미리 짜 둘 수 있어요(주마다 따로 저장돼요).</li>
             <li>확인 후 <b>복사하기</b>, 다시 쓰려면 <b>초기화</b>.</li>
           </ul>
         </div>
@@ -14459,9 +14519,12 @@
     try { rtHistoryPut(rt.monday, rtSnapshot()); } catch (e) {}
   }
   function rtRenderEditToggle() {
-    // v23: 상단 실시간 미리보기 헤더의 '(수정) 표기' 토글과 rt.isEdit 상태 연결
+    // v55: 기준 주 옆 '수정 표시' 버튼 — 켜면 '✓ 수정 표시' + 주황 채움 (제목 끝에 ' (수정)')
     var b = $('rtLiveEditToggle');
-    if (b) b.setAttribute('aria-pressed', rt.isEdit ? 'true' : 'false');
+    if (b) {
+      b.setAttribute('aria-pressed', rt.isEdit ? 'true' : 'false');
+      b.textContent = rt.isEdit ? '✓ 수정 표시' : '수정 표시';
+    }
     if (typeof rtRenderLive === 'function') rtRenderLive();
   }
   function rtMondayDate() { return rtParseYmd(rt.monday) || rtMondayOf(rtKstToday()); }
@@ -14895,7 +14958,7 @@
       rt.isEdit = !rt.isEdit;
       rt.title = RT_TITLE_DEFAULT;
       rtSave(); rtRenderEditToggle(); rtRenderPreview();
-      snack(rt.isEdit ? '제목 끝에 (수정)을 붙였어요' : '(수정)을 뗐어요');
+      snack(rt.isEdit ? '수정 표시 켜짐 — 제목 끝에 (수정)이 붙어요' : '수정 표시 꺼짐');
     }
     var lvEditBtn = $('rtLiveEditToggle');
     if (lvEditBtn) lvEditBtn.addEventListener('click', rtToggleEdit);
