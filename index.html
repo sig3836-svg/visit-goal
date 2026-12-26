@@ -5257,6 +5257,48 @@
   html.bigtext #rtTypeRow .rt-editor-day { font-size: 22px; }
   html.bigtext #rtTypeRow .rt-type { font-size: 12px; }
   html.bigtext.compact-mode #rtTypeRow .rt-editor-day { font-size: 18px; }
+
+  /* =========================================================================
+     v53 — 동선 보고 상단 정리: 제목 입력칸 기본 접힘 + 기준 주 줄 [제목 ▾] 토글
+     · 기준 주 라벨 '기준 주 (월요일)' → '기준 주' (라벨 폭을 줄여 토글 자리 확보)
+     · 기준 주 줄 왼쪽 [기준 주] [제목 ▾] — 누르면 아래 #rtTitleFold 가 펼쳐지고 ▴ 로 바뀜
+     · #rtTitle 입력칸의 id·값·이벤트·(수정) 표기·저장은 그대로(기본은 접힌 상태)
+     ========================================================================= */
+  .rt-week-lead { flex: none; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .rt-title-toggle {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    height: 36px; padding: 0 9px; border-radius: 999px;
+    border: 1.5px solid var(--teal-tab); background: var(--teal-off); color: var(--teal-off-ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .rt-title-toggle .rt-tt-chev { font-size: 10px; line-height: 1; }
+  .rt-title-toggle:active { transform: scale(.96); filter: brightness(.95); }
+  .rt-title-toggle:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  .rt-title-fold[hidden] { display: none; }
+
+  html.compact-mode .rt-title-toggle { height: 32px; padding: 0 8px; font-size: 11.5px; }
+  html.compact-mode .rt-title-toggle .rt-tt-chev { font-size: 9.5px; }
+  html.bigtext .rt-title-toggle { height: 30px; padding: 0 7px; font-size: 10.5px; }
+  @media (max-width: 400px) {
+    /* '크게' 모드 좁은 폭 — 토글·간격을 살짝 줄여 날짜 칸(12/21/2026 📅)이 잘리지 않게 */
+    html:not(.compact-mode) .rt-week-row { gap: 4px; }
+    html:not(.compact-mode) .rt-title-toggle { padding: 0 7px; font-size: 12px; }
+  }
+  @media (max-width: 359.98px) {
+    .rt-title-toggle { padding: 0 7px; font-size: 11.5px; }
+    html:not(.compact-mode) .rt-title-toggle { height: 32px; }
+  }
+  @media (max-width: 339.98px) {
+    /* 340px 미만 '크게' 모드 보정 — 날짜 글자를 살짝 줄여 12/21/2026 이 잘리지 않게 */
+    html:not(.compact-mode) .rt-date { font-size: 13.5px; }
+    html:not(.compact-mode) .rt-title-toggle { padding: 0 6px; font-size: 11px; }
+  }
+  @media (max-width: 329.98px) {
+    .rt-week-lead { gap: 4px; }
+    .rt-title-toggle { padding: 0 6px; font-size: 10.5px; }
+  }
 </style>
 </head>
 <body data-tab="home">
@@ -6261,17 +6303,22 @@
       </div>
       <div class="rt-card">
         <div class="rt-week-row">
-          <label class="rt-week-label" for="rtWeekDate">기준 주 (월요일)</label>
+          <div class="rt-week-lead">
+            <label class="rt-week-label" for="rtWeekDate">기준 주</label>
+            <button class="rt-title-toggle" id="rtTitleToggle" type="button" aria-expanded="false" aria-controls="rtTitleFold" aria-label="제목 입력칸 펼치기"><span>제목</span><span class="rt-tt-chev" aria-hidden="true">▾</span></button>
+          </div>
           <div class="rt-week-ctl">
             <button class="rt-week-btn" id="rtPrevWeek" type="button" aria-label="이전 주">◀</button>
             <input class="rt-date f-date" id="rtWeekDate" type="date" autocomplete="off" aria-label="기준 주 월요일 날짜">
             <button class="rt-week-btn" id="rtNextWeek" type="button" aria-label="다음 주">▶</button>
           </div>
         </div>
-        <label class="rt-title-wrap" for="rtTitle">
-          <span class="rt-title-cap">제목</span>
-          <input class="rt-title-input" id="rtTitle" type="text" maxlength="60" autocomplete="off" placeholder="다음주 동선 일정 입니다" aria-label="동선 보고 제목">
-        </label>
+        <div class="rt-title-fold" id="rtTitleFold" hidden>
+          <label class="rt-title-wrap" for="rtTitle">
+            <span class="rt-title-cap">제목</span>
+            <input class="rt-title-input" id="rtTitle" type="text" maxlength="60" autocomplete="off" placeholder="다음주 동선 일정 입니다" aria-label="동선 보고 제목">
+          </label>
+        </div>
         <label class="rt-memo-wrap" for="rtMemo">
           <span class="rt-memo-cap">직접 입력</span>
           <input class="rt-memo" id="rtMemo" type="text" maxlength="60" autocomplete="off" placeholder="예) 재고실사, 오픈세팅, 폐점실사 등">
@@ -14799,6 +14846,31 @@
       var m = rtMondayDate();
       rtApplyWeek(rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7)));
     });
+
+    // v53: 제목 입력칸 접기/펼치기 — 기준 주 줄의 [제목 ▾] 토글 (기본 접힘)
+    (function () {
+      var tg = $('rtTitleToggle'), fl = $('rtTitleFold');
+      if (!tg || !fl) return;
+      function rtTitleFoldSync() {
+        var open = !fl.hidden;
+        tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+        tg.setAttribute('aria-label', open ? '제목 입력칸 접기' : '제목 입력칸 펼치기');
+        var ch = tg.querySelector('.rt-tt-chev');
+        if (ch) ch.textContent = open ? '▴' : '▾';
+      }
+      tg.addEventListener('click', function () {
+        var willOpen = fl.hidden;
+        fl.hidden = !willOpen;
+        rtTitleFoldSync();
+        var ti = $('rtTitle');
+        if (willOpen) {
+          if (ti) { try { ti.focus({ preventScroll: true }); } catch (e) { try { ti.focus(); } catch (e2) {} } }
+        } else if (ti && document.activeElement === ti) {
+          ti.blur();
+        }
+      });
+      rtTitleFoldSync();
+    })();
 
     // v46: 제목 입력칸 — 직접 수정하면 실시간 미리보기·복사 문구에 바로 반영
     var rtTiEl = $('rtTitle');
