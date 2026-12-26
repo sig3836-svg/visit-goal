@@ -155,20 +155,34 @@
     --home-nav-bg: #1E293B;
     --home-nav-ink: #FFFFFF;
 
-    /* goal tiles: 달성(완료) = 진한 핑크, 미달성 = 차분한 슬레이트 */
-    --tile-done-bg: #D81B60;
-    --tile-done-border: #9D174D;
-    --tile-done-ink: #FFFFFF;
-    --tile-done-sub: #FFF5F8;
-    --tile-done-step-bg: #FFFFFF;
-    --tile-done-step-border: #FFFFFF;
-    --tile-done-step-ink: #9D174D;
-    --tile-done-track: rgb(255 255 255 / .34);
-    --tile-miss-bg: #D2DDEB;
-    --tile-miss-border: #7C90AD;
-    --tile-miss-quiet: #3F4A5A;
-    --tile-progress-ink: #8A4B00;
-    --tile-progress-fill: #A85A00;
+    /* goal tiles: 달성(100%) = 진한 노랑·골드, 진행 중(1~99%) = 파랑, 미달성(0%) = 차분한 회색 (v60) */
+    --tile-done-bg: #FDE68A;
+    --tile-done-border: #D97706;
+    --tile-done-ink: #451A03;
+    --tile-done-sub: #78350F;
+    --tile-done-step-bg: #FFFBEB;
+    --tile-done-step-border: #D97706;
+    --tile-done-step-ink: #92400E;
+    --tile-done-track: rgb(120 53 15 / .22);
+    --tile-done-fill: #D97706;
+    --tile-done-shadow: 0 2px 7px rgb(217 119 6 / .24);
+    --tile-prog-bg: #DBEAFE;
+    --tile-prog-border: #2563EB;
+    --tile-prog-ink: #0F2A5C;
+    --tile-prog-sub: #1E40AF;
+    --tile-prog-step-bg: #EFF6FF;
+    --tile-prog-step-border: #2563EB;
+    --tile-prog-step-ink: #1E3A8A;
+    --tile-prog-track: rgb(30 64 175 / .20);
+    --tile-prog-fill: #2563EB;
+    --tile-prog-shadow: 0 2px 7px rgb(37 99 235 / .20);
+    --tile-miss-bg: #E5E7EB;
+    --tile-miss-border: #9CA3AF;
+    --tile-miss-quiet: #4B5563;
+    --tile-progress-ink: #1D4ED8;
+    --tile-progress-fill: #2563EB;
+    --goal-pct-done: #B45309;
+    --goal-pct-prog: #1D4ED8;
   }
   /* data-theme="light" keeps light even when the OS is dark */
   :root[data-theme="light"] { color-scheme: light; }
@@ -261,19 +275,33 @@
       --home-nav-bg: #E2E8F0;
       --home-nav-ink: #0F172A;
 
-      --tile-done-bg: #D81B60;
-      --tile-done-border: #F472B6;
-      --tile-done-ink: #FFFFFF;
-      --tile-done-sub: #FFF5F8;
-      --tile-done-step-bg: #FFFFFF;
-      --tile-done-step-border: #FFFFFF;
-      --tile-done-step-ink: #9D174D;
-      --tile-done-track: rgb(255 255 255 / .34);
-      --tile-miss-bg: #2A3447;
-      --tile-miss-border: #64748B;
-      --tile-miss-quiet: #C6CEDC;
-      --tile-progress-ink: #FBBF24;
-      --tile-progress-fill: #F59E0B;
+      --tile-done-bg: #4A3A08;
+      --tile-done-border: #EAB308;
+      --tile-done-ink: #FDE047;
+      --tile-done-sub: #FDE68A;
+      --tile-done-step-bg: #FEF3C7;
+      --tile-done-step-border: #FACC15;
+      --tile-done-step-ink: #713F12;
+      --tile-done-track: rgb(253 224 71 / .28);
+      --tile-done-fill: #FACC15;
+      --tile-done-shadow: 0 2px 7px rgb(234 179 8 / .30);
+      --tile-prog-bg: #1B3358;
+      --tile-prog-border: #3B82F6;
+      --tile-prog-ink: #E0EDFF;
+      --tile-prog-sub: #B9D2F8;
+      --tile-prog-step-bg: #DBEAFE;
+      --tile-prog-step-border: #93C5FD;
+      --tile-prog-step-ink: #1E3A8A;
+      --tile-prog-track: rgb(219 234 254 / .25);
+      --tile-prog-fill: #60A5FA;
+      --tile-prog-shadow: 0 2px 7px rgb(59 130 246 / .28);
+      --tile-miss-bg: #2B2F36;
+      --tile-miss-border: #5C6470;
+      --tile-miss-quiet: #C6CBD4;
+      --tile-progress-ink: #93C5FD;
+      --tile-progress-fill: #60A5FA;
+      --goal-pct-done: #FDE047;
+      --goal-pct-prog: #93C5FD;
     }
   }
   /* data-theme="dark" forces dark even when the OS is light */
@@ -365,19 +393,33 @@
     --home-nav-bg: #E2E8F0;
     --home-nav-ink: #0F172A;
 
-    --tile-done-bg: #D81B60;
-    --tile-done-border: #F472B6;
-    --tile-done-ink: #FFFFFF;
-    --tile-done-sub: #FFF5F8;
-    --tile-done-step-bg: #FFFFFF;
-    --tile-done-step-border: #FFFFFF;
-    --tile-done-step-ink: #9D174D;
-    --tile-done-track: rgb(255 255 255 / .34);
-    --tile-miss-bg: #2A3447;
-    --tile-miss-border: #64748B;
-    --tile-miss-quiet: #C6CEDC;
-    --tile-progress-ink: #FBBF24;
-    --tile-progress-fill: #F59E0B;
+    --tile-done-bg: #4A3A08;
+    --tile-done-border: #EAB308;
+    --tile-done-ink: #FDE047;
+    --tile-done-sub: #FDE68A;
+    --tile-done-step-bg: #FEF3C7;
+    --tile-done-step-border: #FACC15;
+    --tile-done-step-ink: #713F12;
+    --tile-done-track: rgb(253 224 71 / .28);
+    --tile-done-fill: #FACC15;
+    --tile-done-shadow: 0 2px 7px rgb(234 179 8 / .30);
+    --tile-prog-bg: #1B3358;
+    --tile-prog-border: #3B82F6;
+    --tile-prog-ink: #E0EDFF;
+    --tile-prog-sub: #B9D2F8;
+    --tile-prog-step-bg: #DBEAFE;
+    --tile-prog-step-border: #93C5FD;
+    --tile-prog-step-ink: #1E3A8A;
+    --tile-prog-track: rgb(219 234 254 / .25);
+    --tile-prog-fill: #60A5FA;
+    --tile-prog-shadow: 0 2px 7px rgb(59 130 246 / .28);
+    --tile-miss-bg: #2B2F36;
+    --tile-miss-border: #5C6470;
+    --tile-miss-quiet: #C6CBD4;
+    --tile-progress-ink: #93C5FD;
+    --tile-progress-fill: #60A5FA;
+    --goal-pct-done: #FDE047;
+    --goal-pct-prog: #93C5FD;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -810,7 +852,7 @@
     outline: 2px solid var(--accent-strong); outline-offset: 2px;
   }
 
-  /* ---- toolbar: filter chips + 목표 편집 toggle ---- */
+  /* ---- toolbar: filter chips + 매장 방문 횟수 설정 toggle (v60) ---- */
   .toolbar { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; min-width: 0; }
   .chips {
     display: flex; gap: 4px; overflow-x: auto; flex: 1 1 auto; min-width: 0;
@@ -865,10 +907,14 @@
     box-shadow: var(--tile-shadow);
     transition: background-color 140ms ease-out, border-color 140ms ease-out;
   }
-  /* 달성(완료) 매장 = 진한 핑크 채움 + 흰 글씨 · 미달성 = 차분한 슬레이트 → 한눈에 구분 */
+  /* v60: 달성(100%) = 진한 노랑·골드 · 진행 중(1~99%) = 파랑 · 미달성(0%) = 차분한 회색 → 한눈에 구분 */
   .tile.is-done {
     background: var(--tile-done-bg); border-color: var(--tile-done-border); color: var(--tile-done-ink);
-    box-shadow: 0 2px 7px rgb(216 27 96 / .30);
+    box-shadow: var(--tile-done-shadow);
+  }
+  .tile.is-progress {
+    background: var(--tile-prog-bg); border-color: var(--tile-prog-border); color: var(--tile-prog-ink);
+    box-shadow: var(--tile-prog-shadow);
   }
   .tile-top { display: flex; align-items: center; gap: 3px; min-width: 0; height: 18px; line-height: 1.1; }
   .tile-name {
@@ -894,7 +940,7 @@
     transform-origin: left center; transform: scaleX(0);
     transition: transform 180ms ease-out;
   }
-  .tile-bar-fill.is-done { background: #FFFFFF; }
+  .tile-bar-fill.is-done { background: var(--tile-done-fill); }
   .tile-target-edit { display: none; text-align: center; font-size: 10px; color: var(--tile-miss-quiet); white-space: nowrap; line-height: 1; }
   .tile-target-edit b { font-size: 12.5px; font-weight: 800; color: var(--text); }
   .tile.is-editing .tile-bar { display: none; }
@@ -904,11 +950,23 @@
   .tile.is-done .t-slash, .tile.is-done .t-target, .tile.is-done .t-count,
   .tile.is-done .tile-target-edit, .tile.is-done.is-editing .t-target { color: var(--tile-done-sub); }
   .tile.is-done .tile-bar { background: var(--tile-done-track); }
-  .tile.is-done .tile-bar-fill { background: #FFFFFF; }
+  .tile.is-done .tile-bar-fill { background: var(--tile-done-fill); }
   .tile.is-done .step {
     --step-bg: var(--tile-done-step-bg); --step-border: var(--tile-done-step-border); --step-ink: var(--tile-done-step-ink);
-    --step-active-bg: var(--tile-done-sub); --step-disabled-bg: var(--tile-done-step-bg);
+    --step-active-bg: #FDE68A; --step-disabled-bg: var(--tile-done-step-bg);
     --step-disabled-border: var(--tile-done-step-border); --step-disabled-ink: var(--tile-done-step-ink);
+    --step-disabled-opacity: .45;
+  }
+  /* v60: 진행 중(1~99%) 타일 — 파랑 톤 */
+  .tile.is-progress .t-done, .tile.is-progress .tile-target-edit b { color: var(--tile-prog-ink); }
+  .tile.is-progress .t-slash, .tile.is-progress .t-target, .tile.is-progress .t-count,
+  .tile.is-progress .tile-target-edit, .tile.is-progress.is-editing .t-target { color: var(--tile-prog-sub); }
+  .tile.is-progress .tile-bar { background: var(--tile-prog-track); }
+  .tile.is-progress .tile-bar-fill { background: var(--tile-prog-fill); }
+  .tile.is-progress .step {
+    --step-bg: var(--tile-prog-step-bg); --step-border: var(--tile-prog-step-border); --step-ink: var(--tile-prog-step-ink);
+    --step-active-bg: #BFDBFE; --step-disabled-bg: var(--tile-prog-step-bg);
+    --step-disabled-border: var(--tile-prog-step-border); --step-disabled-ink: var(--tile-prog-step-ink);
     --step-disabled-opacity: .45;
   }
 
@@ -4110,9 +4168,9 @@
     --tile-shadow: 0 2px 6px rgb(72 58 38 / .07), 0 1px 2px rgb(72 58 38 / .05);
     --seg-track: #E0D5C1;
     --seg-off-bg: #F1EADF;
-    --tile-miss-bg: #EAE1CE;
-    --tile-miss-border: #B8A990;
-    --tile-miss-quiet: #55493A;
+    --tile-miss-bg: #E4DFD5;
+    --tile-miss-border: #B3AC9E;
+    --tile-miss-quiet: #55514A;
     --step-bg: #F1EADF;
     --step-border: #B8A990;
     --step-ink: #1B1712;
@@ -5677,6 +5735,86 @@
     .ref-head, .ref-foot, .ref-tabs, .ref-body { max-width: 640px; margin-left: auto; margin-right: auto; }
     .ref-bulk-entry { max-width: 640px; margin: 16px auto 4px; }
   }
+
+  /* =========================================================================
+     v60: 방문목표 상단 개편
+     · 상단 요약 카드 [↺ 초기화] (달성 합계 오른쪽 위) + 달성률 숫자 색(완료 골드 · 진행 파랑)
+     · [전체 N] · [미달성만 N] · [✎ 매장 방문 횟수 설정] 큼직한 네모 박스 3개로 통일
+     ========================================================================= */
+  .total-head { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-height: 30px; }
+  .top-reset {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 30px; padding: 0 9px; border-radius: 10px;
+    border: 1.5px solid var(--red); background: var(--red-soft); color: var(--red);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .top-reset .glyph { width: 12px; height: 12px; flex: none; }
+  .top-reset:active { transform: scale(.96); }
+  .top-reset:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .top-reset.is-armed { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--on-danger); }
+  .top-reset.is-armed .glyph { display: none; }
+  .top-reset.is-armed .top-reset-txt { font-size: 13px; }
+  .total-head.is-armed .total-label { display: none; }
+  .total-head.is-armed .top-reset { flex: 1 1 auto; }
+  .total-card.is-done #totalDone { color: var(--goal-pct-done); }
+  .total-card.is-progress #totalDone { color: var(--goal-pct-prog); }
+  html.compact-mode .total-head { min-height: 26px; }
+  html.compact-mode .top-reset { min-height: 26px; padding: 0 7px; font-size: 11.5px; gap: 2px; }
+  html.compact-mode .top-reset .glyph { width: 11px; height: 11px; }
+  html.compact-mode .top-reset.is-armed .top-reset-txt { font-size: 12px; }
+  html.bigtext .total-head { min-height: 28px; }
+  html.bigtext .top-reset { min-height: 28px; padding: 0 7px; font-size: 10.5px; }
+  html.bigtext .top-reset .glyph { width: 11px; height: 11px; }
+  html.bigtext .top-reset.is-armed .top-reset-txt { font-size: 11px; }
+
+  #storesToolbar, .toolbar.goal-toolbar { display: flex; align-items: stretch; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  #storesToolbar .chips, .toolbar.goal-toolbar .chips { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 6px; min-width: 0; overflow: visible; }
+  #storesToolbar .chip, .toolbar.goal-toolbar .chip {
+    flex: 1 1 auto; min-height: 44px; padding: 0 10px; justify-content: center;
+    border: 1.5px solid var(--box-border); border-radius: 12px;
+    background: var(--seg-off-bg); color: var(--seg-off-ink);
+    font-size: clamp(13.5px, 3.7vw, 15px); font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: 0 1px 2px rgb(15 23 42 / .10);
+  }
+  #storesToolbar .chip .chip-n, .toolbar.goal-toolbar .chip .chip-n { font-size: 12.5px; font-weight: 800; opacity: .85; }
+  #storesToolbar .chip.is-active, .toolbar.goal-toolbar .chip.is-active {
+    background: var(--accent-seg, var(--seg-on-amber)); border-color: var(--accent-seg, var(--seg-on-amber));
+    color: var(--accent-seg-ink, #FFFFFF);
+  }
+  #storesToolbar .chip.is-active .chip-n, .toolbar.goal-toolbar .chip.is-active .chip-n { opacity: .95; }
+  #storesToolbar .edit-toggle, .toolbar.goal-toolbar .edit-toggle {
+    flex: 1.15 1 auto; min-height: 44px; padding: 0 10px; gap: 5px;
+    border: 1.5px solid var(--blue-tab); border-radius: 12px;
+    background: var(--blue-off); color: var(--blue-off-ink);
+    font-size: clamp(13px, 3.5vw, 15px); font-weight: 800; letter-spacing: -0.03em;
+    box-shadow: 0 2px 6px rgb(37 99 235 / .22);
+  }
+  #storesToolbar .edit-toggle .glyph, .toolbar.goal-toolbar .edit-toggle .glyph { width: 15px; height: 15px; }
+  #storesToolbar .edit-toggle[aria-pressed="true"], .toolbar.goal-toolbar .edit-toggle[aria-pressed="true"] {
+    background: var(--blue-tab); border-color: var(--blue-tab); color: var(--blue-tab-ink);
+    box-shadow: 0 3px 9px rgb(37 99 235 / .35);
+  }
+  html.compact-mode #storesToolbar, html.compact-mode .toolbar.goal-toolbar { gap: 4px; margin-bottom: 4px; }
+  html.compact-mode #storesToolbar .chips, html.compact-mode .toolbar.goal-toolbar .chips { gap: 4px; }
+  html.compact-mode #storesToolbar .chip, html.compact-mode .toolbar.goal-toolbar .chip { min-height: 40px; padding: 0 6px; font-size: 12.5px; border-radius: 11px; }
+  html.compact-mode #storesToolbar .edit-toggle, html.compact-mode .toolbar.goal-toolbar .edit-toggle { min-height: 40px; padding: 0 6px; gap: 4px; font-size: 12px; border-radius: 11px; }
+  html.compact-mode #storesToolbar .edit-toggle .glyph, html.compact-mode .toolbar.goal-toolbar .edit-toggle .glyph { width: 13px; height: 13px; }
+  html.bigtext #storesToolbar .chip, html.bigtext .toolbar.goal-toolbar .chip { min-height: 42px; padding: 0 6px; font-size: 12px; }
+  html.bigtext #storesToolbar .edit-toggle, html.bigtext .toolbar.goal-toolbar .edit-toggle { min-height: 42px; padding: 0 6px; gap: 4px; font-size: 11.5px; }
+  html.bigtext #storesToolbar .edit-toggle .glyph, html.bigtext .toolbar.goal-toolbar .edit-toggle .glyph { width: 12px; height: 12px; }
+  html.bigtext.compact-mode #storesToolbar .chip, html.bigtext.compact-mode .toolbar.goal-toolbar .chip { min-height: 40px; font-size: 11.5px; }
+  html.bigtext.compact-mode #storesToolbar .edit-toggle, html.bigtext.compact-mode .toolbar.goal-toolbar .edit-toggle { min-height: 40px; font-size: 11px; }
+  @media (min-width: 600px) {
+    body[data-tab="goal"] .total-cell-done .total-head { display: contents; }
+    body[data-tab="goal"] .total-cell .total-label { order: 1; }
+    body[data-tab="goal"] .total-cell .total-val { order: 2; }
+    body[data-tab="goal"] .total-cell .top-reset { order: 3; align-self: center; }
+    body[data-tab="goal"] .total-head.is-armed .top-reset { flex: none; }
+    body[data-tab="goal"] #storesToolbar .chip, body[data-tab="goal"] .toolbar.goal-toolbar .chip { flex: 0 1 auto; padding: 0 14px; font-size: 14.5px; }
+    body[data-tab="goal"] #storesToolbar .edit-toggle, body[data-tab="goal"] .toolbar.goal-toolbar .edit-toggle { flex: 0 1 auto; padding: 0 14px; font-size: 14.5px; }
+  }
 </style>
 </head>
 <body data-tab="home">
@@ -5709,6 +5847,7 @@
   <symbol id="glyph-list" viewBox="0 0 24 24"><path d="M8.5 6.5h11.5M8.5 12h11.5M8.5 17.5h11.5M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="glyph-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.8h17M3.5 14.2h17M9 5v14.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="glyph-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01M20.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.49-6.01M3.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-box" viewBox="0 0 24 24"><path d="M3.5 7.6L12 3.2l8.5 4.4v8.8L12 20.8l-8.5-4.4V7.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 7.6L12 12l8.5-4.4M12 12v8.8M7.7 5.4l8.6 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7M10 10.5v6M14 10.5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
@@ -5894,9 +6033,9 @@
         <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="chip-n" id="allChipN">0</span></button>
         <button class="chip" type="button" data-filter="miss" aria-pressed="false">미달성만 <span class="chip-n" id="missChipN">0</span></button>
       </div>
-      <button class="edit-toggle" id="editToggle" type="button" aria-pressed="false">
+      <button class="edit-toggle" id="editToggle" type="button" aria-pressed="false" aria-label="매장 방문 횟수 설정 — 켜면 − / + 가 매장별 방문 목표 횟수를 바꿔요">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
-        <span>목표 편집</span>
+        <span>매장 방문 횟수 설정</span>
       </button>
     </div>
 
@@ -5908,11 +6047,18 @@
     <div class="card total-card" id="totalCard" aria-label="목표·달성 합계">
       <div class="total-grid">
         <div class="total-cell">
-          <span class="total-label">목표 합계</span>
+          <div class="total-head"><span class="total-label">목표 합계</span></div>
           <span class="total-val"><b id="totalTarget">0</b><span class="total-unit">곳</span></span>
         </div>
-        <div class="total-cell">
-          <span class="total-label">달성 합계</span>
+        <div class="total-cell total-cell-done">
+          <div class="total-head" id="totalDoneHead">
+            <span class="total-label">달성 합계</span>
+            <!-- v60: 상단 [↺ 초기화] — 두 번 누르면 실행 · 맨 아래 '새 달 시작' 버튼과 같은 초기화 로직 -->
+            <button class="top-reset" type="button" id="topResetBtn" aria-pressed="false" aria-label="달성 수치 초기화 — 두 번 누르면 실행">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-reset"></use></svg>
+              <span class="top-reset-txt">초기화</span>
+            </button>
+          </div>
           <span class="total-val"><b id="totalDone">0</b><span class="total-sep">/</span><span class="total-of" id="totalTargetOf">0</span><span class="total-unit">회</span></span>
         </div>
       </div>
@@ -7301,7 +7447,7 @@
             <li><b>2. 매장 목록 붙여넣기</b>에 엑셀 · ERP · 카톡 표를 그대로 붙여넣어요. 한 줄에 매장 하나, 맨 앞에 <b>매장명 (호점명)</b>이 필수예요.</li>
             <li>함께 넣을 수 있는 항목: <b>매장코드 · 비밀번호</b>, <b>계약 시작일 · 종료일 · 수수료(%)</b>, <b>월 매출 · 본사 · 매니저</b>(실적표).</li>
             <li>붙여넣으면 <b>N줄 인식됨</b>과 <b>미리보기</b>가 떠요 → 확인 후 <b>기존 목록에 추가 · 병합하기</b>.</li>
-            <li>매장 하나씩 넣을 땐 <b>+ 추가</b>(위탁매장 정보) 또는 <b>매장 추가</b>(목표 편집 중) → 매장 이름 · 월 목표 · 매장코드 · 비밀번호 · 계약 기간 · 수수료 · 월 매출 · 본사 · 매니저 → <b>저장</b>.</li>
+            <li>매장 하나씩 넣을 땐 <b>+ 추가</b>(위탁매장 정보) 또는 <b>매장 추가</b>(매장 방문 횟수 설정 중) → 매장 이름 · 월 목표 · 매장코드 · 비밀번호 · 계약 기간 · 수수료 · 월 매출 · 본사 · 매니저 → <b>저장</b>.</li>
             <li>잘못 넣었다면 <b>등록된 매장 전체 삭제</b>(두 번 눌러 삭제)로 비우고 다시 등록할 수 있어요. <b>입력창 글 지우기</b>는 붙여넣은 글만 비우고 등록된 매장은 그대로예요.</li>
           </ul>
         </div>
@@ -7311,9 +7457,10 @@
         <div class="manual-body">
           <ul>
             <li>홈 <b>방문목표</b> 타일 → <b>매장별 달성율</b> 화면. 맨 위에 <b>목표 합계 · 달성 합계</b>(기준 N곳 · 딱 맞음/부족)가 있어요.</li>
-            <li>매장 타일의 <b>− / +</b> 로 이번 달 방문 달성 횟수를 올리고 내려요(예: 1/2 → 50%, 2/2 → 100%).</li>
-            <li>위 칩 <b>전체 / 미달성만</b>으로 골라 보고, <b>목표 편집</b>을 켜면 − / + 가 그 매장의 월 목표 수를 바꿔요(이때 <b>매장 추가</b>가 보여요).</li>
+            <li>매장 타일의 <b>− / +</b> 로 이번 달 방문 달성 횟수를 올리고 내려요(예: 1/2 → 50%, 2/2 → 100%). 타일 색으로 상태를 바로 알 수 있어요 — <b>100% 달성 = 노란색</b>, <b>진행 중 = 파란색</b>, <b>0% 미달성 = 회색</b>.</li>
+            <li>위 박스 <b>전체 / 미달성만</b>으로 골라 보고, <b>매장 방문 횟수 설정</b>을 켜면 − / + 가 그 매장의 월 방문 목표 횟수를 바꿔요(이때 <b>매장 추가</b>가 보여요).</li>
             <li><b>근무일 · 목표 계산</b>: 기준월과 <b>총일수 · 연차 · 공휴일 · 정기휴무 · 내근작업 · 특수작업 · 신규점 지원</b>을 맞추면 <b>근무일 × 3 = 매장방문목표수</b>와 <b>배분 잔여</b>를 자동 계산해요.</li>
+            <li><b>달성 초기화</b>: 요약 카드 오른쪽 위 <b>↺ 초기화</b>(두 번 누르면 실행 · 4초 안에) 또는 맨 아래 <b>새 달 시작 (달성 초기화)</b>로 담당 매장 달성 횟수와 타 매장만 0으로 돌려요. 목표·기준 설정은 그대로예요.</li>
             <li>아래 <b>팀장 보고용 표</b>에서 <b>보고 문구 복사하기</b> · <b>표 이미지 저장</b> · <b>카톡용 텍스트 보기</b>, 맨 아래 <b>새 달 시작 (달성 초기화)</b>.</li>
           </ul>
         </div>
@@ -7819,7 +7966,7 @@
           '<span class="tile-mid">' +
             '<span class="t-count"><b class="t-done"></b><span class="t-slash">/</span><span class="t-target"></span></span>' +
             '<span class="tile-bar" aria-hidden="true"><span class="tile-bar-fill"></span></span>' +
-            '<span class="tile-target-edit">목표 <b></b></span>' +
+            '<span class="tile-target-edit">방문 횟수 <b></b></span>' +
           '</span>' +
           '<button class="step tile-step" type="button" data-dir="1">' + icon('plus') + '</button>' +
         '</div>';
@@ -7882,6 +8029,8 @@
     r.pct.textContent = pct === null ? '—' : pct + '%';
 
     r.el.classList.toggle('is-done', isComplete(s));
+    // v60: 진행 중(1~99%) 타일 = 파랑 톤 (0% 미달성은 기본 회색)
+    r.el.classList.toggle('is-progress', !isComplete(s) && pct !== null && pct > 0);
     r.el.classList.toggle('is-editing', state.editTarget);
 
     if (pct === null || pct === 0) {
@@ -7901,8 +8050,8 @@
     if (state.editTarget) {
       r.minus.disabled = s.t <= 0;
       r.plus.disabled = s.t >= 99;
-      r.minus.setAttribute('aria-label', s.name + ' 목표 1 줄이기');
-      r.plus.setAttribute('aria-label', s.name + ' 목표 1 늘리기');
+      r.minus.setAttribute('aria-label', s.name + ' 방문 횟수 1 줄이기');
+      r.plus.setAttribute('aria-label', s.name + ' 방문 횟수 1 늘리기');
     } else {
       r.minus.disabled = s.d <= 0;
       r.plus.disabled = s.d >= 99;
@@ -8196,6 +8345,13 @@
     var tag = $('totalDiff');
     tag.textContent = info.text;
     tag.className = 'state-tag total-diff ' + info.cls;
+    // v60: 요약 카드 달성률 색 — 100% 달성 = 골드 · 진행 중 = 파랑 · 0% = 기본 글씨색 (타일 색과 통일)
+    var pct = c.targetSum > 0 ? Math.round(totalDone / c.targetSum * 100) : 0;
+    var tc = $('totalCard');
+    if (tc) {
+      tc.classList.toggle('is-done', c.targetSum > 0 && pct >= 100);
+      tc.classList.toggle('is-progress', pct > 0 && pct < 100);
+    }
   }
 
   function renderResults() {
@@ -9259,22 +9415,40 @@
   });
 
   // v46: 새 달 시작(달성 초기화) — 같은 버튼 두 번(4초 자동 취소) · 살구/빨강 경고색
+  // v60: 상단 요약 카드 [↺ 초기화] 버튼 추가 — 아래 resetBtn 과 같은 2단계 확인 상태(resetArmed)를 공유
   var resetTimer = null, resetArmed = false, resetArmTimer = null;
   var RESET_BTN_LABEL = '새 달 시작 (달성 초기화)', RESET_BTN_ARMED = '정말 초기화할까요? (한 번 더 누르면 실행)';
+  var TOP_RESET_LABEL = '초기화', TOP_RESET_ARMED = '정말 초기화?';
+  var TOP_RESET_ARIA = '달성 수치 초기화 — 두 번 누르면 실행', TOP_RESET_ARIA_ARMED = '정말 초기화? — 한 번 더 누르면 매장 달성 수치를 0으로 초기화';
   function resetBtnSync() {
     var b = $('resetBtn');
-    if (!b) return;
-    b.textContent = resetArmed ? RESET_BTN_ARMED : RESET_BTN_LABEL;
-    b.classList.toggle('is-armed', resetArmed);
-    b.setAttribute('aria-pressed', resetArmed ? 'true' : 'false');
+    if (b) {
+      b.textContent = resetArmed ? RESET_BTN_ARMED : RESET_BTN_LABEL;
+      b.classList.toggle('is-armed', resetArmed);
+      b.setAttribute('aria-pressed', resetArmed ? 'true' : 'false');
+    }
+    var tb = $('topResetBtn');
+    if (tb) {
+      var tx = tb.querySelector('.top-reset-txt');
+      if (tx) tx.textContent = resetArmed ? TOP_RESET_ARMED : TOP_RESET_LABEL;
+      tb.classList.toggle('is-armed', resetArmed);
+      tb.setAttribute('aria-pressed', resetArmed ? 'true' : 'false');
+      tb.setAttribute('aria-label', resetArmed ? TOP_RESET_ARIA_ARMED : TOP_RESET_ARIA);
+      var hd = $('totalDoneHead');
+      if (hd) hd.classList.toggle('is-armed', resetArmed);
+    }
   }
   function disarmResetBtn() {
     if (resetArmTimer) { clearTimeout(resetArmTimer); resetArmTimer = null; }
     if (resetArmed) { resetArmed = false; resetBtnSync(); }
   }
   onDisarmConfirm(disarmResetBtn);
-  $('resetBtn').addEventListener('click', function () {
-    if (calcMonthView === 'next') return;   // v51: 다음 달 미리 설정 화면에서는 이번 달 달성 기록을 건드리지 않는다
+  function resetGoalClick() {
+    // v51: 다음 달 미리 설정 화면에서는 이번 달 달성 기록을 건드리지 않는다 (v60: 상단 버튼엔 안내 토스트)
+    if (state.goalView === 'calc' && calcMonthView === 'next') {
+      snack('다음 달 미리 설정 화면에서는 초기화할 수 없어요 · 이번 달 화면에서 눌러 주세요');
+      return;
+    }
     if (!resetArmed) {
       resetArmed = true;
       $('resetDone').hidden = true;
@@ -9305,7 +9479,9 @@
     renderResults();
     applyFilter();
     snack('달성 수치를 0으로 초기화했어요');
-  });
+  }
+  $('resetBtn').addEventListener('click', resetGoalClick);
+  if ($('topResetBtn')) $('topResetBtn').addEventListener('click', resetGoalClick);
 
   function setFilter(f) {
     // v23: 필터 칩(.chip[data-filter])만 다룬다 — 스페셜·문구의 '.chip.qf-tpl' 클릭이 필터를 null로 만들던 버그 수정
@@ -9326,6 +9502,7 @@
   function setGoalView(view) {
     var v = view === 'calc' ? 'calc' : 'stores';
     state.goalView = v;
+    disarmResetBtn();   // v60: 보기를 바꾸면 상단·아래 초기화 2단계 무장 해제
     // v23: 매장별 달성율 화면에 들어오면 항상 '전체'가 선택된 상태로 시작
     if (v === 'stores' && state.filter !== 'all') setFilter('all');
     var sv = $('goalStoresView'), cv = $('goalCalcView');
