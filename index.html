@@ -5223,6 +5223,40 @@
   .notice-del:focus-visible, .notice-save:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
   html.compact-mode .notice-title { font-size: 18px; }
   html.compact-mode .notice-save, html.compact-mode .notice-del { min-height: 40px; font-size: 13.5px; }
+
+  /* =========================================================================
+     v52 — 동선 보고: 요일·날짜(#rtEditorDay) 1.4배 확대 + 구분 버튼 슬림화
+     · 두 줄 유지 — #rtTypeRow(rt-type-rows) 안에 1행(요일 날짜 + 연차·오전반차·오후반차) /
+       2행(직출·본사·정기휴무·대체휴무)을 각각 .rt-type-row 로 분리
+     · 요일·날짜: 19px → 26px (굵기 900 · 자간 -0.03em · 한 줄 고정) / 작게 14.5px → 20.5px
+     · 1행은 날짜 칸이 글자 폭만큼 자동, 남은 3칸 균등 분할 · 2행은 4칸 균등
+     · 구분 버튼: 최소 높이 42/38px → 34px · 글자 14.5px → 13px(작게 12.5px) · 모서리 13px → 11px(작게 10px)
+     · 행 사이 간격 4px(작게 3px) — 기존 id·data-rtype·aria-pressed·v44 주말·공휴일 색·라이트/다크 변수는 그대로
+     ========================================================================= */
+  #rtTypeRow.rt-type-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 5px; }
+  #rtTypeRow > .rt-type-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 0; align-items: stretch; min-width: 0; }
+  #rtTypeRow > .rt-type-row.rt-type-row-top { grid-template-columns: auto repeat(3, minmax(0, 1fr)); }
+  #rtTypeRow .rt-editor-day { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+  #rtTypeRow .rt-type-date { height: auto; align-self: center; padding: 0 8px 0 2px; }
+  #rtTypeRow .rt-type { min-height: 34px; padding: 0 2px; font-size: 13px; border-radius: 11px; line-height: 1.1; }
+
+  html.compact-mode #rtTypeRow.rt-type-rows { gap: 3px; margin-top: 3px; }
+  html.compact-mode #rtTypeRow > .rt-type-row { gap: 3px; }
+  html.compact-mode #rtTypeRow .rt-editor-day { font-size: 20.5px; }
+  html.compact-mode #rtTypeRow .rt-type { min-height: 34px; font-size: 12.5px; border-radius: 10px; }
+
+  @media (max-width: 359.98px) {
+    #rtTypeRow .rt-editor-day { font-size: 24px; }
+    #rtTypeRow .rt-type { font-size: 12.5px; }
+    html.compact-mode #rtTypeRow .rt-editor-day { font-size: 19px; }
+  }
+  @media (max-width: 760px) and (max-height: 740px) {
+    html:not(.compact-mode) #rtTypeRow.rt-type-rows { margin-top: 0; }
+  }
+  /* 안드로이드 WebView '큰 글씨' 배율에서도 날짜가 버튼 자리를 밀어내지 않게 */
+  html.bigtext #rtTypeRow .rt-editor-day { font-size: 22px; }
+  html.bigtext #rtTypeRow .rt-type { font-size: 12px; }
+  html.bigtext.compact-mode #rtTypeRow .rt-editor-day { font-size: 18px; }
 </style>
 </head>
 <body data-tab="home">
@@ -6250,15 +6284,20 @@
         <div class="rt-editor-head">
           <span class="rt-editor-hint">요일 → 구분 → 매장 순서로 누르면 돼요</span>
         </div>
-        <div class="rt-type-row" id="rtTypeRow" role="group" aria-label="구분">
-          <span class="rt-editor-day rt-type-date" id="rtEditorDay">월</span>
-          <button class="rt-type" type="button" data-rtype="연차" aria-pressed="false">연차</button>
-          <button class="rt-type" type="button" data-rtype="오전반차" aria-pressed="false">오전반차</button>
-          <button class="rt-type" type="button" data-rtype="오후반차" aria-pressed="false">오후반차</button>
-          <button class="rt-type" type="button" data-rtype="직출" aria-pressed="false">직출</button>
-          <button class="rt-type" type="button" data-rtype="본사" aria-pressed="false">본사</button>
-          <button class="rt-type" type="button" data-rtype="정기휴무" aria-pressed="false">정기휴무</button>
-          <button class="rt-type" type="button" data-rtype="대체휴무" aria-pressed="false">대체휴무</button>
+        <!-- v52: 두 줄 유지 — 1행: 요일·날짜(자동 폭) + 연차·오전반차·오후반차 / 2행: 직출·본사·정기휴무·대체휴무 (4등분) -->
+        <div class="rt-type-rows" id="rtTypeRow" role="group" aria-label="구분">
+          <div class="rt-type-row rt-type-row-top">
+            <span class="rt-editor-day rt-type-date" id="rtEditorDay">월</span>
+            <button class="rt-type" type="button" data-rtype="연차" aria-pressed="false">연차</button>
+            <button class="rt-type" type="button" data-rtype="오전반차" aria-pressed="false">오전반차</button>
+            <button class="rt-type" type="button" data-rtype="오후반차" aria-pressed="false">오후반차</button>
+          </div>
+          <div class="rt-type-row rt-type-row-bottom">
+            <button class="rt-type" type="button" data-rtype="직출" aria-pressed="false">직출</button>
+            <button class="rt-type" type="button" data-rtype="본사" aria-pressed="false">본사</button>
+            <button class="rt-type" type="button" data-rtype="정기휴무" aria-pressed="false">정기휴무</button>
+            <button class="rt-type" type="button" data-rtype="대체휴무" aria-pressed="false">대체휴무</button>
+          </div>
         </div>
         <div class="rt-store-head" id="rtStoreHead">
           <span class="rt-store-cap">매장명</span>
