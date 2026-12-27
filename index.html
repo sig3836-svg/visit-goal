@@ -1881,12 +1881,12 @@
     font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .ntc-mini:active { transform: scale(.97); }
-  /* v66: 유통사·매장 유형 빠른 선택 — [전체 선택] [전체 해제] 바로 아래 얇은 네모 박스 줄 (v67: 다중 토글) */
-  .ntc-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+  /* v66: 유통사·매장 유형 빠른 선택 — [전체 선택] [전체 해제] 바로 아래 얇은 네모 박스 줄 (v67: 다중 토글 · v68: 3×3 균일 그리드) */
+  .ntc-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
   .ntc-groups[hidden] { display: none; }
   .ntc-group-btn {
-    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-    min-height: 34px; padding: 0 8px; margin: 0;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-width: 0; height: 36px; min-height: 36px; padding: 0 4px; margin: 0;
     border: 1.5px solid var(--v62-gray-border); border-radius: 9px;
     background: var(--v62-gray-bg); color: var(--v62-gray-ink);
     font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1;
@@ -3825,6 +3825,7 @@
   html.compact-mode .ntc-stores.is-single .ntc-store { padding: 4px 5px 5px; gap: 3px; }
   html.compact-mode .ntc-stores.is-single .ntc-store-name { font-size: 12px; }
   html.compact-mode .ntc-stores.is-single .ntc-tog { height: 32px; min-height: 32px; font-size: 11.5px; }
+  html.compact-mode .ntc-group-btn { height: 32px; min-height: 32px; padding: 0 3px; font-size: 12.5px; }
   html.compact-mode .ntc-store { padding: 6px 6px; gap: 4px; border-radius: 11px; }
   html.compact-mode .ntc-store-name { font-size: 12.5px; }
   html.compact-mode .ntc-tog { height: 32px; min-height: 32px; font-size: 11px; }
