@@ -1881,6 +1881,23 @@
     font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .ntc-mini:active { transform: scale(.97); }
+  /* v66: 유통사·매장 유형 빠른 선택 — [전체 선택] [전체 해제] 바로 아래 얇은 네모 박스 줄 (단독 선택) */
+  .ntc-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+  .ntc-groups[hidden] { display: none; }
+  .ntc-group-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 34px; padding: 0 8px; margin: 0;
+    border: 1.5px solid var(--v62-gray-border); border-radius: 9px;
+    background: var(--v62-gray-bg); color: var(--v62-gray-ink);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1;
+    letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .ntc-group-btn:active { transform: scale(.96); }
+  .ntc-group-btn[aria-pressed="true"] {
+    background: var(--v62-coral-bg); border-color: var(--v62-coral-border); color: var(--v62-coral-ink);
+  }
+  .ntc-group-btn:focus-visible { outline: 2px solid var(--v62-blue-border); outline-offset: 2px; }
   .ntc-due-row { display: flex; gap: 8px; align-items: stretch; }
   .ntc-due-row .f-input { flex: 1 1 auto; min-width: 0; }
   .ntc-due-clear { flex: none; min-width: 68px; min-height: 52px; border-radius: 14px; }
@@ -8035,6 +8052,7 @@
         <button class="ntc-mini" id="ntcSelectAll" type="button">전체 선택</button>
         <button class="ntc-mini" id="ntcClearAll" type="button">전체 해제</button>
       </div>
+      <div class="ntc-groups" id="ntcGroupRow" role="group" aria-label="유통사·매장 유형 빠른 선택" hidden></div>
       <div class="ntc-chips" id="ntcStoreChips" role="group" aria-label="대상 매장 선택"></div>
     </div>
     <label class="f-group">
@@ -14290,7 +14308,7 @@
   }
 
   // ---- new / edit notice task sheet ----
-  var ntcForm = { open: false, mode: 'new', taskId: null, picked: {}, type: 'photo', returnFocus: null };
+  var ntcForm = { open: false, mode: 'new', taskId: null, picked: {}, type: 'photo', returnFocus: null, groupPick: null };
 
   function setNtcFormType(v) {
     ntcForm.type = ntcNormType(v);
@@ -14316,15 +14334,141 @@
     $('ntcPickCount').textContent = Object.keys(ntcForm.picked).length + '곳 선택';
   }
 
-  function renderNtcChips() {
-    var host = $('ntcStoreChips');
-    host.innerHTML = '';
+  // v66: 취합·반품 대상 매장 — 유통사·매장 유형 분류와 빠른 선택(단독 선택)
+  //  분류 근거: 위탁운영계약·가결산 시트의 '로드위탁/특수위탁' 구분과 매장 정식 명칭(fullName).
+  //   · 홈플러스 / 롯데마트(롯데슈퍼 포함) / 이마트(트레이더스 포함) / AK / 스타필드 = 이름에 유통사가 들어간 매장
+  //   · 일반몰 = 역사점·문고·몰·스퀘어·아울렛·NC·백화점 등 특수위탁 중 유통사가 없는 매장
+  //   · 로드샵 = 위 어디에도 속하지 않는 길거리·역세권 단독 매장(로드위탁)
+  var NTC_GROUP_DEFS = [
+    { key: 'homeplus', label: '홈플러스' },
+    { key: 'lottemart', label: '롯데마트' },
+    { key: 'emart', label: '이마트' },
+    { key: 'ak', label: 'AK' },
+    { key: 'starfield', label: '스타필드' },
+    { key: 'mall', label: '일반몰' },
+    { key: 'road', label: '로드샵' }
+  ];
+  var NTC_GROUP_LABELS = { all: '전체', mart: '마트 전체', homeplus: '홈플러스', lottemart: '롯데마트', emart: '이마트', ak: 'AK', starfield: '스타필드', mall: '일반몰', road: '로드샵' };
+  var NTC_MART_GROUPS = { homeplus: true, lottemart: true, emart: true };
+
+  function ntcStoreGroupOf(s) {
+    var full = String((s && (s.full || s.fullName)) || '');
+    var name = String((s && (s.name || s.shortName)) || '');
+    var t = (full + ' ' + name).replace(/\s+/g, '').toUpperCase();
+    if (/홈플러스|HOMEPLUS/.test(t)) return 'homeplus';
+    if (/롯데마트|롯데슈퍼|LOTTEMART/.test(t)) return 'lottemart';
+    if (/이마트|트레이더스|EMART/.test(t)) return 'emart';
+    if (/(^|[^A-Z])AK([^A-Z]|$)|AK몰|AK&|AK플라자/.test(t)) return 'ak';
+    if (/스타필드|STARFIELD/.test(t)) return 'starfield';
+    if (/스타시티|역사점|문고|몰|스퀘어|아울렛|OUTLET|백화점|NC점|뉴코아|플라자|타임스퀘어/.test(t)) return 'mall';
+    return 'road';
+  }
+
+  function ntcChipList() {
     var list = state.stores.slice();
     var have = {};
     list.forEach(function (s) { have[String(s.id)] = true; });
     Object.keys(ntcForm.picked).forEach(function (id) {
       if (!have[id]) list.push({ id: id, name: ntcForm.picked[id].name || id });
     });
+    return list;
+  }
+
+  function ntcGroupSets(list) {
+    var sets = { all: [], mart: [] };
+    NTC_GROUP_DEFS.forEach(function (d) { sets[d.key] = []; });
+    list.forEach(function (s) {
+      var id = String(s.id);
+      var g = ntcStoreGroupOf(s);
+      sets.all.push(id);
+      sets[g].push(id);
+      if (NTC_MART_GROUPS[g]) sets.mart.push(id);
+    });
+    return sets;
+  }
+
+  function ntcSameIds(a, b) {
+    if (a.length !== b.length) return false;
+    var m = {};
+    a.forEach(function (x) { m[x] = (m[x] || 0) + 1; });
+    for (var i = 0; i < b.length; i++) {
+      if (!m[b[i]]) return false;
+      m[b[i]] -= 1;
+    }
+    return true;
+  }
+
+  function ntcActiveGroup(sets) {
+    var picked = Object.keys(ntcForm.picked);
+    if (!picked.length || !sets.all.length) return null;
+    var pref = ntcForm.groupPick;
+    if (pref && sets[pref] && sets[pref].length && ntcSameIds(picked, sets[pref])) return pref;
+    if (ntcSameIds(picked, sets.all)) return 'all';
+    if (sets.mart.length && ntcSameIds(picked, sets.mart)) return 'mart';
+    for (var i = 0; i < NTC_GROUP_DEFS.length; i++) {
+      var k = NTC_GROUP_DEFS[i].key;
+      if (sets[k].length && ntcSameIds(picked, sets[k])) return k;
+    }
+    return null;
+  }
+
+  function pickNtcGroup(key) {
+    var list = ntcChipList();
+    var sets = ntcGroupSets(list);
+    var ids = sets[key] || [];
+    if (!ids.length) return;
+    var byId = {};
+    list.forEach(function (s) { byId[String(s.id)] = s; });
+    ntcForm.picked = {};
+    ids.forEach(function (id) { ntcForm.picked[id] = { name: (byId[id] && byId[id].name) || id }; });
+    ntcForm.groupPick = key;
+    renderNtcChips(list);
+    clearNtcErr();
+  }
+
+  function renderNtcGroupRow(list) {
+    var host = $('ntcGroupRow');
+    if (!host) return;
+    list = list || ntcChipList();
+    var sets = ntcGroupSets(list);
+    if (!list.length) { host.hidden = true; host.innerHTML = ''; host.removeAttribute('data-sig'); return; }
+    var keys = ['all'];
+    if (sets.mart.length) keys.push('mart');
+    NTC_GROUP_DEFS.forEach(function (d) { if (sets[d.key].length) keys.push(d.key); });
+    var sig = keys.join(',');
+    if (host.getAttribute('data-sig') !== sig) {
+      host.innerHTML = '';
+      keys.forEach(function (k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ntc-group-btn';
+        b.setAttribute('data-group', k);
+        b.textContent = NTC_GROUP_LABELS[k];
+        b.addEventListener('click', function () { pickNtcGroup(k); });
+        host.appendChild(b);
+      });
+      host.setAttribute('data-sig', sig);
+    }
+    host.hidden = false;
+    var active = ntcActiveGroup(sets);
+    Array.prototype.forEach.call(host.querySelectorAll('.ntc-group-btn'), function (b) {
+      var k = b.getAttribute('data-group');
+      b.setAttribute('aria-pressed', active === k ? 'true' : 'false');
+      b.setAttribute('aria-label', NTC_GROUP_LABELS[k] + ' ' + (sets[k] ? sets[k].length : 0) + '곳' + (k === 'all' ? ' 모두 선택' : '만 선택'));
+    });
+  }
+
+  function renderNtcChips(list) {
+    var host = $('ntcStoreChips');
+    host.innerHTML = '';
+    if (!list) {
+      list = state.stores.slice();
+      var have = {};
+      list.forEach(function (s) { have[String(s.id)] = true; });
+      Object.keys(ntcForm.picked).forEach(function (id) {
+        if (!have[id]) list.push({ id: id, name: ntcForm.picked[id].name || id });
+      });
+    }
     if (!list.length) {
       var none = document.createElement('div');
       none.className = 'ntc-store-empty';
@@ -14341,15 +14485,18 @@
       b.innerHTML = icon('check') + '<span></span>';
       b.querySelector('span').textContent = s.name;
       b.addEventListener('click', function () {
+        ntcForm.groupPick = null;
         if (ntcForm.picked[id]) delete ntcForm.picked[id];
         else ntcForm.picked[id] = { name: s.name };
         b.setAttribute('aria-pressed', ntcForm.picked[id] ? 'true' : 'false');
         updateNtcPickCount();
         clearNtcErr();
+        renderNtcGroupRow(list);
       });
       host.appendChild(b);
     });
     updateNtcPickCount();
+    renderNtcGroupRow(list);
   }
 
   function openNoticeForm(opts) {
@@ -14360,6 +14507,7 @@
     ntcForm.taskId = ntcForm.mode === 'edit' ? opts.task.id : null;
     ntcForm.returnFocus = opts.returnFocus || null;
     ntcForm.picked = {};
+    ntcForm.groupPick = null;
     var task = ntcForm.mode === 'edit' ? opts.task : null;
     $('ntcFormTitle').textContent = task ? '항목 수정' : '새 항목';
     $('ntcFormSub').textContent = task ? '제목·대상 매장·문구를 바꿀 수 있어요.' : '제목과 대상 매장을 고르고, 보낼 문구를 적어 주세요.';
@@ -14426,6 +14574,7 @@
       return;
     }
     matched.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
+    ntcForm.groupPick = null;
     renderNtcChips();
     clearNtcErr();
     msg.textContent = matched.length + '곳 자동 체크: ' + matched.map(function (s) { return s.name; }).join(' · ');
@@ -14823,6 +14972,7 @@
         b.innerHTML = icon('check') + '<span></span>';
         b.querySelector('span').textContent = m.name;
         b.addEventListener('click', function () {
+          ntcForm.groupPick = null;
           if (ntcForm.picked[m.id]) delete ntcForm.picked[m.id];
           else ntcForm.picked[m.id] = { name: m.name };
           renderNtcChips();
@@ -14858,6 +15008,7 @@
   function ocrApplyMatches() {
     if (!ocrState.matched.length) return;
     ocrState.matched.forEach(function (m) { ntcForm.picked[m.id] = { name: m.name }; });
+    ntcForm.groupPick = null;
     renderNtcChips();
     ocrRenderPreview();
     clearNtcErr();
@@ -14933,6 +15084,7 @@
       ocrState.lastText = text;
       if (res.matched.length) {
         res.matched.forEach(function (m) { ntcForm.picked[m.id] = { name: m.name }; });
+        ntcForm.groupPick = null;
         renderNtcChips();
         clearNtcErr();
       } else if (res.others.length && ocrState.mode !== 'all') {
@@ -15440,11 +15592,13 @@
     else { openNoticeForm({ mode: 'new', returnFocus: $('ntcAddBtn') }); ocrHandleFile(f); }
   });
   $('ntcSelectAll').addEventListener('click', function () {
+    ntcForm.groupPick = null;
     state.stores.forEach(function (s) { ntcForm.picked[String(s.id)] = { name: s.name }; });
     renderNtcChips();
     clearNtcErr();
   });
   $('ntcClearAll').addEventListener('click', function () {
+    ntcForm.groupPick = null;
     ntcForm.picked = {};
     renderNtcChips();
   });
