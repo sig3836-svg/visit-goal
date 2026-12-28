@@ -2126,6 +2126,9 @@
   .rt-type[data-rtype="오전반차"][aria-pressed="true"],
   .rt-type[data-rtype="오후반차"][aria-pressed="true"],
   .rt-type[data-rtype="대체휴무"][aria-pressed="true"] { background: var(--amber-tab); border-color: var(--amber-tab); color: var(--amber-tab-ink); }
+  /* v71: 매장근무(청록 --teal-tab) · 지원근무(보라 --violet-tab) — 흰 글씨 대비 5.3:1 / 5.7:1 (라이트·다크 공통 ≥4.5) */
+  .rt-type[data-rtype="매장근무"][aria-pressed="true"] { background: var(--teal-tab); border-color: var(--teal-tab); color: var(--teal-tab-ink); }
+  .rt-type[data-rtype="지원근무"][aria-pressed="true"] { background: var(--violet-tab); border-color: var(--violet-tab); color: var(--violet-tab-ink); }
 
   .rt-store-head { display: flex; align-items: baseline; gap: 6px; margin: 9px 1px 5px; min-width: 0; }
   .rt-store-cap { font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; white-space: nowrap; }
@@ -5583,6 +5586,30 @@
   html.bigtext.compact-mode #rtTypeRow .rt-editor-day { font-size: 18px; }
 
   /* =========================================================================
+     v71 — 동선 보고 구분 3행: 매장근무 | 지원근무 (2칸 균등 분할)
+     · 기존 1행(요일·날짜 + 연차·오전반차·오후반차) / 2행(직출·본사·정기휴무·대체휴무)은 그대로
+     · 3행 버튼은 슬림 34px 유지(작게에서도 34px) · 행 간격은 기존 4px(작게 3px) 그대로
+     ========================================================================= */
+  #rtTypeRow > .rt-type-row.rt-type-row-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #rtTypeRow > .rt-type-row.rt-type-row-work .rt-type { min-height: 34px; }
+  html.compact-mode #rtTypeRow > .rt-type-row.rt-type-row-work .rt-type { min-height: 34px; }
+  html.compact-mode body[data-tab="route"] #rtTypeRow > .rt-type-row.rt-type-row-work .rt-type { min-height: 34px; }
+  /* v71: 3행이 늘어난 만큼 낮은 화면·작게에서는 위쪽 여백·안내줄만 조여 매장명 첫 줄이 한 화면에 남게 한다 (390×844 은 기존 그대로) */
+  @media (max-width: 760px) and (max-height: 800px) {
+    html:not(.compact-mode) body[data-tab="route"] .rt-editor-hint { display: none; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-live-toggle { min-height: 30px; padding: 0 9px; font-size: 11.5px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-store-head { margin: 2px 1px 2px; }
+    html:not(.compact-mode) body[data-tab="route"] #rtEditor { padding-top: 2px; }
+    html:not(.compact-mode) body[data-tab="route"] .rt-days { margin-bottom: 2px; }
+  }
+  @media (max-width: 760px) and (max-height: 740px) {
+    html.compact-mode body[data-tab="route"] .rt-editor-head { display: none; }
+    html.compact-mode body[data-tab="route"] .rt-live-row { line-height: 1.16; }
+    html.compact-mode body[data-tab="route"] .rt-store-head { margin: 2px 1px 1px; }
+    html.compact-mode body[data-tab="route"] .rt-editor { padding-top: 2px; padding-bottom: 2px; }
+  }
+
+  /* =========================================================================
      v54 — 동선 보고 상단 정리 2: 제목 고정 + (수정)을 기준 주 옆으로 + 다음 주 미리 짜기
      · 제목 입력칸·[제목 ▾] 토글 제거 — 제목은 '다음주 동선 일정 입니다' 고정 (수정 ON 이면 끝에 ' (수정)')
      · 기준 주 줄 왼쪽 [기준 주] [수정] — 누르면 미리보기·복사 첫 줄에 ' (수정)'이 붙고/떨어짐 (ON: 청록 채움 + ✓ 배지)
@@ -7832,6 +7859,11 @@
             <button class="rt-type" type="button" data-rtype="정기휴무" aria-pressed="false">정기휴무</button>
             <button class="rt-type" type="button" data-rtype="대체휴무" aria-pressed="false">대체휴무</button>
           </div>
+          <!-- v71: 3행 매장근무 | 지원근무 (2칸 균등) -->
+          <div class="rt-type-row rt-type-row-work">
+            <button class="rt-type" type="button" data-rtype="매장근무" aria-pressed="false">매장근무</button>
+            <button class="rt-type" type="button" data-rtype="지원근무" aria-pressed="false">지원근무</button>
+          </div>
         </div>
         <div class="rt-store-head" id="rtStoreHead">
           <span class="rt-store-cap">매장명</span>
@@ -8383,7 +8415,8 @@
           <ul>
             <li>홈 <b>동선 보고</b> 타일. 화면 맨 위 <b>실시간 미리보기</b>는 항상 고정되어 있고 <b>접기 ▴ / 전체 보기 ▾</b>로 접고 펼쳐요.</li>
             <li><b>기준 주</b> 날짜를 ◀ ▶ 로 옮기고, <b>직접 입력</b>에 메모(예: 재고실사, 오픈세팅)를 적어요.</li>
-            <li><b>요일 → 구분 → 매장 순서</b>로 눌러요. 구분은 <b>연차 · 오전반차 · 오후반차 · 직출 · 본사 · 정기휴무 · 대체휴무</b>, 매장은 누른 순서대로 1, 2, 3… 들어가요.</li>
+            <li><b>요일 → 구분 → 매장 순서</b>로 눌러요. 구분은 <b>연차 · 오전반차 · 오후반차 · 직출 · 본사 · 정기휴무 · 대체휴무 · 매장근무 · 지원근무</b>, 매장은 누른 순서대로 1, 2, 3… 들어가요.</li>
+            <li><b>직출 · 본사</b>는 <b>오전반차 · 오후반차</b>와 함께 켤 수 있어요(예: 직출 + 오후반차 → <b>직출 오후반차)</b>). 누르는 순서는 상관없어요.</li>
             <li>제목 끝에 <b>(수정)</b>을 붙이려면 <b>기준 주</b> 옆의 주황색 <b>수정 표시</b> 버튼을 눌러요. 켜지면 <b>✓ 수정 표시</b> 로 바뀌어요. <b>다음 주 미리 짜기</b>를 누르면 다음 주 동선을 미리 짜 둘 수 있어요(주마다 따로 저장돼요).</li>
             <li>확인 후 <b>복사하기</b>, 다시 쓰려면 <b>초기화</b>.</li>
           </ul>
@@ -16798,7 +16831,23 @@
   var RT_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
   var RT_TITLE_DEFAULT = '다음주 동선 일정 입니다';
   // v25: 기타 → 대체휴무 교체 + 연차·오전반차·오후반차 추가. '기타'는 예전 저장값 호환용으로만 남긴다.
-  var RT_TYPES = ['직출', '본사', '정기휴무', '대체휴무', '연차', '오전반차', '오후반차', '기타'];
+  // v71: 매장근무 · 지원근무 추가 + 직출·본사 뒤에 오전반차/오후반차 연결(day.half)
+  var RT_TYPES = ['직출', '본사', '정기휴무', '대체휴무', '연차', '오전반차', '오후반차', '매장근무', '지원근무', '기타'];
+  // v71: 반차와 연결되는 구분은 직출 · 본사 두 가지 (희광님: "본사,직출 다음에 반차 적용되게 해줘")
+  //   · day.type 은 기존 그대로(직출/본사/...) 두고, 반차는 보조 필드 day.half('' | '오전반차' | '오후반차')에 담는다.
+  //   · 단독 오전반차/오후반차는 예전과 똑같이 day.type = '오전반차'/'오후반차' (day.half = '') → 기존 저장값·옛 버전 100% 호환.
+  //   · 정기휴무·연차·대체휴무·매장근무·지원근무는 단독 선택 (반차 해제) — 매장근무·지원근무는 현장 근무 구분이라 반차를 붙이지 않는다.
+  function rtIsHalfType(t) { return t === '오전반차' || t === '오후반차'; }
+  function rtIsComboBase(t) { return t === '직출' || t === '본사'; }
+  function rtNormHalf(type, half) {
+    var h = String(half || '');
+    if (rtIsComboBase(type) && (h === '오전반차' || h === '오후반차')) return h;
+    return '';
+  }
+  function rtDayHalf(day) {
+    if (!day) return '';
+    return rtNormHalf(day.type || '', day.half);
+  }
   var RT_EDIT_SUFFIX = ' (수정)';
   // ---- v44: 대형마트 정기휴무 자동 표시 + 주말·법정공휴일 색 ----
   var VG_HOLIDAY_KEY = 'vg_holiday_overrides';
@@ -17041,7 +17090,7 @@
     var add = ((8 - dow) % 7) || 7;
     return new Date(t.getFullYear(), t.getMonth(), t.getDate() + add);
   }
-  function rtEmptyDay() { return { type: '', stores: [], memo: '' }; }
+  function rtEmptyDay() { return { type: '', half: '', stores: [], memo: '' }; }
   function rtEmptyDays() { return RT_DAYS.map(function () { return rtEmptyDay(); }); }
 
   var rt = { monday: '', title: RT_TITLE_DEFAULT, isEdit: false, days: rtEmptyDays(), sel: 0 };
@@ -17050,7 +17099,7 @@
   var RT_HISTORY_KEY = 'vg_route_history';
   var RT_HISTORY_KEEP = 8;
   function rtWeekHasContent(days) {
-    return !!(days && days.some(function (d) { return d && (d.type || (d.stores && d.stores.length) || String(d.memo || '').trim()); }));
+    return !!(days && days.some(function (d) { return d && (d.type || d.half || (d.stores && d.stores.length) || String(d.memo || '').trim()); }));
   }
   function rtCloneDays(days) {
     var out = rtEmptyDays();
@@ -17058,7 +17107,8 @@
       var d = (days && days[i]) || {};
       var type = String(d.type || '');
       if (RT_TYPES.indexOf(type) === -1) type = '';
-      out[i] = { type: type, stores: Array.isArray(d.stores) ? d.stores.map(String) : [], memo: String(d.memo == null ? '' : d.memo).slice(0, 80) };
+      var half = rtNormHalf(type, d.half);   // v71: 직출·본사 + 오전반차/오후반차 조합 보존
+      out[i] = { type: type, half: half, stores: Array.isArray(d.stores) ? d.stores.map(String) : [], memo: String(d.memo == null ? '' : d.memo).slice(0, 80) };
     }
     return out;
   }
@@ -17174,11 +17224,12 @@
         var d = obj.days[i] || {};
         var type = String(d.type || '');
         if (RT_TYPES.indexOf(type) === -1) type = '';
+        var half = rtNormHalf(type, d.half);   // v71: 직출·본사 + 오전반차/오후반차 조합 (옛 저장값엔 없음 → '')
         var stores = [];
         if (Array.isArray(d.stores)) {
           d.stores.forEach(function (id) { if (id != null && stores.indexOf(String(id)) === -1) stores.push(String(id)); });
         }
-        days[i] = { type: type, stores: stores, memo: String(d.memo == null ? '' : d.memo).slice(0, 80) };
+        days[i] = { type: type, half: half, stores: stores, memo: String(d.memo == null ? '' : d.memo).slice(0, 80) };
       }
     }
     // v54: 제목은 고정 — 예전 저장값의 title 은 (수정) 표기 여부만 확인하고 버린다
@@ -17241,29 +17292,37 @@
   function rtDayLine(i, day) {
     var wd = RT_DAYS[i];
     var type = day.type || '';
+    var half = rtDayHalf(day);   // v71: 직출·본사에 연결된 반차(있을 때만)
     var memo = String(day.memo || '').trim();
     var labels = rtDayLabels(day);
+    var body = labels.concat(memo ? [memo] : []).join(' ');
     if (type === '정기휴무') return wd + ' - 정기휴무' + (memo ? '(' + memo + ')' : '');
     if (type === '연차') return wd + ' - 연차' + (memo ? '(' + memo + ')' : '');
     if (type === '대체휴무') {
-      if (labels.length) return wd + ' - 대체휴무) ' + labels.concat(memo ? [memo] : []).join(' ');
+      if (labels.length) return wd + ' - 대체휴무) ' + body;
       return wd + ' - 대체휴무' + (memo ? '(' + memo + ')' : '');
     }
     if (type === '오전반차' || type === '오후반차') {
-      var halfBody = labels.concat(memo ? [memo] : []).join(' ');
-      return wd + ' - ' + type + (halfBody ? ') ' + halfBody : '');
+      return wd + ' - ' + type + (body ? ') ' + body : '');
+    }
+    // v71: 직출·본사 + 오전반차/오후반차 → '월 - 직출 오후반차' / '월 - 직출 오후반차) 수유 압구정'
+    if ((type === '직출' || type === '본사') && half) {
+      return wd + ' - ' + type + ' ' + half + (body ? ') ' + body : '');
+    }
+    // v71: 매장근무 · 지원근무 → '월 - 매장근무' / '월 - 매장근무) 수유' (매장·메모가 있을 때만 ')' 뒤에 이어 쓴다)
+    if (type === '매장근무' || type === '지원근무') {
+      return wd + ' - ' + type + (body ? ') ' + body : '');
     }
     if (type === '본사' || type === '직출') {
-      var body = labels.concat(memo ? [memo] : []).join(' ');
       return wd + ' - ' + type + ')' + (body ? ' ' + body : '');
     }
-    var rest = labels.concat(memo ? [memo] : []).join(' ');
-    return wd + ' -' + (rest ? ' ' + rest : '');
+    return wd + ' -' + (body ? ' ' + body : '');
   }
-  // 실시간 미리보기 바(접힘) 한 줄: 예) '월 - 직출 · 신림, 압구정'
+  // 실시간 미리보기 바(접힘) 한 줄: 예) '월 - 직출 · 신림, 압구정' / '월 - 직출 · 오후반차 · 수유, 압구정'
   function rtDayBrief(i, day) {
     var wd = RT_DAYS[i];
     var type = day.type || '';
+    var half = rtDayHalf(day);   // v71: 직출·본사에 연결된 반차는 '· 오후반차'로 따로 표시
     var memo = String(day.memo || '').trim();
     var labels = rtDayLabels(day);
     var parts = [];
@@ -17273,6 +17332,7 @@
       return wd + ' - ' + parts.join(' · ');
     }
     if (type) parts.push(type);
+    if (half) parts.push(half);
     if (labels.length) parts.push(labels.join(', '));
     if (memo) parts.push(memo);
     if (!parts.length) return wd + ' - 아직 입력 없음';
@@ -17287,11 +17347,15 @@
   function rtDayStateText(day) {
     var n = (day.stores || []).length;
     var memo = String(day.memo || '').trim();
+    var half = rtDayHalf(day);
     if (day.type === '정기휴무') return '휴무';
     if (day.type === '연차') return '연차';
     if (day.type === '오전반차') return '오전';
     if (day.type === '오후반차') return '오후';
     if (day.type === '대체휴무') return '대체';
+    if (day.type === '매장근무') return '매장' + (n ? String(n) : '');
+    if (day.type === '지원근무') return '지원' + (n ? String(n) : '');
+    if (half) return (day.type === '본사' ? '본사' : '직출') + '·' + (half === '오전반차' ? '오전' : '오후');   // v71: '직출·오전' / '본사·오후'
     if (day.type) return day.type + (n ? String(n) : '');
     if (n || memo) return '기타';
     return '–';
@@ -17428,7 +17492,10 @@
     var day = rt.days[rt.sel];
     $('rtEditorDay').textContent = RT_DAYS[rt.sel] + ' ' + rtDayDate(rt.sel);
     Array.prototype.forEach.call(document.querySelectorAll('#rtTypeRow .rt-type'), function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-rtype') === day.type ? 'true' : 'false');
+      var rtype = b.getAttribute('data-rtype');
+      // v71: 직출·본사 + 반차 조합이면 두 버튼 모두 눌린 상태 · 단독 반차는 day.type 으로 눌림
+      var on = (rtype === day.type) || (rtIsHalfType(rtype) && rtDayHalf(day) === rtype);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var isOff = day.type === '정기휴무' || day.type === '연차';
     $('rtStoreHead').hidden = isOff;
@@ -17520,7 +17587,36 @@
       if (!b) return;
       var t = b.getAttribute('data-rtype');
       var day = rt.days[rt.sel];
-      day.type = (day.type === t) ? '' : t;
+      // v71: 직출·본사 + 오전반차/오후반차 연결 토글 (누르는 순서 상관없이 같은 결과)
+      //   · 직출 → 오후반차 / 오후반차 → 직출 : 둘 다 '직출 + 오후반차'
+      //   · 직출 ↔ 본사 전환 : 선택된 반차(day.half) 유지
+      //   · 직출·본사 + 반차에서 다시 직출·본사를 누르면 그 구분만 꺼지고 반차만 남는다 (단독 오후반차)
+      //   · 정기휴무·연차·대체휴무·매장근무·지원근무는 기존처럼 단독 선택(반차 해제)
+      var curType = day.type || '';
+      var curHalf = rtDayHalf(day);
+      if (rtIsHalfType(t)) {
+        var halfOn = (curType === t) || (curHalf === t);
+        if (halfOn) {
+          if (curType === t) { day.type = ''; day.half = ''; }      // 단독 반차 끄기
+          else { day.half = ''; }                                    // 직출·본사 + 반차 → 반차만 끄기 (직출·본사 유지)
+        } else if (rtIsComboBase(curType)) {
+          day.half = t;                                              // 직출·본사 유지 + 반차 켜기 (반차끼리 전환 포함)
+        } else {
+          day.type = t; day.half = '';                               // 빈 상태·다른 단독 구분에서 반차 단독으로 전환
+        }
+      } else if (rtIsComboBase(t)) {
+        if (curType === t) {
+          if (curHalf) { day.type = curHalf; day.half = ''; }         // 직출·본사 + 반차 → 직출·본사만 끄고 반차만 남김
+          else { day.type = ''; day.half = ''; }
+        } else if (rtIsHalfType(curType)) {
+          day.half = curType; day.type = t;                          // 오후반차 → 직출·본사 : 직출·본사 + 오후반차
+        } else {
+          day.type = t; day.half = curHalf;                          // 직출 ↔ 본사(반차 유지) · 빈 상태 · 기타 단독에서 전환
+        }
+      } else {
+        if (curType === t && !curHalf) { day.type = ''; day.half = ''; }
+        else { day.type = t; day.half = ''; }                        // 단독 선택(반차 해제)
+      }
       rtSuggest = null;
       rtSave(); rtRenderTabs(); rtRenderEditor(); rtRenderPreview();
     });
