@@ -6641,6 +6641,7 @@
   .dist-prev[hidden] { display: none; }
   .dist-sum { font-size: 12.5px; font-weight: 800; color: var(--v70-ink); line-height: 1.4; }
   .dist-sum b { font-weight: 900; }
+  .dist-hint { margin: 2px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--v70-quiet); word-break: keep-all; }
   .dist-card { border-radius: 12px; border: 1.5px solid var(--v70-row-border); background: var(--v70-row-bg); padding: 8px; }
   .dist-card.is-self { border-style: dashed; }
   .dist-card-head { display: flex; align-items: center; gap: 6px; }
@@ -19170,6 +19171,7 @@
       text: { raw: '', res: { storeRows: [], perfs: [], bad: 0 } },
       override: {},       // 매장명(norm) → SV 이름 (드롭다운으로 바꾼 값)
       merge: {},          // SV 이름 → true (매장이 있어도 합쳐 넣기)
+      pick: {},           // SV 이름 → true (확인 전인 SV — 비어 있으면 받도록 보내기)
       collapsed: {},      // SV 이름 → true (카드 접힘)
       armed: false, armedTimer: null,
       sending: false,
@@ -19555,7 +19557,7 @@
     var rec = teamPresenceLast ? teamPresenceLast[svName] : null;
     if (rec && typeof rec.cnt === 'number' && rec.cnt === 0) return { cls: 'is-empty', text: '비어 있음' };
     if (rec && typeof rec.cnt === 'number' && rec.cnt > 0) return { cls: 'is-has', text: '매장 ' + rec.cnt + '곳 있음 · 그대로 둠' };
-    return { cls: 'is-unknown', text: '확인 전 · 비어 있으면 들어감' };
+    return { cls: 'is-unknown', text: '확인 전' };
   }
 
   // ---------- 그리기 ----------
@@ -19592,6 +19594,8 @@
     distMsg('');
     var totalStores = view.list.length, totalMatched = view.list.filter(function (s) { return s._perf; }).length;
     var html = '<div class="dist-sum">매장 <b>' + totalStores + '곳</b> · 가결산 매칭 <b>' + totalMatched + '곳</b> · 미매칭 <b>' + (totalStores - totalMatched) + '곳</b></div>';
+    var hasUnknown = view.groups.some(function (g) { return !g.isSelf && g.sv && distAcctState(g.sv).cls === 'is-unknown'; });
+    if (hasUnknown) html += '<div class="dist-hint">확인 전인 SV는 아직 매장 수를 몰라요 — 보낼 SV는 카드 아래 체크를 눌러 주세요. 매장이 있는 계정은 받지 않아요.</div>';
     view.groups.forEach(function (g, gi) {
       var st = distAcctState(g.sv);
       var gname = g.sv || '담당 미정';
@@ -19633,6 +19637,9 @@
       if (!g.isSelf && g.sv && st.cls === 'is-has') {
         html += '<label class="dist-merge"><input type="checkbox" data-merge="' + gi + '"' + (d.merge[gname] ? ' checked' : '') + '><span>매장이 있어도 합쳐 넣기 (빈 칸만 채우고, 기존 값은 그대로 둬요)</span></label>';
       }
+      if (!g.isSelf && g.sv && st.cls === 'is-unknown') {
+        html += '<label class="dist-merge"><input type="checkbox" data-pick="' + gi + '"' + (d.pick[gname] ? ' checked' : '') + '><span>' + distEsc(gname) + '에게 보내기 (매장이 비어 있으면 들어가고, 있으면 그대로 둬요)</span></label>';
+      }
       html += '</div>';
     });
     if (view.needs.length) {
@@ -19659,7 +19666,8 @@
       if (g.isSelf || !g.sv || !g.stores.length) return;
       var st = distAcctState(g.sv);
       if (st.cls === 'is-has') { if (d.merge[g.sv]) merge.push(g); }
-      else if (st.cls === 'is-empty' || st.cls === 'is-unknown') empty.push(g);
+      else if (st.cls === 'is-empty') empty.push(g);                  // 매장 0곳 확인됨 → 기본 대상
+      else if (st.cls === 'is-unknown') { if (d.pick[g.sv]) empty.push(g); }   // 확인 전 → 체크했을 때만 (들어갈 때도 비어 있을 때만)
     });
     return { empty: empty, merge: merge };
   }
@@ -19790,6 +19798,14 @@
       distRender();
       return;
     }
+    if (t.getAttribute && t.getAttribute('data-pick') !== null) {
+      var gi2 = parseInt(t.getAttribute('data-pick'), 10);
+      var g2 = d.view && d.view.groups[gi2];
+      if (g2) d.pick[g2.sv] = !!t.checked;
+      distDisarm();
+      distRender();
+      return;
+    }
     if (t.getAttribute && t.getAttribute('data-merge') !== null) {
       var gi = parseInt(t.getAttribute('data-merge'), 10);
       var g = d.view && d.view.groups[gi];
@@ -19801,7 +19817,7 @@
   function distOnClear() {
     var d = distState();
     d.files = []; d.text = { raw: '', res: { storeRows: [], perfs: [], bad: 0 } };
-    d.override = {}; d.merge = {}; d.collapsed = {};
+    d.override = {}; d.merge = {}; d.pick = {}; d.collapsed = {};
     var ta = el('distText'); if (ta) ta.value = '';
     var fi = el('distFiles'); if (fi) { try { fi.value = ''; } catch (e) {} }
     distDisarm();
