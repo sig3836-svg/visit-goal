@@ -6552,6 +6552,172 @@
      ========================================================================= */
   .app-name { -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
+  /* =========================================================================
+     v70 — 박희광님 전용: 팀 현황 안 '매장별 일괄 배포'
+     · 매장 ↔ 배포 대상 SV = 최신 담당 목록(어플매장정보 · 매장 목록 텍스트)의 '지금 담당' 기준
+     · 가결산(11월 결산자료 등)은 담당SV 칸을 쓰지 않고 매장명으로만 찾아 붙인다 (담당이 바뀌었을 수 있음)
+     · 오너(박희광) 계정에서 팀 현황 안에만 만들어진다 — 다른 계정 DOM 0 · 시크릿(동료 화면 보기)에서는 팀 현황째 사라짐
+     ========================================================================= */
+  :root, :root[data-theme="light"] {
+    --v70-box-bg: #f8fafc; --v70-box-border: #cbd5e1;
+    --v70-row-bg: #ffffff; --v70-row-border: #d5dde8;
+    --v70-ink: #0f172a; --v70-quiet: #475569;
+    --v70-blue-bg: #eff6ff; --v70-blue-border: #93c5fd; --v70-blue-ink: #1e3a8a;
+    --v70-cta-bg: #2563eb; --v70-cta-border: #1d4ed8; --v70-cta-ink: #ffffff;
+    --v70-arm-bg: #b91c1c; --v70-arm-border: #7f1d1d; --v70-arm-ink: #ffffff;
+    --v70-warn-bg: #fef9c3; --v70-warn-border: #eab308; --v70-warn-ink: #422006;
+    --v70-gray-bg: #f1f5f9; --v70-gray-border: #cbd5e1; --v70-gray-ink: #475569;
+    --v70-ok-bg: #eff6ff; --v70-ok-border: #93c5fd; --v70-ok-ink: #1e3a8a;
+  }
+  :root[data-theme="dark"] {
+    --v70-box-bg: #172033; --v70-box-border: #3f4d63;
+    --v70-row-bg: #1b2537; --v70-row-border: #3a475c;
+    --v70-ink: #f8fafc; --v70-quiet: #cbd5e1;
+    --v70-blue-bg: #172536; --v70-blue-border: #4f83cc; --v70-blue-ink: #dbeafe;
+    --v70-cta-bg: #2b5ca8; --v70-cta-border: #4f83cc; --v70-cta-ink: #ffffff;
+    --v70-arm-bg: #b91c1c; --v70-arm-border: #f87171; --v70-arm-ink: #ffffff;
+    --v70-warn-bg: #332b16; --v70-warn-border: #a16207; --v70-warn-ink: #fef08a;
+    --v70-gray-bg: #1f242c; --v70-gray-border: #3f4754; --v70-gray-ink: #cbd5e1;
+    --v70-ok-bg: #172536; --v70-ok-border: #4f83cc; --v70-ok-ink: #dbeafe;
+  }
+  .dist { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .dist-toggle {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 54px;
+    padding: 6px 12px; box-sizing: border-box; border-radius: 14px;
+    border: 1.5px solid var(--v70-blue-border); background: var(--v70-blue-bg); color: var(--v70-blue-ink);
+    font-family: inherit; text-align: left; cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .dist-toggle:active { transform: scale(.985); }
+  .dist-toggle:focus-visible { outline: 2px solid var(--v70-blue-border); outline-offset: 2px; }
+  .dist-toggle-ico { flex: none; font-size: 17px; line-height: 1; }
+  .dist-toggle-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .dist-toggle-t { font-size: 14.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; }
+  .dist-toggle-sub { font-size: 11.5px; font-weight: 800; line-height: 1.3; }
+  .dist-toggle-caret { flex: none; font-size: 14px; font-weight: 900; }
+  .dist-body {
+    margin-top: 8px; padding: 10px; border-radius: 14px;
+    background: var(--v70-box-bg); border: 1.5px solid var(--v70-box-border);
+  }
+  .dist-body[hidden] { display: none; }
+  .dist-lead { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--v70-quiet); word-break: keep-all; }
+  .dist-lead b { color: var(--v70-ink); font-weight: 900; }
+  .dist-file {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+    min-height: 48px; padding: 0 10px; box-sizing: border-box; border-radius: 12px;
+    background: var(--v70-blue-bg); border: 1.5px solid var(--v70-blue-border); color: var(--v70-blue-ink);
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+  }
+  .dist-file:focus-within { outline: 2px solid var(--v70-blue-border); outline-offset: 2px; }
+  .dist-filein { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .dist-src { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 6px; }
+  .dist-src[hidden] { display: none; }
+  .dist-src-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; min-width: 0;
+    border-radius: 9px; background: var(--v70-row-bg); border: 1px solid var(--v70-row-border);
+    font-size: 12px; font-weight: 700; color: var(--v70-ink);
+  }
+  .dist-src-row span:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dist-src-row span:last-child { flex: none; color: var(--v70-quiet); font-variant-numeric: tabular-nums; }
+  .dist-input {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 6px; min-height: 68px; padding: 8px 10px;
+    border-radius: 12px; border: 1.5px solid var(--v70-box-border); background: var(--v70-row-bg); color: var(--v70-ink);
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.4; resize: vertical;
+  }
+  .dist-input::placeholder { color: var(--v70-quiet); opacity: 1; }
+  .dist-input:focus { outline: 2px solid var(--v70-blue-border); outline-offset: 1px; }
+  .dist-clear {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; padding: 0 12px;
+    border-radius: 10px; border: 1.5px solid var(--v70-box-border); background: var(--v70-row-bg); color: var(--v70-ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .dist-clear:focus-visible { outline: 2px solid var(--v70-blue-border); outline-offset: 2px; }
+  .dist-msg {
+    margin-top: 6px; padding: 6px 8px; border-radius: 10px;
+    background: var(--v70-warn-bg); border: 1px solid var(--v70-warn-border); color: var(--v70-warn-ink);
+    font-size: 12.5px; font-weight: 800; line-height: 1.4; word-break: keep-all;
+  }
+  .dist-msg[hidden] { display: none; }
+  .dist-prev { margin-top: 8px; display: grid; gap: 8px; }
+  .dist-prev[hidden] { display: none; }
+  .dist-sum { font-size: 12.5px; font-weight: 800; color: var(--v70-ink); line-height: 1.4; }
+  .dist-sum b { font-weight: 900; }
+  .dist-card { border-radius: 12px; border: 1.5px solid var(--v70-row-border); background: var(--v70-row-bg); padding: 8px; }
+  .dist-card.is-self { border-style: dashed; }
+  .dist-card-head { display: flex; align-items: center; gap: 6px; }
+  .dist-card-toggle {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: var(--v70-ink);
+    font-family: inherit; text-align: left; cursor: pointer;
+  }
+  .dist-card-toggle:focus-visible { outline: 2px solid var(--v70-blue-border); outline-offset: 2px; }
+  .dist-card-name { font-size: 15.5px; font-weight: 900; letter-spacing: -0.01em; }
+  .dist-card-n { font-size: 12.5px; font-weight: 800; color: var(--v70-quiet); }
+  .dist-state {
+    display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 999px;
+    border: 1.5px solid transparent; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .dist-state.is-empty { background: var(--v70-blue-bg); color: var(--v70-blue-ink); border-color: var(--v70-blue-border); }
+  .dist-state.is-has, .dist-state.is-self { background: var(--v70-gray-bg); color: var(--v70-gray-ink); border-color: var(--v70-gray-border); }
+  .dist-state.is-unknown { background: var(--v70-warn-bg); color: var(--v70-warn-ink); border-color: var(--v70-warn-border); }
+  .dist-caret { flex: none; margin-left: auto; font-size: 12px; font-weight: 900; color: var(--v70-quiet); }
+  .dist-card-meta { margin: 2px 2px 0; font-size: 12px; font-weight: 700; color: var(--v70-quiet); line-height: 1.4; }
+  .dist-warns { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 0; }
+  .dist-warn {
+    display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px; border-radius: 8px;
+    background: var(--v70-warn-bg); color: var(--v70-warn-ink); border: 1px solid var(--v70-warn-border);
+    font-size: 11.5px; font-weight: 800;
+  }
+  .dist-rows { margin-top: 6px; border-top: 1px dashed var(--v70-row-border); padding-top: 2px; display: grid; gap: 0; }
+  .dist-row { display: flex; align-items: center; gap: 5px; min-height: 48px; padding: 2px 0; border-bottom: 1px solid var(--v70-row-border); }
+  .dist-row:last-child { border-bottom: 0; }
+  .dist-row-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--v70-ink); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .dist-svsel {
+    flex: none; width: 78px; min-height: 44px; padding: 0 2px; border-radius: 10px;
+    border: 1.5px solid var(--v70-blue-border); background: var(--v70-blue-bg); color: var(--v70-blue-ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; text-align: center;
+  }
+  .dist-svsel:focus-visible { outline: 2px solid var(--v70-blue-border); outline-offset: 2px; }
+  .dist-svtag {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 78px; min-height: 44px;
+    border-radius: 10px; border: 1.5px solid var(--v70-gray-border); background: var(--v70-gray-bg); color: var(--v70-gray-ink);
+    font-size: 12.5px; font-weight: 800; box-sizing: border-box;
+  }
+  .dist-match {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 54px; min-height: 24px;
+    border-radius: 8px; border: 1.5px solid transparent; font-size: 11px; font-weight: 900; white-space: nowrap;
+  }
+  .dist-match.is-on { background: var(--v70-ok-bg); color: var(--v70-ok-ink); border-color: var(--v70-ok-border); }
+  .dist-match.is-off { background: var(--v70-warn-bg); color: var(--v70-warn-ink); border-color: var(--v70-warn-border); }
+  .dist-merge {
+    display: flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 4px; padding: 0 2px;
+    font-size: 12.5px; font-weight: 700; color: var(--v70-ink); line-height: 1.35; word-break: keep-all; cursor: pointer;
+  }
+  .dist-merge input { width: 20px; height: 20px; flex: none; accent-color: var(--v70-cta-bg); }
+  .dist-last { margin: 4px 2px 0; font-size: 11.5px; font-weight: 900; color: var(--v70-blue-ink); }
+  .dist-sendrow { margin-top: 8px; }
+  .dist-sendrow[hidden] { display: none; }
+  .dist-send {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 4px 10px;
+    box-sizing: border-box; border-radius: 14px; border: 1.5px solid var(--v70-cta-border);
+    background: var(--v70-cta-bg); color: var(--v70-cta-ink);
+    font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .dist-send:active { transform: scale(.985); }
+  .dist-send:disabled { opacity: .6; cursor: default; }
+  .dist-send.is-armed { background: var(--v70-arm-bg); border-color: var(--v70-arm-border); color: var(--v70-arm-ink); }
+  .dist-send:focus-visible { outline: 2px solid var(--v70-blue-border); outline-offset: 2px; }
+  .dist-unmatched {
+    padding: 8px; border-radius: 10px; background: var(--v70-warn-bg); border: 1px solid var(--v70-warn-border);
+    color: var(--v70-warn-ink); font-size: 12px; font-weight: 700; line-height: 1.45; word-break: keep-all;
+  }
+  .dist-unmatched b { font-weight: 900; }
+  .dist-unmatched ul { margin: 4px 0 0; padding-left: 16px; }
+  .dist-unmatched li { overflow-wrap: anywhere; }
+  html.compact-mode .dist-toggle { min-height: 48px; }
+  html.compact-mode .dist-send { min-height: 48px; font-size: 14px; }
+  html.compact-mode .dist-row { min-height: 44px; }
+
 </style>
 </head>
 <body data-tab="home">
@@ -17637,6 +17803,12 @@
     } catch (e) {}
   };
   window.__vgToast = function (m, ms) { try { snack(m, ms || 3400); } catch (e) {} };   // v65: 짧은 토스트용 ms 선택 인자(기존 호출은 그대로 3400)
+  // v70: 팀 현황 안 '매장별 일괄 배포'가 '매장 정보 등록'과 같은 파서를 그대로 쓰도록 넘긴다
+  window.__vgStoreTools = {
+    parseBulkLine: parseBulkLine, parsePerfLine: parsePerfLine, parsePerfLineLoose: parsePerfLineLoose, parseBulkText: parseBulkText,
+    dupKeys: dupKeys, findStoreInList: findStoreInList, normalizeMoney: normalizeMoney, normalizeCommission: normalizeCommission,
+    normalizeRateCell: normalizeRateCell, normalizeDateStr: normalizeDateStr, deriveShortName: deriveShortName, inferRegion: inferRegion
+  };
 
   // ---- init ----
   (function detectBigText() {
@@ -17696,7 +17868,7 @@
   var SDK_BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var K_OWNER = 'vgc_owner', K_AT = 'vgc_updated_at', K_DEV = 'vgc_device', K_BACKUP = 'vgc_backup', K_DIRTY = 'vgc_dirty';
   // v47: vg_last_seen_version 은 기기별 UI 상태 — 클라우드 동기화에서 제외(기기마다 업데이트 안내를 한 번씩 봄)
-  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1, vg_team_seen_map: 1, vg_owner_stealth: 1 };   // v64: 팀 현황 '새 접속' 기준점 — 기기별 UI 상태라 클라우드 동기화에서 제외 · v65: 동료 화면 보기(시크릿) 토글도 기기별 UI 상태
+  var SKIP = { vg_ocr_diag: 1, vg_last_seen_version: 1, vg_team_seen_map: 1, vg_owner_stealth: 1, vg_seed_applied: 1 };   // v64: 팀 현황 '새 접속' 기준점 — 기기별 UI 상태라 클라우드 동기화에서 제외 · v65: 동료 화면 보기(시크릿) 토글도 기기별 UI 상태 · v70: 받은 배포 기록(vg_seed_applied)도 기기별
 
   var rawGet = Storage.prototype.getItem;
   var rawSet = Storage.prototype.setItem;
@@ -17832,7 +18004,8 @@
       var p = fbDb.collection('presence').doc(currentUser.uid).set({
         name: currentName,
         lastSeenAt: FieldValue.serverTimestamp(),
-        appVersion: (window.APP_VERSION || '')
+        appVersion: (window.APP_VERSION || ''),
+        storeCount: vgLocalStoreCount()   // v70: 매장 수(개수만) — 팀 현황 '매장별 배포'에서 비어 있는 계정 구분용
       }, { merge: true });
       if (p && p.catch) p.catch(function (err) {
         presenceLastAt = 0;
@@ -17856,6 +18029,7 @@
     if (document.visibilityState !== 'visible' || !currentUser) return;
     touchPresence(false);
     checkTeamBadge(false);   // v64: 오너 계정에서만 5분 간격으로 1회 조용히 확인 (함수 안 isOwner 가드)
+    try { maybeReceivePendingSeed(currentUser); } catch (e) {}   // v70: 받은 배포가 있으면 (계정이 비어 있을 때만) 채운다
   });
 
   // ---------- 박희광 전용: 팀 현황 버튼 · 창 ----------
@@ -17956,8 +18130,9 @@
     snap.forEach(function (doc) {
       var d = doc.data() || {};
       if (!d.name) return;
-      byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '' };
+      byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '', cnt: (typeof d.storeCount === 'number' && isFinite(d.storeCount)) ? d.storeCount : -1 };
     });
+    teamPresenceLast = byName;   // v70: 매장별 배포 미리보기 — 비어 있는 계정 표시용
     return byName;
   }
   function teamSeenRead() {
@@ -18022,6 +18197,7 @@
     teamNewNames = [];
     teamBadgeLastAt = 0;
     teamBadgeBusy = false;
+    teamPresenceLast = {};
     setTeamBadge(0);
   }
   // 로그인/홈 진입(force) · visibilitychange(5분 제한) — 조용히 1회 조회
@@ -18068,12 +18244,37 @@
       + '<div class="team-list" id="teamList"></div>'
       + '<div class="team-acts"><button class="team-refresh" id="teamRefresh" type="button">↻ 새로고침</button>'
       + '<button class="team-close-btn" id="teamCloseBtn" type="button">닫기</button></div>'
+      + '<div class="dist" id="distBox">'
+      + '<button class="dist-toggle" id="distToggle" type="button" aria-expanded="false" aria-controls="distBody">'
+      + '<span class="dist-toggle-ico" aria-hidden="true">📦</span>'
+      + '<span class="dist-toggle-tx"><span class="dist-toggle-t">매장별 일괄 배포</span><span class="dist-toggle-sub">가결산은 매장명 기준으로 자동 매칭</span></span>'
+      + '<span class="dist-toggle-caret" id="distCaret" aria-hidden="true">▾</span></button>'
+      + '<div class="dist-body" id="distBody" hidden>'
+      + '<p class="dist-lead">매장 목록의 <b>지금 담당 SV</b>로 나누고, 가결산은 <b>매장명</b>으로 찾아 붙여요. 매장이 비어 있는 계정에만 들어가고, 매장이 있는 계정은 건드리지 않아요.</p>'
+      + '<label class="dist-file" for="distFiles"><span aria-hidden="true">📄</span><span>매장 목록 · 가결산 파일 고르기</span></label>'
+      + '<input class="dist-filein" id="distFiles" type="file" accept=".xlsx,.xls,.txt,.csv" multiple>'
+      + '<div class="dist-src" id="distSrc" hidden></div>'
+      + '<textarea class="dist-input" id="distText" rows="3" placeholder="또는 매장 목록 텍스트를 붙여넣어요 ([양은진]처럼 이름 줄을 넣으면 그 SV 매장으로 나눠요)" aria-label="매장 목록 텍스트 붙여넣기"></textarea>'
+      + '<button class="dist-clear" id="distClear" type="button">올린 내용 지우기</button>'
+      + '<div class="dist-msg" id="distMsg" hidden></div>'
+      + '<div class="dist-prev" id="distPrev" hidden></div>'
+      + '<div class="dist-sendrow" id="distSendRow" hidden><button class="dist-send" id="distSend" type="button">비어 있는 계정만 보내기</button></div>'
+      + '</div></div>'
       + '</div>';
     document.body.appendChild(bd);
     bd.addEventListener('click', function (ev) { if (ev.target === bd) closeTeamStatus(); });
     el('teamClose').addEventListener('click', closeTeamStatus);
     el('teamCloseBtn').addEventListener('click', closeTeamStatus);
     el('teamRefresh').addEventListener('click', function () { loadTeamStatus(true); });
+    // v70: 매장별 일괄 배포 — 오너 전용 팀 현황 안에서만
+    (function wireDist() {
+      var tg = el('distToggle'); if (tg) tg.addEventListener('click', distToggleOpen);
+      var fi = el('distFiles'); if (fi) fi.addEventListener('change', distOnFiles);
+      var tx = el('distText'); if (tx) tx.addEventListener('input', distOnTextInput);
+      var pv = el('distPrev'); if (pv) { pv.addEventListener('click', distOnPrevClick); pv.addEventListener('change', distOnPrevChange); }
+      var sb = el('distSend'); if (sb) sb.addEventListener('click', distOnSend);
+      var cl = el('distClear'); if (cl) cl.addEventListener('click', distOnClear);
+    })();
     return bd;
   }
   function openTeamStatus() {
@@ -18083,11 +18284,13 @@
     bd.hidden = false;
     document.body.classList.add('modal-open');
     loadTeamStatus(false);
+    try { distOnTeamOpen(); } catch (e) {}      // v70: 매장별 일괄 배포 (접힘 상태 복원 · 접속 현황 · 보낸 기록)
   }
   function closeTeamStatus() {
     var bd = el('teamStatusBackdrop');
     if (bd) bd.hidden = true;
     document.body.classList.remove('modal-open');
+    try { distDisarm(); } catch (e) {}          // v70: 보내기 2단계 확인 해제
   }
   function renderTeamStatus(byName) {
     var list = el('teamList');
@@ -18612,8 +18815,11 @@
   function syncStart(user) {
     stopListener();
     lastCloudSig = '';
+    syncedUid = '';                              // v70: 첫 동기화가 끝나야 받은 배포(pendingSeeds)를 확인한다
+    var syncOk = false;
     docRef = fbDb.collection('users').doc(user.uid).collection('state').doc('main');
     docRef.get().then(function (snap) {
+      syncOk = true;
       var local = collectLocal();
       var hasLocal = Object.keys(local).length > 0;
       var owner = lget(K_OWNER) || '';
@@ -18671,7 +18877,14 @@
     }).catch(function (err) {
       try { console.warn('[v45] initial sync failed', err); } catch (e) {}
       toast('☁️ 클라우드 연결이 지연되고 있어요');
-    }).then(function () { attachListener(); });
+    }).then(function () {
+      attachListener();
+      if (syncOk) {
+        syncedUid = user.uid;
+        try { touchPresence(true); } catch (e) {}                 // v70: 동기화 뒤 실제 매장 수(storeCount)로 한 번 더 기록
+        try { maybeReceivePendingSeed(user); } catch (e) {}       // v70: 받은 배포가 있으면 — 계정이 비어 있을 때만 채운다
+      }
+    });
   }
 
   // ---------- 로그인 화면 ----------
@@ -18874,6 +19087,7 @@
       pending = {}; lastPushedAt = 0; lastSeenAt = 0; lastCloudKv = {}; firstPendingAt = 0;
       if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
       stopPresence();
+      syncedUid = '';
       applyOwnerUi(null);
       stopTeamNotice(); noticeData = null; noticeRef = null; renderHeroNotices();   // v50: 로그아웃하면 팀 공지 숨김
       wnShown = false;
@@ -18930,6 +19144,835 @@
       }
     });
   }
+
+
+  // ================= v70: 박희광님 전용 — 팀 현황 안 '매장별 일괄 배포' =================
+  //  · 매장 ↔ 배포 대상 SV: 최신 담당 목록(어플매장정보 · 매장 목록 텍스트)의 '지금 담당'을 그대로 쓴다.
+  //  · 가결산(11월 결산자료 등)은 담당SV 칸을 쓰지 않는다(담당이 바뀌었을 수 있음) — 매장명(매장 코드)으로만 찾아 붙인다.
+  //  · 보내기: pendingSeeds/{key} 문서에만 쓴다(오너만 쓰기). SV 앱은 로그인했을 때 계정이 정말 비어 있을 때만 채운다.
+  //  · 받기: SV 앱이 로그인·복귀 때 pendingSeeds/{내 key} 를 조용히 읽어, 매장이 비어 있으면 채운다(있으면 절대 건드리지 않음).
+  var DIST_ORDER = ['양은진', '정연우', '문수익', '김진오', '조승현'];
+  var DIST_ALL = ['양은진', '정연우', '문수익', '김진오', '조승현', '박희광'];
+  var K_SEED_APPLIED = 'vg_seed_applied';      // SKIP(기기별) — 이 기기에서 이미 받은 배포(updatedAt)
+  var SEED_CHECK_EVERY = 60 * 1000;
+  var seedCheckLastAt = 0, seedCheckBusy = false, syncedUid = '';
+  var teamPresenceLast = {};
+  var distSent = {};        // key → { at, count, mode }  (pendingSeeds 목록 — 오너만 읽기)
+  var dist = null;
+  var distTextTimer = null;
+  var distXlsxLoading = null;
+
+  function distState() {
+    if (dist) return dist;
+    dist = {
+      open: false,
+      files: [],          // { name, res: { storeRows, perfs, bad }, kind }
+      text: { raw: '', res: { storeRows: [], perfs: [], bad: 0 } },
+      override: {},       // 매장명(norm) → SV 이름 (드롭다운으로 바꾼 값)
+      merge: {},          // SV 이름 → true (매장이 있어도 합쳐 넣기)
+      collapsed: {},      // SV 이름 → true (카드 접힘)
+      armed: false, armedTimer: null,
+      sending: false,
+      view: null
+    };
+    return dist;
+  }
+  function distMsg(text) {
+    var m = el('distMsg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function distTrim(v) { return String(v == null ? '' : v).replace(/^\s+|\s+$/g, ''); }
+  function distNorm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function distLooseKey(s) { return distNorm(s).replace(/\([a-z]\)$/, ''); }
+  function distNumPrefix(s) { var m = /^(\d{1,3})\s*호점/.exec(String(s || '')); return m ? String(parseInt(m[1], 10)) : ''; }
+  function distEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function distSvKey(name) {
+    for (var i = 0; i < ACCOUNTS.length; i++) if (ACCOUNTS[i].name === name) return ACCOUNTS[i].key;
+    return '';
+  }
+  function distSvName(v) {
+    var s = distTrim(v).replace(/\s+/g, ' ');
+    if (!s) return '';
+    for (var i = 0; i < DIST_ALL.length; i++) if (s.indexOf(DIST_ALL[i]) !== -1) return DIST_ALL[i];
+    return '';
+  }
+  function distTool(name) {
+    var t = window.__vgStoreTools || {};
+    return typeof t[name] === 'function' ? t[name] : null;
+  }
+
+  // ---------- 텍스트 읽기 ----------
+  function distIsSvHeader(line) {
+    var s = distTrim(line);
+    if (!s || s.length > 48) return '';
+    var found = '', cnt = 0;
+    for (var i = 0; i < DIST_ALL.length; i++) {
+      var n = DIST_ALL[i], p = s.indexOf(n);
+      while (p !== -1) { cnt += 1; found = n; p = s.indexOf(n, p + n.length); }
+    }
+    if (cnt !== 1) return '';
+    var rest = s.split(found).join(' ');
+    rest = rest.replace(/[\[\]\(\)\{\}<>■□▶▷●○◆◇★☆#\-–—:：·•*_~|,\.\/\\]/g, ' ');
+    var words = rest.split(/\s+/).filter(function (w) { return !!w; });
+    var allowed = { '담당': 1, '담당자': 1, '사원': 1, '과장': 1, '대리': 1, '주임': 1, '팀장': 1, '부장': 1, '매니저': 1, '님': 1, 'sv': 1, '매장': 1, '목록': 1, '명단': 1, '현재': 1, '기준': 1, '요약': 1, '매장목록': 1, '매장명단': 1, '자사담당자명': 1 };
+    for (var k = 0; k < words.length; k++) {
+      var w = words[k];
+      if (/^[0-9]+(곳|개|명|건|개점)?$/.test(w)) continue;
+      if (allowed[w] || allowed[w.toLowerCase()]) continue;
+      return '';
+    }
+    return found;
+  }
+  function distLooksLikeHeader(s) {
+    var c = String(s || '').replace(/\u00a0/g, ' ').split(/\t|\|/).map(distTrim);
+    if (!c.length) return false;
+    var joined = c.join('');
+    if (c[0] === '매장명' || c[0] === '호점명' || /^no\.?$/i.test(c[0])) return true;
+    if (joined.indexOf('매장명') !== -1 && (joined.indexOf('수수료율') !== -1 || joined.indexOf('매장코드') !== -1 || joined.indexOf('비밀번호') !== -1)) return true;
+    if (/^[-=_─━\s]+$/.test(String(s || ''))) return true;
+    if (/^(평균|합계|총계|소계)/.test(c[0] || '')) return true;
+    return false;
+  }
+  function distLooksRate(v) {
+    var s = distTrim(v).replace(/％/g, '%');
+    if (!s) return false;
+    if (/%$/.test(s)) return /^\d+(\.\d+)?%$/.test(s);
+    if (!/^\d+(\.\d+)?$/.test(s)) return false;
+    var n = parseFloat(s);
+    return n > 0 && n < 1.5;
+  }
+  function distLooksDate(v) {
+    var s = distTrim(v).replace(/\s+\d{1,2}:\d{2}(:\d{2})?\s*$/, '');
+    return /^(19|20)\d{2}[-.\/]\d{1,2}[-.\/]\d{1,2}\.?$/.test(s);
+  }
+  function distLooksMoney(v) { var s = distTrim(v).replace(/[,\s원]/g, ''); return s !== '' && /^-?\d+(\.\d+)?$/.test(s); }
+  function distLooksMonth(v) {
+    var s = distTrim(v);
+    return /^\d{1,2}\s*월(\s*분)?$/.test(s) || /^(?:19|20)\d{2}\s*[년.\-\/]\s*\d{1,2}\s*월?(\s*분)?$/.test(s) || /^(?:0?[1-9]|1[0-2])$/.test(s);
+  }
+  function distRateText(v) {
+    var s = distTrim(v).replace(/％/g, '%');
+    if (!s) return '';
+    if (/%$/.test(s)) return s;
+    if (/^\d+(\.\d+)?$/.test(s)) {
+      var n = parseFloat(s);
+      if (n > 0 && n < 1.5) return (Math.round(n * 1000) / 10) + '%';
+      return s + '%';
+    }
+    return s;
+  }
+  // 가결산 표 한 줄(칸 배열) → 기존 parsePerfLine 이 읽는 10칸(또는 9칸) 줄로 바꿔 그대로 넘긴다.
+  //  · 담당SV 칸은 쓰지 않는다 — 매장명(앞에 NO 가 있으면 함께)과 숫자 칸만 본다.
+  function distPerfFromCells(cells) {
+    var parsePerf = distTool('parsePerfLine'); if (!parsePerf) return null;
+    if (!cells || cells.length < 8) return null;
+    var c = cells.map(function (v) { return distTrim(v); });
+    var ni = -1;
+    for (var i = 0; i < c.length; i++) {
+      if (/호점|점\)|역사점|몰점|점$|역점/.test(c[i]) && /[가-힣]/.test(c[i]) && c[i].length <= 60) { ni = i; break; }
+    }
+    if (ni === -1) return null;
+    var ri = -1;
+    for (var j = ni + 5; j < Math.min(c.length, ni + 16); j++) {
+      if (distLooksRate(c[j]) && (distLooksDate(c[j + 1]) || distLooksDate(c[j + 2]))) { ri = j; break; }
+    }
+    if (ri === -1) return null;
+    var ei = distLooksDate(c[ri + 1]) ? ri + 1 : ri + 2;
+    var month = c[ni + 1], annual = c[ni + 2], sales = c[ni + 3], dep = c[ni + 4], hq = c[ni + 5], mgr = c[ri - 1], rate = c[ri], end = c[ei];
+    if (!distLooksMonth(month)) return null;
+    if (!distLooksMoney(sales) || !distLooksMoney(hq)) return null;
+    if (annual !== '' && !distLooksMoney(annual)) return null;
+    if (!distLooksDate(end)) return null;
+    var mgrCell = distLooksMoney(mgr) ? mgr : '';     // '-' 같은 표시는 빈 값으로 (기존 parsePerfLine 도 '' 로 읽는다)
+    var no = '';
+    for (var k = ni - 1; k >= Math.max(0, ni - 3); k--) { if (/^\d{1,3}\.?$/.test(c[k])) { no = c[k]; break; } }
+    var line = (no ? no + '\t' : '') + [c[ni], month, annual, sales, dep, hq, mgrCell, rate, end].join('\t');
+    var perf = null;
+    try { perf = parsePerf(line); } catch (e) { perf = null; }
+    if (!perf || perf.kind !== 'perf') return null;
+    return perf;
+  }
+  function distParseTextBlock(text) {
+    var res = { storeRows: [], perfs: [], bad: 0 };
+    var parsePerf = distTool('parsePerfLine'), parseLoose = distTool('parsePerfLineLoose'), parseBulk = distTool('parseBulkLine');
+    var lines = String(text == null ? '' : text).split(/\r\n|\r|\n/);
+    var curSv = '';
+    lines.forEach(function (raw) {
+      var s = distTrim(String(raw).replace(/\u00a0/g, ' '));
+      if (!s) return;
+      var h = distIsSvHeader(s);
+      if (h) { curSv = h; return; }
+      if (distLooksLikeHeader(s)) return;
+      var cells = null;
+      if (s.indexOf('\t') !== -1) cells = s.split('\t').map(distTrim);
+      else if (s.indexOf('|') !== -1) cells = s.split('|').map(distTrim);
+      var perf = null;
+      if (cells && cells.length >= 8) perf = distPerfFromCells(cells);
+      if (!perf && parsePerf && !(cells && cells.length >= 8)) { try { perf = parsePerf(s); } catch (e) { perf = null; } }
+      if (perf && perf.kind === 'perf') { res.perfs.push(perf); return; }
+      if (perf && perf.kind === 'skip') return;
+      if (cells && cells.length >= 8) { res.bad += 1; return; }   // 표 모양인데 못 읽은 줄은 매장으로 만들지 않는다
+      if (parseLoose) { var lo = null; try { lo = parseLoose(s); } catch (e) {} if (lo) { res.perfs.push(lo); return; } }
+      var row = null;
+      if (parseBulk) { try { row = parseBulk(s); } catch (e) {} }
+      if (row && row.kind !== 'skip' && row.kind !== 'perf') { res.storeRows.push({ sv: curSv, row: row }); return; }
+      res.bad += 1;
+    });
+    return res;
+  }
+
+  // ---------- 엑셀(.xlsx/.xls) 읽기 ----------
+  function distCellStr(v) {
+    if (v == null) return '';
+    if (v instanceof Date) {
+      var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      return v.getFullYear() + '-' + p2(v.getMonth() + 1) + '-' + p2(v.getDate());
+    }
+    if (typeof v === 'number') { if (!isFinite(v)) return ''; return String(v); }
+    if (typeof v === 'boolean') return '';
+    return distTrim(String(v).replace(/\u00a0/g, ' '));
+  }
+  function distHeaderInfo(row) {
+    var c = (row || []).map(function (v) { return distTrim(distCellStr(v)).replace(/\s+/g, '').replace(/％/g, '%'); });
+    var find = function (re) { for (var i = 0; i < c.length; i++) if (re.test(c[i])) return i; return -1; };
+    var nameIdx = find(/^(매장명|호점명|매장|호점)$/);
+    if (nameIdx === -1) return null;
+    var info = { nameIdx: nameIdx };
+    info.noIdx = find(/^(no\.?|번호|순번)$/i);
+    info.svIdx = find(/^(담당sv|담당|sv|담당자|자사담당자명)$/i);
+    info.codeIdx = find(/^(매장코드|코드)$/);
+    info.pwIdx = find(/^(비밀번호|비번)$/);
+    info.monthIdx = find(/^(월|기준월)$/);
+    info.annualIdx = find(/^(연매출액|연매출)$/);
+    info.salesIdx = find(/^(매출액|월매출액)$/);
+    info.depIdx = find(/^감가상각비$/);
+    info.hqIdx = find(/^본사$/);
+    info.mgrIdx = find(/^(매니저|매니저급여|매니저정산금)$/);
+    info.rateIdx = find(/^수수료율$/);
+    info.endIdx = find(/^(계약종료일|종료일)$/);
+    info.startIdx = find(/^(계약시작일|개시일|시작일)$/);
+    info.kind = '';
+    if (info.rateIdx !== -1 && (info.salesIdx !== -1 || info.monthIdx !== -1)) info.kind = 'perf';
+    else if (info.codeIdx !== -1 && info.pwIdx !== -1) info.kind = 'store';
+    else {
+      if (info.rateIdx === -1 && info.startIdx !== -1) info.rateIdx = find(/^수수료$/);
+      if (info.startIdx !== -1 && info.endIdx !== -1 && info.rateIdx !== -1) info.kind = 'contract';
+    }
+    return info.kind ? info : null;
+  }
+  function distParseAoaBlock(aoa) {
+    var res = { storeRows: [], perfs: [], bad: 0, kind: '' };
+    if (!aoa || !aoa.length) return res;
+    var info = null, startRow = 0;
+    for (var i = 0; i < Math.min(aoa.length, 40); i++) {
+      var h = distHeaderInfo(aoa[i] || []);
+      if (h) { info = h; startRow = i + 1; break; }
+    }
+    if (!info) return res;
+    res.kind = info.kind;
+    var parseBulk = distTool('parseBulkLine');
+    var curSv = '';
+    for (var r = startRow; r < aoa.length; r++) {
+      var row = aoa[r] || [];
+      var cells = row.map(distCellStr);
+      if (!distTrim(cells.join(''))) continue;
+      var nmEarly = distTrim(cells[info.nameIdx] || '');
+      // 매장명 칸이 비어 있는 줄만 섹션 머리글('담당 : 양은진 과장' · '양은진')로 본다 — 자료 줄의 담당SV 칸은 쓰지 않는다
+      if (!nmEarly || nmEarly === '매장명') {
+        var sec = '';
+        for (var q = 0; q < cells.length; q++) {
+          var hs = distIsSvHeader(cells[q]);
+          if (hs) { sec = hs; break; }
+          if (/담당\s*[:：]/.test(cells[q])) { sec = distSvName(cells[q]); if (sec) break; }
+        }
+        if (sec) curSv = sec;
+        continue;
+      }
+      if (distHeaderInfo(row)) continue;
+      var first = distTrim(cells[0] || '');
+      if (/^(평균|합계|총계|소계)/.test(first)) continue;
+      if (info.svIdx >= 0 && /^(평균|합계|총계|소계)$/.test(distTrim(cells[info.svIdx] || ''))) continue;
+      if (info.kind === 'perf') {
+        var perf = distPerfFromCells(cells);
+        if (perf) res.perfs.push(perf); else res.bad += 1;
+      } else if (info.kind === 'store') {
+        var nm = nmEarly;
+        if (!/[가-힣A-Za-z]/.test(nm)) continue;     // 숫자만 있는 합계 칸 등
+        var sv = info.svIdx >= 0 ? distSvName(cells[info.svIdx]) : curSv;
+        var line = [nm, distTrim(cells[info.codeIdx] || ''), distTrim(cells[info.pwIdx] || '')].join(' | ');
+        var rowObj = null;
+        if (parseBulk) { try { rowObj = parseBulk(line); } catch (e) {} }
+        if (rowObj && rowObj.kind !== 'skip' && rowObj.kind !== 'perf') res.storeRows.push({ sv: sv || curSv, row: rowObj });
+        else res.bad += 1;
+      } else if (info.kind === 'contract') {
+        var nm2 = nmEarly;
+        if (!/[가-힣A-Za-z]/.test(nm2)) continue;
+        var sv2 = info.svIdx >= 0 ? distSvName(cells[info.svIdx]) : curSv;
+        var line2 = [nm2, distTrim(cells[info.startIdx] || ''), distTrim(cells[info.endIdx] || ''), distRateText(cells[info.rateIdx] || '')].join(' | ');
+        var rowObj2 = null;
+        if (parseBulk) { try { rowObj2 = parseBulk(line2); } catch (e) {} }
+        if (rowObj2 && rowObj2.kind !== 'skip' && rowObj2.kind !== 'perf') res.storeRows.push({ sv: sv2 || curSv, row: rowObj2 });
+        else res.bad += 1;
+      }
+    }
+    return res;
+  }
+  function distLoadXlsx() {
+    if (window.XLSX) return Promise.resolve();
+    if (distXlsxLoading) return distXlsxLoading;
+    if (typeof loadScript !== 'function') return Promise.reject(new Error('no loader'));
+    distXlsxLoading = loadScript('xlsx.full.min.js').then(function () {
+      if (!window.XLSX) throw new Error('XLSX missing');
+    }).catch(function (err) { distXlsxLoading = null; throw err; });
+    return distXlsxLoading;
+  }
+  function distReadTextFile(file) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { resolve(String(fr.result || '')); };
+        fr.onerror = function () { reject(fr.error || new Error('read failed')); };
+        fr.readAsText(file, 'utf-8');
+      } catch (e) { reject(e); }
+    });
+  }
+  function distReadArrayBuffer(file) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { resolve(fr.result); };
+        fr.onerror = function () { reject(fr.error || new Error('read failed')); };
+        fr.readAsArrayBuffer(file);
+      } catch (e) { reject(e); }
+    });
+  }
+  function distProcessFile(file) {
+    var name = String(file.name || '파일');
+    if (/\.(txt|csv)$/i.test(name)) {
+      return distReadTextFile(file).then(function (txt) {
+        var res = distParseTextBlock(txt);
+        var kind = res.storeRows.length && res.perfs.length ? 'both' : (res.storeRows.length ? 'store' : (res.perfs.length ? 'perf' : 'none'));
+        return { name: name, res: res, kind: kind };
+      });
+    }
+    if (/\.(xlsx|xls)$/i.test(name)) {
+      return distReadArrayBuffer(file).then(function (buf) {
+        var X = window.XLSX;
+        var wb = X.read(new Uint8Array(buf), { type: 'array', cellDates: true });
+        var out = { storeRows: [], perfs: [], bad: 0 };
+        var sheets = wb.SheetNames || [];
+        sheets.forEach(function (sn, idx) {
+          try {
+            var meta = wb.Workbook && wb.Workbook.Sheets ? wb.Workbook.Sheets[idx] : null;
+            if (meta && meta.Hidden) return;        // 숨긴 시트는 건너뛴다
+            var ws = wb.Sheets[sn];
+            if (!ws) return;
+            var aoa = X.utils.sheet_to_json(ws, { header: 1, raw: true, cellDates: true, defval: '' });
+            var r = distParseAoaBlock(aoa);
+            out.storeRows = out.storeRows.concat(r.storeRows);
+            out.perfs = out.perfs.concat(r.perfs);
+            out.bad += r.bad;
+          } catch (e) {}
+        });
+        var hasStore = out.storeRows.length > 0, hasPerf = out.perfs.length > 0;
+        var kind = hasStore && hasPerf ? 'both' : (hasStore ? 'store' : (hasPerf ? 'perf' : 'none'));
+        return { name: name, res: out, kind: kind };
+      });
+    }
+    return Promise.reject(new Error('지원하지 않는 파일'));
+  }
+
+  // ---------- 미리보기 계산 ----------
+  function distAllBlocks(d) {
+    var rows = [], perfs = [], bad = 0;
+    d.files.forEach(function (f) { rows = rows.concat(f.res.storeRows); perfs = perfs.concat(f.res.perfs); bad += f.res.bad; });
+    rows = rows.concat(d.text.res.storeRows); perfs = perfs.concat(d.text.res.perfs); bad += d.text.res.bad;
+    return { rows: rows, perfs: perfs, bad: bad };
+  }
+  function distBuildView(d) {
+    var blocks = distAllBlocks(d);
+    var list = [], byName = {}, ignoredContract = 0;
+    blocks.rows.forEach(function (it) {
+      var r = it.row, f = distNorm(r.fullName);
+      if (!f) return;
+      var s = byName[f];
+      if (!s) {
+        if (r.kind === 'contract') { ignoredContract += 1; return; }   // 계약 줄만 있고 매장 목록에 없는 매장은 새로 만들지 않는다
+        s = { fullName: r.fullName, shortName: r.shortName || r.fullName, region: r.region || '', code: '', password: '',
+              contractStart: '', contractEnd: '', commission: '', monthlySales: '', hqProfit: '', managerPay: '', defaultGoal: 2, _sv: it.sv || '', _perf: false };
+        byName[f] = s; list.push(s);
+      } else if (!s._sv && it.sv) s._sv = it.sv;
+      if (r.code) s.code = r.code;
+      if (r.password) s.password = r.password;
+      if (r.contractStart) s.contractStart = r.contractStart;
+      if (r.contractEnd) s.contractEnd = r.contractEnd;
+      if (r.commission) s.commission = r.commission;
+    });
+    // 드롭다운으로 바꾼 배포 대상 SV
+    list.forEach(function (s) { var f = distNorm(s.fullName); if (d.override && Object.prototype.hasOwnProperty.call(d.override, f)) s._sv = d.override[f]; });
+    // 가결산 → 매장명 기준으로만 찾아 붙인다 (담당SV 칸 사용 안 함)
+    var idx = { exact: {}, loose: {}, num: {} };
+    list.forEach(function (s) {
+      var f = distNorm(s.fullName); if (f) idx.exact[f] = s;
+      var l = distLooseKey(s.fullName); if (l) { if (!idx.loose[l]) idx.loose[l] = s; else if (idx.loose[l] !== s) idx.loose[l] = null; }
+      var n = distNumPrefix(s.fullName); if (n) { if (!idx.num[n]) idx.num[n] = s; else if (idx.num[n] !== s) idx.num[n] = null; }
+    });
+    var unmatched = [], needs = [], dup = 0;
+    blocks.perfs.forEach(function (p) {
+      if (p.needsCheck) { needs.push(p); return; }
+      var f = distNorm(p.fullName);
+      var l = distLooseKey(p.fullName), n = distNumPrefix(p.fullName);
+      var s = idx.exact[f] || (l && idx.loose[l]) || (n && idx.num[n]) || null;
+      if (!s) { unmatched.push(p); return; }
+      if (s._perf) { dup += 1; return; }
+      s._perf = true;
+      if (p.monthlySales !== '' && p.monthlySales != null) s.monthlySales = p.monthlySales;
+      if (p.hqProfit !== '' && p.hqProfit != null) s.hqProfit = p.hqProfit;
+      if (p.managerPay !== '' && p.managerPay != null) s.managerPay = p.managerPay;
+      if (p.commission) s.commission = p.commission;
+      if (p.contractEnd) s.contractEnd = p.contractEnd;
+    });
+    var groups = [];
+    function addGroup(svName, isSelf) {
+      var stores = list.filter(function (s) { return s._sv === svName; });
+      if (!stores.length) return;
+      groups.push({ sv: svName, key: distSvKey(svName), isSelf: !!isSelf, stores: stores,
+        matched: stores.filter(function (s) { return s._perf; }).length,
+        unmatchedStores: stores.filter(function (s) { return !s._perf; }).length,
+        noCode: stores.filter(function (s) { return !s.code || !s.password; }).length,
+        noContract: stores.filter(function (s) { return !s.contractStart || !s.contractEnd; }).length });
+    }
+    DIST_ORDER.forEach(function (n) { addGroup(n, false); });
+    addGroup('박희광', true);
+    addGroup('', false);
+    return { list: list, groups: groups, unmatched: unmatched, needs: needs, dup: dup, bad: blocks.bad, ignoredContract: ignoredContract };
+  }
+  function distFmtTime(ms) { var d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function distAcctState(svName) {
+    if (svName === '박희광') return { cls: 'is-self', text: '내 계정 · 보내지 않음' };
+    if (!svName) return { cls: 'is-unknown', text: '담당 미정' };
+    var rec = teamPresenceLast ? teamPresenceLast[svName] : null;
+    if (rec && typeof rec.cnt === 'number' && rec.cnt === 0) return { cls: 'is-empty', text: '비어 있음' };
+    if (rec && typeof rec.cnt === 'number' && rec.cnt > 0) return { cls: 'is-has', text: '매장 ' + rec.cnt + '곳 있음 · 그대로 둠' };
+    return { cls: 'is-unknown', text: '확인 전 · 비어 있으면 들어감' };
+  }
+
+  // ---------- 그리기 ----------
+  function distRender() {
+    var d = distState();
+    var prev = el('distPrev'), srcBox = el('distSrc'), sendRow = el('distSendRow');
+    if (!prev || !sendRow) return;
+    if (srcBox) {
+      srcBox.innerHTML = '';
+      d.files.forEach(function (f) {
+        var lab = { store: '매장 목록', perf: '가결산', both: '매장 목록 + 가결산', none: '읽을 내용 없음' }[f.kind] || '';
+        var bits = [];
+        if (f.res.storeRows.length) bits.push('매장 ' + f.res.storeRows.length + '줄');
+        if (f.res.perfs.length) bits.push('가결산 ' + f.res.perfs.length + '줄');
+        if (!bits.length) bits.push(lab);
+        var row = document.createElement('div'); row.className = 'dist-src-row';
+        var a = document.createElement('span'); a.textContent = '📄 ' + f.name;
+        var b = document.createElement('span'); b.textContent = bits.join(' · ');
+        row.appendChild(a); row.appendChild(b); srcBox.appendChild(row);
+      });
+      srcBox.hidden = d.files.length === 0;
+    }
+    var view = distBuildView(d);
+    d.view = view;
+    var hasAny = view.groups.length > 0;
+    prev.hidden = !hasAny;
+    if (!hasAny) {
+      sendRow.hidden = true;
+      if (distTrim(d.text.raw) || d.files.length) {
+        distMsg('읽을 수 있는 매장이 없어요. 매장 목록(어플매장정보 · 매장 목록 텍스트)을 올려 주세요 — 가결산은 매장명으로 찾아 붙여요.');
+      } else distMsg('');
+      return;
+    }
+    distMsg('');
+    var totalStores = view.list.length, totalMatched = view.list.filter(function (s) { return s._perf; }).length;
+    var html = '<div class="dist-sum">매장 <b>' + totalStores + '곳</b> · 가결산 매칭 <b>' + totalMatched + '곳</b> · 미매칭 <b>' + (totalStores - totalMatched) + '곳</b></div>';
+    view.groups.forEach(function (g, gi) {
+      var st = distAcctState(g.sv);
+      var gname = g.sv || '담당 미정';
+      var collapsed = !!d.collapsed[gname];
+      html += '<div class="dist-card' + (g.isSelf ? ' is-self' : '') + '" data-g="' + gi + '">';
+      html += '<div class="dist-card-head"><button class="dist-card-toggle" type="button" data-gtog="' + gi + '" aria-expanded="' + (collapsed ? 'false' : 'true') + '">'
+        + '<span class="dist-card-name">' + distEsc(gname) + '</span><span class="dist-card-n">' + g.stores.length + '곳</span>'
+        + '<span class="dist-state ' + st.cls + '">' + distEsc(st.text) + '</span>'
+        + '<span class="dist-caret" aria-hidden="true">' + (collapsed ? '▾' : '▴') + '</span></button></div>';
+      html += '<div class="dist-card-meta">가결산 매칭 ' + g.matched + '곳 · 미매칭 ' + g.unmatchedStores + '곳</div>';
+      var warns = [];
+      if (g.unmatchedStores > 0) warns.push('가결산 미매칭 ' + g.unmatchedStores + '곳');
+      if (g.noCode > 0) warns.push('코드·비번 빠진 곳 ' + g.noCode + '곳');
+      if (g.noContract > 0) warns.push('계약 정보 빠진 곳 ' + g.noContract + '곳');
+      if (warns.length) html += '<div class="dist-warns">' + warns.map(function (w) { return '<span class="dist-warn">' + distEsc(w) + '</span>'; }).join('') + '</div>';
+      var sent = g.key ? distSent[g.key] : null;
+      if (sent && sent.count) html += '<div class="dist-last">보낸 기록 · ' + distFmtTime(sent.at) + ' · ' + sent.count + '곳' + (sent.mode === 'merge' ? ' (합쳐 넣기)' : '') + '</div>';
+      if (!collapsed) {
+        html += '<div class="dist-rows">';
+        g.stores.forEach(function (s) {
+          var k = distNorm(s.fullName);
+          var svCell;
+          if (g.isSelf) {
+            svCell = '<span class="dist-svtag" aria-hidden="true">박희광</span>';
+          } else {
+            svCell = '<select class="dist-svsel" data-svk="' + distEsc(k) + '" aria-label="' + distEsc(s.fullName) + ' 배포 대상 SV">'
+              + (s._sv === '' ? '<option value="" selected>담당 선택</option>' : '')
+              + DIST_ORDER.map(function (n) { return '<option value="' + distEsc(n) + '"' + (s._sv === n ? ' selected' : '') + '>' + distEsc(n) + '</option>'; }).join('')
+              + '</select>';
+          }
+          html += '<div class="dist-row">'
+            + '<span class="dist-row-name">' + distEsc(s.fullName) + '</span>'
+            + svCell
+            + '<span class="dist-match ' + (s._perf ? 'is-on' : 'is-off') + '">' + (s._perf ? '매칭됨' : '미매칭') + '</span>'
+            + '</div>';
+        });
+        html += '</div>';
+      }
+      if (!g.isSelf && g.sv && st.cls === 'is-has') {
+        html += '<label class="dist-merge"><input type="checkbox" data-merge="' + gi + '"' + (d.merge[gname] ? ' checked' : '') + '><span>매장이 있어도 합쳐 넣기 (빈 칸만 채우고, 기존 값은 그대로 둬요)</span></label>';
+      }
+      html += '</div>';
+    });
+    if (view.needs.length) {
+      html += '<div class="dist-unmatched"><b>확인 필요 ' + view.needs.length + '줄</b> — 연매출 빈칸 등은 보내지 않아요.<ul>';
+      view.needs.slice(0, 6).forEach(function (p) { html += '<li>' + distEsc(p.fullName + (p.warn ? ' · ' + p.warn : '')) + '</li>'; });
+      if (view.needs.length > 6) html += '<li>… 외 ' + (view.needs.length - 6) + '줄</li>';
+      html += '</ul></div>';
+    }
+    if (view.unmatched.length) {
+      html += '<div class="dist-unmatched"><b>매장 목록에 없는 가결산 ' + view.unmatched.length + '줄</b> — 매장명이 다른지 확인해 주세요.<ul>';
+      view.unmatched.slice(0, 8).forEach(function (p) { html += '<li>' + distEsc(p.fullName) + '</li>'; });
+      if (view.unmatched.length > 8) html += '<li>… 외 ' + (view.unmatched.length - 8) + '줄</li>';
+      html += '</ul></div>';
+    }
+    if (view.dup) html += '<div class="dist-unmatched"><b>같은 매장 가결산 ' + view.dup + '줄은 한 번만 반영했어요.</b></div>';
+    prev.innerHTML = html;
+    distArmSync();
+  }
+  function distCurrentTargets() {
+    var d = distState();
+    var empty = [], merge = [];
+    if (!d.view) return { empty: empty, merge: merge };
+    d.view.groups.forEach(function (g) {
+      if (g.isSelf || !g.sv || !g.stores.length) return;
+      var st = distAcctState(g.sv);
+      if (st.cls === 'is-has') { if (d.merge[g.sv]) merge.push(g); }
+      else if (st.cls === 'is-empty' || st.cls === 'is-unknown') empty.push(g);
+    });
+    return { empty: empty, merge: merge };
+  }
+  function distBaseLabel() {
+    var t = distCurrentTargets();
+    var en = t.empty.map(function (g) { return g.sv; });
+    var mn = t.merge.map(function (g) { return g.sv; });
+    if (!en.length && !mn.length) return '';
+    if (!mn.length) return '비어 있는 계정만 보내기 (' + en.join(' · ') + ')';
+    if (!en.length) return '보내기 (' + mn.join(' · ') + ' 합쳐 넣기)';
+    return '보내기 (' + en.join(' · ') + ' · ' + mn.join(' · ') + ' 합쳐 넣기)';
+  }
+  function distArmSync() {
+    var d = distState(), b = el('distSend'), row = el('distSendRow');
+    if (!b) return;
+    var base = distBaseLabel();
+    b.classList.toggle('is-armed', !!d.armed);
+    b.textContent = d.armed ? '정말 보낼까요? 다시 누르면 실행' : (base || '비어 있는 계정만 보내기');
+    b.disabled = !!d.sending;
+    if (row) row.hidden = !base && !d.armed;
+  }
+  function distDisarm() {
+    var d = distState();
+    if (d.armedTimer) { clearTimeout(d.armedTimer); d.armedTimer = null; }
+    if (d.armed) { d.armed = false; distArmSync(); }
+  }
+
+  // ---------- 오너 동작 ----------
+  function distRefreshPresence() {
+    if (!isOwner(currentUser) || !fbDb) return;
+    try {
+      var p = fbDb.collection('presence').get();
+      if (p && p.then) p.then(function (snap) {
+        if (!isOwner(currentUser)) return;
+        teamPresenceLast = teamPresenceByName(snap);
+        if (distState().open) distRender();
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function distLoadSent() {
+    if (!isOwner(currentUser) || !fbDb) return;
+    try {
+      var col = fbDb.collection('pendingSeeds');
+      if (!col || typeof col.get !== 'function') return;
+      var p = col.get();
+      if (!p || !p.then) return;
+      p.then(function (snap) {
+        var m = {};
+        try {
+          if (snap && typeof snap.forEach === 'function') snap.forEach(function (doc) {
+            var dd = doc.data() || {};
+            m[doc.id] = { at: Number(dd.updatedAt) || 0, count: Number(dd.count) || 0, mode: dd.mode === 'merge' ? 'merge' : 'emptyOnly' };
+          });
+        } catch (e) {}
+        distSent = m;
+        if (distState().open) distRender();
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function distOnTeamOpen() {
+    if (!isOwner(currentUser)) return;
+    var d = distState();
+    var body = el('distBody'), tg = el('distToggle'), caret = el('distCaret');
+    if (body) body.hidden = !d.open;
+    if (tg) tg.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+    if (caret) caret.textContent = d.open ? '▴' : '▾';
+    if (d.open) { distRefreshPresence(); distLoadSent(); distRender(); }
+    else distArmSync();
+  }
+  function distToggleOpen() {
+    var d = distState();
+    if (!isOwner(currentUser) || stealthIsOn()) return;
+    d.open = !d.open;
+    distOnTeamOpen();
+  }
+  function distOnFiles(ev) {
+    var inp = ev && ev.target ? ev.target : null;
+    var files = inp && inp.files ? Array.prototype.slice.call(inp.files) : [];
+    if (!files.length) return;
+    var d = distState();
+    distMsg('파일을 읽는 중…');
+    var needXlsx = files.some(function (f) { return /\.(xlsx|xls)$/i.test(f.name || ''); });
+    var pre = needXlsx ? distLoadXlsx() : Promise.resolve();
+    pre.then(function () {
+      return files.reduce(function (chain, f) {
+        return chain.then(function () { return distProcessFile(f); }).then(function (rec) { if (rec) d.files.push(rec); });
+      }, Promise.resolve());
+    }).then(function () {
+      distMsg('');
+      distDisarm();
+      distRender();
+    }).catch(function (err) {
+      try { console.warn('[v70] file read failed', err); } catch (e) {}
+      distMsg('파일을 읽지 못했어요. 엑셀이면 .xlsx/.xls, 텍스트면 .txt로 다시 올려 주세요.');
+    }).then(function () { try { inp.value = ''; } catch (e) {} });
+  }
+  function distOnTextInput() {
+    var d = distState();
+    if (distTextTimer) clearTimeout(distTextTimer);
+    distTextTimer = setTimeout(function () {
+      distTextTimer = null;
+      var ta = el('distText');
+      d.text.raw = ta ? String(ta.value || '') : '';
+      d.text.res = distTrim(d.text.raw) ? distParseTextBlock(d.text.raw) : { storeRows: [], perfs: [], bad: 0 };
+      distDisarm();
+      distRender();
+    }, 280);
+  }
+  function distOnPrevClick(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-gtog]') : null;
+    if (!t) return;
+    var gi = parseInt(t.getAttribute('data-gtog'), 10);
+    var d = distState();
+    if (!d.view || !d.view.groups[gi]) return;
+    var gname = d.view.groups[gi].sv || '담당 미정';
+    d.collapsed[gname] = !d.collapsed[gname];
+    distRender();
+  }
+  function distOnPrevChange(ev) {
+    var t = ev.target;
+    if (!t) return;
+    var d = distState();
+    if (t.classList && t.classList.contains('dist-svsel')) {
+      var k = t.getAttribute('data-svk');
+      if (!k) return;
+      d.override[k] = t.value;
+      distDisarm();
+      distRender();
+      return;
+    }
+    if (t.getAttribute && t.getAttribute('data-merge') !== null) {
+      var gi = parseInt(t.getAttribute('data-merge'), 10);
+      var g = d.view && d.view.groups[gi];
+      if (g) d.merge[g.sv] = !!t.checked;
+      distDisarm();
+      distRender();
+    }
+  }
+  function distOnClear() {
+    var d = distState();
+    d.files = []; d.text = { raw: '', res: { storeRows: [], perfs: [], bad: 0 } };
+    d.override = {}; d.merge = {}; d.collapsed = {};
+    var ta = el('distText'); if (ta) ta.value = '';
+    var fi = el('distFiles'); if (fi) { try { fi.value = ''; } catch (e) {} }
+    distDisarm();
+    distMsg('');
+    distRender();
+  }
+  function distSeedDefs(g, stamp, ji) {
+    return g.stores.map(function (s, i) {
+      return {
+        id: 'c_' + stamp + '_' + ji + '_' + i,
+        region: s.region || '', shortName: s.shortName, fullName: s.fullName, defaultGoal: s.defaultGoal || 2,
+        code: s.code || '', password: s.password || '',
+        contractStart: s.contractStart || '', contractEnd: s.contractEnd || '', commission: s.commission || '',
+        monthlySales: (s.monthlySales === '' || s.monthlySales == null) ? '' : s.monthlySales,
+        hqProfit: (s.hqProfit === '' || s.hqProfit == null) ? '' : s.hqProfit,
+        managerPay: (s.managerPay === '' || s.managerPay == null) ? '' : s.managerPay
+      };
+    });
+  }
+  function distOnSend() {
+    var d = distState();
+    var b = el('distSend');
+    if (!b || d.sending) return;
+    if (!isOwner(currentUser) || !fbDb) return;
+    var t = distCurrentTargets();
+    if (!t.empty.length && !t.merge.length) return;
+    if (!d.armed) {
+      d.armed = true;
+      distArmSync();
+      if (d.armedTimer) clearTimeout(d.armedTimer);
+      d.armedTimer = setTimeout(function () { d.armedTimer = null; if (d.armed) { d.armed = false; distArmSync(); } }, 4000);
+      return;
+    }
+    d.armed = false;
+    if (d.armedTimer) { clearTimeout(d.armedTimer); d.armedTimer = null; }
+    var jobs = [];
+    t.empty.forEach(function (g) { jobs.push({ g: g, mode: 'emptyOnly' }); });
+    t.merge.forEach(function (g) { jobs.push({ g: g, mode: 'merge' }); });
+    d.sending = true; distArmSync();
+    b.textContent = '보내는 중…';
+    var stamp = Date.now(), okNames = [];
+    var chain = Promise.resolve();
+    jobs.forEach(function (job, ji) {
+      chain = chain.then(function () {
+        var defs = distSeedDefs(job.g, stamp, ji);
+        var payload = { key: job.g.key, name: job.g.sv, storesJson: JSON.stringify(defs), count: defs.length, mode: job.mode, updatedAt: stamp, updatedBy: currentUser.uid };
+        var ref = fbDb.collection('pendingSeeds').doc(job.g.key);
+        return ref.set(payload).then(function () {
+          okNames.push(job.g.sv);
+          distSent[job.g.key] = { at: stamp, count: defs.length, mode: job.mode };
+        });
+      });
+    });
+    chain.then(function () {
+      d.sending = false;
+      distRender();
+      toast(okNames.length > 1 ? okNames.length + '명에게 보냈어요 · 매장이 비어 있는 계정에만 들어가요' : okNames[0] + '에게 보냈어요 · 매장이 비어 있는 계정에만 들어가요', 3600);
+      distLoadSent();
+    }).catch(function (err) {
+      d.sending = false;
+      try { console.warn('[v70] seed send failed', err); } catch (e) {}
+      distRender();
+      distMsg(okNames.length ? (okNames.join(' · ') + '까지 보냈어요. 나머지는 보내지 못했어요 — 잠시 후 다시 시도해 주세요.') : '보내지 못했어요. 규칙이 아직 게시되지 않았거나 인터넷이 끊겼어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  // ---------- 받기 (SV 계정) ----------
+  function vgLocalStoreCount() {
+    try { var raw = lget('vg_store_list'); if (!raw) return 0; var a = JSON.parse(raw); return (a && a.length) ? a.length : 0; } catch (e) { return 0; }
+  }
+  function seedAppliedRead() { try { var o = JSON.parse(lget(K_SEED_APPLIED) || '{}'); return (o && typeof o === 'object' && !(o instanceof Array)) ? o : {}; } catch (e) { return {}; } }
+  function seedAppliedWrite(k, at) { try { var o = seedAppliedRead(); o[k] = at; lset(K_SEED_APPLIED, JSON.stringify(o)); } catch (e) {} }
+  function seedNormDefs(arr) {
+    var out = [], seen = {};
+    (arr || []).forEach(function (d) {
+      if (!d || typeof d !== 'object') return;
+      var id = d.id == null ? '' : String(d.id).trim();
+      var name = String(d.shortName == null ? '' : d.shortName).trim();
+      if (!id || !name || seen[id]) return;
+      seen[id] = 1;
+      var full = String(d.fullName == null ? '' : d.fullName).trim() || name;
+      var goal = parseInt(d.defaultGoal, 10); if (!isFinite(goal)) goal = 2; goal = Math.max(0, Math.min(99, goal));
+      out.push({ id: id, region: String(d.region || ''), shortName: name, fullName: full, defaultGoal: goal,
+        code: String(d.code == null ? '' : d.code).trim(), password: String(d.password == null ? '' : d.password).trim(),
+        contractStart: String(d.contractStart || ''), contractEnd: String(d.contractEnd || ''), commission: String(d.commission || ''),
+        monthlySales: (d.monthlySales === '' || d.monthlySales == null) ? '' : d.monthlySales,
+        hqProfit: (d.hqProfit === '' || d.hqProfit == null) ? '' : d.hqProfit,
+        managerPay: (d.managerPay === '' || d.managerPay == null) ? '' : d.managerPay });
+    });
+    return out;
+  }
+  function maybeReceivePendingSeed(user) {
+    if (!user || !fbDb) return;
+    if (isOwner(user)) return;
+    if (syncedUid !== user.uid) return;           // 첫 동기화가 끝난 뒤에만
+    var acct = accountByEmail(user.email);
+    if (!acct || acct.key === 'park') return;
+    if (seedCheckBusy) return;
+    var now = Date.now();
+    if (now - seedCheckLastAt < SEED_CHECK_EVERY) return;
+    seedCheckBusy = true; seedCheckLastAt = now;
+    var ref = null;
+    try { var col = fbDb.collection('pendingSeeds'); if (col && typeof col.doc === 'function') ref = col.doc(acct.key); } catch (e) {}
+    if (!ref || typeof ref.get !== 'function') { seedCheckBusy = false; return; }
+    var p = null;
+    try { p = ref.get(); } catch (e) { seedCheckBusy = false; return; }
+    if (!p || typeof p.then !== 'function') { seedCheckBusy = false; return; }
+    p.then(function (snap) {
+      seedCheckBusy = false;
+      try { applyPendingSeed(user, acct, snap); } catch (e) { try { console.warn('[v70] seed apply error', e); } catch (er) {} }
+    }, function (err) {
+      seedCheckBusy = false; seedCheckLastAt = 0;    // 규칙 게시 전 등 권한 오류 — 기존 기능에는 영향 없음, 조용히 넘어간다
+      try { console.warn('[v70] pendingSeeds read failed', err); } catch (e) {}
+    });
+  }
+  function applyPendingSeed(user, acct, snap) {
+    if (!snap || !snap.exists) return;
+    var d = snap.data() || {};
+    var at = Number(d.updatedAt) || 0;
+    var stores = null;
+    try { stores = JSON.parse(String(d.storesJson || '[]')); } catch (e) { stores = null; }
+    if (!Array.isArray(stores) || !stores.length) return;
+    var defs = seedNormDefs(stores);
+    if (!defs.length) return;
+    var applied = seedAppliedRead();
+    if (at && Number(applied[acct.key]) === at) return;
+    var mode = d.mode === 'merge' ? 'merge' : 'emptyOnly';
+    var rawList = lget('vg_store_list');
+    var localHas = rawList !== null && rawList !== '';
+    if (mode === 'emptyOnly') {
+      if (localHas) return;                        // 이미 매장이 있는 계정 — 절대 건드리지 않는다
+      window.localStorage.setItem('vg_store_list', JSON.stringify(defs));
+      defs.forEach(function (df) { try { window.localStorage.setItem('vg_store_' + df.id, JSON.stringify({ t: df.defaultGoal, d: 0 })); } catch (e) {} });
+      seedAppliedWrite(acct.key, at);
+      try { if (typeof window.__vgReloadFromStorage === 'function') window.__vgReloadFromStorage(); } catch (e) {}
+      try { touchPresence(true); } catch (e) {}
+      toast('매장이 ' + defs.length + '곳 채워졌어요');
+      return;
+    }
+    // merge: 빈 칸만 채우고 새 매장만 더한다 (기존 값·달성 기록은 그대로)
+    var cur = [];
+    try { cur = JSON.parse(rawList || '[]'); } catch (e) { cur = []; }
+    if (!Array.isArray(cur)) cur = [];
+    var byF = {};
+    cur.forEach(function (s) { if (s && typeof s === 'object') { var f = distNorm(s.fullName || s.shortName); if (f) byF[f] = s; } });
+    var added = 0, filled = 0;
+    defs.forEach(function (df) {
+      var hit = byF[distNorm(df.fullName)] || null;
+      if (hit) {
+        ['code', 'password', 'contractStart', 'contractEnd', 'commission', 'monthlySales', 'hqProfit', 'managerPay'].forEach(function (k) {
+          var curV = hit[k];
+          var empty = curV === '' || curV == null;
+          if (empty && df[k] !== '' && df[k] != null) { hit[k] = df[k]; filled += 1; }
+        });
+      } else {
+        cur.push(df); byF[distNorm(df.fullName)] = df; added += 1;
+        try { window.localStorage.setItem('vg_store_' + df.id, JSON.stringify({ t: df.defaultGoal, d: 0 })); } catch (e) {}
+      }
+    });
+    if (!added && !filled) { seedAppliedWrite(acct.key, at); return; }
+    window.localStorage.setItem('vg_store_list', JSON.stringify(cur));
+    seedAppliedWrite(acct.key, at);
+    try { if (typeof window.__vgReloadFromStorage === 'function') window.__vgReloadFromStorage(); } catch (e) {}
+    try { touchPresence(true); } catch (e) {}
+    var bits = [];
+    if (added) bits.push('새 매장 ' + added + '곳');
+    if (filled) bits.push('빈 칸 ' + filled + '개 채움');
+    toast('매장 정보를 더했어요 (' + bits.join(' · ') + ')');
+  }
+  // 테스트용 — 파서를 직접 불러 확인할 수 있게 (화면·동작에는 영향 없음)
+  window.__vgDistDebug = { parseText: distParseTextBlock, parseAoa: distParseAoaBlock, headerInfo: distHeaderInfo, perfFromCells: distPerfFromCells, cells: function (aoa) { return aoa; } };
 
   boot();
 })();
