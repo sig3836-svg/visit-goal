@@ -6814,49 +6814,108 @@
     --hp-honey-bg: #FDE68A; --hp-honey-ink: #422006; --hp-honey-line: #FBBF24;
   }
 
-  /* --- 홈 타일: 팀 일정 바로 아래 전체 폭 띠 (2칸 폭) --- */
+  /* --- 홈 타일: 맨 앞 전체 폭 띠 (2칸 폭) · v76 HP_URGENT: 긴급 강조(도톰·진한 로즈 테두리·긴급 배지) --- */
   .home-tile-hpclosing {
-    --hp-tile-line: #F48FB1; --hp-tile-bg1: #FFF7FA; --hp-tile-bg2: #FFE8F0;
-    --hp-tile-ico-a: #FB7185; --hp-tile-ico-b: #BE185D; --hp-tile-sub: #881337;
+    --hp-tile-line: #E11D48; --hp-tile-bg1: #FFF1F4; --hp-tile-bg2: #FFD8E4;
+    --hp-tile-ico-a: #FB7185; --hp-tile-ico-b: #9F1239; --hp-tile-sub: #9F1239;
+    --hp-tile-ink: #881337; --hp-tile-ring: rgb(225 29 72 / .14); --hp-tile-glow: rgb(225 29 72 / .20);
+    --hp-emg-bg: #BE123C; --hp-emg-ink: #FFFFFF;
   }
   :root[data-theme="dark"] .home-tile-hpclosing {
-    --hp-tile-line: rgb(244 63 110 / .58); --hp-tile-bg1: #2A1B33; --hp-tile-bg2: #1E1528;
-    --hp-tile-ico-a: #FB7185; --hp-tile-ico-b: #E11D48; --hp-tile-sub: #FECDD3;
+    --hp-tile-line: #FB7185; --hp-tile-bg1: #3C1627; --hp-tile-bg2: #2A1020;
+    --hp-tile-ico-a: #FB7185; --hp-tile-ico-b: #E11D48; --hp-tile-sub: #FFD4DD;
+    --hp-tile-ink: #FFFFFF; --hp-tile-ring: rgb(251 113 133 / .22); --hp-tile-glow: rgb(225 29 72 / .36);
+    --hp-emg-bg: #FB7185; --hp-emg-ink: #2B0713;
   }
   html body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing {
-    grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px;
-    min-height: 46px; padding: 5px 10px; border-radius: 15px; border: 1.5px solid var(--hp-tile-line);
-    background-color: var(--hp-tile-bg1); background-image: linear-gradient(120deg, var(--hp-tile-bg1) 0%, var(--hp-tile-bg2) 100%);
+    grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 9px;
+    min-height: 76px; padding: 8px 12px; border-radius: 16px; border: 2px solid var(--hp-tile-line);
+    background-color: var(--hp-tile-bg1); background-image: linear-gradient(115deg, var(--hp-tile-bg1) 0%, var(--hp-tile-bg2) 100%);
+    box-shadow: 0 0 0 3px var(--hp-tile-ring), 0 6px 16px var(--hp-tile-glow);
   }
   html body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing:active { background-color: var(--hp-tile-bg2); }
-  html.compact-mode body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { padding: 4px 10px; border-radius: 13px; }
+  /* v76 HP_URGENT: 라이트 모드의 '.home-tile { … !important }' 흰 타일 규칙보다 우선 (로즈 테두리·강조 배경·그림자 유지) */
+  :root[data-theme="light"] .home-tile.home-tile-hpclosing {
+    background-color: var(--hp-tile-bg1) !important; background-image: linear-gradient(115deg, var(--hp-tile-bg1) 0%, var(--hp-tile-bg2) 100%) !important;
+    border: 2px solid var(--hp-tile-line) !important; box-shadow: 0 0 0 3px var(--hp-tile-ring), 0 6px 16px var(--hp-tile-glow) !important;
+  }
+  :root[data-theme="light"] .home-tile.home-tile-hpclosing:active { background-color: var(--hp-tile-bg2) !important; }
+  html.compact-mode body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { min-height: 70px; padding: 6px 10px; gap: 8px; border-radius: 14px; }
   .hp-tile-ico {
-    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px;
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px;
     background: linear-gradient(145deg, var(--hp-tile-ico-a) 0%, var(--hp-tile-ico-b) 100%); color: #FFFFFF;
     box-shadow: 0 3px 9px rgb(0 0 0 / .26), inset 0 1px 0 rgb(255 255 255 / .30);
   }
-  .hp-tile-ico .glyph { width: 17px; height: 17px; }
-  .hp-tile-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+  .hp-tile-ico .glyph { width: 23px; height: 23px; }
+  .hp-tile-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .hp-tile-line1 { display: flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; }
+  .hp-tile-emg {
+    flex: none; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    background: var(--hp-emg-bg); color: var(--hp-emg-ink);
+    font-size: 11px; font-weight: 900; line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap;
+  }
   html body[data-tab="home"] .home-tile-hpclosing .hp-tile-title {
-    margin: 0; max-width: 100%; font-size: 15.5px; font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
-    color: var(--b3-tile-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin: 0; max-width: 100%; font-size: 18px; font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
+    color: var(--hp-tile-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   html body[data-tab="home"] .home-tile-hpclosing .hp-tile-sub {
-    margin: 0; max-width: 100%; font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
+    margin: 0; max-width: 100%; font-size: 12.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
     color: var(--hp-tile-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .hp-tile-go { flex: none; font-size: 22px; font-weight: 800; line-height: 1; color: var(--hp-tile-sub); }
+  .hp-tile-go { flex: none; font-size: 26px; font-weight: 800; line-height: 1; color: var(--hp-tile-sub); }
+  html.compact-mode body[data-tab="home"] .home-tile-hpclosing .hp-tile-title { font-size: 16px; }
+  html.compact-mode .home-tile-hpclosing .hp-tile-ico { width: 36px; height: 36px; border-radius: 10px; }
+  html.compact-mode .home-tile-hpclosing .hp-tile-ico .glyph { width: 20px; height: 20px; }
+  html.bigtext body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { min-height: 68px; padding: 6px 10px; }
+  html.bigtext body[data-tab="home"] .home-tile-hpclosing .hp-tile-title { font-size: 15px; }
+  html.bigtext body[data-tab="home"] .home-tile-hpclosing .hp-tile-sub { font-size: 11px; }
+  html.bigtext .home-tile-hpclosing .hp-tile-ico { width: 34px; height: 34px; border-radius: 10px; }
+  @media (max-width: 380px) {
+    html body[data-tab="home"] .home-tile-hpclosing .hp-tile-title { font-size: 17px; }
+    html body[data-tab="home"] .home-tile-hpclosing .hp-tile-sub { font-size: 11.5px; }
+    html.compact-mode body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { min-height: 66px; padding: 5px 9px; }
+  }
   @media (max-width: 760px) {
     /* v73: 띠 타일을 맨 앞으로 옮겨 첫 줄(auto) + 나머지 8타일 4줄 균등 */
     body[data-tab="home"] .home-grid { grid-template-rows: auto repeat(4, minmax(0, 1fr)); }
+    /* v76 HP_URGENT: 타일을 키운 만큼 위쪽 요약 카드 여백을 살짝만 줄여 한 화면 유지 */
+    body[data-tab="home"] .summary { padding: 6px 11px 7px; }
+    body[data-tab="home"] .summary .hero-split { margin-top: 5px; padding-top: 5px; }
+    html.compact-mode body[data-tab="home"] .summary { padding: 5px 9px 6px; }
+    html.compact-mode body[data-tab="home"] .summary .hero-split { margin-top: 4px; padding-top: 4px; }
   }
   @media (min-width: 761px) {
-    html body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { min-height: 58px; padding: 8px 14px; }
-    .hp-tile-ico { width: 36px; height: 36px; border-radius: 10px; }
-    .hp-tile-ico .glyph { width: 20px; height: 20px; }
-    html body[data-tab="home"] .home-tile-hpclosing .hp-tile-title { font-size: 18px; }
-    html body[data-tab="home"] .home-tile-hpclosing .hp-tile-sub { font-size: 12.5px; }
+    html body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { min-height: 66px; padding: 10px 16px; }
+    .hp-tile-ico { width: 46px; height: 46px; border-radius: 13px; }
+    .hp-tile-ico .glyph { width: 26px; height: 26px; }
+    html body[data-tab="home"] .home-tile-hpclosing .hp-tile-title { font-size: 21px; }
+    html body[data-tab="home"] .home-tile-hpclosing .hp-tile-sub { font-size: 14px; }
+    .hp-tile-emg { font-size: 12.5px; padding: 2px 10px; }
   }
+
+  /* ===== v76 HP_URGENT: 공지 → 홈플러스 폐점 일정 바로가기 (상황 끝나면 이 블록만 지우면 된다) ===== */
+  .notice-hp-go {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 46px;
+    margin: 0 0 11px; padding: 0 12px; border: 0; border-radius: 13px;
+    background: linear-gradient(120deg, #D51643 0%, #B01036 100%); color: #FFFFFF;
+    font-family: inherit; font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; cursor: pointer;
+  }
+  .notice-hp-go:active { transform: scale(.98); }
+  .notice-hp-go:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .hn-team { cursor: pointer; }
+  .hn-team:active { filter: brightness(1.08); }
+  .hn-team:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  .hn-team .hn-head { flex-wrap: wrap; row-gap: 4px; }
+  .hn-hp-go {
+    flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 0;
+    min-height: 30px; padding: 2px 10px; border-radius: 999px;
+    background: #BE123C; color: #FFFFFF; border: 1.5px solid #FFFFFF;
+    font-size: clamp(12px, 3.4vw, 14px); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  :root[data-theme="light"] .hn-team .hn-hp-go { border-color: #9F1239; }
+  html.bigtext .hn-hp-go { font-size: 11px; min-height: 26px; padding: 1px 8px; }
+  html.compact-mode .hn-hp-go { min-height: 27px; font-size: clamp(11.5px, 3.2vw, 13px); padding: 1px 8px; }
+  html.compact-mode .notice-hp-go { min-height: 42px; margin-bottom: 9px; font-size: 13.5px; }
 
   /* --- 본 화면 (v74 최종: 초슬림 — 헤더 1줄(제목·업데이트·🖼️ 이미지) + 필터 2줄 + 카드 8장) --- */
   .hp-wrap { max-width: 640px; margin: 0 auto; min-width: 0; }
@@ -7071,6 +7130,8 @@
       <div class="hn-card hn-team" id="hnTeam" hidden role="note" aria-label="팀 공지">
         <div class="hn-head">
           <span class="hn-tag">📢 팀 공지</span>
+          <!-- v76 HP_URGENT: 팀 공지 카드(공지 글 포함)를 누르면 홈플러스 폐점 일정으로 바로 이동 -->
+          <span class="hn-hp-go" id="hnTeamHpGo" aria-hidden="true">🚨 홈플러스 폐점 일정 바로 보기 →</span>
         </div>
         <div class="hn-text" id="hnTeamText"></div>
       </div>
@@ -7118,12 +7179,12 @@
 
   <section class="panel" id="panelHome" role="region" aria-label="전체 메뉴">
     <div class="home-grid">
-      <!-- v73 HPCLOSING: 홈플러스 폐점 일정 — 홈 타일 맨 앞(방문목표·동선 보고 바로 위) -->
-      <button class="home-tile home-tile-hpclosing" id="homeHpClosing" type="button" aria-label="홈플러스 폐점 일정 — 매장별 재고·인원">
+      <!-- v73 HPCLOSING: 홈플러스 폐점 일정 — 홈 타일 맨 앞(방문목표·동선 보고 바로 위) / v76 HP_URGENT: 긴급 강조(도톰·로즈 테두리·긴급 배지) -->
+      <button class="home-tile home-tile-hpclosing" id="homeHpClosing" type="button" aria-label="긴급 — 홈플러스 폐점 일정, 매장별 재고·인원 (탭해서 확인)">
         <span class="hp-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <span class="hp-tile-txt">
-          <span class="hp-tile-title">홈플러스 폐점 일정</span>
-          <span class="hp-tile-sub" id="homeHpClosingSub">12/30~12/31 · 8개 매장</span>
+          <span class="hp-tile-line1"><span class="hp-tile-emg" id="homeHpClosingEmg">긴급</span><span class="hp-tile-title">홈플러스 폐점 일정</span></span>
+          <span class="hp-tile-sub" id="homeHpClosingSub">12/30~12/31 · 8개 매장 · 탭해서 확인</span>
         </span>
         <span class="hp-tile-go" aria-hidden="true">›</span>
       </button>
@@ -18162,6 +18223,8 @@
     } catch (e) {}
   };
   window.__vgToast = function (m, ms) { try { snack(m, ms || 3400); } catch (e) {} };   // v65: 짧은 토스트용 ms 선택 인자(기존 호출은 그대로 3400)
+  /* v76 HP_URGENT — 팀 공지·공지 모달의 '홈플러스 폐점 일정 바로 보기' → #panelHpClosing 화면으로 이동 */
+  window.__vgHpUrgentGo = function () { try { setTab('hpclosing'); } catch (e) {} };
   // v70: 팀 현황 안 '매장별 일괄 배포'가 '매장 정보 등록'과 같은 파서를 그대로 쓰도록 넘긴다
   window.__vgStoreTools = {
     parseBulkLine: parseBulkLine, parsePerfLine: parsePerfLine, parsePerfLineLoose: parsePerfLineLoose, parseBulkText: parseBulkText,
@@ -18770,7 +18833,19 @@
     var today = vgTodayStr();
     var team = el('hnTeam'), ttext = el('hnTeamText');
     var showTeam = noticeActive(noticeData, today);
-    if (team) team.hidden = !showTeam;
+    if (team) {
+      team.hidden = !showTeam;
+      /* v76 HP_URGENT: 보이는 팀 공지 카드는 누르면 홈플러스 폐점 일정으로 가는 버튼 역할 */
+      if (showTeam) {
+        team.setAttribute('role', 'button');
+        team.setAttribute('tabindex', '0');
+        team.setAttribute('aria-label', '팀 공지 — ' + String(noticeData.text).trim() + ' · 홈플러스 폐점 일정 바로 보기');
+      } else {
+        team.setAttribute('role', 'note');
+        team.removeAttribute('tabindex');
+        team.setAttribute('aria-label', '팀 공지');
+      }
+    }
     if (ttext) {
       var tt = showTeam ? String(noticeData.text).trim() : '';
       ttext.textContent = tt;
@@ -18789,6 +18864,18 @@
     } else if (ftext) ftext.textContent = '';
     wrap.hidden = !(showTeam || !!fa);
   }
+  /* v76 HP_URGENT: 홈 팀 공지 카드(#hnTeam) 클릭 → 홈플러스 폐점 일정 바로 이동 (상황 끝나면 이 블록 삭제) */
+  (function wireHpUrgentNotice() {
+    var card = el('hnTeam'); if (!card) return;
+    card.addEventListener('click', function () {
+      try { if (typeof window.__vgHpUrgentGo === 'function') window.__vgHpUrgentGo(); } catch (e) {}
+    });
+    card.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      ev.preventDefault();
+      card.click();
+    });
+  })();
   function stopTeamNotice() {
     if (noticeUnsub) { try { noticeUnsub(); } catch (e) {} noticeUnsub = null; }
   }
@@ -18833,6 +18920,8 @@
       + '<button class="form-close" id="noticeClose" type="button" aria-label="팀 공지 닫기">'
       + '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button></div>'
       + '<p class="notice-lead">정한 기간 동안 모두의 홈 화면에 보여요. 기간이 지나면 저절로 사라져요.</p>'
+      /* v76 HP_URGENT: 공지 창 상단 고정 배너 — 누르면 창을 닫고 홈플러스 폐점 일정으로 바로 이동 */
+      + '<button class="notice-hp-go" id="noticeHpGo" type="button">🚨 홈플러스 폐점 일정 바로 보기 →</button>'
       + '<label class="notice-label" for="noticeText">공지 내용</label>'
       + '<textarea class="notice-input" id="noticeText" rows="3" maxlength="120" placeholder="예: 문수익 사원 득남 축하해요!"></textarea>'
       + '<div class="notice-dates">'
@@ -18851,6 +18940,12 @@
     el('noticeClose').addEventListener('click', closeNoticeModal);
     el('noticeSave').addEventListener('click', saveNotice);
     el('noticeDelete').addEventListener('click', noticeDeleteClick);
+    /* v76 HP_URGENT: 공지 창의 바로가기 버튼 — 창을 닫고 #panelHpClosing 으로 이동 */
+    var hpGoBtn = el('noticeHpGo');
+    if (hpGoBtn) hpGoBtn.addEventListener('click', function () {
+      closeNoticeModal();
+      try { if (typeof window.__vgHpUrgentGo === 'function') window.__vgHpUrgentGo(); } catch (e) {}
+    });
     ['noticeText', 'noticeStart', 'noticeEnd'].forEach(function (id) {
       var f = el(id); if (f) f.addEventListener('input', function () { noticeMsgShow(''); });
     });
@@ -20587,7 +20682,8 @@
     function md(dt) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(dt); return m ? Number(m[2]) + '/' + Number(m[3]) : ''; }
     var a = dates.length ? md(dates[0]) : '', b = dates.length > 1 ? md(dates[dates.length - 1]) : '';
     var range = !a ? '' : (b && b !== a ? a + '~' + b : a);
-    el.textContent = (range ? range + ' · ' : '') + d.rows.length + '개 매장';
+    /* v76 HP_URGENT: 부제 끝에 '탭해서 확인' 안내 추가 */
+    el.textContent = (range ? range + ' · ' : '') + d.rows.length + '개 매장 · 탭해서 확인';
   }
   function hpRender() {
     var d = hp.data; if (!d) return;
