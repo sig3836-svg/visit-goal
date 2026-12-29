@@ -6779,6 +6779,8 @@
     --hp-quiet: #475569;
     /* v74: 재고 수량 + 헬/꿀 배지 */
     --hp-stock-ink: #0F172A;
+    /* v77 HP_COMPACT: 이름 필터가 걸렸을 때 '↺ 전체' 칩 강조 색 (라이트) */
+    --hp-return-bg: #B45309; --hp-return-ink: #FFFFFF; --hp-return-line: #92400E;
     --hp-hell-bg: #DC2626; --hp-hell-ink: #FFFFFF; --hp-hell-line: #991B1B;
     --hp-honey-bg: #FDE047; --hp-honey-ink: #713F12; --hp-honey-line: #A16207;
   }
@@ -6810,6 +6812,8 @@
     --hp-quiet: #A9B6CC;
     /* v74: 재고 수량 + 헬/꿀 배지 */
     --hp-stock-ink: #F1F5F9;
+    /* v77 HP_COMPACT: 이름 필터가 걸렸을 때 '↺ 전체' 칩 강조 색 (다크) */
+    --hp-return-bg: #FBBF24; --hp-return-ink: #3B2100; --hp-return-line: #FDE68A;
     --hp-hell-bg: #FB923C; --hp-hell-ink: #2B0B00; --hp-hell-line: #FDBA74;
     --hp-honey-bg: #FDE68A; --hp-honey-ink: #422006; --hp-honey-line: #FBBF24;
   }
@@ -6919,7 +6923,7 @@
 
   /* --- 본 화면 (v74 최종: 초슬림 — 헤더 1줄(제목·업데이트·🖼️ 이미지) + 필터 2줄 + 카드 8장) --- */
   .hp-wrap { max-width: 640px; margin: 0 auto; min-width: 0; }
-  .hp-head { display: flex; align-items: center; gap: 7px; margin: 0 2px 6px; min-width: 0; }
+  .hp-head { display: flex; align-items: center; gap: 7px; margin: 0 2px 4px; min-width: 0; }   /* v77 HP_COMPACT: 아래 여백 6→4 */
   .hp-head-ico {
     flex: none; width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(145deg, #FB7185 0%, #BE185D 100%); color: #FFFFFF; box-shadow: 0 3px 9px rgb(190 24 93 / .30);
@@ -6934,8 +6938,9 @@
     flex: none; font-size: 11.5px; font-weight: 800; line-height: 1.2; color: var(--hp-quiet);
     white-space: nowrap; font-variant-numeric: tabular-nums;
   }
+  /* v77 HP_COMPACT: 이미지 버튼 높이 40→34 (헤더 줄 슬림) */
   .hp-img-btn {
-    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 40px; padding: 0 10px;
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 34px; padding: 0 10px;
     border: 1.5px solid var(--hp-chip-on-bg); border-radius: 11px; background: var(--hp-chip-on-bg); color: var(--hp-chip-on-ink);
     font-family: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; cursor: pointer;
   }
@@ -6943,8 +6948,9 @@
   .hp-img-btn:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
   .hp-img-btn[disabled] { opacity: .55; cursor: default; }
 
+  /* v77 HP_COMPACT: 필터 박스 패딩·간격 슬림 (5px 6px · gap 4 · margin 6 → 3px 6px · gap 3 · margin 4) */
   .hp-filter {
-    display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0 0 6px; padding: 5px 6px;
+    display: flex; flex-direction: column; gap: 3px; min-width: 0; margin: 0 0 4px; padding: 3px 6px;
     border: 1px solid var(--hp-line); border-radius: 12px; background: var(--hp-card);
   }
   .hp-chipsrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -6958,9 +6964,11 @@
   .hp-chip:active, .hp-qname:active { transform: scale(.97); }
   .hp-chip:focus-visible, .hp-qname:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
   .hp-count { flex: none; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--hp-quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .hp-quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  /* v77 HP_COMPACT: 이름 칩 줄 맨 앞에 '전체' 칩(.hp-qall) — 줄을 flex 로 바꿔 [전체] + 이름들이 나머지 폭을 똑같이 나눈다.
+     이름 필터가 없으면 '전체'가 선택 모양(시안), 이름 필터가 걸리면 '↺ 전체'로 바뀌며 강조 → 누르면 바로 8개 매장 전체로 복귀 */
+  .hp-quick { display: flex; align-items: center; gap: 4px; }
   .hp-qname {
-    min-width: 0; min-height: 36px; padding: 0 2px; border: 1.5px solid var(--hp-chip-line); border-radius: 10px;
+    flex: 1 1 0; min-width: 0; min-height: 36px; padding: 0 2px; border: 1.5px solid var(--hp-chip-line); border-radius: 10px;
     background: var(--hp-chip-bg); color: var(--hp-chip-ink);
     font-family: inherit; font-size: clamp(12px, 3.4vw, 14px); font-weight: 800; letter-spacing: -0.03em;
     white-space: nowrap; cursor: pointer; overflow: hidden; text-overflow: ellipsis;
@@ -6968,11 +6976,15 @@
   .hp-qname.is-me { border-color: var(--hp-me-line); background: var(--hp-me-bg); color: var(--hp-me-ink); box-shadow: inset 0 0 0 1px var(--hp-me-line); }
   .hp-qname.is-on { background: var(--hp-chip-on-bg); border-color: var(--hp-chip-on-line); color: var(--hp-chip-on-ink); }
   .hp-qname.is-on.is-me { box-shadow: 0 0 0 2px var(--hp-me-ring); }
+  .hp-qall { flex: 0 0 auto; padding: 0 9px; font-size: clamp(12px, 3.3vw, 13.5px); }
+  .hp-qall.is-return { background: var(--hp-return-bg); border-color: var(--hp-return-line); color: var(--hp-return-ink); box-shadow: 0 0 0 2px var(--hp-return-line); font-weight: 900; }
 
   /* v73: 지역 구분 블록 없이 날짜 순 단일 목록(.hp-list > .hp-row) */
-  .hp-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  /* v77 HP_COMPACT: 카드 간격 8→2 — 390×844 한 화면에 8개 매장 전부 보이게 */
+  .hp-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  /* v77 HP_COMPACT: 카드 위/아래 패딩 6/7→3/3 · 1행·2행 사이 gap 4→2 (배지·글자 크기는 그대로) */
   .hp-row {
-    display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 6px 9px 7px;
+    display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 3px 9px;
     border: 1.5px solid var(--hp-line); border-radius: 13px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
   }
   .hp-row.is-mine { border: 2px solid var(--hp-me-row-line); background: var(--hp-me-row-bg); }
@@ -7006,8 +7018,9 @@
     .hp-badge { padding: 0 8px; gap: 2px; }
   }
   .hp-crew { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+  /* v77 HP_COMPACT: 이름 칩 높이 30→26 (글자 크기·좌우 패딩 그대로) */
   .hp-person {
-    display: inline-flex; align-items: center; min-height: 30px; padding: 0 8px;
+    display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px;
     border: 1.5px solid var(--hp-name-line); border-radius: 9px; background: var(--hp-name-bg); color: var(--hp-name-ink);
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
   }
@@ -20648,7 +20661,9 @@
       });
     }
     Array.prototype.forEach.call(box.children, function (b) {
-      var on = b.getAttribute('data-hpscope') === hp.scope;
+      var k = b.getAttribute('data-hpscope');
+      /* v77 HP_COMPACT: '전체'는 날짜 필터(hp.scope)와 이름 필터(hp.query)가 모두 없을 때만 선택 표시 */
+      var on = k === hp.scope && (k !== 'all' || !hp.query.trim());
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -20660,6 +20675,10 @@
     if (sig !== hp.quickSig) {
       hp.quickSig = sig;
       box.textContent = '';
+      /* v77 HP_COMPACT: 맨 앞 '전체' 칩 — 이름 필터가 걸리면 '↺ 전체'로 바뀌며 강조(누르면 8개 매장 전체) */
+      var all = hpEl('button', 'hp-qname hp-qall', '전체');
+      all.type = 'button'; all.setAttribute('data-hpname-all', '1');
+      box.appendChild(all);
       names.forEach(function (name) {
         var b = hpEl('button', 'hp-qname' + (name === me ? ' is-me' : ''), name);
         b.type = 'button'; b.setAttribute('data-hpname', name);
@@ -20669,6 +20688,14 @@
     }
     var q = hp.query.trim();
     Array.prototype.forEach.call(box.children, function (b) {
+      if (b.hasAttribute('data-hpname-all')) {
+        b.classList.toggle('is-on', !q);
+        b.classList.toggle('is-return', !!q);
+        b.textContent = q ? '↺ 전체' : '전체';
+        b.setAttribute('aria-pressed', q ? 'false' : 'true');
+        b.setAttribute('aria-label', q ? '전체 보기 — ' + q + ' 이름 필터 해제' : '전체 — 모든 이름 보기');
+        return;
+      }
       var on = b.getAttribute('data-hpname') === q;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -20937,13 +20964,18 @@
       var b = ev.target && ev.target.closest ? ev.target.closest('[data-hpscope]') : null;
       if (!b) return;
       hp.scope = b.getAttribute('data-hpscope') || 'all';
+      /* v77 HP_COMPACT: 상단 '전체'는 날짜 필터와 이름 필터를 함께 초기화 → 무조건 8개 매장 전체 */
+      if (hp.scope === 'all') hp.query = '';
       hpRender();
     });
     var quick = hp$('hpQuick');
     if (quick) quick.addEventListener('click', function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest('[data-hpname]') : null;
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-hpname], [data-hpname-all]') : null;
       if (!b) return;
+      /* v77 HP_COMPACT: 맨 앞 '전체' 칩 → 이름 필터 해제 */
+      if (b.hasAttribute('data-hpname-all')) { hp.query = ''; hpRender(); return; }
       var name = b.getAttribute('data-hpname') || '';
+      /* v77: 같은 이름을 한 번 더 누르면 필터 해제(토글) → 전체 복귀 */
       hp.query = (hp.query.trim() === name) ? '' : name;
       hpRender();
     });
