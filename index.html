@@ -3158,7 +3158,7 @@
   /* ---- v57: A4 인쇄 / PDF (@page 는 인쇄 버튼이 종류별로 넣는다) ---- */
   @media print {
     html, body { background: #FFFFFF !important; height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body > *:not(#tcA4Backdrop):not(#tcTblBackdrop):not(#hpPrintSheet) { display: none !important; }   /* v72 HPCLOSING: #hpPrintSheet 는 인쇄 전용 시트 */
+    body > *:not(#tcA4Backdrop):not(#tcTblBackdrop) { display: none !important; }
     #tcA4Backdrop[hidden], #tcTblBackdrop[hidden] { display: none !important; }
     #tcA4Backdrop, #tcTblBackdrop { position: static !important; display: block !important; inset: auto !important; padding: 0 !important; margin: 0 !important; background: #FFFFFF !important; }
     #tcA4Backdrop .sheet-modal, #tcTblBackdrop .sheet-modal {
@@ -6748,7 +6748,7 @@
 
   /* =========================================================================
      v72 HPCLOSING — 홈플러스 폐점 일정 (독립 메뉴 · 독립 데이터 data/homeplus-closing.json)
-     전용 블록: .hp-* / .hpp-* / #panelHpClosing / #hpBigBackdrop / #hpPrintSheet / .home-tile-hpclosing
+     전용 블록: .hp-* / #panelHpClosing / .home-tile-hpclosing (v74: 확인 사항·크게 보기·A4 인쇄 제거)
      팀 일정(.tc* · .tcl* · .tc-sched)과 색·클래스를 섞지 않는다. 이 블록만 지우면 기능이 사라진다.
      ========================================================================= */
   .hp-scope {
@@ -6777,6 +6777,10 @@
     --hp-ok-bg: #DCFCE7; --hp-ok-ink: #14532D; --hp-ok-line: #16A34A;
     --hp-wait-bg: #FEF3C7; --hp-wait-ink: #78350F; --hp-wait-line: #B45309;
     --hp-quiet: #475569;
+    /* v74: 재고 수량 + 헬/꿀 배지 */
+    --hp-stock-ink: #0F172A;
+    --hp-hell-bg: #DC2626; --hp-hell-ink: #FFFFFF; --hp-hell-line: #991B1B;
+    --hp-honey-bg: #FDE047; --hp-honey-ink: #713F12; --hp-honey-line: #A16207;
   }
   :root[data-theme="dark"] .hp-scope {
     --hp-line: rgb(148 163 184 / .26);
@@ -6804,6 +6808,10 @@
     --hp-ok-bg: rgb(34 197 94 / .22); --hp-ok-ink: #86EFAC; --hp-ok-line: rgb(74 222 128 / .60);
     --hp-wait-bg: rgb(245 158 11 / .24); --hp-wait-ink: #FDE68A; --hp-wait-line: rgb(251 191 36 / .65);
     --hp-quiet: #A9B6CC;
+    /* v74: 재고 수량 + 헬/꿀 배지 */
+    --hp-stock-ink: #F1F5F9;
+    --hp-hell-bg: #FB923C; --hp-hell-ink: #2B0B00; --hp-hell-line: #FDBA74;
+    --hp-honey-bg: #FDE68A; --hp-honey-ink: #422006; --hp-honey-line: #FBBF24;
   }
 
   /* --- 홈 타일: 팀 일정 바로 아래 전체 폭 띠 (2칸 폭) --- */
@@ -6850,67 +6858,50 @@
     html body[data-tab="home"] .home-tile-hpclosing .hp-tile-sub { font-size: 12.5px; }
   }
 
-  /* --- 본 화면 --- */
+  /* --- 본 화면 (v74 최종: 초슬림 — 헤더 1줄(제목·업데이트·🖼️ 이미지) + 필터 2줄 + 카드 8장) --- */
   .hp-wrap { max-width: 640px; margin: 0 auto; min-width: 0; }
-  .hp-head { display: flex; align-items: center; gap: 8px; margin: 2px 2px 9px; min-width: 0; }
+  .hp-head { display: flex; align-items: center; gap: 7px; margin: 0 2px 6px; min-width: 0; }
   .hp-head-ico {
-    flex: none; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    flex: none; width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(145deg, #FB7185 0%, #BE185D 100%); color: #FFFFFF; box-shadow: 0 3px 9px rgb(190 24 93 / .30);
   }
-  .hp-head-ico .glyph { width: 22px; height: 22px; }
-  .hp-head-txt { flex: 1 1 auto; min-width: 0; }
+  .hp-head-ico .glyph { width: 18px; height: 18px; }
+  .hp-head-txt { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 6px; }
   .hp-head-title {
-    margin: 0; font-size: clamp(19px, 5.4vw, 22px); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
+    flex: 0 1 auto; min-width: 0; margin: 0; font-size: clamp(16.5px, 4.6vw, 20px); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em;
     color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .hp-head-notice {
-    margin-top: 2px; font-size: 12px; font-weight: 700; line-height: 1.32; color: var(--hp-quiet);
-    word-break: keep-all; overflow-wrap: anywhere;
+  .hp-head-upd {
+    flex: none; font-size: 11.5px; font-weight: 800; line-height: 1.2; color: var(--hp-quiet);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
   }
-  .hp-upd {
-    flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0; padding: 4px 8px 5px;
-    border-radius: 10px; background: var(--hp-chip-bg); border: 1px solid var(--hp-chip-line);
+  .hp-img-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 40px; padding: 0 10px;
+    border: 1.5px solid var(--hp-chip-on-bg); border-radius: 11px; background: var(--hp-chip-on-bg); color: var(--hp-chip-on-ink);
+    font-family: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; cursor: pointer;
   }
-  .hp-upd-cap { font-size: 10px; font-weight: 800; line-height: 1.15; color: var(--hp-quiet); white-space: nowrap; }
-  .hp-upd-val { font-size: 13.5px; font-weight: 900; line-height: 1.2; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-  .hp-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
-  .hp-act {
-    display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 48px; padding: 0 4px;
-    border: 1.5px solid var(--hp-chip-line); border-radius: 13px; background: var(--hp-card); color: var(--text);
-    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; cursor: pointer;
-  }
-  .hp-act.is-primary { border-color: var(--hp-chip-on-bg); background: var(--hp-chip-on-bg); color: var(--hp-chip-on-ink); }
-  .hp-act:active { transform: scale(.97); }
-  .hp-act:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
-  @media (max-width: 374px) { .hp-act { font-size: 13.5px; gap: 2px; } }
-  html.compact-mode .hp-act { min-height: 46px; font-size: 14px; }
+  .hp-img-btn:active { transform: scale(.97); }
+  .hp-img-btn:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
+  .hp-img-btn[disabled] { opacity: .55; cursor: default; }
 
   .hp-filter {
-    display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0 0 9px; padding: 8px;
-    border: 1px solid var(--hp-line); border-radius: 14px; background: var(--hp-card);
+    display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0 0 6px; padding: 5px 6px;
+    border: 1px solid var(--hp-line); border-radius: 12px; background: var(--hp-card);
   }
-  .hp-chips { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .hp-chipsrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .hp-chips { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
   .hp-chip {
-    flex: 0 0 auto; min-height: 38px; padding: 0 11px; border: 1.5px solid var(--hp-chip-line); border-radius: 999px;
+    flex: 0 0 auto; min-height: 36px; padding: 0 10px; border: 1.5px solid var(--hp-chip-line); border-radius: 999px;
     background: var(--hp-chip-bg); color: var(--hp-chip-ink);
-    font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
   }
   .hp-chip.is-on { background: var(--hp-chip-on-bg); border-color: var(--hp-chip-on-line); color: var(--hp-chip-on-ink); }
   .hp-chip:active, .hp-qname:active { transform: scale(.97); }
   .hp-chip:focus-visible, .hp-qname:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
-  .hp-searchrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .hp-search {
-    flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px; border: 1.5px solid var(--hp-chip-line); border-radius: 12px;
-    background: var(--hp-card); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 700;
-    -webkit-appearance: none; appearance: none;
-  }
-  .hp-search::placeholder { color: var(--hp-quiet); opacity: 1; }
-  .hp-search:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 1px; }
-  .hp-count { flex: none; font-size: 12.5px; font-weight: 800; color: var(--hp-quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hp-count { flex: none; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--hp-quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hp-quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
   .hp-qname {
-    min-width: 0; min-height: 38px; padding: 0 2px; border: 1.5px solid var(--hp-chip-line); border-radius: 10px;
+    min-width: 0; min-height: 36px; padding: 0 2px; border: 1.5px solid var(--hp-chip-line); border-radius: 10px;
     background: var(--hp-chip-bg); color: var(--hp-chip-ink);
     font-family: inherit; font-size: clamp(12px, 3.4vw, 14px); font-weight: 800; letter-spacing: -0.03em;
     white-space: nowrap; cursor: pointer; overflow: hidden; text-overflow: ellipsis;
@@ -6920,19 +6911,28 @@
   .hp-qname.is-on.is-me { box-shadow: 0 0 0 2px var(--hp-me-ring); }
 
   /* v73: 지역 구분 블록 없이 날짜 순 단일 목록(.hp-list > .hp-row) */
-  .hp-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .hp-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .hp-row {
-    display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 8px 10px 9px;
-    border: 1.5px solid var(--hp-line); border-radius: 14px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
+    display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 6px 9px 7px;
+    border: 1.5px solid var(--hp-line); border-radius: 13px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
   }
   .hp-row.is-mine { border: 2px solid var(--hp-me-row-line); background: var(--hp-me-row-bg); }
-  .hp-row-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .hp-row-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-width: 0; }
   .hp-date { flex: none; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: var(--hp-date); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hp-store {
     flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 9px; border-radius: 9px;
     background: var(--hp-store-bg); color: var(--hp-store-ink);
     font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
   }
+  /* v74: 재고 수량 + 🔥 헬 / 🍯 꿀 배지 — 매장명 바로 옆(오른쪽 정렬). stock 이 없으면 요소를 아예 그리지 않는다. */
+  .hp-stock { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 5px; min-width: 0; margin-left: auto; white-space: nowrap; }
+  .hp-stock-qty { font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: var(--hp-stock-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hp-badge {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 0 7px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap;
+  }
+  .hp-badge.is-hell { background: var(--hp-hell-bg); color: var(--hp-hell-ink); box-shadow: inset 0 0 0 1.5px var(--hp-hell-line); }
+  .hp-badge.is-honey { background: var(--hp-honey-bg); color: var(--hp-honey-ink); box-shadow: inset 0 0 0 1.5px var(--hp-honey-line); }
   .hp-crew { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
   .hp-person {
     display: inline-flex; align-items: center; min-height: 30px; padding: 0 8px;
@@ -6955,115 +6955,6 @@
     font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
   }
 
-  .hp-checks { margin-top: 14px; padding: 10px 12px 5px; border: 1.5px solid var(--hp-line); border-radius: 14px; background: var(--hp-card); }
-  .hp-sec-title { margin: 0 0 3px; font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
-  .hp-check-list { list-style: none; margin: 0; padding: 0; }
-  .hp-check { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 0; border-top: 1px solid var(--b3-divider); }
-  .hp-check:first-child { border-top: 0; }
-  .hp-check-label { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
-  .hp-status {
-    flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 58px; min-height: 28px; padding: 0 9px;
-    border-radius: 999px; font-size: 13px; font-weight: 900; line-height: 1.2; white-space: nowrap;
-  }
-  .hp-status.is-ok { background: var(--hp-ok-bg); color: var(--hp-ok-ink); box-shadow: inset 0 0 0 1px var(--hp-ok-line); }
-  .hp-status.is-wait { background: var(--hp-wait-bg); color: var(--hp-wait-ink); box-shadow: inset 0 0 0 1px var(--hp-wait-line); }
-  .hp-foot { margin: 10px 2px 0; font-size: 12px; font-weight: 700; color: var(--hp-quiet); text-align: right; }
-
-  /* --- 크게 보기 (전체 화면 모달 · 큰 글씨) --- */
-  .hp-big-backdrop {
-    padding: 0; align-items: stretch; justify-content: center; z-index: 80;
-    background: var(--ground);
-  }
-  .hp-big-sheet {
-    width: 100%; max-width: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; min-width: 0;
-    background: var(--ground); color: var(--text);
-  }
-  .hp-big-head {
-    flex: none; display: flex; align-items: center; gap: 8px;
-    padding: calc(10px + env(safe-area-inset-top)) max(12px, calc((100vw - 700px) / 2)) 8px;
-    border-bottom: 1px solid var(--hp-line); background: var(--hp-card);
-  }
-  .hp-big-headtxt { flex: 1 1 auto; min-width: 0; }
-  .hp-big-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hp-big-upd { margin-top: 2px; font-size: 13px; font-weight: 800; color: var(--hp-quiet); }
-  .hp-big-x {
-    flex: none; width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
-    border: 1.5px solid var(--hp-chip-line); border-radius: 999px; background: var(--hp-chip-bg); color: var(--text); cursor: pointer;
-  }
-  .hp-big-x .glyph { width: 20px; height: 20px; }
-  .hp-big-x:active { transform: scale(.95); }
-  .hp-big-x:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
-  .hp-big-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 12px 18px; }
-  .hp-big-inner { max-width: 640px; margin: 0 auto; min-width: 0; }
-  .hp-big-notice {
-    margin: 0 2px 12px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--hp-chip-line); background: var(--hp-chip-bg);
-    font-size: 16px; font-weight: 800; line-height: 1.4; color: var(--text); word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .hp-big-inner .hp-list { gap: 10px; }
-  .hp-row.is-big { padding: 11px 12px 12px; gap: 7px; border-radius: 16px; }
-  .hp-row.is-big .hp-date { font-size: 17.5px; }
-  .hp-row.is-big .hp-store { min-height: 36px; padding: 0 11px; font-size: 20px; border-radius: 10px; }
-  .hp-row.is-big .hp-crew { gap: 5px; }
-  .hp-row.is-big .hp-person { min-height: 38px; padding: 0 10px; font-size: 17.5px; border-radius: 10px; }
-  .hp-row.is-big .hp-person.hp-lead { padding: 0 12px; font-size: 20px; }
-  .hp-big-inner .hp-checks { padding: 12px 14px 6px; }
-  .hp-big-inner .hp-sec-title { font-size: 18.5px; }
-  .hp-big-inner .hp-check-label { font-size: 16.5px; }
-  .hp-big-inner .hp-status { min-height: 32px; min-width: 66px; font-size: 15px; }
-  .hp-big-inner .hp-foot { font-size: 13.5px; }
-  .hp-big-foot {
-    flex: none; display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 6px;
-    padding: 8px max(12px, calc((100vw - 700px) / 2)) calc(10px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--hp-line); background: var(--hp-card);
-  }
-  .hp-big-close {
-    min-width: 0; min-height: 48px; padding: 0 4px; border: 1.5px solid var(--hp-chip-line); border-radius: 13px;
-    background: var(--hp-chip-bg); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
-  }
-  .hp-big-close:active { transform: scale(.97); }
-  .hp-big-close:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
-  html.compact-mode .hp-big-foot .hp-act, html.compact-mode .hp-big-close { min-height: 46px; font-size: 14px; }
-
-  /* --- A4 인쇄 시트 (화면에서는 숨김 · @media print 에서만 표시) --- */
-  #hpPrintSheet { display: none; }
-  @media print {
-    body > #hpPrintSheet {
-      display: block !important; position: static !important; margin: 0 !important; padding: 0 !important;
-      background: #FFFFFF !important; color: #111827 !important;
-    }
-    #hpPrintSheet, #hpPrintSheet * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    #hpPrintSheet .hpp { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; color: #111827; }
-    #hpPrintSheet .hpp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8mm; padding-bottom: 3mm; border-bottom: 0.6mm solid #111827; }
-    #hpPrintSheet .hpp-title { font-size: 22pt; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
-    #hpPrintSheet .hpp-upd { font-size: 11pt; font-weight: 800; color: #374151; white-space: nowrap; }
-    #hpPrintSheet .hpp-notice { margin-top: 3mm; font-size: 11.5pt; font-weight: 700; color: #374151; line-height: 1.35; }
-    #hpPrintSheet .hpp-block { margin-top: 6mm; break-inside: avoid; page-break-inside: avoid; }
-    #hpPrintSheet .hpp-checks-title { font-size: 15pt; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 2mm; }
-    #hpPrintSheet table.hpp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    #hpPrintSheet table.hpp-table col.hpp-c-date { width: 21%; }
-    #hpPrintSheet table.hpp-table col.hpp-c-store { width: 20%; }
-    #hpPrintSheet table.hpp-table col.hpp-c-crew { width: 59%; }
-    #hpPrintSheet table.hpp-table col.hpp-c-lab { width: 78%; }
-    #hpPrintSheet table.hpp-table col.hpp-c-st { width: 22%; }
-    #hpPrintSheet .hpp-table th {
-      padding: 2.1mm 2.2mm; border: 0.35mm solid #111827; background: #E5E7EB; color: #111827;
-      font-size: 11pt; font-weight: 900; text-align: left; letter-spacing: -0.01em; line-height: 1.2;
-    }
-    #hpPrintSheet .hpp-table td {
-      padding: 2.5mm 2.2mm; border: 0.3mm solid #111827; font-size: 12pt; font-weight: 600; line-height: 1.3;
-      color: #111827; vertical-align: middle; word-break: keep-all; overflow-wrap: anywhere;
-    }
-    #hpPrintSheet .hpp-table tr { break-inside: avoid; page-break-inside: avoid; }
-    #hpPrintSheet .hpp-table td.hpp-date { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    #hpPrintSheet .hpp-table td.hpp-store { font-weight: 900; background: #FFEDD5; }
-    #hpPrintSheet .hpp-lead {
-      display: inline-block; padding: 0.4mm 2mm; border: 0.35mm solid #111827; border-radius: 1.3mm;
-      background: #FDE7EE; font-size: 13pt; font-weight: 900; letter-spacing: -0.01em;
-    }
-    #hpPrintSheet .hpp-rest { font-weight: 600; }
-    #hpPrintSheet .hpp-check-table td.hpp-check-st { width: auto; text-align: center; font-weight: 900; white-space: nowrap; }
-    #hpPrintSheet .hpp-foot { margin-top: 5mm; font-size: 9pt; font-weight: 700; color: #4B5563; text-align: right; }
-  }
 
 </style>
 </head>
@@ -7215,7 +7106,7 @@
   <section class="panel" id="panelHome" role="region" aria-label="전체 메뉴">
     <div class="home-grid">
       <!-- v73 HPCLOSING: 홈플러스 폐점 일정 — 홈 타일 맨 앞(방문목표·동선 보고 바로 위) -->
-      <button class="home-tile home-tile-hpclosing" id="homeHpClosing" type="button" aria-label="홈플러스 폐점 일정 — 매장별 인원·확인 사항">
+      <button class="home-tile home-tile-hpclosing" id="homeHpClosing" type="button" aria-label="홈플러스 폐점 일정 — 매장별 재고·인원">
         <span class="hp-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <span class="hp-tile-txt">
           <span class="hp-tile-title">홈플러스 폐점 일정</span>
@@ -8129,29 +8020,21 @@
     </div>
   </section>
 
-  <!-- v72 HPCLOSING: 홈플러스 폐점 일정 — 독립 화면 (데이터: data/homeplus-closing.json · 팀 일정과 무관) -->
+  <!-- v72 HPCLOSING: 홈플러스 폐점 일정 — 독립 화면 (데이터: data/homeplus-closing.json · 팀 일정과 무관)
+       v74: 재고 수량 + 헬/꿀 배지 · 확인 사항 제거 · 이름 검색칸 제거 · 크게 보기 제거 · 초슬림(헤더 1줄 + 필터 2줄 + 카드) -->
   <section class="panel" id="panelHpClosing" role="region" aria-label="홈플러스 폐점 일정" hidden>
     <div class="hp-wrap hp-scope">
       <div class="hp-head">
         <span class="hp-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <div class="hp-head-txt">
           <h2 class="hp-head-title" id="hpTitle">홈플러스 폐점 일정</h2>
-          <div class="hp-head-notice" id="hpNotice">홈플러스 단전으로 인한 긴급 폐점 일정 (변동 시 수시 업데이트)</div>
+          <span class="hp-head-upd" id="hpUpdated" aria-label="마지막 업데이트 시각">12/29 21:58</span>
         </div>
-        <div class="hp-upd" aria-label="마지막 업데이트 시각">
-          <span class="hp-upd-cap">마지막 업데이트</span>
-          <span class="hp-upd-val" id="hpUpdated">12/29 18:31</span>
-        </div>
-      </div>
-      <div class="hp-acts" role="group" aria-label="폐점 일정 도구">
-        <button class="hp-act" id="hpBtnCopy" type="button" aria-label="폐점 일정 전체 복사">📋 복사</button>
-        <button class="hp-act is-primary" id="hpBtnBig" type="button" aria-label="폐점 일정 크게 보기">🔍 크게 보기</button>
-        <button class="hp-act" id="hpBtnPrint" type="button" aria-label="폐점 일정 A4 출력">🖨️ A4 출력</button>
+        <button class="hp-img-btn" id="hpBtnImage" type="button" aria-label="폐점 일정 이미지로 저장·공유">🖼️ 이미지</button>
       </div>
       <div class="hp-filter">
-        <div class="hp-chips" id="hpScopeChips" role="group" aria-label="일정 보기 필터"></div>
-        <div class="hp-searchrow">
-          <input class="hp-search" id="hpSearch" type="search" inputmode="search" autocomplete="off" placeholder="이름 검색 (예: 김형준)" aria-label="인원 이름으로 찾기">
+        <div class="hp-chipsrow">
+          <div class="hp-chips" id="hpScopeChips" role="group" aria-label="일정 보기 필터"></div>
           <span class="hp-count" id="hpCount" role="status" aria-live="polite"></span>
         </div>
         <div class="hp-quick" id="hpQuick" role="group" aria-label="빠른 이름 선택"></div>
@@ -8161,8 +8044,6 @@
         <span>조건에 맞는 일정이 없어요</span>
         <button class="hp-empty-reset" id="hpEmptyReset" type="button">전체 보기</button>
       </div>
-      <div id="hpChecksWrap"></div>
-      <div class="hp-foot" id="hpFoot"></div>
     </div>
   </section>
 
@@ -8363,30 +8244,6 @@
     <div class="ref-img-cap">이미지를 길게 눌러 저장할 수도 있어요.</div>
   </div>
 </div>
-
-<!-- v72 HPCLOSING: 크게 보기 (전체 화면 모달) -->
-<div class="modal-backdrop hp-big-backdrop" id="hpBigBackdrop" hidden>
-  <div class="hp-big-sheet hp-scope" role="dialog" aria-modal="true" aria-labelledby="hpBigTitle">
-    <div class="hp-big-head">
-      <div class="hp-big-headtxt">
-        <h2 class="hp-big-title" id="hpBigTitle">홈플러스 폐점 일정</h2>
-        <div class="hp-big-upd" id="hpBigUpd"></div>
-      </div>
-      <button class="hp-big-x" id="hpBigCloseX" type="button" aria-label="크게 보기 닫기">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-      </button>
-    </div>
-    <div class="hp-big-body" id="hpBigBody"></div>
-    <div class="hp-big-foot">
-      <button class="hp-act" id="hpBigCopy" type="button">📋 복사</button>
-      <button class="hp-act" id="hpBigPrint" type="button">🖨️ A4 출력</button>
-      <button class="hp-big-close" id="hpBigClose" type="button">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- v72 HPCLOSING: A4 인쇄 전용 시트 (화면 숨김 · 인쇄 때만 표시) -->
-<div id="hpPrintSheet" class="hp-print-sheet" aria-hidden="true"></div>
 
 <nav class="sub-back" id="subBack" aria-label="화면 이동" hidden>
   <button class="sub-back-btn" id="subBackBtn" type="button" aria-label="이전 화면으로 돌아가기">
@@ -20485,12 +20342,13 @@
 <script>
 /* =========================================================================
    v72 HPCLOSING — 홈플러스 폐점 일정 (독립 메뉴 · 독립 데이터)
+   v74: 매장별 재고 수량 + 헬/꿀 배지 · 확인 사항 제거 · 이름 검색칸 제거 ·
+        크게 보기·복사·A4 출력 제거 → 상단 [🖼️ 이미지] 버튼 하나(순수 canvas PNG 저장/공유)
    - 데이터: data/homeplus-closing.json  (fetch 실패·오프라인 시 아래 HP_CLOSING_DEFAULT)
-     · 일정을 바꿀 때는 data/homeplus-closing.json 의 rows · checks · updatedAt 만 고치면 된다.
+     · 일정을 바꿀 때는 data/homeplus-closing.json 의 rows(재고 stock 포함) · updatedAt 만 고치면 된다.
    - 팀 일정(panelTeamCal · team-events.json)과 완전히 분리 — 이 블록은 #panelHpClosing,
-     #homeHpClosing, #hpBigBackdrop, #hpPrintSheet 만 다룬다.
-   - 없애려면: 이 스크립트 블록 + HP CSS 블록(v72 HPCLOSING) + 홈 타일 버튼 +
-     #panelHpClosing + #hpBigBackdrop + #hpPrintSheet + setTab 의 'hpclosing' 등록만 지우면 된다.
+     #homeHpClosing 만 다룬다.
+   - 배지 규칙(임계값·라벨·색)은 hpStockBadge(stock) 한 곳에서 관리한다.
    ========================================================================= */
 (function () {
   'use strict';
@@ -20500,16 +20358,17 @@
   var HP_CLOSING_DEFAULT = {
     title: '홈플러스 폐점 일정',
     notice: '홈플러스 단전으로 인한 긴급 폐점 일정 (변동 시 수시 업데이트)',
-    updatedAt: '2026-12-29 21:35',
+    updatedAt: '2026-12-29 21:58',
+    showChecks: false,
     rows: [
-      { date: '2026-12-30', dow: '수', store: '상봉H', members: ['조승현', '윤상필', '이정은', '최동창'] },
-      { date: '2026-12-30', dow: '수', store: '의정부H', members: ['박희광', '안상욱', '정승오', '백민지'] },
-      { date: '2026-12-30', dow: '수', store: '수원영통H', members: ['양은진', '정호영', '조성재', '김태언'] },
-      { date: '2026-12-30', dow: '수', store: '성서H', members: ['문수익', '김진오', '정연우', 'AR'] },
-      { date: '2026-12-31', dow: '목', store: '금천H', members: ['양은진', '김민', '민연우', '김성재'] },
-      { date: '2026-12-31', dow: '목', store: '북수원H', members: ['박희광', '정장원', '이시연', '오정호'] },
-      { date: '2026-12-31', dow: '목', store: '수원영통H', members: ['조승현', '김형준', '김희준', '권용범'] },
-      { date: '2026-12-31', dow: '목', store: '울산H', members: ['문수익', '김진오', '정연우', '-'] }
+      { date: '2026-12-30', dow: '수', store: '상봉H', stock: 16415, members: ['조승현', '윤상필', '이정은', '최동창'] },
+      { date: '2026-12-30', dow: '수', store: '의정부H', stock: 12845, members: ['박희광', '안상욱', '정승오', '백민지'] },
+      { date: '2026-12-30', dow: '수', store: '수원영통H', stock: 9721, members: ['양은진', '정호영', '조성재', '김태언'] },
+      { date: '2026-12-30', dow: '수', store: '성서H', stock: 17092, members: ['문수익', '김진오', '정연우', 'AR'] },
+      { date: '2026-12-31', dow: '목', store: '금천H', stock: 13754, members: ['양은진', '김민', '민연우', '김성재'] },
+      { date: '2026-12-31', dow: '목', store: '북수원H', stock: 9682, members: ['박희광', '정장원', '이시연', '오정호'] },
+      { date: '2026-12-31', dow: '목', store: '수원영통H', stock: 9721, members: ['조승현', '김형준', '김희준', '권용범'] },
+      { date: '2026-12-31', dow: '목', store: '울산H', stock: 2828, members: ['문수익', '김진오', '정연우', '-'] }
     ],
     checks: [
       { label: '카니발, 탑차이용해서 박스비품 이동 (지방권은 별도 이동)', status: '○' },
@@ -20519,7 +20378,7 @@
     ]
   };
 
-  var hp = { data: null, scope: 'all', query: '', triedAt: 0, busy: false, backFocus: null, chipSig: '', quickSig: '' };
+  var hp = { data: null, scope: 'all', query: '', triedAt: 0, busy: false, imgBusy: false, chipSig: '', quickSig: '' };
 
   function hp$(id) { return document.getElementById(id); }
   function hpEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -20553,6 +20412,28 @@
     var hh = String(m[4]); if (hh.length < 2) hh = '0' + hh;
     return Number(m[2]) + '/' + Number(m[3]) + ' ' + hh + ':' + m[5];
   }
+
+  /* v74: 재고 배지 규칙 — 한 곳에서 관리.
+     지금은 2단계: stock >= 10000 → 🔥 헬 / stock < 10000 → 🍯 꿀.
+     추후 4단계 배지 세트로 바꿀 때는 이 함수(와 CSS .hp-badge.is-*)만 고치면 된다.
+     stock 이 없으면 null → 수량·배지 모두 그리지 않는다. */
+  function hpStockBadge(stock) {
+    if (stock == null) return null;
+    return stock >= 10000
+      ? { cls: 'is-hell', label: '🔥 헬', short: '헬' }
+      : { cls: 'is-honey', label: '🍯 꿀', short: '꿀' };
+  }
+  function hpStockOf(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v).replace(/,/g, '').trim();
+    if (s === '') return null;
+    var n = Number(s);
+    if (!isFinite(n) || n < 0) return null;
+    return Math.round(n);
+  }
+  function hpFmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function hpStockLabel(n) { return hpFmtNum(n) + '개'; }
+
   function hpNormalize(j) {
     if (!j || typeof j !== 'object' || !Array.isArray(j.rows)) return null;
     var rows = [];
@@ -20561,7 +20442,7 @@
       var store = String(r.store == null ? '' : r.store).trim();
       var mem = Array.isArray(r.members) ? r.members.map(function (x) { return String(x == null ? '' : x).trim(); }).filter(function (x) { return x !== ''; }) : [];
       if (!store || !mem.length) return null;
-      rows.push({ date: String(r.date || ''), dow: String(r.dow || ''), store: store, members: mem });   /* v73: region 은 쓰지 않음(하위 호환으로 JSON 에 남아도 무시) */
+      rows.push({ date: String(r.date || ''), dow: String(r.dow || ''), store: store, stock: hpStockOf(r.stock), members: mem });   /* v73: region 은 쓰지 않음(하위 호환으로 JSON 에 남아도 무시) · v74: stock */
     }
     if (!rows.length) return null;
     var checks = [];
@@ -20573,7 +20454,7 @@
       var qn = j.quickNames.map(function (x) { return String(x == null ? '' : x).trim(); }).filter(function (x) { return x !== ''; });
       if (qn.length) quick = qn;
     }
-    return { title: String(j.title || '홈플러스 폐점 일정'), notice: String(j.notice || ''), updatedAt: String(j.updatedAt || ''), rows: rows, checks: checks, quick: quick };
+    return { title: String(j.title || '홈플러스 폐점 일정'), notice: String(j.notice || ''), updatedAt: String(j.updatedAt || ''), showChecks: j.showChecks === true, rows: rows, checks: checks, quick: quick };
   }
 
   // ---- 필터 ----
@@ -20597,13 +20478,20 @@
   }
 
   // ---- 그리기 ----
-  function hpRowEl(r, big) {
+  function hpRowEl(r) {
     var me = hpMe();
     var mine = !!me && r.members.indexOf(me) >= 0;
-    var card = hpEl('article', 'hp-row' + (big ? ' is-big' : '') + (mine ? ' is-mine' : ''));
+    var card = hpEl('article', 'hp-row' + (mine ? ' is-mine' : ''));
     var top = hpEl('div', 'hp-row-top');
     top.appendChild(hpEl('span', 'hp-date', hpDateLabel(r)));
     top.appendChild(hpEl('span', 'hp-store', r.store));
+    if (r.stock != null) {
+      var stk = hpEl('span', 'hp-stock');
+      stk.appendChild(hpEl('span', 'hp-stock-qty', hpStockLabel(r.stock)));
+      var bd = hpStockBadge(r.stock);
+      if (bd) stk.appendChild(hpEl('span', 'hp-badge ' + bd.cls, bd.label));
+      top.appendChild(stk);
+    }
     card.appendChild(top);
     var crew = hpEl('div', 'hp-crew');
     r.members.forEach(function (name, i) {
@@ -20621,24 +20509,6 @@
       var da = String(a.date || ''), db = String(b.date || '');
       return da < db ? -1 : da > db ? 1 : 0;
     });
-  }
-  function hpAppendRows(container, rows, big) {
-    rows.forEach(function (r) { container.appendChild(hpRowEl(r, big)); });
-  }
-  function hpChecksEl(checks) {
-    var wrap = hpEl('section', 'hp-checks');
-    wrap.appendChild(hpEl('h3', 'hp-sec-title', '확인 사항'));
-    var ul = hpEl('ul', 'hp-check-list');
-    checks.forEach(function (c) {
-      var li = hpEl('li', 'hp-check');
-      li.appendChild(hpEl('span', 'hp-check-label', c.label));
-      var st = String(c.status || '').trim();
-      var ok = /^[○◯O✓]$/.test(st) || /완료/.test(st);
-      li.appendChild(hpEl('span', 'hp-status ' + (ok ? 'is-ok' : 'is-wait'), st || (ok ? '○' : '확인중')));
-      ul.appendChild(li);
-    });
-    wrap.appendChild(ul);
-    return wrap;
   }
   function hpRenderChips() {
     var box = hp$('hpScopeChips'); if (!box) return;
@@ -20695,178 +20565,199 @@
     var d = hp.data; if (!d) return;
     if (hp.scope === 'mine' && !hpMe()) hp.scope = 'all';
     if (hp$('hpTitle')) hp$('hpTitle').textContent = d.title;
-    if (hp$('hpNotice')) hp$('hpNotice').textContent = d.notice;
-    if (hp$('hpUpdated')) hp$('hpUpdated').textContent = hpUpdLabel(d.updatedAt);
-    if (hp$('hpFoot')) hp$('hpFoot').textContent = d.updatedAt ? ('마지막 업데이트 ' + hpUpdLabel(d.updatedAt)) : '';
+    if (hp$('hpUpdated')) hp$('hpUpdated').textContent = d.updatedAt ? hpUpdLabel(d.updatedAt) : '';
     hpRenderChips();
     hpRenderQuick();
     var list = hp$('hpList');
     if (list) {
       var rows = hpSorted(d.rows.filter(hpMatch));
       list.textContent = '';
-      hpAppendRows(list, rows, false);
+      rows.forEach(function (r) { list.appendChild(hpRowEl(r)); });
       var empty = hp$('hpEmpty'); if (empty) empty.hidden = rows.length > 0;
       if (hp$('hpCount')) hp$('hpCount').textContent = rows.length + '개 매장';
     }
-    var cw = hp$('hpChecksWrap');
-    if (cw) { cw.textContent = ''; if (d.checks.length) cw.appendChild(hpChecksEl(d.checks)); }
-    hpRenderBig();
-    hpRenderPrint();
     hpRenderHomeTileSub();
   }
-  function hpRenderBig() {
-    var d = hp.data, body = hp$('hpBigBody'); if (!d || !body) return;
-    if (hp$('hpBigTitle')) hp$('hpBigTitle').textContent = d.title;
-    if (hp$('hpBigUpd')) hp$('hpBigUpd').textContent = d.updatedAt ? ('마지막 업데이트 ' + hpUpdLabel(d.updatedAt)) : '';
-    body.textContent = '';
-    var inner = hpEl('div', 'hp-big-inner');
-    if (d.notice) inner.appendChild(hpEl('div', 'hp-big-notice', d.notice));
-    var blist = hpEl('div', 'hp-list');
-    hpAppendRows(blist, hpSorted(d.rows), true);
-    inner.appendChild(blist);
-    if (d.checks.length) inner.appendChild(hpChecksEl(d.checks));
-    if (d.updatedAt) inner.appendChild(hpEl('div', 'hp-foot', '마지막 업데이트 ' + hpUpdLabel(d.updatedAt)));
-    body.appendChild(inner);
+
+  // ---- 🖼️ 이미지 (순수 canvas PNG — 외부 라이브러리 0 · 오프라인/CORS 안전) ----
+  var HP_IMG_FONT = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Noto Sans", sans-serif';
+
+  function hpImgRoundRect(c, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.arcTo(x + w, y, x + w, y + h, rr);
+    c.arcTo(x + w, y + h, x, y + h, rr);
+    c.arcTo(x, y + h, x, y, rr);
+    c.arcTo(x, y, x + w, y, rr);
+    c.closePath();
   }
-  function hpRenderPrint() {
-    var d = hp.data, box = hp$('hpPrintSheet'); if (!d || !box) return;
-    box.textContent = '';
-    var root = hpEl('div', 'hpp');
-    var head = hpEl('div', 'hpp-head');
-    head.appendChild(hpEl('div', 'hpp-title', d.title));
-    if (d.updatedAt) head.appendChild(hpEl('div', 'hpp-upd', '업데이트 ' + hpUpdLabel(d.updatedAt)));
-    root.appendChild(head);
-    if (d.notice) root.appendChild(hpEl('div', 'hpp-notice', d.notice));
-    /* v73: 지역 구분 표 2개 → 날짜 순 표 1개(날짜 | 매장 | 인원) */
-    var blk = hpEl('div', 'hpp-block');
-    var tbl = hpEl('table', 'hpp-table');
-    var cg = hpEl('colgroup');
-    cg.appendChild(hpEl('col', 'hpp-c-date'));
-    cg.appendChild(hpEl('col', 'hpp-c-store'));
-    cg.appendChild(hpEl('col', 'hpp-c-crew'));
-    tbl.appendChild(cg);
-    var thead = hpEl('thead'), trh = hpEl('tr');
-    ['날짜', '매장', '인원'].forEach(function (t) { trh.appendChild(hpEl('th', null, t)); });
-    thead.appendChild(trh); tbl.appendChild(thead);
-    var tb = hpEl('tbody');
-    hpSorted(d.rows).forEach(function (r) {
-      var tr = hpEl('tr');
-      tr.appendChild(hpEl('td', 'hpp-date', hpDateLabel(r)));
-      tr.appendChild(hpEl('td', 'hpp-store', r.store));
-      var tc = hpEl('td', 'hpp-crew');
-      tc.appendChild(hpEl('span', 'hpp-lead', r.members[0]));
-      if (r.members.length > 1) {
-        tc.appendChild(document.createTextNode(' / '));
-        tc.appendChild(hpEl('span', 'hpp-rest', r.members.slice(1).join(', ')));
-      }
-      tr.appendChild(tc);
-      tb.appendChild(tr);
+  function hpImgPill(c, text, x, cy, font, padH, h, bg, ink, line) {
+    c.font = font;
+    var tw = Math.max(0, Math.ceil(c.measureText(text).width));
+    var w = tw + padH * 2;
+    hpImgRoundRect(c, x, cy - h / 2, w, h, Math.min(h / 2, 15));
+    c.fillStyle = bg; c.fill();
+    if (line) { c.lineWidth = 2; c.strokeStyle = line; c.stroke(); }
+    c.fillStyle = ink; c.textBaseline = 'middle'; c.textAlign = 'left';
+    c.fillText(text, x + padH, cy + 1);
+    return w;
+  }
+  function hpImgGroups(rows) {
+    var groups = [];
+    rows.forEach(function (r) {
+      var g = groups.length ? groups[groups.length - 1] : null;
+      if (!g || g.date !== r.date) { g = { date: r.date, dow: r.dow, rows: [] }; groups.push(g); }
+      g.rows.push(r);
     });
-    tbl.appendChild(tb);
-    blk.appendChild(tbl);
-    root.appendChild(blk);
-    if (d.checks.length) {
-      var cblk = hpEl('div', 'hpp-block hpp-checks');
-      cblk.appendChild(hpEl('div', 'hpp-checks-title', '확인 사항'));
-      var ct = hpEl('table', 'hpp-table hpp-check-table');
-      var ccg = hpEl('colgroup');
-      ccg.appendChild(hpEl('col', 'hpp-c-lab'));
-      ccg.appendChild(hpEl('col', 'hpp-c-st'));
-      ct.appendChild(ccg);
-      var cthead = hpEl('thead'), ctr = hpEl('tr');
-      ctr.appendChild(hpEl('th', null, '항목'));
-      ctr.appendChild(hpEl('th', null, '상태'));
-      cthead.appendChild(ctr); ct.appendChild(cthead);
-      var ctb = hpEl('tbody');
-      d.checks.forEach(function (c) {
-        var tr = hpEl('tr');
-        tr.appendChild(hpEl('td', 'hpp-check-label', c.label));
-        tr.appendChild(hpEl('td', 'hpp-check-st', c.status));
-        ctb.appendChild(tr);
+    return groups;
+  }
+  function hpBuildImageCanvas() {
+    var d = hp.data; if (!d) return null;
+    var rows = hpSorted(d.rows);
+    var groups = hpImgGroups(rows);
+    var W = 1080, PX = 44, CW = W - PX * 2;
+    var HEAD_TOP = 38, HEADER_H = 124;
+    var CARD_PAD = 24, DATE_H = 56, DATE_GAP = 14, ROW_H = 124, CARD_BOTTOM = 14, GROUP_GAP = 22;
+    var cardsH = 0;
+    groups.forEach(function (g, i) { cardsH += CARD_PAD + DATE_H + DATE_GAP + g.rows.length * ROW_H + CARD_BOTTOM + (i ? GROUP_GAP : 0); });
+    var H = HEAD_TOP + HEADER_H + 16 + cardsH + 40;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var c = cv.getContext('2d');
+
+    // 흰 배경 (흰색 고정 — 카톡 전송용)
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+
+    // ---- 헤더: 제목 + 업데이트 시각 + 안내 한 줄 ----
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    c.fillStyle = '#0F172A';
+    c.font = '900 52px ' + HP_IMG_FONT;
+    c.fillText(d.title || '홈플러스 폐점 일정', PX, HEAD_TOP + 48);
+    if (d.updatedAt) {
+      c.font = '800 25px ' + HP_IMG_FONT;
+      c.fillStyle = '#475569'; c.textAlign = 'right';
+      c.fillText('업데이트 ' + hpUpdLabel(d.updatedAt), W - PX, HEAD_TOP + 46);
+      c.textAlign = 'left';
+    }
+    if (d.notice) {
+      c.font = '700 23px ' + HP_IMG_FONT;
+      c.fillStyle = '#475569';
+      c.fillText(d.notice, PX, HEAD_TOP + 88);
+    }
+    c.fillStyle = '#0F172A';
+    c.fillRect(PX, HEAD_TOP + HEADER_H - 10, CW, 4);
+
+    // ---- 날짜별 달력형 카드 (상/하) ----
+    var y = HEAD_TOP + HEADER_H + 16;
+    groups.forEach(function (g) {
+      // 날짜 라벨은 "12/30 (수)" 처럼 괄호 앞에 한 칸
+      var dateTxt = hpDateLabel(g).replace('(', ' (');
+      var cardH = CARD_PAD + DATE_H + DATE_GAP + g.rows.length * ROW_H + CARD_BOTTOM;
+      hpImgRoundRect(c, PX, y, CW, cardH, 26);
+      c.fillStyle = '#FFFFFF'; c.fill();
+      c.lineWidth = 2; c.strokeStyle = '#CBD5E1'; c.stroke();
+
+      var cy = y + CARD_PAD + DATE_H / 2;
+      hpImgPill(c, dateTxt, PX + CARD_PAD, cy, '900 40px ' + HP_IMG_FONT, 24, DATE_H, '#1D4ED8', '#FFFFFF', null);
+      c.font = '800 26px ' + HP_IMG_FONT; c.fillStyle = '#475569'; c.textAlign = 'right'; c.textBaseline = 'middle';
+      c.fillText(g.rows.length + '개 매장', PX + CW - CARD_PAD, cy + 1);
+      c.textAlign = 'left';
+
+      var ry = y + CARD_PAD + DATE_H + DATE_GAP;
+      g.rows.forEach(function (r, ri) {
+        // 1줄: 매장 배지 + 재고 수량 + 난이도 배지(🔥 헬 / 🍯 꿀)
+        var l1cy = ry + 27;
+        var sx = PX + CARD_PAD;
+        var sw = hpImgPill(c, r.store, sx, l1cy, '900 36px ' + HP_IMG_FONT, 20, 54, '#FFEDD5', '#9A3412', null);
+        sx += sw + 16;
+        if (r.stock != null) {
+          var qtxt = hpStockLabel(r.stock);
+          c.font = '900 34px ' + HP_IMG_FONT; c.fillStyle = '#0F172A'; c.textBaseline = 'middle'; c.textAlign = 'left';
+          c.fillText(qtxt, sx, l1cy + 1);
+          sx += Math.ceil(c.measureText(qtxt).width) + 14;
+          var bd = hpStockBadge(r.stock);
+          if (bd) {
+            var isHell = bd.cls === 'is-hell';
+            hpImgPill(c, bd.label, sx, l1cy, '900 30px ' + HP_IMG_FONT, 18, 46,
+              isHell ? '#DC2626' : '#FDE047', isHell ? '#FFFFFF' : '#713F12', isHell ? '#991B1B' : '#A16207');
+          }
+        }
+        // 2줄: 이름 4명 전원 — 첫 번째 이름 강조(진한 로즈), 점·꼬리표 없음
+        var l2cy = ry + 68 + 23;
+        var nx = PX + CARD_PAD;
+        r.members.forEach(function (name, i) {
+          var blank = (name === '-' || name === '－' || name === '–');
+          var t = blank ? '—' : name;
+          if (i === 0) {
+            nx += hpImgPill(c, t, nx, l2cy, '900 32px ' + HP_IMG_FONT, 16, 48, '#9F1239', '#FFFFFF', null) + 8;
+          } else {
+            nx += hpImgPill(c, t, nx, l2cy, '800 30px ' + HP_IMG_FONT, 13, 46, '#F1F5F9', blank ? '#64748B' : '#0F172A', '#CBD5E1') + 8;
+          }
+        });
+        ry += ROW_H;
+        if (ri < g.rows.length - 1) {
+          c.fillStyle = '#E2E8F0';
+          c.fillRect(PX + CARD_PAD, ry - 5, CW - CARD_PAD * 2, 2);
+        }
       });
-      ct.appendChild(ctb);
-      cblk.appendChild(ct);
-      root.appendChild(cblk);
-    }
-    if (d.updatedAt) root.appendChild(hpEl('div', 'hpp-foot', '마지막 업데이트 ' + hpUpdLabel(d.updatedAt)));
-    box.appendChild(root);
-  }
-
-  // ---- 복사 (카톡 붙여넣기용 텍스트) ----
-  function hpCopyText() {
-    var d = hp.data; if (!d) return '';
-    var out = ['[' + d.title + ']'];
-    if (d.notice) out.push(d.notice);
-    if (d.updatedAt) out.push('업데이트 ' + hpUpdLabel(d.updatedAt));
-    out.push('');
-    hpSorted(d.rows).forEach(function (r) {
-      out.push(hpDateLabel(r) + ' ' + r.store + ' — ' + r.members[0] + (r.members.length > 1 ? ' / ' + r.members.slice(1).join(', ') : ''));
+      y += cardH + GROUP_GAP;
     });
-    out.push('');
-    if (d.checks.length) {
-      out.push('[확인 사항]');
-      d.checks.forEach(function (c, i) { out.push((i + 1) + '. ' + c.label + ' — ' + c.status); });
-    }
-    return out.join('\n').replace(/\s+$/, '');
+    return cv;
   }
-  function hpLegacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    var ok = false;
-    try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+  function hpImageFilename() {
+    var d = hp.data || {};
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(d.updatedAt || ''));
+    var dt;
+    if (m) dt = m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+    else { var n = new Date(); dt = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+    return '홈플러스_폐점_일정_' + dt + '.png';
   }
-  function hpCopy() {
-    var text = hpCopyText(); if (!text) return;
-    var okMsg = '복사했어요 — 카톡에 붙여넣기 하세요';
-    if (hpLegacyCopy(text)) { hpToast(okMsg); return; }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { hpToast(okMsg); }, function () { hpToast('복사가 안 됐어요. 다시 한 번 눌러 주세요'); });
-        return;
+  function hpImageFile() {
+    return new Promise(function (resolve, reject) {
+      var cv = hpBuildImageCanvas(); if (!cv) { reject(new Error('no canvas')); return; }
+      var name = hpImageFilename();
+      cv.toBlob(function (blob) {
+        if (!blob) { reject(new Error('no blob')); return; }
+        var file = null;
+        try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+        resolve({ blob: blob, file: file, name: name, canvas: cv });
+      }, 'image/png');
+    });
+  }
+  function hpDownloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+  }
+  function hpSaveImage() {
+    if (hp.imgBusy) return;
+    var btn = hp$('hpBtnImage');
+    hp.imgBusy = true; if (btn) btn.disabled = true;
+    hpImageFile().then(function (res) {
+      var finish = function (msg) { hp.imgBusy = false; if (btn) btn.disabled = false; if (msg) hpToast(msg); };
+      var canShareFiles = false;
+      try { canShareFiles = !!(res.file && navigator.canShare && navigator.share && navigator.canShare({ files: [res.file] })); } catch (e) { canShareFiles = false; }
+      if (canShareFiles) {
+        try {
+          navigator.share({ files: [res.file], title: '홈플러스 폐점 일정', text: '홈플러스 폐점 일정' }).then(function () {
+            finish('');   // 공유 시트에서 전송 완료
+          }, function () {
+            // 취소·실패 → 다운로드 폴백
+            hpDownloadBlob(res.blob, res.name);
+            finish('이미지를 저장했어요 — ' + res.name);
+          });
+          return;
+        } catch (e) {}
       }
-    } catch (e) {}
-    hpToast('복사가 안 됐어요. 다시 한 번 눌러 주세요');
-  }
-
-  // ---- A4 인쇄 ----
-  function hpPrint() {
-    if (!hp.data) return;
-    var st = document.getElementById('hpPageStyle');
-    if (!st) { st = document.createElement('style'); st.id = 'hpPageStyle'; document.head.appendChild(st); }
-    st.textContent = '@media print { @page { size: A4 portrait; margin: 10mm 9mm; } }';
-    var prev = document.title, done = false;
-    function restore() {
-      if (done) return; done = true;
-      document.title = prev;
-      window.removeEventListener('afterprint', restore);
-    }
-    document.title = '홈플러스 폐점 일정';
-    window.addEventListener('afterprint', restore);
-    try { window.print(); } catch (e) {}
-    setTimeout(restore, 1500);
-  }
-
-  // ---- 크게 보기 ----
-  function hpOpenBig(from) {
-    var bk = hp$('hpBigBackdrop'); if (!bk) return;
-    hp.backFocus = from || document.activeElement;
-    hpRenderBig();
-    bk.hidden = false;
-    document.body.classList.add('modal-open');
-    var body = hp$('hpBigBody'); if (body) body.scrollTop = 0;
-    setTimeout(function () { var c = hp$('hpBigClose'); if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} } }, 30);
-  }
-  function hpCloseBig() {
-    var bk = hp$('hpBigBackdrop'); if (!bk || bk.hidden) return;
-    bk.hidden = true;
-    if (!document.querySelector('.modal-backdrop:not([hidden])')) document.body.classList.remove('modal-open');
-    var ret = hp.backFocus; hp.backFocus = null;
-    if (ret && ret.focus && document.body.contains(ret)) { try { ret.focus({ preventScroll: true }); } catch (e) {} }
+      hpDownloadBlob(res.blob, res.name);
+      finish('이미지를 저장했어요 — ' + res.name);
+    }).catch(function () {
+      hp.imgBusy = false; if (btn) btn.disabled = false;
+      hpToast('이미지를 만들지 못했어요. 다시 한 번 눌러 주세요');
+    });
   }
 
   // ---- 데이터 ----
@@ -20894,16 +20785,9 @@
   // ---- 이벤트 ----
   function hpWire() {
     var on = function (id, fn) { var el = hp$(id); if (el) el.addEventListener('click', fn); };
-    on('hpBtnCopy', hpCopy);
-    on('hpBtnBig', function () { hpOpenBig(this); });
-    on('hpBtnPrint', hpPrint);
-    on('hpBigCopy', hpCopy);
-    on('hpBigPrint', hpPrint);
-    on('hpBigClose', hpCloseBig);
-    on('hpBigCloseX', hpCloseBig);
+    on('hpBtnImage', hpSaveImage);
     on('hpEmptyReset', function () {
       hp.scope = 'all'; hp.query = '';
-      var s = hp$('hpSearch'); if (s) s.value = '';
       hpRender();
     });
     var chips = hp$('hpScopeChips');
@@ -20919,20 +20803,7 @@
       if (!b) return;
       var name = b.getAttribute('data-hpname') || '';
       hp.query = (hp.query.trim() === name) ? '' : name;
-      var s = hp$('hpSearch'); if (s) s.value = hp.query;
       hpRender();
-    });
-    var search = hp$('hpSearch');
-    if (search) search.addEventListener('input', function () {
-      hp.query = this.value || '';
-      hp.scope = hp.scope === 'all' ? 'all' : hp.scope;   // 검색은 다른 필터와 함께 적용
-      hpRender();
-    });
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') {
-        var bk = hp$('hpBigBackdrop');
-        if (bk && !bk.hidden) { ev.preventDefault(); hpCloseBig(); }
-      }
     });
   }
 
@@ -20945,10 +20816,10 @@
   };
   window.__vgHpClosingDebug = {
     data: function () { return hp.data; },
-    copyText: hpCopyText,
     render: hpRender,
-    openBig: hpOpenBig,
-    closeBig: hpCloseBig,
+    buildImageCanvas: hpBuildImageCanvas,
+    imageFilename: hpImageFilename,
+    stockBadge: hpStockBadge,
     state: hp
   };
 
