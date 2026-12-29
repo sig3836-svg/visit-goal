@@ -6751,14 +6751,20 @@
      전용 블록: .hp-* / #panelHpClosing / .home-tile-hpclosing (v74: 확인 사항·크게 보기·A4 인쇄 제거)
      팀 일정(.tc* · .tcl* · .tc-sched)과 색·클래스를 섞지 않는다. 이 블록만 지우면 기능이 사라진다.
      ========================================================================= */
+  /* v78 HP_SOFT: v62 소프트 틴트 색 체계로 통일 — 첫 이름(인솔)의 쨍한 핫핑크/크림슨 제거 → 은은한 블루 틴트,
+     선택 칩·표 저장 버튼도 소프트 블루/차분한 CTA 블루, 헬/꿀 배지도 파스텔 틴트 + 또렷한 테두리, 다크 카드 서피스 분리 */
   .hp-scope {
     --hp-line: #CFD9E6;
+    --hp-row-line: #C9D5E3;
     --hp-card: #FFFFFF;
+    --hp-card-2: #FFFFFF;
     --hp-date: #1D4ED8;
-    --hp-store-bg: #FFEDD5;
-    --hp-store-ink: #9A3412;
-    --hp-lead-bg: #9F1239;
-    --hp-lead-ink: #FFFFFF;
+    --hp-store-bg: #EEF2F7;
+    --hp-store-ink: #1E293B;
+    --hp-store-line: #CBD5E1;
+    --hp-lead-bg: #EFF6FF;
+    --hp-lead-ink: #1E3A8A;
+    --hp-lead-line: #93C5FD;
     --hp-name-bg: #F1F5F9;
     --hp-name-ink: #0F172A;
     --hp-name-line: #94A3B8;
@@ -6771,51 +6777,61 @@
     --hp-chip-bg: #F1F4F8;
     --hp-chip-ink: #1E293B;
     --hp-chip-line: #94A3B8;
-    --hp-chip-on-bg: #0E7490;
-    --hp-chip-on-ink: #FFFFFF;
-    --hp-chip-on-line: #0E7490;
+    --hp-chip-on-bg: #DBEAFE;
+    --hp-chip-on-ink: #1E3A8A;
+    --hp-chip-on-line: #3B82F6;
+    /* v78: 📥 표 저장(PNG) 버튼 — v62 주요 CTA 블루 */
+    --hp-cta-bg: #2563EB; --hp-cta-ink: #FFFFFF; --hp-cta-line: #1D4ED8;
     --hp-ok-bg: #DCFCE7; --hp-ok-ink: #14532D; --hp-ok-line: #16A34A;
     --hp-wait-bg: #FEF3C7; --hp-wait-ink: #78350F; --hp-wait-line: #B45309;
     --hp-quiet: #475569;
     /* v74: 재고 수량 + 헬/꿀 배지 */
     --hp-stock-ink: #0F172A;
-    /* v77 HP_COMPACT: 이름 필터가 걸렸을 때 '↺ 전체' 칩 강조 색 (라이트) */
-    --hp-return-bg: #B45309; --hp-return-ink: #FFFFFF; --hp-return-line: #92400E;
-    --hp-hell-bg: #DC2626; --hp-hell-ink: #FFFFFF; --hp-hell-line: #991B1B;
-    --hp-honey-bg: #FDE047; --hp-honey-ink: #713F12; --hp-honey-line: #A16207;
+    /* v77 HP_COMPACT: 이름 필터가 걸렸을 때 '↺ 전체' 칩 강조 색 (라이트) — v78: 소프트 앰버 틴트 */
+    --hp-return-bg: #FEF3C7; --hp-return-ink: #713F12; --hp-return-line: #D97706;
+    /* v78: 헬/꿀 — 쨍한 채움 대신 파스텔 틴트 + 또렷한 테두리 */
+    --hp-hell-bg: #FEE2E2; --hp-hell-ink: #991B1B; --hp-hell-line: #F87171;
+    --hp-honey-bg: #FEF9C3; --hp-honey-ink: #713F12; --hp-honey-line: #EAB308;
   }
   :root[data-theme="dark"] .hp-scope {
     --hp-line: rgb(148 163 184 / .26);
-    --hp-card: #17223B;
-    --hp-date: #7DD3FC;
-    --hp-store-bg: rgb(249 115 22 / .24);
-    --hp-store-ink: #FDBA74;
-    --hp-lead-bg: #FB7185;
-    --hp-lead-ink: #2B0713;
-    --hp-name-bg: rgb(148 163 184 / .16);
-    --hp-name-ink: #F1F5F9;
-    --hp-name-line: rgb(148 163 184 / .48);
-    --hp-me-bg: #3D2E0B;
+    --hp-row-line: #475569;
+    --hp-card: #1C2942;
+    --hp-card-2: #22314C;
+    --hp-date: #93C5FD;
+    --hp-store-bg: rgb(148 163 184 / .18);
+    --hp-store-ink: #E2E8F0;
+    --hp-store-line: rgb(148 163 184 / .30);
+    --hp-lead-bg: rgb(96 165 250 / .18);
+    --hp-lead-ink: #E2E8F0;
+    --hp-lead-line: rgb(147 197 253 / .45);
+    --hp-name-bg: rgb(148 163 184 / .14);
+    --hp-name-ink: #E2E8F0;
+    --hp-name-line: rgb(148 163 184 / .40);
+    --hp-me-bg: #33290F;
     --hp-me-ink: #FDE68A;
-    --hp-me-line: #FBBF24;
-    --hp-me-row-bg: rgb(251 191 36 / .08);
-    --hp-me-row-line: #FBBF24;
-    --hp-me-ring: #FDE047;
+    --hp-me-line: #D4B13A;
+    --hp-me-row-bg: rgb(212 177 58 / .10);
+    --hp-me-row-line: #D4B13A;
+    --hp-me-ring: #D4B13A;
     --hp-chip-bg: rgb(148 163 184 / .12);
     --hp-chip-ink: #E2E8F0;
     --hp-chip-line: rgb(148 163 184 / .40);
-    --hp-chip-on-bg: #22D3EE;
-    --hp-chip-on-ink: #06222B;
-    --hp-chip-on-line: #22D3EE;
+    --hp-chip-on-bg: #1D3557;
+    --hp-chip-on-ink: #F1F5F9;
+    --hp-chip-on-line: #60A5FA;
+    /* v78: 📥 표 저장(PNG) 버튼 — v62 CTA 블루 */
+    --hp-cta-bg: #2B5CA8; --hp-cta-ink: #FFFFFF; --hp-cta-line: #4F83CC;
     --hp-ok-bg: rgb(34 197 94 / .22); --hp-ok-ink: #86EFAC; --hp-ok-line: rgb(74 222 128 / .60);
     --hp-wait-bg: rgb(245 158 11 / .24); --hp-wait-ink: #FDE68A; --hp-wait-line: rgb(251 191 36 / .65);
     --hp-quiet: #A9B6CC;
     /* v74: 재고 수량 + 헬/꿀 배지 */
     --hp-stock-ink: #F1F5F9;
-    /* v77 HP_COMPACT: 이름 필터가 걸렸을 때 '↺ 전체' 칩 강조 색 (다크) */
-    --hp-return-bg: #FBBF24; --hp-return-ink: #3B2100; --hp-return-line: #FDE68A;
-    --hp-hell-bg: #FB923C; --hp-hell-ink: #2B0B00; --hp-hell-line: #FDBA74;
-    --hp-honey-bg: #FDE68A; --hp-honey-ink: #422006; --hp-honey-line: #FBBF24;
+    /* v77 HP_COMPACT: 이름 필터가 걸렸을 때 '↺ 전체' 칩 강조 색 (다크) — v78: 소프트 앰버 틴트 */
+    --hp-return-bg: #3B3720; --hp-return-ink: #FEF08A; --hp-return-line: #D4B13A;
+    /* v78: 헬/꿀 — 딥 틴트 + 또렷한 테두리 */
+    --hp-hell-bg: rgb(248 113 113 / .16); --hp-hell-ink: #FECACA; --hp-hell-line: rgb(248 113 113 / .55);
+    --hp-honey-bg: rgb(212 177 58 / .16); --hp-honey-ink: #F7E282; --hp-honey-line: rgb(212 177 58 / .55);
   }
 
   /* --- 홈 타일: 맨 앞 전체 폭 띠 (2칸 폭) · v76 HP_URGENT: 긴급 강조(도톰·진한 로즈 테두리·긴급 배지) --- */
@@ -6921,13 +6937,15 @@
   html.compact-mode .hn-hp-go { min-height: 27px; font-size: clamp(11.5px, 3.2vw, 13px); padding: 1px 8px; }
   html.compact-mode .notice-hp-go { min-height: 42px; margin-bottom: 9px; font-size: 13.5px; }
 
-  /* --- 본 화면 (v74 최종: 초슬림 — 헤더 1줄(제목·업데이트·🖼️ 이미지) + 필터 2줄 + 카드 8장) --- */
+  /* --- 본 화면 (v74 최종: 초슬림 — 헤더 1줄(제목·업데이트·📥 표 저장(PNG)) + 필터 2줄 + 카드 8장) --- */
   .hp-wrap { max-width: 640px; margin: 0 auto; min-width: 0; }
   .hp-head { display: flex; align-items: center; gap: 7px; margin: 0 2px 4px; min-width: 0; }   /* v77 HP_COMPACT: 아래 여백 6→4 */
+  /* v78 HP_SOFT: 핫핑크 그라데이션 → 소프트 블루 */
   .hp-head-ico {
     flex: none; width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(145deg, #FB7185 0%, #BE185D 100%); color: #FFFFFF; box-shadow: 0 3px 9px rgb(190 24 93 / .30);
+    background: linear-gradient(145deg, #60A5FA 0%, #2563EB 100%); color: #FFFFFF; box-shadow: 0 3px 9px rgb(37 99 235 / .26);
   }
+  :root[data-theme="dark"] .hp-head-ico { background: linear-gradient(145deg, #2B5CA8 0%, #1D3557 100%); color: #DBEAFE; box-shadow: 0 3px 9px rgb(2 6 18 / .40); }
   .hp-head-ico .glyph { width: 18px; height: 18px; }
   .hp-head-txt { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 6px; }
   .hp-head-title {
@@ -6938,14 +6956,14 @@
     flex: none; font-size: 11.5px; font-weight: 800; line-height: 1.2; color: var(--hp-quiet);
     white-space: nowrap; font-variant-numeric: tabular-nums;
   }
-  /* v77 HP_COMPACT: 이미지 버튼 높이 40→34 (헤더 줄 슬림) */
+  /* v77 HP_COMPACT: 이미지 버튼 높이 40→34 (헤더 줄 슬림) — v78 HP_SOFT: 📥 표 저장(PNG) · 소프트 CTA 블루 */
   .hp-img-btn {
-    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 34px; padding: 0 10px;
-    border: 1.5px solid var(--hp-chip-on-bg); border-radius: 11px; background: var(--hp-chip-on-bg); color: var(--hp-chip-on-ink);
-    font-family: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; cursor: pointer;
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 34px; padding: 0 8px;
+    border: 1.5px solid var(--hp-cta-line); border-radius: 11px; background: var(--hp-cta-bg); color: var(--hp-cta-ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; cursor: pointer;
   }
   .hp-img-btn:active { transform: scale(.97); }
-  .hp-img-btn:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
+  .hp-img-btn:focus-visible { outline: 2px solid var(--hp-cta-line); outline-offset: 2px; }
   .hp-img-btn[disabled] { opacity: .55; cursor: default; }
 
   /* v77 HP_COMPACT: 필터 박스 패딩·간격 슬림 (5px 6px · gap 4 · margin 6 → 3px 6px · gap 3 · margin 4) */
@@ -6962,10 +6980,10 @@
   }
   .hp-chip.is-on { background: var(--hp-chip-on-bg); border-color: var(--hp-chip-on-line); color: var(--hp-chip-on-ink); }
   .hp-chip:active, .hp-qname:active { transform: scale(.97); }
-  .hp-chip:focus-visible, .hp-qname:focus-visible { outline: 2px solid var(--hp-chip-on-bg); outline-offset: 2px; }
+  .hp-chip:focus-visible, .hp-qname:focus-visible { outline: 2px solid var(--hp-chip-on-line); outline-offset: 2px; }
   .hp-count { flex: none; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--hp-quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
   /* v77 HP_COMPACT: 이름 칩 줄 맨 앞에 '전체' 칩(.hp-qall) — 줄을 flex 로 바꿔 [전체] + 이름들이 나머지 폭을 똑같이 나눈다.
-     이름 필터가 없으면 '전체'가 선택 모양(시안), 이름 필터가 걸리면 '↺ 전체'로 바뀌며 강조 → 누르면 바로 8개 매장 전체로 복귀 */
+     이름 필터가 없으면 '전체'가 선택 모양(소프트 블루), 이름 필터가 걸리면 '↺ 전체'로 바뀌며 강조 → 누르면 바로 8개 매장 전체로 복귀 */
   .hp-quick { display: flex; align-items: center; gap: 4px; }
   .hp-qname {
     flex: 1 1 0; min-width: 0; min-height: 36px; padding: 0 2px; border: 1.5px solid var(--hp-chip-line); border-radius: 10px;
@@ -6981,18 +6999,20 @@
 
   /* v73: 지역 구분 블록 없이 날짜 순 단일 목록(.hp-list > .hp-row) */
   /* v77 HP_COMPACT: 카드 간격 8→2 — 390×844 한 화면에 8개 매장 전부 보이게 */
+  /* v78 HP_SOFT: 카드 간격은 v77처럼 2px 유지 · 카드 배경(--hp-card #1C2942)이 바깥 배경(#0F172A)보다 확실히 밝은 서피스 · 1.5px 또렷한 테두리(#475569) · 날짜별 미세 톤 차이(hp-day-2) */
   .hp-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   /* v77 HP_COMPACT: 카드 위/아래 패딩 6/7→3/3 · 1행·2행 사이 gap 4→2 (배지·글자 크기는 그대로) */
   .hp-row {
     display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 3px 9px;
-    border: 1.5px solid var(--hp-line); border-radius: 13px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
+    border: 1.5px solid var(--hp-row-line); border-radius: 13px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
   }
+  .hp-row.hp-day-2 { background: var(--hp-card-2); }
   .hp-row.is-mine { border: 2px solid var(--hp-me-row-line); background: var(--hp-me-row-bg); }
   .hp-row-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-width: 0; }
   .hp-date { flex: none; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: var(--hp-date); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hp-store {
     flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 9px; border-radius: 9px;
-    background: var(--hp-store-bg); color: var(--hp-store-ink);
+    background: var(--hp-store-bg); color: var(--hp-store-ink); box-shadow: inset 0 0 0 1px var(--hp-store-line);
     font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
   }
   /* v75: '매장 재고' 문구 + 수량 강조 · 🔥 헬 / 🍯 꿀 배지 확대 — 매장명 바로 옆(오른쪽 정렬). stock 이 없으면 요소를 아예 그리지 않는다. */
@@ -7010,6 +7030,9 @@
   .hp-badge.is-honey { background: var(--hp-honey-bg); color: var(--hp-honey-ink); box-shadow: inset 0 0 0 1.5px var(--hp-honey-line); }
   /* v75: 360px 긁은 화면 — 배지 크기는 그대로 두고 좌우 여백만 조여서 '매장 재고 16,415개 🔥 헬'이 한 줄에 안전하게 들어오게 한다. */
   @media (max-width: 380px) {
+    /* v78 HP_SOFT: 360px — '📥 표 저장(PNG)' 가 길어져도 제목이 잘리지 않게 헤더만 조금 조인다 */
+    .hp-head { gap: 5px; }
+    .hp-img-btn { padding: 0 6px; font-size: 12px; }
     .hp-row { padding-left: 8px; padding-right: 8px; }
     .hp-row-top { gap: 4px 6px; }
     .hp-store { padding: 0 8px; }
@@ -7024,7 +7047,7 @@
     border: 1.5px solid var(--hp-name-line); border-radius: 9px; background: var(--hp-name-bg); color: var(--hp-name-ink);
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
   }
-  .hp-person.hp-lead { padding: 0 10px; border-color: var(--hp-lead-bg); background: var(--hp-lead-bg); color: var(--hp-lead-ink); font-size: 16.5px; font-weight: 900; }
+  .hp-person.hp-lead { padding: 0 10px; border-color: var(--hp-lead-line); background: var(--hp-lead-bg); color: var(--hp-lead-ink); font-size: 16.5px; font-weight: 900; }   /* v78 HP_SOFT: 핫핑크 채움 → 소프트 블루 틴트 */
   .hp-person.is-me { border-color: var(--hp-me-line); background: var(--hp-me-bg); color: var(--hp-me-ink); box-shadow: inset 0 0 0 1px var(--hp-me-line); }
   .hp-person.hp-lead.is-me { box-shadow: 0 0 0 2px var(--hp-me-ring); }
   .hp-person.is-blank { border-style: dashed; background: transparent; color: var(--hp-quiet); font-weight: 700; }
@@ -7036,7 +7059,7 @@
   }
   .hp-empty[hidden] { display: none !important; }
   .hp-empty-reset {
-    min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--hp-chip-on-bg); color: var(--hp-chip-on-ink);
+    min-height: 44px; padding: 0 18px; border: 1.5px solid var(--hp-chip-on-line); border-radius: 12px; background: var(--hp-chip-on-bg); color: var(--hp-chip-on-ink);
     font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
   }
 
@@ -8109,7 +8132,8 @@
 
   <!-- v72 HPCLOSING: 홈플러스 폐점 일정 — 독립 화면 (데이터: data/homeplus-closing.json · 팀 일정과 무관)
        v74: 재고 수량 + 헬/꿀 배지 · 확인 사항 제거 · 이름 검색칸 제거 · 크게 보기 제거 · 초슬림(헤더 1줄 + 필터 2줄 + 카드)
-       v75: '매장 재고 ○○개' 문구 + 🔥 헬/🍯 꿀 배지 확대 -->
+       v75: '매장 재고 ○○개' 문구 + 🔥 헬/🍯 꿀 배지 확대
+       v78: 소프트 틴트 색 통일 · 다크 카드 분리 · 표 PNG 저장(📥 표 저장(PNG)) -->
   <section class="panel" id="panelHpClosing" role="region" aria-label="홈플러스 폐점 일정" hidden>
     <div class="hp-wrap hp-scope">
       <div class="hp-head">
@@ -8118,7 +8142,7 @@
           <h2 class="hp-head-title" id="hpTitle">홈플러스 폐점 일정</h2>
           <span class="hp-head-upd" id="hpUpdated" aria-label="마지막 업데이트 시각">12/29 21:58</span>
         </div>
-        <button class="hp-img-btn" id="hpBtnImage" type="button" aria-label="폐점 일정 이미지로 저장·공유">🖼️ 이미지</button>
+        <button class="hp-img-btn" id="hpBtnImage" type="button" aria-label="폐점 일정 표를 PNG로 저장">📥 표 저장(PNG)</button>
       </div>
       <div class="hp-filter">
         <div class="hp-chipsrow">
@@ -20465,7 +20489,10 @@
 /* =========================================================================
    v72 HPCLOSING — 홈플러스 폐점 일정 (독립 메뉴 · 독립 데이터)
    v74: 매장별 재고 수량 + 헬/꿀 배지 · 확인 사항 제거 · 이름 검색칸 제거 ·
-        크게 보기·복사·A4 출력 제거 → 상단 [🖼️ 이미지] 버튼 하나(순수 canvas PNG 저장/공유)
+        크게 보기·복사·A4 출력 제거 → 상단 이미지 저장 버튼 하나(순수 canvas PNG 저장/공유) · v78: [📥 표 저장(PNG)]
+   v78 HP_SOFT·HP_TABLE: v62 소프트 틴트 색 통일(첫 이름 핫핑크 제거→소프트 블루·헬/꿀 파스텔 배지·선택 칩 소프트 블루) ·
+        다크 카드 배경 분리(#1C2942/#22314C · 1.5px #475569 테두리 · gap 2px 유지) · 상단 버튼 [📥 표 저장(PNG)] ·
+        PNG = 가로 100% 꽉 찬 정식 격자 표(1080×778 · 날짜|난이도|매장|매장 재고|인솔자|지원 인원 · 헤더 #1E293B)
    v75: '매장 재고 16,415개' 문구(앞 매장 재고는 작게·연하게, 숫자는 큼고 진하게) +
         🔥 헬 / 🍯 꿀 배지 확대(글자 15px · 이모지 18px · 높이 30px) — 화면·PNG 동일
    - 데이터: data/homeplus-closing.json  (fetch 실패·오프라인 시 아래 HP_CLOSING_DEFAULT)
@@ -20610,10 +20637,11 @@
     el.appendChild(hpEl('span', 'hp-badge-txt', bd.txt));
     return el;
   }
-  function hpRowEl(r) {
+  function hpRowEl(r, dayIdx) {
     var me = hpMe();
     var mine = !!me && r.members.indexOf(me) >= 0;
-    var card = hpEl('article', 'hp-row' + (mine ? ' is-mine' : ''));
+    /* v78 HP_SOFT: 날짜별 미세 톤 차이 — 날짜가 바뀔 때마다 hp-day-2 클래스 (다크에서 카드 분리감) */
+    var card = hpEl('article', 'hp-row' + (dayIdx % 2 ? ' hp-day-2' : '') + (mine ? ' is-mine' : ''));
     var top = hpEl('div', 'hp-row-top');
     top.appendChild(hpEl('span', 'hp-date', hpDateLabel(r)));
     top.appendChild(hpEl('span', 'hp-store', r.store));
@@ -20723,14 +20751,22 @@
     if (list) {
       var rows = hpSorted(d.rows.filter(hpMatch));
       list.textContent = '';
-      rows.forEach(function (r) { list.appendChild(hpRowEl(r)); });
+      /* v78 HP_SOFT: 날짜 순서대로 0,1,2… 번호를 매겨 짝수/홀수 날짜 카드에 미세 톤 차이(hp-day-2) */
+      var daySeen = {}, dayN = 0;
+      rows.forEach(function (r) {
+        var dk = String(r.date || '');
+        if (daySeen[dk] === undefined) daySeen[dk] = dayN++;
+        list.appendChild(hpRowEl(r, daySeen[dk]));
+      });
       var empty = hp$('hpEmpty'); if (empty) empty.hidden = rows.length > 0;
       if (hp$('hpCount')) hp$('hpCount').textContent = rows.length + '개 매장';
     }
     hpRenderHomeTileSub();
   }
 
-  // ---- 🖼️ 이미지 (순수 canvas PNG — 외부 라이브러리 0 · 오프라인/CORS 안전) ----
+  // ---- 📥 표 저장(PNG) — 순수 canvas PNG · 외부 라이브러리 0 · 오프라인/CORS 안전 ----
+  // v78 HP_TABLE: 둥근 알약 카드 나열 폐기 → 가로 100% 꽉 찬 정식 격자 표 (1080×778)
+  //   열: 날짜 | 난이도 | 매장 | 매장 재고 | 인솔자 | 지원 인원
   var HP_IMG_FONT = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Noto Sans", sans-serif';
 
   function hpImgRoundRect(c, x, y, w, h, r) {
@@ -20743,134 +20779,182 @@
     c.arcTo(x, y, x + w, y, rr);
     c.closePath();
   }
-  function hpImgPill(c, text, x, cy, font, padH, h, bg, ink, line) {
-    c.font = font;
-    var tw = Math.max(0, Math.ceil(c.measureText(text).width));
-    var w = tw + padH * 2;
-    hpImgRoundRect(c, x, cy - h / 2, w, h, Math.min(h / 2, 15));
-    c.fillStyle = bg; c.fill();
-    if (line) { c.lineWidth = 2; c.strokeStyle = line; c.stroke(); }
-    c.fillStyle = ink; c.textBaseline = 'middle'; c.textAlign = 'left';
-    c.fillText(text, x + padH, cy + 1);
-    return w;
-  }
-  /* v75: 🔥 헬 / 🍯 꿀 배지 — 이모지를 글자보다 한 단계 크게 그려서 화면(.hp-badge-ico)과 같게 보이게 한다. */
-  function hpImgBadge(c, bd, x, cy) {
-    var isHell = bd.cls === 'is-hell';
-    var icoFont = '900 44px ' + HP_IMG_FONT;
-    var txtFont = '900 38px ' + HP_IMG_FONT;
-    var padH = 20, gap = 4, h = 60;
-    c.font = icoFont; var iw = Math.ceil(c.measureText(bd.ico).width);
-    c.font = txtFont; var tw = Math.ceil(c.measureText(bd.txt).width);
-    var w = padH * 2 + iw + gap + tw;
-    hpImgRoundRect(c, x, cy - h / 2, w, h, Math.min(h / 2, 30));
-    c.fillStyle = isHell ? '#DC2626' : '#FDE047'; c.fill();
-    c.lineWidth = 2.5; c.strokeStyle = isHell ? '#991B1B' : '#A16207'; c.stroke();
-    c.textBaseline = 'middle'; c.textAlign = 'left';
-    c.font = icoFont; c.fillStyle = isHell ? '#FFFFFF' : '#713F12';
-    c.fillText(bd.ico, x + padH, cy + 2);
-    c.font = txtFont; c.fillStyle = isHell ? '#FFFFFF' : '#713F12';
-    c.fillText(bd.txt, x + padH + iw + gap, cy + 1);
-    return w;
-  }
-  function hpImgGroups(rows) {
-    var groups = [];
-    rows.forEach(function (r) {
-      var g = groups.length ? groups[groups.length - 1] : null;
-      if (!g || g.date !== r.date) { g = { date: r.date, dow: r.dow, rows: [] }; groups.push(g); }
-      g.rows.push(r);
-    });
-    return groups;
+  /* v78 HP_TABLE: 표 제목 바 오른쪽 — '12/30(수) ~ 12/31(목)' 날짜 범위 */
+  function hpImgDateRange(rows) {
+    var dates = [], byDate = {};
+    rows.forEach(function (r) { if (r.date && !byDate[r.date]) { byDate[r.date] = r; dates.push(r.date); } });
+    dates.sort();
+    if (!dates.length) return '';
+    var a = hpDateLabel(byDate[dates[0]]);
+    if (dates.length < 2) return a;
+    return a + ' ~ ' + hpDateLabel(byDate[dates[dates.length - 1]]);
   }
   function hpBuildImageCanvas() {
     var d = hp.data; if (!d) return null;
-    var rows = hpSorted(d.rows);
-    var groups = hpImgGroups(rows);
-    var W = 1080, PX = 44, CW = W - PX * 2;
-    var HEAD_TOP = 38, HEADER_H = 124;
-    var CARD_PAD = 24, DATE_H = 56, DATE_GAP = 14, ROW_H = 130, CARD_BOTTOM = 14, GROUP_GAP = 22;
-    var cardsH = 0;
-    groups.forEach(function (g, i) { cardsH += CARD_PAD + DATE_H + DATE_GAP + g.rows.length * ROW_H + CARD_BOTTOM + (i ? GROUP_GAP : 0); });
-    var H = HEAD_TOP + HEADER_H + 16 + cardsH + 40;
+    var rows = hpSorted(d.rows), me = hpMe();
+    var W = 1080, PAD = 28, TW = W - PAD * 2;
+    var TABLE_Y = 88, HEAD_H = 56, ROW_H = 76, BOTTOM = 26;
+    var yEnd = TABLE_Y + HEAD_H + rows.length * ROW_H;
+    var H = yEnd + BOTTOM;
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
 
-    // 흰 배경 (흰색 고정 — 카톡 전송용)
+    /* 표 색 — 화면(소프트 틴트)과 같은 계열 · 흰 바탕(카톡 전송용) */
+    var CK = {
+      ink: '#0F172A', sub: '#475569', muted: '#64748B',
+      headBg: '#1E293B', headInk: '#FFFFFF', headRule: 'rgba(255,255,255,0.20)',
+      grid: '#E2E8F0', outer: '#94A3B8',
+      rowA: '#FFFFFF', rowB: '#F8FAFC',
+      mineBg: '#FFFBEB', mineBar: '#D97706', mineInk: '#92400E',
+      date: '#1D4ED8',
+      leadBg: '#EFF6FF', leadLine: '#93C5FD', leadInk: '#1E3A8A',
+      meBg: '#FEF3C7', meLine: '#F59E0B', meInk: '#713F12',
+      blankBg: '#F1F5F9', blankLine: '#CBD5E1',
+      hellBg: '#FEE2E2', hellLine: '#F87171', hellInk: '#991B1B',
+      honeyBg: '#FEF9C3', honeyLine: '#EAB308', honeyInk: '#713F12'
+    };
+
+    /* 열 6개 — 합 = TW(1024) · 마지막 '지원 인원' 이 남는 폭을 모두 채운다 */
+    /* v78 확정 열 순서: 날짜 | 난이도 | 매장 | 매장 재고 | 인솔자 | 지원 인원 */
+    var COLS = [
+      { key: 'date',  label: '날짜',      w: 122, align: 'left' },
+      { key: 'badge', label: '난이도',    w: 132, align: 'left' },
+      { key: 'store', label: '매장',      w: 168, align: 'left' },
+      { key: 'stock', label: '매장 재고', w: 156, align: 'right' },
+      { key: 'lead',  label: '인솔자',    w: 142, align: 'left' },
+      { key: 'crew',  label: '지원 인원', w: 0,   align: 'left' }
+    ];
+    var fixedW = 0;
+    for (var ci0 = 0; ci0 < COLS.length - 1; ci0++) fixedW += COLS[ci0].w;
+    COLS[COLS.length - 1].w = TW - fixedW;
+    var colX = [], CX = {}, acc = PAD;
+    COLS.forEach(function (col, i) { colX.push(acc); CX[col.key] = i; acc += col.w; });
+    var CELL_PAD = 14;
+
     c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
 
-    // ---- 헤더: 제목 + 업데이트 시각 + 안내 한 줄 ----
+    /* ---- 제목 바: 홈플러스 폐점 일정 + 우측 12/30(수) ~ 12/31(목) · 총 8개 매장 · 업데이트 12/29 21:58 ---- */
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-    c.fillStyle = '#0F172A';
-    c.font = '900 52px ' + HP_IMG_FONT;
-    c.fillText(d.title || '홈플러스 폐점 일정', PX, HEAD_TOP + 48);
-    if (d.updatedAt) {
-      c.font = '800 25px ' + HP_IMG_FONT;
-      c.fillStyle = '#475569'; c.textAlign = 'right';
-      c.fillText('업데이트 ' + hpUpdLabel(d.updatedAt), W - PX, HEAD_TOP + 46);
-      c.textAlign = 'left';
+    c.fillStyle = CK.ink; c.font = '900 38px ' + HP_IMG_FONT;
+    c.fillText(d.title || '홈플러스 폐점 일정', PAD, 62);
+    var meta = [];
+    var range = hpImgDateRange(rows);
+    if (range) meta.push(range);
+    meta.push('총 ' + rows.length + '개 매장');
+    if (d.updatedAt) meta.push('업데이트 ' + hpUpdLabel(d.updatedAt));
+    c.fillStyle = CK.sub; c.font = '700 19px ' + HP_IMG_FONT; c.textAlign = 'right';
+    c.fillText(meta.join(' · '), W - PAD, 60);
+    c.textAlign = 'left';
+
+    /* ---- 날짜별 그룹 번호 (줄무늬 — 12/30 흰색 / 12/31 #F8FAFC) ---- */
+    var dayOf = {}, dayN = 0;
+    rows.forEach(function (r) { var k = String(r.date || ''); if (dayOf[k] === undefined) dayOf[k] = dayN++; });
+
+    /* ---- 행 배경 ---- */
+    rows.forEach(function (r, i) {
+      var y = TABLE_Y + HEAD_H + i * ROW_H;
+      var mine = !!me && r.members.indexOf(me) >= 0;
+      c.fillStyle = mine ? CK.mineBg : (dayOf[String(r.date || '')] % 2 ? CK.rowB : CK.rowA);
+      c.fillRect(PAD, y, TW, ROW_H);
+      if (mine) { c.fillStyle = CK.mineBar; c.fillRect(PAD, y, 6, ROW_H); }
+    });
+    /* 헤더 행 — 차분한 딥 네이비 */
+    c.fillStyle = CK.headBg; c.fillRect(PAD, TABLE_Y, TW, HEAD_H);
+
+    /* ---- 격자선: 행 경계(가로) + 열 경계(세로) ---- */
+    c.lineWidth = 1.5; c.strokeStyle = CK.grid;
+    for (var gi = 0; gi <= rows.length; gi++) {
+      var gy = TABLE_Y + HEAD_H + gi * ROW_H;
+      c.beginPath(); c.moveTo(PAD, gy); c.lineTo(PAD + TW, gy); c.stroke();
     }
-    if (d.notice) {
-      c.font = '700 23px ' + HP_IMG_FONT;
-      c.fillStyle = '#475569';
-      c.fillText(d.notice, PX, HEAD_TOP + 88);
+    for (var vi = 1; vi < COLS.length; vi++) {
+      var vx = colX[vi];
+      c.beginPath(); c.moveTo(vx, TABLE_Y + HEAD_H); c.lineTo(vx, yEnd); c.stroke();
     }
-    c.fillStyle = '#0F172A';
-    c.fillRect(PX, HEAD_TOP + HEADER_H - 10, CW, 4);
+    /* 헤더 안 열 구분선은 밝은 반투명 */
+    c.lineWidth = 1; c.strokeStyle = CK.headRule;
+    for (var hi = 1; hi < COLS.length; hi++) {
+      c.beginPath(); c.moveTo(colX[hi], TABLE_Y + 8); c.lineTo(colX[hi], TABLE_Y + HEAD_H - 8); c.stroke();
+    }
+    /* 바깥 테두리 */
+    c.lineWidth = 2; c.strokeStyle = CK.outer;
+    c.strokeRect(PAD, TABLE_Y, TW, yEnd - TABLE_Y);
 
-    // ---- 날짜별 달력형 카드 (상/하) ----
-    var y = HEAD_TOP + HEADER_H + 16;
-    groups.forEach(function (g) {
-      // 날짜 라벨은 "12/30 (수)" 처럼 괄호 앞에 한 칸
-      var dateTxt = hpDateLabel(g).replace('(', ' (');
-      var cardH = CARD_PAD + DATE_H + DATE_GAP + g.rows.length * ROW_H + CARD_BOTTOM;
-      hpImgRoundRect(c, PX, y, CW, cardH, 26);
-      c.fillStyle = '#FFFFFF'; c.fill();
-      c.lineWidth = 2; c.strokeStyle = '#CBD5E1'; c.stroke();
+    /* ---- 헤더 글자 ---- */
+    c.font = '900 20px ' + HP_IMG_FONT; c.fillStyle = CK.headInk; c.textBaseline = 'middle';
+    COLS.forEach(function (col, i) {
+      c.textAlign = col.align === 'right' ? 'right' : 'left';
+      c.fillText(col.label, col.align === 'right' ? colX[i] + col.w - CELL_PAD : colX[i] + CELL_PAD, TABLE_Y + HEAD_H / 2 + 1);
+    });
 
-      var cy = y + CARD_PAD + DATE_H / 2;
-      hpImgPill(c, dateTxt, PX + CARD_PAD, cy, '900 40px ' + HP_IMG_FONT, 24, DATE_H, '#1D4ED8', '#FFFFFF', null);
-      c.font = '800 26px ' + HP_IMG_FONT; c.fillStyle = '#475569'; c.textAlign = 'right'; c.textBaseline = 'middle';
-      c.fillText(g.rows.length + '개 매장', PX + CW - CARD_PAD, cy + 1);
+    /* 지원 인원 칸 수 — 가장 많은 행 기준으로 균등 분할 */
+    var slots = 1;
+    rows.forEach(function (r) { slots = Math.max(slots, r.members.length - 1); });
+    var slotW = (COLS[CX.crew].w - CELL_PAD * 2) / slots;
+
+    /* ---- 행 내용 ---- */
+    rows.forEach(function (r, i) {
+      var y = TABLE_Y + HEAD_H + i * ROW_H;
+      var cy = y + ROW_H / 2 + 1;
+      c.textBaseline = 'middle'; c.textAlign = 'left';
+
+      /* 날짜 */
+      c.font = '800 20px ' + HP_IMG_FONT; c.fillStyle = CK.date;
+      c.fillText(hpDateLabel(r), colX[CX.date] + CELL_PAD, cy);
+
+      /* 난이도 — 차분한 배지 (🔥 헬 · 🍯 꿀) */
+      var bd = hpStockBadge(r.stock);
+      if (bd) {
+        var isHell = bd.cls === 'is-hell';
+        c.font = '900 19px ' + HP_IMG_FONT;
+        var bt = bd.ico + ' ' + bd.txt;
+        var bw = Math.ceil(c.measureText(bt).width) + 24, bh = 34, bx = colX[CX.badge] + CELL_PAD;
+        hpImgRoundRect(c, bx, cy - bh / 2, bw, bh, 17);
+        c.fillStyle = isHell ? CK.hellBg : CK.honeyBg; c.fill();
+        c.lineWidth = 1.5; c.strokeStyle = isHell ? CK.hellLine : CK.honeyLine; c.stroke();
+        c.fillStyle = isHell ? CK.hellInk : CK.honeyInk;
+        c.fillText(bt, bx + 12, cy + 1);
+      }
+
+      /* 매장 */
+      c.textAlign = 'left';
+      c.font = '900 23px ' + HP_IMG_FONT; c.fillStyle = CK.ink;
+      c.fillText(r.store, colX[CX.store] + CELL_PAD, cy);
+
+      /* 매장 재고 — 숫자 오른쪽 정렬 */
+      c.textAlign = 'right';
+      if (r.stock != null) {
+        c.font = '900 22px ' + HP_IMG_FONT; c.fillStyle = CK.ink;
+        c.fillText(hpStockLabel(r.stock), colX[CX.stock] + COLS[CX.stock].w - CELL_PAD, cy);
+      } else {
+        c.font = '700 20px ' + HP_IMG_FONT; c.fillStyle = CK.muted;
+        c.fillText('—', colX[CX.stock] + COLS[CX.stock].w - CELL_PAD, cy);
+      }
       c.textAlign = 'left';
 
-      var ry = y + CARD_PAD + DATE_H + DATE_GAP;
-      g.rows.forEach(function (r, ri) {
-        // 1줄: 매장 배지 + 매장 재고 문구 + 수량 + 난이도 배지(🔥 헬 / 🍯 꿀)
-        var l1cy = ry + 30;
-        var sx = PX + CARD_PAD;
-        var sw = hpImgPill(c, r.store, sx, l1cy, '900 36px ' + HP_IMG_FONT, 20, 54, '#FFEDD5', '#9A3412', null);
-        sx += sw + 16;
-        if (r.stock != null) {
-          c.font = '800 26px ' + HP_IMG_FONT; c.fillStyle = '#475569'; c.textBaseline = 'middle'; c.textAlign = 'left';
-          c.fillText(HP_STOCK_CAP, sx, l1cy + 2);
-          sx += Math.ceil(c.measureText(HP_STOCK_CAP).width) + 6;
-          var qtxt = hpStockLabel(r.stock);
-          c.font = '900 38px ' + HP_IMG_FONT; c.fillStyle = '#0F172A'; c.textBaseline = 'middle'; c.textAlign = 'left';
-          c.fillText(qtxt, sx, l1cy + 1);
-          sx += Math.ceil(c.measureText(qtxt).width) + 14;
-          var bd = hpStockBadge(r.stock);
-          if (bd) hpImgBadge(c, bd, sx, l1cy);
-        }
-        // 2줄: 이름 4명 전원 — 첫 번째 이름 강조(진한 로즈), 점·꼬리표 없음
-        var l2cy = ry + 94;
-        var nx = PX + CARD_PAD;
-        r.members.forEach(function (name, i) {
-          var blank = (name === '-' || name === '－' || name === '–');
-          var t = blank ? '—' : name;
-          if (i === 0) {
-            nx += hpImgPill(c, t, nx, l2cy, '900 32px ' + HP_IMG_FONT, 16, 48, '#9F1239', '#FFFFFF', null) + 8;
-          } else {
-            nx += hpImgPill(c, t, nx, l2cy, '800 30px ' + HP_IMG_FONT, 13, 46, '#F1F5F9', blank ? '#64748B' : '#0F172A', '#CBD5E1') + 8;
-          }
-        });
-        ry += ROW_H;
-        if (ri < g.rows.length - 1) {
-          c.fillStyle = '#E2E8F0';
-          c.fillRect(PX + CARD_PAD, ry - 5, CW - CARD_PAD * 2, 2);
-        }
-      });
-      y += cardH + GROUP_GAP;
+      /* 인솔자 — 첫 이름, 소프트 틴트 배지 (내 이름이면 앰버) */
+      var lead = r.members.length ? r.members[0] : '-';
+      var leadBlank = (lead === '-' || lead === '－' || lead === '–');
+      var leadMe = !!me && lead === me;
+      var lt = leadBlank ? '—' : lead;
+      c.font = '900 21px ' + HP_IMG_FONT;
+      var lw = Math.ceil(c.measureText(lt).width) + 28, lh = 36, lx = colX[CX.lead] + CELL_PAD;
+      hpImgRoundRect(c, lx, cy - lh / 2, lw, lh, 10);
+      c.fillStyle = leadMe ? CK.meBg : (leadBlank ? CK.blankBg : CK.leadBg); c.fill();
+      c.lineWidth = 1.5; c.strokeStyle = leadMe ? CK.meLine : (leadBlank ? CK.blankLine : CK.leadLine); c.stroke();
+      c.fillStyle = leadMe ? CK.meInk : (leadBlank ? CK.muted : CK.leadInk);
+      c.fillText(lt, lx + 14, cy + 1);
+
+      /* 지원 인원 — 인솔자를 뺀 나머지, 고정 칸에 균일 정렬 (빈 자리는 —) */
+      for (var mi = 1; mi < r.members.length; mi++) {
+        var nm = r.members[mi];
+        var blank = (nm === '-' || nm === '－' || nm === '–');
+        var tx = colX[CX.crew] + CELL_PAD + (mi - 1) * slotW;
+        if (blank) { c.font = '700 20px ' + HP_IMG_FONT; c.fillStyle = CK.muted; c.fillText('—', tx, cy); }
+        else if (!!me && nm === me) { c.font = '900 20px ' + HP_IMG_FONT; c.fillStyle = CK.mineInk; c.fillText(nm, tx, cy); }
+        else { c.font = '700 20px ' + HP_IMG_FONT; c.fillStyle = CK.ink; c.fillText(nm, tx, cy); }
+      }
     });
     return cv;
   }
@@ -20916,16 +21000,16 @@
           }, function () {
             // 취소·실패 → 다운로드 폴백
             hpDownloadBlob(res.blob, res.name);
-            finish('이미지를 저장했어요 — ' + res.name);
+            finish('표를 저장했어요 — ' + res.name);
           });
           return;
         } catch (e) {}
       }
       hpDownloadBlob(res.blob, res.name);
-      finish('이미지를 저장했어요 — ' + res.name);
+      finish('표를 저장했어요 — ' + res.name);
     }).catch(function () {
       hp.imgBusy = false; if (btn) btn.disabled = false;
-      hpToast('이미지를 만들지 못했어요. 다시 한 번 눌러 주세요');
+      hpToast('표를 만들지 못했어요. 다시 한 번 눌러 주세요');
     });
   }
 
