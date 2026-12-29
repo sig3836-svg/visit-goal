@@ -6777,8 +6777,6 @@
     --hp-ok-bg: #DCFCE7; --hp-ok-ink: #14532D; --hp-ok-line: #16A34A;
     --hp-wait-bg: #FEF3C7; --hp-wait-ink: #78350F; --hp-wait-line: #B45309;
     --hp-quiet: #475569;
-    --hp-sudo-bg: #DBEAFE; --hp-sudo-ink: #1E3A8A;
-    --hp-jibang-bg: #CFFAFE; --hp-jibang-ink: #155E75;
   }
   :root[data-theme="dark"] .hp-scope {
     --hp-line: rgb(148 163 184 / .26);
@@ -6806,8 +6804,6 @@
     --hp-ok-bg: rgb(34 197 94 / .22); --hp-ok-ink: #86EFAC; --hp-ok-line: rgb(74 222 128 / .60);
     --hp-wait-bg: rgb(245 158 11 / .24); --hp-wait-ink: #FDE68A; --hp-wait-line: rgb(251 191 36 / .65);
     --hp-quiet: #A9B6CC;
-    --hp-sudo-bg: rgb(59 130 246 / .28); --hp-sudo-ink: #BFDBFE;
-    --hp-jibang-bg: rgb(34 211 238 / .20); --hp-jibang-ink: #A5F3FC;
   }
 
   /* --- 홈 타일: 팀 일정 바로 아래 전체 폭 띠 (2칸 폭) --- */
@@ -6843,7 +6839,8 @@
   }
   .hp-tile-go { flex: none; font-size: 22px; font-weight: 800; line-height: 1; color: var(--hp-tile-sub); }
   @media (max-width: 760px) {
-    body[data-tab="home"] .home-grid { grid-template-rows: repeat(3, minmax(0, 1fr)) auto minmax(0, 1fr); }
+    /* v73: 띠 타일을 맨 앞으로 옮겨 첫 줄(auto) + 나머지 8타일 4줄 균등 */
+    body[data-tab="home"] .home-grid { grid-template-rows: auto repeat(4, minmax(0, 1fr)); }
   }
   @media (min-width: 761px) {
     html body[data-tab="home"] .home-grid .home-tile.home-tile-hpclosing { min-height: 58px; padding: 8px 14px; }
@@ -6922,17 +6919,8 @@
   .hp-qname.is-on { background: var(--hp-chip-on-bg); border-color: var(--hp-chip-on-line); color: var(--hp-chip-on-ink); }
   .hp-qname.is-on.is-me { box-shadow: 0 0 0 2px var(--hp-me-ring); }
 
+  /* v73: 지역 구분 블록 없이 날짜 순 단일 목록(.hp-list > .hp-row) */
   .hp-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .hp-block { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-  .hp-block-head { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 2px; }
-  .hp-region {
-    flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 8px;
-    font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2;
-  }
-  .hp-region.is-sudo { background: var(--hp-sudo-bg); color: var(--hp-sudo-ink); }
-  .hp-region.is-jibang { background: var(--hp-jibang-bg); color: var(--hp-jibang-ink); }
-  .hp-block-n { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 800; color: var(--hp-quiet); white-space: nowrap; }
-  .hp-block-rows { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .hp-row {
     display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 8px 10px 9px;
     border: 1.5px solid var(--hp-line); border-radius: 14px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
@@ -7011,15 +6999,13 @@
     margin: 0 2px 12px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--hp-chip-line); background: var(--hp-chip-bg);
     font-size: 16px; font-weight: 800; line-height: 1.4; color: var(--text); word-break: keep-all; overflow-wrap: anywhere;
   }
-  .hp-big-inner .hp-list, .hp-big-inner .hp-block { gap: 10px; }
+  .hp-big-inner .hp-list { gap: 10px; }
   .hp-row.is-big { padding: 11px 12px 12px; gap: 7px; border-radius: 16px; }
   .hp-row.is-big .hp-date { font-size: 17.5px; }
   .hp-row.is-big .hp-store { min-height: 36px; padding: 0 11px; font-size: 20px; border-radius: 10px; }
   .hp-row.is-big .hp-crew { gap: 5px; }
   .hp-row.is-big .hp-person { min-height: 38px; padding: 0 10px; font-size: 17.5px; border-radius: 10px; }
   .hp-row.is-big .hp-person.hp-lead { padding: 0 12px; font-size: 20px; }
-  .hp-block.is-big .hp-region { min-height: 34px; padding: 0 12px; font-size: 17px; }
-  .hp-block.is-big .hp-block-n { font-size: 14.5px; }
   .hp-big-inner .hp-checks { padding: 12px 14px 6px; }
   .hp-big-inner .hp-sec-title { font-size: 18.5px; }
   .hp-big-inner .hp-check-label { font-size: 16.5px; }
@@ -7052,10 +7038,7 @@
     #hpPrintSheet .hpp-upd { font-size: 11pt; font-weight: 800; color: #374151; white-space: nowrap; }
     #hpPrintSheet .hpp-notice { margin-top: 3mm; font-size: 11.5pt; font-weight: 700; color: #374151; line-height: 1.35; }
     #hpPrintSheet .hpp-block { margin-top: 6mm; break-inside: avoid; page-break-inside: avoid; }
-    #hpPrintSheet .hpp-block-head { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 2mm; }
-    #hpPrintSheet .hpp-region { font-size: 15pt; font-weight: 900; letter-spacing: -0.02em; }
     #hpPrintSheet .hpp-checks-title { font-size: 15pt; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 2mm; }
-    #hpPrintSheet .hpp-block-n { font-size: 10pt; font-weight: 700; color: #4B5563; }
     #hpPrintSheet table.hpp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     #hpPrintSheet table.hpp-table col.hpp-c-date { width: 21%; }
     #hpPrintSheet table.hpp-table col.hpp-c-store { width: 20%; }
@@ -7231,6 +7214,15 @@
 
   <section class="panel" id="panelHome" role="region" aria-label="전체 메뉴">
     <div class="home-grid">
+      <!-- v73 HPCLOSING: 홈플러스 폐점 일정 — 홈 타일 맨 앞(방문목표·동선 보고 바로 위) -->
+      <button class="home-tile home-tile-hpclosing" id="homeHpClosing" type="button" aria-label="홈플러스 폐점 일정 — 매장별 인원·확인 사항">
+        <span class="hp-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
+        <span class="hp-tile-txt">
+          <span class="hp-tile-title">홈플러스 폐점 일정</span>
+          <span class="hp-tile-sub" id="homeHpClosingSub">12/30~12/31 · 8개 매장</span>
+        </span>
+        <span class="hp-tile-go" aria-hidden="true">›</span>
+      </button>
       <button class="home-tile home-tile-goal" id="homeGoal" type="button">
         <span class="home-tile-top">
           <span class="home-tile-title">방문목표</span>
@@ -7266,15 +7258,6 @@
           <span class="home-tile-title">팀 일정</span>
           <span class="home-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></span>
         </span>
-      </button>
-      <!-- v72 HPCLOSING: 홈플러스 폐점 일정 — 독립 메뉴 타일 (팀 일정과 별도) -->
-      <button class="home-tile home-tile-hpclosing" id="homeHpClosing" type="button" aria-label="홈플러스 폐점 일정 — 매장별 인원·확인 사항">
-        <span class="hp-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
-        <span class="hp-tile-txt">
-          <span class="hp-tile-title">홈플러스 폐점 일정</span>
-          <span class="hp-tile-sub" id="homeHpClosingSub">12/30~12/31 · 8개 매장</span>
-        </span>
-        <span class="hp-tile-go" aria-hidden="true">›</span>
       </button>
       <button class="home-tile home-tile-codes" id="homeCodes" type="button">
         <span class="home-tile-top">
@@ -20517,16 +20500,16 @@
   var HP_CLOSING_DEFAULT = {
     title: '홈플러스 폐점 일정',
     notice: '홈플러스 단전으로 인한 긴급 폐점 일정 (변동 시 수시 업데이트)',
-    updatedAt: '2026-12-29 18:31',
+    updatedAt: '2026-12-29 21:35',
     rows: [
-      { date: '2026-12-30', dow: '수', store: '상봉H', region: '수도권', members: ['박희광', '윤상필', '이정은', '최동창'] },
-      { date: '2026-12-30', dow: '수', store: '의정부H', region: '수도권', members: ['조승현', '안상욱', '정승오', '백민지'] },
-      { date: '2026-12-30', dow: '수', store: '수원영통H', region: '수도권', members: ['양은진', '김형준', '조성재', '김태언'] },
-      { date: '2026-12-31', dow: '목', store: '금천H', region: '수도권', members: ['양은진', '김민', '김태언', '김성재'] },
-      { date: '2026-12-31', dow: '목', store: '북수원H', region: '수도권', members: ['박희광', '정장원', '권용범', '오정호'] },
-      { date: '2026-12-31', dow: '목', store: '수원영통H', region: '수도권', members: ['조승현', '김형준', '김희준', '정호영'] },
-      { date: '2026-12-30', dow: '수', store: '성서H', region: '지방권', members: ['문수익', '김진오', '정연우', 'AR'] },
-      { date: '2026-12-31', dow: '목', store: '울산H', region: '지방권', members: ['문수익', '김진오', '정연우', '-'] }
+      { date: '2026-12-30', dow: '수', store: '상봉H', members: ['조승현', '윤상필', '이정은', '최동창'] },
+      { date: '2026-12-30', dow: '수', store: '의정부H', members: ['박희광', '안상욱', '정승오', '백민지'] },
+      { date: '2026-12-30', dow: '수', store: '수원영통H', members: ['양은진', '정호영', '조성재', '김태언'] },
+      { date: '2026-12-30', dow: '수', store: '성서H', members: ['문수익', '김진오', '정연우', 'AR'] },
+      { date: '2026-12-31', dow: '목', store: '금천H', members: ['양은진', '김민', '민연우', '김성재'] },
+      { date: '2026-12-31', dow: '목', store: '북수원H', members: ['박희광', '정장원', '이시연', '오정호'] },
+      { date: '2026-12-31', dow: '목', store: '수원영통H', members: ['조승현', '김형준', '김희준', '권용범'] },
+      { date: '2026-12-31', dow: '목', store: '울산H', members: ['문수익', '김진오', '정연우', '-'] }
     ],
     checks: [
       { label: '카니발, 탑차이용해서 박스비품 이동 (지방권은 별도 이동)', status: '○' },
@@ -20535,7 +20518,6 @@
       { label: '매니저 안내 및 합의서 작성여부 확인', status: '확인중' }
     ]
   };
-  var HP_REGIONS = ['수도권', '지방권'];
 
   var hp = { data: null, scope: 'all', query: '', triedAt: 0, busy: false, backFocus: null, chipSig: '', quickSig: '' };
 
@@ -20571,7 +20553,6 @@
     var hh = String(m[4]); if (hh.length < 2) hh = '0' + hh;
     return Number(m[2]) + '/' + Number(m[3]) + ' ' + hh + ':' + m[5];
   }
-  function hpRegionOf(r) { return /지방/.test(String(r.region || '')) ? '지방권' : '수도권'; }
   function hpNormalize(j) {
     if (!j || typeof j !== 'object' || !Array.isArray(j.rows)) return null;
     var rows = [];
@@ -20580,7 +20561,7 @@
       var store = String(r.store == null ? '' : r.store).trim();
       var mem = Array.isArray(r.members) ? r.members.map(function (x) { return String(x == null ? '' : x).trim(); }).filter(function (x) { return x !== ''; }) : [];
       if (!store || !mem.length) return null;
-      rows.push({ date: String(r.date || ''), dow: String(r.dow || ''), store: store, region: String(r.region || '수도권'), members: mem });
+      rows.push({ date: String(r.date || ''), dow: String(r.dow || ''), store: store, members: mem });   /* v73: region 은 쓰지 않음(하위 호환으로 JSON 에 남아도 무시) */
     }
     if (!rows.length) return null;
     var checks = [];
@@ -20604,16 +20585,12 @@
     d.rows.forEach(function (r) { if (r.date && !seen[r.date]) { seen[r.date] = 1; dates.push(r.date); } });
     dates.sort();
     dates.forEach(function (dt) { out.push({ k: 'date:' + dt, label: hpDateLabel({ date: dt }) }); });
-    HP_REGIONS.forEach(function (reg) {
-      if (d.rows.some(function (r) { return hpRegionOf(r) === reg; })) out.push({ k: 'region:' + reg, label: reg });
-    });
     return out;
   }
   function hpMatch(r) {
     var s = hp.scope, me = hpMe();
     if (s === 'mine') { if (!me || r.members.indexOf(me) < 0) return false; }
     else if (s.indexOf('date:') === 0) { if (String(r.date) !== s.slice(5)) return false; }
-    else if (s.indexOf('region:') === 0) { if (hpRegionOf(r) !== s.slice(7)) return false; }
     var q = hp.query.trim().toLowerCase();
     if (q && !r.members.some(function (n) { return n.toLowerCase().indexOf(q) >= 0; })) return false;
     return true;
@@ -20638,20 +20615,15 @@
     card.appendChild(crew);
     return card;
   }
-  function hpBuildBlocks(container, rows, big) {
-    HP_REGIONS.forEach(function (reg) {
-      var rs = rows.filter(function (r) { return hpRegionOf(r) === reg; });
-      if (!rs.length) return;
-      var blk = hpEl('div', 'hp-block' + (big ? ' is-big' : ''));
-      var hd = hpEl('div', 'hp-block-head');
-      hd.appendChild(hpEl('span', 'hp-region ' + (reg === '지방권' ? 'is-jibang' : 'is-sudo'), reg));
-      hd.appendChild(hpEl('span', 'hp-block-n', rs.length + '개 매장'));
-      blk.appendChild(hd);
-      var box = hpEl('div', 'hp-block-rows');
-      rs.forEach(function (r) { box.appendChild(hpRowEl(r, big)); });
-      blk.appendChild(box);
-      container.appendChild(blk);
+  function hpSorted(rows) {
+    /* v73: 날짜 순 단일 목록 — 같은 날짜끼리는 데이터 순서 그대로(안정 정렬) */
+    return rows.slice().sort(function (a, b) {
+      var da = String(a.date || ''), db = String(b.date || '');
+      return da < db ? -1 : da > db ? 1 : 0;
     });
+  }
+  function hpAppendRows(container, rows, big) {
+    rows.forEach(function (r) { container.appendChild(hpRowEl(r, big)); });
   }
   function hpChecksEl(checks) {
     var wrap = hpEl('section', 'hp-checks');
@@ -20730,9 +20702,9 @@
     hpRenderQuick();
     var list = hp$('hpList');
     if (list) {
-      var rows = d.rows.filter(hpMatch);
+      var rows = hpSorted(d.rows.filter(hpMatch));
       list.textContent = '';
-      hpBuildBlocks(list, rows, false);
+      hpAppendRows(list, rows, false);
       var empty = hp$('hpEmpty'); if (empty) empty.hidden = rows.length > 0;
       if (hp$('hpCount')) hp$('hpCount').textContent = rows.length + '개 매장';
     }
@@ -20749,7 +20721,9 @@
     body.textContent = '';
     var inner = hpEl('div', 'hp-big-inner');
     if (d.notice) inner.appendChild(hpEl('div', 'hp-big-notice', d.notice));
-    hpBuildBlocks(inner, d.rows, true);
+    var blist = hpEl('div', 'hp-list');
+    hpAppendRows(blist, hpSorted(d.rows), true);
+    inner.appendChild(blist);
     if (d.checks.length) inner.appendChild(hpChecksEl(d.checks));
     if (d.updatedAt) inner.appendChild(hpEl('div', 'hp-foot', '마지막 업데이트 ' + hpUpdLabel(d.updatedAt)));
     body.appendChild(inner);
@@ -20763,41 +20737,34 @@
     if (d.updatedAt) head.appendChild(hpEl('div', 'hpp-upd', '업데이트 ' + hpUpdLabel(d.updatedAt)));
     root.appendChild(head);
     if (d.notice) root.appendChild(hpEl('div', 'hpp-notice', d.notice));
-    HP_REGIONS.forEach(function (reg) {
-      var rs = d.rows.filter(function (r) { return hpRegionOf(r) === reg; });
-      if (!rs.length) return;
-      var blk = hpEl('div', 'hpp-block');
-      var bh = hpEl('div', 'hpp-block-head');
-      bh.appendChild(hpEl('span', 'hpp-region', reg));
-      bh.appendChild(hpEl('span', 'hpp-block-n', rs.length + '개 매장'));
-      blk.appendChild(bh);
-      var tbl = hpEl('table', 'hpp-table');
-      var cg = hpEl('colgroup');
-      cg.appendChild(hpEl('col', 'hpp-c-date'));
-      cg.appendChild(hpEl('col', 'hpp-c-store'));
-      cg.appendChild(hpEl('col', 'hpp-c-crew'));
-      tbl.appendChild(cg);
-      var thead = hpEl('thead'), trh = hpEl('tr');
-      ['날짜', '매장', '인원'].forEach(function (t) { trh.appendChild(hpEl('th', null, t)); });
-      thead.appendChild(trh); tbl.appendChild(thead);
-      var tb = hpEl('tbody');
-      rs.forEach(function (r) {
-        var tr = hpEl('tr');
-        tr.appendChild(hpEl('td', 'hpp-date', hpDateLabel(r)));
-        tr.appendChild(hpEl('td', 'hpp-store', r.store));
-        var tc = hpEl('td', 'hpp-crew');
-        tc.appendChild(hpEl('span', 'hpp-lead', r.members[0]));
-        if (r.members.length > 1) {
-          tc.appendChild(document.createTextNode(' / '));
-          tc.appendChild(hpEl('span', 'hpp-rest', r.members.slice(1).join(', ')));
-        }
-        tr.appendChild(tc);
-        tb.appendChild(tr);
-      });
-      tbl.appendChild(tb);
-      blk.appendChild(tbl);
-      root.appendChild(blk);
+    /* v73: 지역 구분 표 2개 → 날짜 순 표 1개(날짜 | 매장 | 인원) */
+    var blk = hpEl('div', 'hpp-block');
+    var tbl = hpEl('table', 'hpp-table');
+    var cg = hpEl('colgroup');
+    cg.appendChild(hpEl('col', 'hpp-c-date'));
+    cg.appendChild(hpEl('col', 'hpp-c-store'));
+    cg.appendChild(hpEl('col', 'hpp-c-crew'));
+    tbl.appendChild(cg);
+    var thead = hpEl('thead'), trh = hpEl('tr');
+    ['날짜', '매장', '인원'].forEach(function (t) { trh.appendChild(hpEl('th', null, t)); });
+    thead.appendChild(trh); tbl.appendChild(thead);
+    var tb = hpEl('tbody');
+    hpSorted(d.rows).forEach(function (r) {
+      var tr = hpEl('tr');
+      tr.appendChild(hpEl('td', 'hpp-date', hpDateLabel(r)));
+      tr.appendChild(hpEl('td', 'hpp-store', r.store));
+      var tc = hpEl('td', 'hpp-crew');
+      tc.appendChild(hpEl('span', 'hpp-lead', r.members[0]));
+      if (r.members.length > 1) {
+        tc.appendChild(document.createTextNode(' / '));
+        tc.appendChild(hpEl('span', 'hpp-rest', r.members.slice(1).join(', ')));
+      }
+      tr.appendChild(tc);
+      tb.appendChild(tr);
     });
+    tbl.appendChild(tb);
+    blk.appendChild(tbl);
+    root.appendChild(blk);
     if (d.checks.length) {
       var cblk = hpEl('div', 'hpp-block hpp-checks');
       cblk.appendChild(hpEl('div', 'hpp-checks-title', '확인 사항'));
@@ -20832,15 +20799,10 @@
     if (d.notice) out.push(d.notice);
     if (d.updatedAt) out.push('업데이트 ' + hpUpdLabel(d.updatedAt));
     out.push('');
-    HP_REGIONS.forEach(function (reg) {
-      var rs = d.rows.filter(function (r) { return hpRegionOf(r) === reg; });
-      if (!rs.length) return;
-      out.push('[' + reg + ']');
-      rs.forEach(function (r) {
-        out.push(hpDateLabel(r) + ' ' + r.store + ' — ' + r.members[0] + (r.members.length > 1 ? ' / ' + r.members.slice(1).join(', ') : ''));
-      });
-      out.push('');
+    hpSorted(d.rows).forEach(function (r) {
+      out.push(hpDateLabel(r) + ' ' + r.store + ' — ' + r.members[0] + (r.members.length > 1 ? ' / ' + r.members.slice(1).join(', ') : ''));
     });
+    out.push('');
     if (d.checks.length) {
       out.push('[확인 사항]');
       d.checks.forEach(function (c, i) { out.push((i + 1) + '. ' + c.label + ' — ' + c.status); });
