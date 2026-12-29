@@ -7000,31 +7000,42 @@
   /* v73: 지역 구분 블록 없이 날짜 순 단일 목록(.hp-list > .hp-row) */
   /* v77 HP_COMPACT: 카드 간격 8→2 — 390×844 한 화면에 8개 매장 전부 보이게 */
   /* v78 HP_SOFT: 카드 간격은 v77처럼 2px 유지 · 카드 배경(--hp-card #1C2942)이 바깥 배경(#0F172A)보다 확실히 밝은 서피스 · 1.5px 또렷한 테두리(#475569) · 날짜별 미세 톤 차이(hp-day-2) */
-  .hp-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  /* v77 HP_COMPACT: 카드 위/아래 패딩 6/7→3/3 · 1행·2행 사이 gap 4→2 (배지·글자 크기는 그대로) */
+  /* v79 HP_UNIFORM: 8개 매장 카드 높이·폭·정렬 칼같이 균일
+     · 카드 높이 66px 고정(8장 모두 동일 · border-box) · 매장명 배지 92px 고정 폭 + 가운데 정렬 + nowrap
+     · 1행(날짜|매장명|매장 재고|난이도) flex-wrap: nowrap + white-space: nowrap — 360px·좁은 화면에서도 절대 줄바꿈 없음
+     · 매장 재고 칸은 남는 폭을 꽉 채워 [매장 재고 …] 왼쪽 시작 · [배지] 오른쪽 끝 정렬 → 모든 행의 매장명 끝선·매장 재고 시작선 일직선
+     · 2행 이름 칩은 4칸 균등 그리드(26px 고정) · 박희광 강조 테두리도 다른 카드와 같은 두께(1.5px)라 카드 높이 불변
+     · 시스템 글꼴 확대(WebView text zoom)는 --hp-z 로 글자 크기만 정확히 되돌려 카드 크기를 평소와 똑같이 유지 */
+  .hp-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; --hp-row-h: 66px; --hp-store-w: 92px; --hp-top-h: 30px; --hp-crew-h: 26px; }
+  /* v77 HP_COMPACT: 카드 위/아래 패딩 6/7→3/3 · 1행·2행 사이 gap 4→2 (배지·글자 크기는 그대로) — v79 HP_UNIFORM: 위/아래 패딩 2px · 높이 66px 고정 */
   .hp-row {
-    display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 3px 9px;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 2px 9px;
+    height: var(--hp-row-h); box-sizing: border-box;
     border: 1.5px solid var(--hp-row-line); border-radius: 13px; background: var(--hp-card); box-shadow: var(--b3-tile-shadow);
   }
   .hp-row.hp-day-2 { background: var(--hp-card-2); }
-  .hp-row.is-mine { border: 2px solid var(--hp-me-row-line); background: var(--hp-me-row-bg); }
-  .hp-row-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-width: 0; }
-  .hp-date { flex: none; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: var(--hp-date); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* v79 HP_UNIFORM: 박희광 카드 테두리 2px→1.5px(색만 앰버) — 다른 카드보다 1px 커지지 않게 같은 두께 */
+  .hp-row.is-mine { border: 1.5px solid var(--hp-me-row-line); background: var(--hp-me-row-bg); }
+  .hp-row-top { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 7px; height: var(--hp-top-h); min-width: 0; white-space: nowrap; }
+  .hp-date { flex: none; font-size: calc(15px * var(--hp-z, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: var(--hp-date); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hp-store {
-    flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 9px; border-radius: 9px;
+    flex: 0 0 var(--hp-store-w); width: var(--hp-store-w); box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 28px; padding: 0 4px; border-radius: 9px;
     background: var(--hp-store-bg); color: var(--hp-store-ink); box-shadow: inset 0 0 0 1px var(--hp-store-line);
-    font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
+    font-size: calc(16px * var(--hp-z, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
   }
   /* v75: '매장 재고' 문구 + 수량 강조 · 🔥 헬 / 🍯 꿀 배지 확대 — 매장명 바로 옆(오른쪽 정렬). stock 이 없으면 요소를 아예 그리지 않는다. */
-  .hp-stock { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; margin-left: auto; white-space: nowrap; }
+  /* v79 HP_UNIFORM: 매장 배지 뒤 남는 폭 전체를 쓰는 고정 칸 — [매장 재고 …] 왼쪽 시작 · [배지] 오른쪽 끝 정렬 */
+  .hp-stock { flex: 1 1 auto; display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; margin-left: 0; white-space: nowrap; height: 30px; }
   .hp-stock-qty { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; }
-  .hp-stock-cap { font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--hp-quiet); white-space: nowrap; }
-  .hp-stock-num { font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; color: var(--hp-stock-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hp-stock-cap { font-size: calc(11.5px * var(--hp-z, 1)); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--hp-quiet); white-space: nowrap; }
+  .hp-stock-num { font-size: calc(15.5px * var(--hp-z, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; color: var(--hp-stock-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hp-badge {
     flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 30px; padding: 0 9px; border-radius: 999px;
-    font-size: 15px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; white-space: nowrap;
+    font-size: calc(15px * var(--hp-z, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1; white-space: nowrap;
   }
-  .hp-badge-ico { font-size: 18px; line-height: 1; }
+  .hp-badge-ico { font-size: calc(18px * var(--hp-z, 1)); line-height: 1; }
   .hp-badge-txt { line-height: 1; }
   .hp-badge.is-hell { background: var(--hp-hell-bg); color: var(--hp-hell-ink); box-shadow: inset 0 0 0 1.5px var(--hp-hell-line); }
   .hp-badge.is-honey { background: var(--hp-honey-bg); color: var(--hp-honey-ink); box-shadow: inset 0 0 0 1.5px var(--hp-honey-line); }
@@ -7033,21 +7044,23 @@
     /* v78 HP_SOFT: 360px — '📥 표 저장(PNG)' 가 길어져도 제목이 잘리지 않게 헤더만 조금 조인다 */
     .hp-head { gap: 5px; }
     .hp-img-btn { padding: 0 6px; font-size: 12px; }
+    .hp-list { --hp-store-w: 90px; }   /* v79 HP_UNIFORM: 360px 에서도 수원영통H 가 한 줄로 넉넉히 들어가는 고정 폭 */
     .hp-row { padding-left: 8px; padding-right: 8px; }
-    .hp-row-top { gap: 4px 6px; }
-    .hp-store { padding: 0 8px; }
+    .hp-row-top { column-gap: 6px; }
+    .hp-store { padding: 0 4px; }
     .hp-stock { gap: 5px; }
-    .hp-stock-cap { font-size: 11px; }
+    .hp-stock-cap { font-size: calc(11px * var(--hp-z, 1)); }
     .hp-badge { padding: 0 8px; gap: 2px; }
   }
-  .hp-crew { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
-  /* v77 HP_COMPACT: 이름 칩 높이 30→26 (글자 크기·좌우 패딩 그대로) */
+  /* v79 HP_UNIFORM: 2행 이름 칩 4칸 균등 그리드 — 높이 26px 고정 · 간격 4px 균일 · 가운데 정렬 */
+  .hp-crew { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 4px; height: var(--hp-crew-h); min-width: 0; }
+  /* v77 HP_COMPACT: 이름 칩 높이 30→26 (글자 크기·좌우 패딩 그대로) — v79 HP_UNIFORM: 4칸 균등 폭 · 높이 26px 고정 · border-box */
   .hp-person {
-    display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center; height: var(--hp-crew-h); min-height: var(--hp-crew-h); min-width: 0; padding: 0 4px; box-sizing: border-box; overflow: hidden;
     border: 1.5px solid var(--hp-name-line); border-radius: 9px; background: var(--hp-name-bg); color: var(--hp-name-ink);
-    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
+    font-size: calc(15px * var(--hp-z, 1)); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
   }
-  .hp-person.hp-lead { padding: 0 10px; border-color: var(--hp-lead-line); background: var(--hp-lead-bg); color: var(--hp-lead-ink); font-size: 16.5px; font-weight: 900; }   /* v78 HP_SOFT: 핫핑크 채움 → 소프트 블루 틴트 */
+  .hp-person.hp-lead { padding: 0 6px; border-color: var(--hp-lead-line); background: var(--hp-lead-bg); color: var(--hp-lead-ink); font-size: calc(16.5px * var(--hp-z, 1)); font-weight: 900; }   /* v78 HP_SOFT: 핫핑크 채움 → 소프트 블루 틴트 */
   .hp-person.is-me { border-color: var(--hp-me-line); background: var(--hp-me-bg); color: var(--hp-me-ink); box-shadow: inset 0 0 0 1px var(--hp-me-line); }
   .hp-person.hp-lead.is-me { box-shadow: 0 0 0 2px var(--hp-me-ring); }
   .hp-person.is-blank { border-style: dashed; background: transparent; color: var(--hp-quiet); font-weight: 700; }
@@ -20740,8 +20753,20 @@
     /* v76 HP_URGENT: 부제 끝에 '탭해서 확인' 안내 추가 */
     el.textContent = (range ? range + ' · ' : '') + d.rows.length + '개 매장 · 탭해서 확인';
   }
+  /* v79 HP_UNIFORM: 안드로이드 피클 앱 '큰 글씨'(WebView text zoom)만큼 HP 카드 글자 크기를 정확히 되돌린다.
+     fsProbe(14px) 의 계산된 글자 크기가 14보다 크면 그 배율의 역수를 --hp-z 로 넣어,
+     카드 안 글자가 zoom 전과 똑같은 크기로 그려져 8개 카드 높이·폭이 평소와 똑같이 유지된다. */
+  function hpSyncZoom() {
+    try {
+      var pEl = document.getElementById('fsProbe');
+      var px = pEl ? parseFloat(getComputedStyle(pEl).fontSize) : 14;
+      var inv = (isFinite(px) && px > 14.2) ? (14 / px) : 1;
+      document.documentElement.style.setProperty('--hp-z', String(Math.round(inv * 1000) / 1000));
+    } catch (e) {}
+  }
   function hpRender() {
     var d = hp.data; if (!d) return;
+    hpSyncZoom();
     if (hp.scope === 'mine' && !hpMe()) hp.scope = 'all';
     if (hp$('hpTitle')) hp$('hpTitle').textContent = d.title;
     if (hp$('hpUpdated')) hp$('hpUpdated').textContent = d.updatedAt ? hpUpdLabel(d.updatedAt) : '';
