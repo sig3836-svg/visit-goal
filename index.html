@@ -3572,6 +3572,20 @@
   .qf-mc-period label { display: block; min-width: 0; }
   .qf-mc-period .qf-input { padding: 0 4px 0 9px; font-size: 15px; }
   .qf-mc-tilde { font-size: 16px; font-weight: 800; color: var(--quiet); }
+  /* v81 MC_TERM: 5. 계약 기간 — [3개월|6개월|1년|2년] 한 줄 4칸 균등 · 기존 .qf-opt 소프트 틴트/테두리 그대로 */
+  .qf-mc-terms { margin: 0 0 8px; }
+  /* v81 MC_STORE_DD: 1. 매장명 — 담당 SV·매장 드롭다운 (라벨 왼쪽 · 셀렉트 오른쪽 한 줄씩) */
+  .qf-mc-dd { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; min-width: 0; }
+  .qf-mc-dd-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 6px; min-width: 0; }
+  .qf-mc-dd-cap { display: block; font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; white-space: nowrap; line-height: 1.1; }
+  .qf-mc-dd-selwrap { position: relative; display: block; min-width: 0; }
+  .qf-mc-dd-sel { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding: 0 26px 0 10px; font-size: 14px; font-weight: 800; text-overflow: ellipsis; cursor: pointer; }
+  .qf-mc-dd-arrow { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 12px; font-weight: 800; color: var(--text); line-height: 1; }
+  /* v81 MC_WHEN: 14. 비고 — 계약 체결 날짜·시간 나란히 */
+  .qf-mc-when { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 6px; margin: 0 0 7px; min-width: 0; }
+  .qf-mc-when label { display: block; min-width: 0; }
+  .qf-mc-when .qf-mc-when-cap { display: block; margin: 0 2px 3px; font-size: 11.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; line-height: 1.1; }
+  .qf-mc-when .qf-input { padding: 0 4px 0 9px; font-size: 15px; }
   .qf-mc-stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; align-items: stretch; min-width: 0; }
   .qf-mc-step {
     display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 0;
@@ -3922,6 +3936,15 @@
   html.compact-mode .qf-mc-period { gap: 4px; }
   html.compact-mode .qf-mc-period .qf-input { padding: 0 2px 0 7px; font-size: 13px; }
   html.compact-mode .qf-mc-tilde { font-size: 14px; }
+  html.compact-mode .qf-mc-terms { margin: 0 0 6px; }
+  html.compact-mode .qf-mc-dd { gap: 4px; margin: 0 0 6px; }
+  html.compact-mode .qf-mc-dd-row { grid-template-columns: 50px minmax(0, 1fr); gap: 4px; }
+  html.compact-mode .qf-mc-dd-cap { font-size: 10.5px; }
+  html.compact-mode .qf-mc-dd-sel { padding: 0 22px 0 7px; font-size: 13px; height: 38px; border-radius: 10px; }
+  html.compact-mode .qf-mc-dd-arrow { right: 7px; font-size: 11px; }
+  html.compact-mode .qf-mc-when { gap: 4px; margin: 0 0 5px; }
+  html.compact-mode .qf-mc-when .qf-mc-when-cap { margin: 0 2px 2px; font-size: 10.5px; }
+  html.compact-mode .qf-mc-when .qf-input { padding: 0 2px 0 7px; font-size: 13px; }
   html.compact-mode .qf-mc-stepper { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 5px; }
   html.compact-mode .qf-mc-step { min-height: 40px; border-radius: 10px; font-size: 20px; }
   html.compact-mode .qf-mc-fee { min-height: 40px; border-radius: 10px; padding: 0 6px; }
@@ -7868,6 +7891,7 @@
     </div>
   </section>
 
+  <!-- v81 MC_TERM·MC_WHEN: 매니저 계약 — 5. 계약 기간 빠른 선택(3개월·6개월·1년·2년 → 종료일 자동) · 14. 비고 체결 날짜·시간 → '26년 12월 31일 14시 본사에서 계약' 자동 입력 -->
   <section class="panel" id="panelContract" role="region" aria-label="매니저 계약" hidden>
     <div class="mcp-top" id="mcpTop">
       <button class="mcp-top-head" id="mcpTopToggle" type="button" aria-expanded="false" aria-controls="mcpTopText">
@@ -7889,9 +7913,31 @@
             <div class="qf-mc-head">
               <span class="qf-mc-num">1.</span>
               <span class="qf-mc-title">매장명</span>
-              <span class="qf-mc-hint">내 담당 매장을 눌러 선택 · 직접 입력 가능</span>
+              <span class="qf-mc-hint">담당 SV·매장을 고르거나 직접 입력</span>
             </div>
-            <div id="qfMcStoreSlot"></div>
+            <div id="qfMcStoreSlot">
+              <!-- v81 MC_STORE_DD: 1. 매장명 — 담당 SV·매장 드롭다운 (고르면 1. 매장명 + 10. 담당SV 자동 입력 · 아래 '매장 선택' 칩·직접 입력은 그대로) -->
+              <div class="qf-mc-dd" id="qfMcDd" role="group" aria-label="담당 SV·매장 빠른 선택">
+                <div class="qf-mc-dd-row">
+                  <label class="qf-mc-dd-cap" for="qfMcSvSel">담당 SV</label>
+                  <span class="qf-mc-dd-selwrap">
+                    <select class="qf-input qf-mc-dd-sel" id="qfMcSvSel" aria-label="담당 SV 선택">
+                      <option value="">담당 선택 (전체)</option>
+                    </select>
+                    <span class="qf-mc-dd-arrow" aria-hidden="true">▾</span>
+                  </span>
+                </div>
+                <div class="qf-mc-dd-row">
+                  <label class="qf-mc-dd-cap" for="qfMcStoreSel">매장명</label>
+                  <span class="qf-mc-dd-selwrap">
+                    <select class="qf-input qf-mc-dd-sel" id="qfMcStoreSel" aria-label="매장 선택">
+                      <option value="">매장 선택</option>
+                    </select>
+                    <span class="qf-mc-dd-arrow" aria-hidden="true">▾</span>
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="qf-mc-pair">
             <div class="qf-mc-item" id="qfMcNameItem">
@@ -7945,7 +7991,13 @@
             <div class="qf-mc-head">
               <span class="qf-mc-num">5.</span>
               <span class="qf-mc-title">계약 기간</span>
-              <span class="qf-mc-hint">시작일 ~ 종료일</span>
+              <span class="qf-mc-hint">시작일만 고르면 종료일 자동 · 직접 수정 가능</span>
+            </div>
+            <div class="qf-opts qf-mc-terms" data-cols="4" id="qfMcTerms" role="group" aria-label="계약 기간 빠른 선택">
+              <button class="qf-opt" type="button" data-mc-term="3" aria-pressed="false">3개월</button>
+              <button class="qf-opt" type="button" data-mc-term="6" aria-pressed="false">6개월</button>
+              <button class="qf-opt" type="button" data-mc-term="12" aria-pressed="true">1년</button>
+              <button class="qf-opt" type="button" data-mc-term="24" aria-pressed="false">2년</button>
             </div>
             <div class="qf-mc-period" role="group" aria-label="계약 기간">
               <label for="qfMcStart">
@@ -8050,6 +8102,17 @@
             <div class="qf-mc-head">
               <span class="qf-mc-num">14.</span>
               <span class="qf-mc-title">비고</span>
+              <span class="qf-mc-hint">날짜·시간을 고르면 자동 입력</span>
+            </div>
+            <div class="qf-mc-when" role="group" aria-label="계약 체결 일시">
+              <label for="qfMcSignDate">
+                <span class="qf-mc-when-cap">계약 체결 날짜</span>
+                <input class="qf-input qf-date f-date" id="qfMcSignDate" type="date" autocomplete="off" aria-label="계약 체결 날짜">
+              </label>
+              <label for="qfMcSignTime">
+                <span class="qf-mc-when-cap">시간</span>
+                <input class="qf-input qf-date f-date" id="qfMcSignTime" type="time" autocomplete="off" aria-label="계약 체결 시간">
+              </label>
             </div>
             <label class="qf-field" for="qfMcMemo">
               <input class="qf-input" id="qfMcMemo" type="text" maxlength="80" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="계약 체결일시·장소 등" aria-label="비고">
@@ -14383,7 +14446,8 @@
     quickName: 'vg_qp_name',       // 자주 쓰는 문구 탭: 매니저 이름 (택배 변경 전용)
     svName: 'vg_sv_name',         // 자주 쓰는 문구 탭: 매니저 계약 — 담당 SV 이름 (한 번 입력하면 기억, v20)
     carVehicle: 'vg_car_vehicle', // v38: 법인차량 — 최근 사용차량 (빠른 선택·직접 입력 자동 기억)
-    carUser: 'vg_car_user'        // v38: 법인차량 — 최근 사용자명 자동 기억
+    carUser: 'vg_car_user',       // v38: 법인차량 — 최근 사용자명 자동 기억
+    mcTerm: 'vg_mc_term'          // v81: 매니저 계약 — 마지막 선택한 계약 기간(개월: 3·6·12·24 · 0=종료일 직접 수정)
   };
 
   // Saved values live in localStorage: in the Pickle mini-app that is its saved state
@@ -16422,6 +16486,11 @@
   var QP_PHONE_DEFAULT = '010-';
   // v39: 법인차량 — 사용자명 SV 6명 빠른 선택 · 사용시간 30분 단위 드롭다운(종료 기본 '미정')
   var QP_CAR_SV = ['박희광', '양은진', '정연우', '문수익', '김진오', '조승현'];
+  // v81 MC_STORE_DD: 담당 SV → 담당 매장(101곳) — 검증된 목록 그대로
+  //   ① 5명 SV 담당 등록 목록 2026-12-23 (work/sv_store_texts.json 76곳 + work/sv_final_2026-12-23.json 조승현 19곳 = 95곳)
+  //   ② 앱 안 VG_HOLIDAY_INLINE.stores owner(83곳 · 겹치는 매장 담당 100% 일치)에서 빠진 박희광 6곳 추가
+  //   ※ 기기에 등록된 내 매장(state.stores) 중 위 목록에 없는 매장은 '기타 · 담당 미지정'으로 따로 붙인다(담당 임의 배정 안 함)
+  var QP_MC_SV_STORES = {"박희광":["024호점(강동홈플러스점)","049호점(의정부홈플러스점)","054호점(방학홈플러스점)","062호점(중계롯데마트점)","084호점(진접이마트점)","138호점(포천이마트점)"],"양은진":["014호점(광명스타필드마켓점)","015호점(수원영통홈플러스점)","019호점(금천홈플러스점)","028호점(북수원홈플러스점)","032호점(평촌홈플러스점)","034호점(다산이마트점)","037호점(고잔이마트점)","058호점(이천롯데마트점)","066호점(성담스퀘어점)","077호점(상봉홈플러스점)","081호점(화성봉담이마트점)","082호점(안산롯데마트점)","094호점(AK&광명점)","100호점(AK몰수원점)","108호점(구리돌다리점)","119호점(시흥배곧롯데마트점)","123호점(시흥롯데마트점)","124호점(왕십리이마트점)","134호점(수원로데오점)","146호점(시화홈플러스점)","147호점(의왕롯데마트점)","153호점(오산홈플러스점)"],"정연우":["004호점(부산연제이마트점)","021호점(목포남악롯데마트점)","036호점(목포맥스롯데마트점)","046호점(진주이마트점)","047호점(부산대역점)","050호점(진주롯데마트점)","059호점(애플아울렛점)","068호점(부산사상롯데마트점)","071호점(양산이마트점)","072호점(동래롯데마트점)","085호점(창원홈플러스점)","091호점(아시아드홈플러스점)","104호점(부산금정이마트점)","110호점(양덕롯데마트점)","116호점(부산화명롯데마트점)","118호점(창원이마트점)","120호점(마산롯데마트점)","128호점(광복롯데마트점)","149호점(해운대이마트점)"],"문수익":["002호점(동구미이마트점)","011호점(구미역사점)","018호점(세종홈플러스점)","025호점(울산롯데마트점)","026호점(당진롯데마트점)","027호점(구미원평점)","038호점(익산롯데마트점)","042호점(서산롯데마트점)","045호점(군산롯데마트점)","065호점(서귀포홈플러스점)","067호점(구미롯데마트점)","070호점(대덕롯데마트점)","097호점(구미홈플러스점)","112호점(청주이마트점)","121호점(서산이마트점)","131호점(울산홈플러스점)","133호점(서청주롯데마트점)","136호점(서대전롯데마트점)"],"김진오":["008호점(칠성이마트점)","013호점(월배이마트점)","033호점(대구율하롯데마트점)","040호점(대구역사점)","041호점(김천롯데마트점)","043호점(천안성정롯데마트점)","057호점(김천이마트점)","061호점(반야월이마트점)","083호점(대구수성롯데슈퍼점)","086호점(충주롯데마트점)","102호점(칠곡홈플러스점)","107호점(천안터미널이마트점)","114호점(안동이마트점)","122호점(천안영풍문고점)","143호점(성서홈플러스점)","148호점(상주이마트점)","155호점(제천이마트점)"],"조승현":["007호점(인하홈플러스점)","016호점(청라홈플러스점)","030호점(AK&홍대점)","035호점(김포공항롯데마트점)","048호점(인천계양롯데마트점)","052호점(화정이마트점)","056호점(대화역사점)","060호점(은평이마트점)","073호점(인천계양이마트점)","079호점(김포한강롯데마트점)","089호점(화곡역점)","092호점(동해이마트점)","095호점(춘천롯데마트점)","099호점(강서NC점)","106호점(강서홈플러스점)","113호점(인천교보문고점)","142호점(인천삼산롯데마트점)","145호점(인천연수이마트점)","152호점(월드컵홈플러스점)"]};
   // 시작·종료 → '13:00 ~'(종료 미정) 또는 '13:00 ~ 18:00'. 시작이 비면 빈칸.
   function qpCarTimeCompose(start, end) {
     var s = String(start == null ? '' : start).trim();
@@ -16440,7 +16509,8 @@
   var QP_MC_EMAIL_DOMAIN_DEFAULT = 'naver.com';
   var mcp = { name: '', phone: QP_MC_PHONE_DEFAULT, emailId: '', emailDomain: QP_MC_EMAIL_DOMAIN_DEFAULT, emailCustom: '',
               start: '', end: '', fee: QP_MC_FEE_DEFAULT, cost: 1,
-              source: '', training: '', sv: '', kind: '', deposit: '', medium: '', memo: '', pos: '' };
+              source: '', training: '', sv: '', kind: '', deposit: '', medium: '', memo: '', pos: '',
+              term: 12, signDate: '', signTime: '', ddSv: '', ddListSv: null, ddBuilt: false };   /* v81 MC_TERM·MC_WHEN·MC_STORE_DD */
   var mcpSvTimer = null;
   var spSub = 'phrase';
 
@@ -16487,6 +16557,11 @@
     qp.phone = (p == null || p === '') ? QP_PHONE_DEFAULT : (qpPhoneFormat(String(p)) || QP_PHONE_DEFAULT);
     qp.name = n == null ? '' : String(n).replace(/\s+/g, ' ').trim().slice(0, 20);
     mcp.sv = sv == null ? '' : String(sv).replace(/\s+/g, ' ').trim().slice(0, 20);
+    // v81: 계약 기간 빠른 선택 — 저장된 선택(3·6·12·24개월 · 0=직접 수정) 복원 · 없으면 기본 1년(12)
+    var mt = storageGet(NK.mcTerm);
+    if (mt == null || mt === '') mcp.term = 12;
+    else if (mt === '0') mcp.term = 0;
+    else mcp.term = (['3', '6', '12', '24'].indexOf(String(mt)) !== -1) ? parseInt(mt, 10) : 12;
     // v38: 법인차량 — 최근 사용차량·사용자명 자동 기억 (목적·시간은 기억하지 않음)
     var cv = storageGet(NK.carVehicle);
     var cu = storageGet(NK.carUser);
@@ -16497,7 +16572,7 @@
     qp.date = qpTodayIso();
     qp.loaded = true;
   }
-  function qpReload() { qp.loaded = false; qpLoad(); }
+  function qpReload() { qp.loaded = false; qpLoad(); mcStoreMasterCache = null; mcp.ddListSv = null; }
   function qpTplSave() { storageSet(NK.quickTpl, qp.tpl); }
   function qpSaveSoon() {
     if (qp.timer) clearTimeout(qp.timer);
@@ -16562,6 +16637,138 @@
     var a = qpMcDotDate(mcp.start), b = qpMcDotDate(mcp.end);
     if (a && b) return a + ' ~ ' + b;
     return a || b || '';
+  }
+  // v81 MC_TERM: 계약 기간 빠른 선택 — 시작일이 속한 달을 1개월 차로 세어 N번째 달의 마지막 날을 종료일로 계산
+  //   예) 2026-12-20 + 3개월(3) → 2027-02-28 · + 1년(12) → 2027-11-30 · 2027-12-15 + 3 → 2028-02-29
+  function qpMcLastDayOfMonth(y, mIdx) {
+    var d = new Date(y, mIdx + 1, 0);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function qpMcTermEnd(startIso, months) {
+    var m = String(startIso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m || !months) return '';
+    return qpMcLastDayOfMonth(parseInt(m[1], 10), (parseInt(m[2], 10) - 1) + (months - 1));
+  }
+  // v81 MC_WHEN: 계약 체결 날짜·시간 → '26년 12월 31일 14시 30분 본사에서 계약' (2026-12-31 14:00 → '26년 12월 31일 14시 본사에서 계약')
+  function qpMcSignMemo() {
+    var dm = String(mcp.signDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!dm) return '';
+    var s = dm[1].slice(-2) + '년 ' + parseInt(dm[2], 10) + '월 ' + parseInt(dm[3], 10) + '일';
+    var tm = String(mcp.signTime || '').match(/^(\d{1,2}):(\d{2})/);
+    if (tm) {
+      var h = parseInt(tm[1], 10), mi = parseInt(tm[2], 10);
+      s += ' ' + h + '시' + (mi ? ' ' + mi + '분' : '');
+    }
+    return s + ' 본사에서 계약';
+  }
+  function qpMcTermSync() {
+    Array.prototype.forEach.call(document.querySelectorAll('#qfMcTerms .qf-opt[data-mc-term]'), function (b) {
+      var on = mcp.term > 0 && parseInt(b.getAttribute('data-mc-term'), 10) === mcp.term;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  // v81 MC_STORE_DD: 담당 SV → 매장 드롭다운
+  function qpMcStoreReadable(full, fallback) {
+    var m = String(full || '').match(/^(\d+)호점\s*\((.+)\)$/);
+    return m ? (m[1] + '호 ' + m[2]) : String(fallback || full || '');
+  }
+  var mcStoreMasterCache = null;
+  function qpMcStoreMaster() {
+    var map = {}, order = [];
+    function add(full, short, name, owner) {
+      if (!full || map[full]) return;
+      var it = { full: full, short: short || full, name: name || '', label: qpMcStoreReadable(full, short || name || full), owner: owner || '' };
+      map[full] = it; order.push(it);
+    }
+    Object.keys(QP_MC_SV_STORES).forEach(function (sv) {
+      (QP_MC_SV_STORES[sv] || []).forEach(function (full) { add(qpStoreName(full), full, '', sv); });
+    });
+    var hol = (typeof VG_HOLIDAY_INLINE !== 'undefined' && VG_HOLIDAY_INLINE && VG_HOLIDAY_INLINE.stores) || {};
+    Object.keys(hol).forEach(function (k) {
+      var s = hol[k] || {};
+      add(qpStoreName(s.branch || ''), k, s.name || '', s.owner || '');
+    });
+    (state && state.stores ? state.stores : []).forEach(function (s) {
+      add(qpStoreName((s && (s.full || s.name)) || ''), (s && s.name) || '', '', '');
+    });
+    var svIdx = {};
+    QP_CAR_SV.forEach(function (n, i) { svIdx[n] = i; });
+    order.sort(function (a, b) {
+      var ai = svIdx[a.owner] == null ? 99 : svIdx[a.owner], bi = svIdx[b.owner] == null ? 99 : svIdx[b.owner];
+      if (ai !== bi) return ai - bi;
+      return String(a.label).localeCompare(String(b.label), 'ko');
+    });
+    return order;
+  }
+  function qpMcStoreBuildSel(svFilter, keepFull) {
+    var sel = $('qfMcStoreSel'); if (!sel) return;
+    if (!mcStoreMasterCache) mcStoreMasterCache = qpMcStoreMaster();
+    var list = mcStoreMasterCache.filter(function (s) { return !svFilter || s.owner === svFilter; });
+    sel.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = svFilter ? ('매장 선택 (' + svFilter + ' ' + list.length + '곳)') : ('매장 선택 (전체 ' + list.length + '곳)');
+    sel.appendChild(ph);
+    function opt(s) {
+      var o = document.createElement('option');
+      o.value = s.full; o.textContent = s.label; o.setAttribute('data-owner', s.owner || '');
+      return o;
+    }
+    if (svFilter) {
+      list.forEach(function (s) { sel.appendChild(opt(s)); });
+    } else {
+      var groups = {}, gOrder = QP_CAR_SV.concat(['기타']);
+      list.forEach(function (s) { var k = s.owner || '기타'; (groups[k] = groups[k] || []).push(s); });
+      gOrder.forEach(function (g) {
+        var arr = groups[g]; if (!arr || !arr.length) return;
+        var og = document.createElement('optgroup');
+        og.label = g === '기타' ? ('기타 · 담당 미지정 (' + arr.length + '곳)') : (g + ' (' + arr.length + '곳)');
+        arr.forEach(function (s) { og.appendChild(opt(s)); });
+        sel.appendChild(og);
+      });
+    }
+    sel.value = (keepFull && list.some(function (s) { return s.full === keepFull; })) ? keepFull : '';
+  }
+  function qpMcStoreDdInit() {
+    var svSel = $('qfMcSvSel'); if (!svSel) return;
+    if (!mcStoreMasterCache) mcStoreMasterCache = qpMcStoreMaster();
+    var counts = {};
+    mcStoreMasterCache.forEach(function (s) { if (s.owner) counts[s.owner] = (counts[s.owner] || 0) + 1; });
+    svSel.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = '담당 선택 (전체)';
+    svSel.appendChild(ph);
+    QP_CAR_SV.forEach(function (n) {
+      var o = document.createElement('option');
+      o.value = n; o.textContent = n + ' (' + (counts[n] || 0) + '곳)';
+      svSel.appendChild(o);
+    });
+    mcp.ddBuilt = true;
+  }
+  function qpMcStoreDdSync() {
+    var svSel = $('qfMcSvSel'), stSel = $('qfMcStoreSel');
+    if (!svSel || !stSel) return;
+    if (!mcp.ddBuilt) qpMcStoreDdInit();
+    var sv = mcp.ddSv || '';
+    if (mcp.ddListSv !== sv) { qpMcStoreBuildSel(sv, ''); mcp.ddListSv = sv; }
+    if (document.activeElement !== svSel) svSel.value = sv;
+    if (document.activeElement !== stSel) {
+      var cur = String(qp.store || '').trim(), has = false;
+      for (var i = 0; i < stSel.options.length; i++) if (stSel.options[i].value === cur) { has = true; break; }
+      stSel.value = has ? cur : '';
+    }
+  }
+  function qpMcStoreDdFollow(full) {
+    if (!mcStoreMasterCache) mcStoreMasterCache = qpMcStoreMaster();
+    var f = String(full || '').trim();
+    if (!f) return;
+    for (var i = 0; i < mcStoreMasterCache.length; i++) {
+      if (mcStoreMasterCache[i].full === f) {
+        var ow = mcStoreMasterCache[i].owner || '';
+        if (mcp.ddSv !== ow) { mcp.ddSv = ow; mcp.ddListSv = null; }
+        return;
+      }
+    }
   }
   function mcpFeeStep(d) {
     mcp.fee = Math.max(0, Math.min(100, (parseInt(mcp.fee, 10) || 0) + d));
@@ -16657,6 +16864,7 @@
         storageSet(NK.quickStore, qp.store);
         qpStoreOpen = false; qpStoreUiSync();
         if (qpOnContract()) qpMcFillSv();
+        if (qpOnContract()) qpMcStoreDdFollow(qp.store);   /* v81 MC_STORE_DD: 칩으로 골라도 담당 SV 드롭다운 동기화 */
         qpRenderStores();
         qpRender();
       });
@@ -16672,6 +16880,12 @@
       var el = $(p[0]);
       if (el && document.activeElement !== el) el.value = p[1] == null ? '' : String(p[1]);
     });
+    // v81 MC_WHEN: 계약 체결 날짜·시간 칸 동기화 · MC_TERM: 기간 버튼 활성 표시
+    var sd = $('qfMcSignDate'), stm = $('qfMcSignTime');
+    if (sd && document.activeElement !== sd) sd.value = mcp.signDate || '';
+    if (stm && document.activeElement !== stm) stm.value = mcp.signTime || '';
+    qpMcTermSync();
+    qpMcStoreDdSync();
     // v21: 이메일 — 아이디 + 도메인 선택(또는 직접 입력) 동기화
     var eid = $('qfMcEmailId'), edom = $('qfMcEmailDomain'), ecus = $('qfMcEmailCustom'), ecw = $('qfMcEmailCustomWrap');
     if (eid && document.activeElement !== eid) eid.value = mcp.emailId || '';
@@ -16858,6 +17072,7 @@
       qp.store = this.value;
       qpSaveSoon();
       qpRenderStores();
+      if (qpOnContract()) qpMcStoreDdFollow(this.value);   /* v81 MC_STORE_DD: 직접 입력이 매장 목록과 같으면 SV 드롭다운 동기화 */
       qpRender();
     });
     $('qfStore').addEventListener('blur', qpFlushSave);
@@ -16955,10 +17170,73 @@
       if (this.value !== mcp.phone) this.value = mcp.phone;
       qpRender();
     });
-    $('qfMcStart').addEventListener('input', function () { mcp.start = this.value || ''; qpRender(); });
-    $('qfMcStart').addEventListener('change', function () { mcp.start = this.value || ''; qpRender(); });
-    $('qfMcEnd').addEventListener('input', function () { mcp.end = this.value || ''; qpRender(); });
-    $('qfMcEnd').addEventListener('change', function () { mcp.end = this.value || ''; qpRender(); });
+    // v81 MC_TERM: 시작일을 바꾸면 활성 기간 버튼대로 종료일 자동 계산 · 종료일을 직접 고치면 빠른 선택 해제
+    $('qfMcStart').addEventListener('input', function () {
+      mcp.start = this.value || '';
+      if (mcp.term > 0) mcp.end = qpMcTermEnd(mcp.start, mcp.term);
+      qpRender();
+    });
+    $('qfMcStart').addEventListener('change', function () {
+      mcp.start = this.value || '';
+      if (mcp.term > 0) mcp.end = qpMcTermEnd(mcp.start, mcp.term);
+      qpRender();
+    });
+    function qpMcEndManual() {
+      mcp.end = this.value || '';
+      if (mcp.term > 0) { mcp.term = 0; storageSet(NK.mcTerm, '0'); }
+      qpRender();
+    }
+    $('qfMcEnd').addEventListener('input', qpMcEndManual);
+    $('qfMcEnd').addEventListener('change', qpMcEndManual);
+    // v81 MC_TERM: 기간 버튼 클릭 → 활성 표시 + 시작일이 있으면 종료일 즉시 계산
+    var qfMcTermsEl = $('qfMcTerms');
+    if (qfMcTermsEl) qfMcTermsEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-opt[data-mc-term]') : null;
+      if (!b) return;
+      var n = parseInt(b.getAttribute('data-mc-term'), 10) || 0;
+      if (!n) return;
+      mcp.term = n;
+      storageSet(NK.mcTerm, String(n));
+      if (mcp.start) mcp.end = qpMcTermEnd(mcp.start, n);
+      qpRender();
+    });
+    // v81 MC_WHEN: 계약 체결 날짜·시간 → 비고(#qfMcMemo) 자동 입력
+    function qpMcSignChanged() {
+      mcp.signDate = ($('qfMcSignDate') && $('qfMcSignDate').value) || '';
+      mcp.signTime = ($('qfMcSignTime') && $('qfMcSignTime').value) || '';
+      mcp.memo = qpMcSignMemo();
+      qpRender();
+    }
+    ['qfMcSignDate', 'qfMcSignTime'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', qpMcSignChanged);
+      el.addEventListener('change', qpMcSignChanged);
+    });
+    // v81 MC_STORE_DD: 1. 매장명 — 담당 SV 드롭다운으로 매장 목록 거르기 · 매장을 고르면 1.매장명 + 10.담당SV 바로 채움
+    var qfMcSvSelEl = $('qfMcSvSel'), qfMcStoreSelEl = $('qfMcStoreSel');
+    if (qfMcSvSelEl) qfMcSvSelEl.addEventListener('change', function () {
+      mcp.ddSv = this.value || '';
+      mcp.ddListSv = null;
+      qpRender();
+    });
+    if (qfMcStoreSelEl) qfMcStoreSelEl.addEventListener('change', function () {
+      var full = this.value || '';
+      if (!full) { qpRender(); return; }
+      var opt = this.options[this.selectedIndex];
+      var owner = opt ? (opt.getAttribute('data-owner') || '') : '';
+      qp.store = full;
+      var inp = $('qfStore'); if (inp) inp.value = full;
+      storageSet(NK.quickStore, full);
+      qpStoreOpen = false; qpStoreUiSync();
+      if (owner) {
+        mcp.sv = owner;
+        qpSvSave();
+        if (mcp.ddSv !== owner) { mcp.ddSv = owner; mcp.ddListSv = null; }
+      }
+      qpRenderStores();
+      qpRender();
+    });
     $('qfMcSv').addEventListener('input', function () {
       mcp.sv = this.value.replace(/\s+/g, ' ').slice(0, 20);
       qpSvSaveSoon();
@@ -17164,6 +17442,9 @@
       mcp.name = ''; mcp.phone = QP_MC_PHONE_DEFAULT; mcp.emailId = ''; mcp.emailDomain = QP_MC_EMAIL_DOMAIN_DEFAULT; mcp.emailCustom = '';
       mcp.start = ''; mcp.end = ''; mcp.fee = QP_MC_FEE_DEFAULT; mcp.cost = 1;
       mcp.source = ''; mcp.training = ''; mcp.kind = ''; mcp.deposit = ''; mcp.medium = ''; mcp.memo = ''; mcp.pos = '';
+      mcp.term = 12; mcp.signDate = ''; mcp.signTime = '';   /* v81 MC_TERM·MC_WHEN: 기간 빠른 선택 1년으로 · 체결 일시 초기화 */
+      mcp.ddSv = ''; mcp.ddListSv = null;                     /* v81 MC_STORE_DD: 드롭다운은 '전체'로 (담당SV 입력칸은 아래 기억값 유지) */
+      storageSet(NK.mcTerm, '12');
       qp.store = '';
       storageSet(NK.quickStore, '');
       // v46: 담당SV 자동기억(vg_sv_name)은 초기화해도 유지 — 기억된 이름을 다시 채운다 (법인차량의 차량·이름 유지와 통일)
