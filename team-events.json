@@ -2,13 +2,13 @@
  "ok": true,
  "calendar": "SV팀일정",
  "source": "google-calendar-gog-sync",
- "updated": "2026-12-31 00:26 KST",
+ "updated": "2026-12-31 00:33 KST",
  "range": {
   "from": "2026-12-01",
   "to": "2027-03-31"
  },
  "busy_only": false,
- "count": 37,
+ "count": 40,
  "events": [
   {
    "id": "5rc6ma1taofn2ko739tofjm3t4@google.com",
@@ -165,6 +165,28 @@
    "htmlLink": "https://www.google.com/calendar/event?eid=cXI3MGZiNjZ2YjJoOGtiMTNka2YxOWh0bmMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
+   "id": "setk4ckvv5kmvfmb9hracakdog@google.com",
+   "summary": "금천H · 폐점 재고실사",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 13,754개\n인원(4명): 양은진, 김민, 민연우, 김성재",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=c2V0azRja3Z2NWttdmZtYjlocmFjYWtkb2cgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "ucgqsfab57mrhfla34t8ei43ns@google.com",
+   "summary": "북수원H · 폐점 재고실사",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 9,682개\n인원(4명): 박희광, 정장원, 이시연, 오정호",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=dWNncXNmYWI1N21yaGZsYTM0dDhlaTQzbnMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
    "id": "q7h9b0s10u15ktc1c5bota8q18@google.com",
    "summary": "수원영통홈플러스 · 재고실사",
    "start": "2026-12-31",
@@ -174,6 +196,17 @@
    "description": "인원: 조승현",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=cTdoOWIwczEwdTE1a3RjMWM1Ym90YThxMTggZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "62t7k43n7203ag2o7qvtvvo3ks@google.com",
+   "summary": "울산H · 폐점 재고실사",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 2,828개\n인원(3명): 문수익, 김진오, 정연우",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=NjJ0N2s0M243MjAzYWcybzdxdnR2dm8za3MgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "hg9riq3vs0k7i07gsbl5etg29g@google.com",
