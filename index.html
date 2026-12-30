@@ -7006,7 +7006,7 @@
      · 매장 재고 칸은 남는 폭을 꽉 채워 [매장 재고 …] 왼쪽 시작 · [배지] 오른쪽 끝 정렬 → 모든 행의 매장명 끝선·매장 재고 시작선 일직선
      · 2행 이름 칩은 4칸 균등 그리드(26px 고정) · 박희광 강조 테두리도 다른 카드와 같은 두께(1.5px)라 카드 높이 불변
      · 시스템 글꼴 확대(WebView text zoom)는 --hp-z 로 글자 크기만 정확히 되돌려 카드 크기를 평소와 똑같이 유지 */
-  .hp-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; --hp-row-h: 66px; --hp-store-w: 92px; --hp-top-h: 30px; --hp-crew-h: 26px; }
+  .hp-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; --hp-row-h: 66px; --hp-store-w: 92px; --hp-top-h: 30px; --hp-crew-h: 26px; --hp-date-w: 56px; }
   /* v77 HP_COMPACT: 카드 위/아래 패딩 6/7→3/3 · 1행·2행 사이 gap 4→2 (배지·글자 크기는 그대로) — v79 HP_UNIFORM: 위/아래 패딩 2px · 높이 66px 고정 */
   .hp-row {
     display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 2px 9px;
@@ -7017,7 +7017,7 @@
   /* v79 HP_UNIFORM: 박희광 카드 테두리 2px→1.5px(색만 앰버) — 다른 카드보다 1px 커지지 않게 같은 두께 */
   .hp-row.is-mine { border: 1.5px solid var(--hp-me-row-line); background: var(--hp-me-row-bg); }
   .hp-row-top { display: flex; flex-wrap: nowrap; align-items: center; column-gap: 7px; height: var(--hp-top-h); min-width: 0; white-space: nowrap; }
-  .hp-date { flex: none; font-size: calc(15px * var(--hp-z, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: var(--hp-date); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hp-date { flex: none; width: var(--hp-date-w); font-size: calc(15px * var(--hp-z, 1)); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: var(--hp-date); white-space: nowrap; font-variant-numeric: tabular-nums; }   /* v80 HP_CREW: 날짜 칸 고정 폭 — 12/30(수)(55.8px) 기준, 1/4(월) 같은 짧은 날짜도 매장명·재고 시작선을 같은 자리에 맞춘다 */
   .hp-store {
     flex: 0 0 var(--hp-store-w); width: var(--hp-store-w); box-sizing: border-box;
     display: inline-flex; align-items: center; justify-content: center; text-align: center;
@@ -7053,7 +7053,13 @@
     .hp-badge { padding: 0 8px; gap: 2px; }
   }
   /* v79 HP_UNIFORM: 2행 이름 칩 4칸 균등 그리드 — 높이 26px 고정 · 간격 4px 균일 · 가운데 정렬 */
-  .hp-crew { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 4px; height: var(--hp-crew-h); min-width: 0; }
+  /* v80 HP_CREW: 1/4~1/8 일정은 인원이 3~5명 — 카드마다 그 행의 인원 수만큼 칸을 균등 분할한다(항상 1줄 · 높이 26px 고정)
+     · --hp-cols 는 hpRowEl 이 members.length 로 넣는다 · 5명 칸은 좁아서 간격 3px·좌우 패딩 2px 로 줄여 이름이 잘리지 않게 한다 */
+  .hp-crew { display: grid; grid-template-columns: repeat(var(--hp-cols, 4), minmax(0, 1fr)); align-items: center; gap: 4px; height: var(--hp-crew-h); min-width: 0; }
+  .hp-crew[data-n="5"] { gap: 3px; }
+  .hp-crew[data-n="5"] .hp-person { padding: 0 2px; }
+  .hp-crew[data-n="5"] .hp-person.hp-lead { padding: 0 2px; }
+  .hp-crew[data-n="3"] { gap: 4px; }
   /* v77 HP_COMPACT: 이름 칩 높이 30→26 (글자 크기·좌우 패딩 그대로) — v79 HP_UNIFORM: 4칸 균등 폭 · 높이 26px 고정 · border-box */
   .hp-person {
     display: inline-flex; align-items: center; justify-content: center; height: var(--hp-crew-h); min-height: var(--hp-crew-h); min-width: 0; padding: 0 4px; box-sizing: border-box; overflow: hidden;
@@ -7233,7 +7239,7 @@
         <span class="hp-tile-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <span class="hp-tile-txt">
           <span class="hp-tile-line1"><span class="hp-tile-emg" id="homeHpClosingEmg">긴급</span><span class="hp-tile-title">홈플러스 폐점 일정</span></span>
-          <span class="hp-tile-sub" id="homeHpClosingSub">12/30~12/31 · 8개 매장 · 탭해서 확인</span>
+          <span class="hp-tile-sub" id="homeHpClosingSub">12/30~1/8 · 23개 매장 · 탭해서 확인</span>
         </span>
         <span class="hp-tile-go" aria-hidden="true">›</span>
       </button>
@@ -8153,7 +8159,7 @@
         <span class="hp-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <div class="hp-head-txt">
           <h2 class="hp-head-title" id="hpTitle">홈플러스 폐점 일정</h2>
-          <span class="hp-head-upd" id="hpUpdated" aria-label="마지막 업데이트 시각">12/29 21:58</span>
+          <span class="hp-head-upd" id="hpUpdated" aria-label="마지막 업데이트 시각">12/30 13:10</span>
         </div>
         <button class="hp-img-btn" id="hpBtnImage" type="button" aria-label="폐점 일정 표를 PNG로 저장">📥 표 저장(PNG)</button>
       </div>
@@ -20508,6 +20514,8 @@
         PNG = 가로 100% 꽉 찬 정식 격자 표(1080×778 · 날짜|난이도|매장|매장 재고|인솔자|지원 인원 · 헤더 #1E293B)
    v75: '매장 재고 16,415개' 문구(앞 매장 재고는 작게·연하게, 숫자는 큼고 진하게) +
         🔥 헬 / 🍯 꿀 배지 확대(글자 15px · 이모지 18px · 높이 30px) — 화면·PNG 동일
+   v80 HP_CREW: 1/4~1/8 15개 매장 추가(총 23개 매장 · 3~5명 행) — 아랫줄 이름 칸을 그 카드의 인원 수만큼 나눠(3·5명도 1줄 · 26px 고정)
+        HP_CLOSING_DEFAULT 도 JSON 과 같은 23행으로 맞춤(오프라인 기본값) · 카드/PNG 표 구조는 v79 그대로
    - 데이터: data/homeplus-closing.json  (fetch 실패·오프라인 시 아래 HP_CLOSING_DEFAULT)
      · 일정을 바꿀 때는 data/homeplus-closing.json 의 rows(재고 stock 포함) · updatedAt 만 고치면 된다.
    - 팀 일정(panelTeamCal · team-events.json)과 완전히 분리 — 이 블록은 #panelHpClosing,
@@ -20522,7 +20530,7 @@
   var HP_CLOSING_DEFAULT = {
     title: '홈플러스 폐점 일정',
     notice: '홈플러스 단전으로 인한 긴급 폐점 일정 (변동 시 수시 업데이트)',
-    updatedAt: '2026-12-29 21:58',
+    updatedAt: '2026-12-30 13:10',
     showChecks: false,
     rows: [
       { date: '2026-12-30', dow: '수', store: '상봉H', stock: 16415, members: ['조승현', '윤상필', '이정은', '최동창'] },
@@ -20532,7 +20540,23 @@
       { date: '2026-12-31', dow: '목', store: '금천H', stock: 13754, members: ['양은진', '김민', '민연우', '김성재'] },
       { date: '2026-12-31', dow: '목', store: '북수원H', stock: 9682, members: ['박희광', '정장원', '이시연', '오정호'] },
       { date: '2026-12-31', dow: '목', store: '수원영통H', stock: 9721, members: ['조승현', '김형준', '김희준', '권용범'] },
-      { date: '2026-12-31', dow: '목', store: '울산H', stock: 2828, members: ['문수익', '김진오', '정연우', '-'] }
+      { date: '2026-12-31', dow: '목', store: '울산H', stock: 2828, members: ['문수익', '김진오', '정연우', '-'] },
+      /* v80 HP_CREW: 1/4~1/8 15개 매장 추가(총 23개 매장) — 3·5명 행 포함 */
+      { date: '2027-01-04', dow: '월', store: '월드컵H', stock: 12505, members: ['조승현', '고대로', '정장원', '정승오'] },
+      { date: '2027-01-04', dow: '월', store: '시화H', stock: 9366, members: ['양은진', '허정환', '김윤수', '김태언'] },
+      { date: '2027-01-04', dow: '월', store: '구미H', stock: 20091, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] },
+      { date: '2027-01-05', dow: '화', store: '강동H', stock: 8198, members: ['조승현', '최동창', '박상옥', '양유정'] },
+      { date: '2027-01-05', dow: '화', store: '청라H', stock: 10377, members: ['박희광', '허정환', '김민', '김형준'] },
+      { date: '2027-01-05', dow: '화', store: '칠곡H', stock: 20234, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] },
+      { date: '2027-01-06', dow: '수', store: '강서H', stock: 9502, members: ['박희광', '정서아', '정장원', '정승오'] },
+      { date: '2027-01-06', dow: '수', store: '평촌H', stock: 10125, members: ['양은진', '허정환', '김태언', '김형준'] },
+      { date: '2027-01-06', dow: '수', store: '서귀포H', stock: 10020, members: ['문수익', '정연우', '김진오', '안상욱'] },
+      { date: '2027-01-07', dow: '목', store: '세종H', stock: 14942, members: ['박희광', '권용범', '정호영', '김형준', '김민'] },
+      { date: '2027-01-07', dow: '목', store: '방학H', stock: 17034, members: ['양은진', '허정환', '김태언', '안상욱', '조승현'] },
+      { date: '2027-01-07', dow: '목', store: '창원H', stock: 9786, members: ['문수익', '정연우', '김진오'] },
+      { date: '2027-01-08', dow: '금', store: '인하H', stock: 12278, members: ['조승현', '허정환', '조성민', '안상욱'] },
+      { date: '2027-01-08', dow: '금', store: '오산H', stock: 10447, members: ['박희광', '이대성', '백민지', '정장원'] },
+      { date: '2027-01-08', dow: '금', store: '아시아드H', stock: 15844, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] }
     ],
     checks: [
       { label: '카니발, 탑차이용해서 박스비품 이동 (지방권은 별도 이동)', status: '○' },
@@ -20671,6 +20695,9 @@
     }
     card.appendChild(top);
     var crew = hpEl('div', 'hp-crew');
+    /* v80 HP_CREW: 이 카드의 인원 수(3~5명)대로 아랫줄 칸 수를 나눈다 — 5명도 1줄 유지 */
+    crew.setAttribute('data-n', String(r.members.length));
+    crew.style.setProperty('--hp-cols', String(r.members.length));
     r.members.forEach(function (name, i) {
       var cls = 'hp-person' + (i === 0 ? ' hp-lead' : '');
       if (me && name === me) cls += ' is-me';
