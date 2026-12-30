@@ -3622,6 +3622,13 @@
   }
   .qf-opt[aria-pressed="true"]::before { content: "✓"; margin-right: 4px; font-weight: 900; }
   .qf-opt:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  /* v83 MC_SOURCE: 8. 모집경로 — [매니저 추천|샵마넷|사람인|당근마켓] 한 줄 4칸 균등 · 기존 .qf-opt 소프트 틴트/테두리 그대로
+     네 글자 '매니저 추천'이 360px 에서도 잘리지 않게 글자만 살짝 줄이고, ✓ 표시는 글자 폭을 먹지 않게 오른쪽 위 모서리에 작게 */
+  .qf-mc-source { gap: 4px; margin: 0 0 8px; }
+  .qf-mc-source .qf-opt { position: relative; padding: 0 2px; font-size: 12.5px; letter-spacing: -0.04em; }
+  .qf-mc-source .qf-opt[aria-pressed="true"]::before {
+    content: "✓"; position: absolute; top: 3px; right: 4px; margin: 0; font-size: 9px; line-height: 1;
+  }
   .qf-mc-foot {
     margin: 0; padding: 9px 11px; border: 1.5px dashed var(--coral-strong); border-radius: 12px;
     background: var(--coral-off); color: var(--coral-off-ink);
@@ -3937,6 +3944,9 @@
   html.compact-mode .qf-mc-period .qf-input { padding: 0 2px 0 7px; font-size: 13px; }
   html.compact-mode .qf-mc-tilde { font-size: 14px; }
   html.compact-mode .qf-mc-terms { margin: 0 0 6px; }
+  html.compact-mode .qf-mc-source { margin: 0 0 6px; }
+  html.compact-mode .qf-mc-source .qf-opt { font-size: 12px; padding: 0 1px; }
+  html.compact-mode .qf-mc-source .qf-opt[aria-pressed="true"]::before { top: 2px; right: 3px; font-size: 8px; }
   html.compact-mode .qf-mc-dd { gap: 4px; margin: 0 0 6px; }
   html.compact-mode .qf-mc-dd-row { grid-template-columns: 50px minmax(0, 1fr); gap: 4px; }
   html.compact-mode .qf-mc-dd-cap { font-size: 10.5px; }
@@ -8044,6 +8054,13 @@
             <div class="qf-mc-head">
               <span class="qf-mc-num">8.</span>
               <span class="qf-mc-title">모집경로</span>
+            </div>
+            <!-- v83 MC_SOURCE: 모집경로 빠른 선택 4버튼(누르면 아래 입력칸에 그대로 채움) -->
+            <div class="qf-opts qf-mc-source" data-cols="4" id="qfMcSourceQuick" role="group" aria-label="모집경로 빠른 선택">
+              <button class="qf-opt" type="button" data-mc-source="매니저 추천" aria-pressed="false">매니저 추천</button>
+              <button class="qf-opt" type="button" data-mc-source="샵마넷" aria-pressed="false">샵마넷</button>
+              <button class="qf-opt" type="button" data-mc-source="사람인" aria-pressed="false">사람인</button>
+              <button class="qf-opt" type="button" data-mc-source="당근마켓" aria-pressed="false">당근마켓</button>
             </div>
             <label class="qf-field" for="qfMcSource">
               <input class="qf-input" id="qfMcSource" type="text" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="next" placeholder="매니저 추천, 알바몬 등" aria-label="모집경로">
@@ -16668,6 +16685,15 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
+  // v83 MC_SOURCE: 8. 모집경로 빠른 선택 — 입력값이 버튼 글자와 똑같으면 그 버튼만 활성, 다르거나 비면 모두 해제
+  var QP_MC_SOURCES = ['매니저 추천', '샵마넷', '사람인', '당근마켓'];
+  function qpMcSourceSync() {
+    var cur = String(mcp.source || '').trim();
+    Array.prototype.forEach.call(document.querySelectorAll('#qfMcSourceQuick .qf-opt[data-mc-source]'), function (b) {
+      var on = cur !== '' && cur === (b.getAttribute('data-mc-source') || '');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   // v81 MC_STORE_DD: 담당 SV → 매장 드롭다운
   function qpMcStoreReadable(full, fallback) {
     var m = String(full || '').match(/^(\d+)호점\s*\((.+)\)$/);
@@ -16886,6 +16912,7 @@
     if (sd && document.activeElement !== sd) sd.value = mcp.signDate || '';
     if (stm && document.activeElement !== stm) stm.value = mcp.signTime || '';
     qpMcTermSync();
+    qpMcSourceSync();   /* v83 MC_SOURCE: 8. 모집경로 입력값과 4버튼 활성 표시 동기화 */
     qpMcStoreDdSync();
     // v21: 이메일 — 아이디 + 도메인 선택(또는 직접 입력) 동기화
     var eid = $('qfMcEmailId'), edom = $('qfMcEmailDomain'), ecus = $('qfMcEmailCustom'), ecw = $('qfMcEmailCustomWrap');
@@ -17125,6 +17152,18 @@
     }
     mcpOn('qfMcName', 'name');
     mcpOn('qfMcSource', 'source');
+    // v83 MC_SOURCE: 8. 모집경로 빠른 선택 버튼 → 입력칸에 그대로 채우고 활성 표시 + 미리보기(#qfMcPreview · #mcpTop) 즉시 갱신
+    var qfMcSourceQuickEl = $('qfMcSourceQuick');
+    if (qfMcSourceQuickEl) qfMcSourceQuickEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.qf-opt[data-mc-source]') : null;
+      if (!b) return;
+      var val = b.getAttribute('data-mc-source') || '';
+      if (!val) return;
+      mcp.source = val;
+      var srcInp = $('qfMcSource');
+      if (srcInp) srcInp.value = val;
+      qpRender();
+    });
     mcpOn('qfMcTraining', 'training');
     mcpOn('qfMcMemo', 'memo');
     // v21: 이메일 — 아이디(전체 주소 붙여넣기 시 자동 분리) + 도메인 선택/직접 입력
