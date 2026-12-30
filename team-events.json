@@ -2,13 +2,13 @@
  "ok": true,
  "calendar": "SV팀일정",
  "source": "google-calendar-gog-sync",
- "updated": "2026-12-25 10:33 KST",
+ "updated": "2026-12-31 00:26 KST",
  "range": {
-  "from": "2026-11-25",
-  "to": "2027-03-25"
+  "from": "2026-12-01",
+  "to": "2027-03-31"
  },
  "busy_only": false,
- "count": 36,
+ "count": 37,
  "events": [
   {
    "id": "5rc6ma1taofn2ko739tofjm3t4@google.com",
@@ -198,48 +198,169 @@
    "htmlLink": "https://www.google.com/calendar/event?eid=aWJkMmpzNXJuYXIydmk1NzNwM2pwbDRvNDAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "08jd25v2hndqkeshv0to8vl87k@google.com",
-   "summary": "북수원H · 철수 사전작업",
+   "id": "qsdj782ho222nsct2ulq4vn0ls@google.com",
+   "summary": "구미H · 폐점 재고실사",
    "start": "2027-01-04",
    "end": "2027-01-05",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 양은진, 정장원, 김형준, 이시연\n비고: 일정 확정",
+   "description": "재고수량: 20,091개\n인원(5명): 문수익, 정연우, 김진오, 권용범, 정호영",
    "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=MDhqZDI1djJobmRxa2VzaHYwdG84dmw4N2sgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+   "htmlLink": "https://www.google.com/calendar/event?eid=cXNkajc4MmhvMjIybnNjdDJ1bHE0dm4wbHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "121oernjjg6lp8pv5q07okmn4k@google.com",
-   "summary": "북수원H · 재고실사 철수작업",
+   "id": "nhe3udg4qv8buqc1p47s044n8o@google.com",
+   "summary": "시화H · 폐점 재고실사",
+   "start": "2027-01-04",
+   "end": "2027-01-05",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 9,366개\n인원(4명): 양은진, 허정환, 김윤수, 김태언",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=bmhlM3VkZzRxdjhidXFjMXA0N3MwNDRuOG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "fftvi9f8ee44b1aqsemtos1dlg@google.com",
+   "summary": "월드컵H · 폐점 재고실사",
+   "start": "2027-01-04",
+   "end": "2027-01-05",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 12,505개\n인원(4명): 조승현, 고대로, 정장원, 정승오",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=ZmZ0dmk5ZjhlZTQ0YjFhcXNlbXRvczFkbGcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "03ivout4quumnngkqv0r2lt4do@google.com",
+   "summary": "강동H · 폐점 재고실사",
    "start": "2027-01-05",
    "end": "2027-01-06",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 조승현/허정환, 조성재, 윤새봄, 정호영\n비고: 일정 확정",
+   "description": "재고수량: 8,198개\n인원(4명): 조승현, 최동창, 박상옥, 양유정",
    "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=MTIxb2VybmpqZzZscDhwdjVxMDdva21uNGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+   "htmlLink": "https://www.google.com/calendar/event?eid=MDNpdm91dDRxdXVtbm5na3F2MHIybHQ0ZG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "vb1f7n9o11m8vrtc9rafp34peg@google.com",
-   "summary": "강서H · 철수 사전작업",
+   "id": "llmhnqf15jibpp9u0ukd5vk910@google.com",
+   "summary": "청라H · 폐점 재고실사",
+   "start": "2027-01-05",
+   "end": "2027-01-06",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 10,377개\n인원(4명): 박희광, 허정환, 김민, 김형준",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=bGxtaG5xZjE1amlicHA5dTB1a2Q1dms5MTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "jhndsjje9tq3t4ea4qkmfr7p1c@google.com",
+   "summary": "칠곡H · 폐점 재고실사",
+   "start": "2027-01-05",
+   "end": "2027-01-06",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 20,234개\n인원(5명): 문수익, 정연우, 김진오, 권용범, 정호영",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=amhuZHNqamU5dHEzdDRlYTRxa21mcjdwMWMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "ftkmfvaji4mst6a8lau9dgp7hk@google.com",
+   "summary": "강서H · 폐점 재고실사",
    "start": "2027-01-06",
    "end": "2027-01-07",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 양은진, 김민, 정승오, 기획팀\n비고: 일정 확정",
+   "description": "재고수량: 9,502개\n인원(4명): 박희광, 정서아, 정장원, 정승오",
    "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=dmIxZjduOW8xMW04dnJ0YzlyYWZwMzRwZWcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+   "htmlLink": "https://www.google.com/calendar/event?eid=ZnRrbWZ2YWppNG1zdDZhOGxhdTlkZ3A3aGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "0ggrktslhlh4h395bfpuu0i58k@google.com",
-   "summary": "강서H · 재고실사 철수작업",
+   "id": "evdv3uhph5it1p3eabac401vt0@google.com",
+   "summary": "서귀포H · 폐점 재고실사",
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 10,020개\n인원(4명): 문수익, 정연우, 김진오, 안상욱",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=ZXZkdjN1aHBoNWl0MXAzZWFiYWM0MDF2dDAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "4e4vklbhu149hf19oc1kqusjf0@google.com",
+   "summary": "평촌H · 폐점 재고실사",
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 10,125개\n인원(4명): 양은진, 허정환, 김태언, 김형준",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=NGU0dmtsYmh1MTQ5aGYxOW9jMWtxdXNqZjAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "7k224joc5smb171r2fk5gl7spo@google.com",
+   "summary": "방학H · 폐점 재고실사",
    "start": "2027-01-07",
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "인원(4명): 박희광/허정환, 조성민, 정서아, 권용범\n비고: 일정 확정",
+   "description": "재고수량: 17,034개\n인원(5명): 양은진, 허정환, 김태언, 안상욱, 조승현",
    "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=MGdncmt0c2xobGg0aDM5NWJmcHV1MGk1OGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+   "htmlLink": "https://www.google.com/calendar/event?eid=N2syMjRqb2M1c21iMTcxcjJmazVnbDdzcG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "9crv0p6mpufeunfjasg6e47n70@google.com",
+   "summary": "세종H · 폐점 재고실사",
+   "start": "2027-01-07",
+   "end": "2027-01-08",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 14,942개\n인원(5명): 박희광, 권용범, 정호영, 김형준, 김민",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=OWNydjBwNm1wdWZldW5mamFzZzZlNDduNzAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "9llhd7fochk3d71ec2fd1j448g@google.com",
+   "summary": "창원H · 폐점 재고실사",
+   "start": "2027-01-07",
+   "end": "2027-01-08",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 9,786개\n인원(3명): 문수익, 정연우, 김진오",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=OWxsaGQ3Zm9jaGszZDcxZWMyZmQxajQ0OGcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "bpu74m1prbrhgn2jslifqb38to@google.com",
+   "summary": "아시아드H · 폐점 재고실사",
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 15,844개\n인원(5명): 문수익, 정연우, 김진오, 권용범, 정호영",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=YnB1NzRtMXByYnJoZ24yanNsaWZxYjM4dG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "g3av61jop7l8phchrgf3bjfal8@google.com",
+   "summary": "오산H · 폐점 재고실사",
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 10,447개\n인원(4명): 박희광, 이대성, 백민지, 정장원",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=ZzNhdjYxam9wN2w4cGhjaHJnZjNiamZhbDggZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+  },
+  {
+   "id": "lfij07fu7ikbkl2kanu57f1uoc@google.com",
+   "summary": "인하H · 폐점 재고실사",
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "time": "",
+   "allDay": true,
+   "description": "재고수량: 12,278개\n인원(4명): 조승현, 허정환, 조성민, 안상욱",
+   "location": "",
+   "htmlLink": "https://www.google.com/calendar/event?eid=bGZpajA3ZnU3aWtia2wya2FudTU3ZjF1b2MgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "op6ik07u1gm6ibi42uqtm135tk@google.com",
@@ -251,50 +372,6 @@
    "description": "인원: 정연우",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=b3A2aWswN3UxZ202aWJpNDJ1cXRtMTM1dGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "c6kuckusg1p54o0heukuds3sm0@google.com",
-   "summary": "청라H · 철수 사전작업",
-   "start": "2027-01-11",
-   "end": "2027-01-12",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 조승현, 김태언, 정승오, 정호영\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=YzZrdWNrdXNnMXA1NG8waGV1a3VkczNzbTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "q5p09mvsiq872aqbrdcj6qcrts@google.com",
-   "summary": "청라H · 재고실사 철수작업",
-   "start": "2027-01-12",
-   "end": "2027-01-13",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 박희광/허정환, 양성호, 백민지, 정호영\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=cTVwMDltdnNpcTg3MmFxYnJkY2o2cWNydHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "p3aphqlbtg528kqlr8u0gu4jo4@google.com",
-   "summary": "시화H · 철수 사전작업",
-   "start": "2027-01-13",
-   "end": "2027-01-14",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 양은진, 김영선/허정환, 박종일, 김윤수\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=cDNhcGhxbGJ0ZzUyOGtxbHI4dTBndTRqbzQgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "aahfkaa20g0av57k4131v5j05c@google.com",
-   "summary": "시화H · 재고실사 철수작업",
-   "start": "2027-01-14",
-   "end": "2027-01-15",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 허정환, 이시연, 윤새봄, 권용범\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=YWFoZmthYTIwZzBhdjU3azQxMzF2NWowNWMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "729tsovpkfmu5pm9u2pgpicv0s@google.com",
@@ -330,28 +407,6 @@
    "htmlLink": "https://www.google.com/calendar/event?eid=NXQzNTNjcW9iNmRza2lrMTcxZzFtaG9pdm8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "j2rpmref3242o7su59cc70ane0@google.com",
-   "summary": "금천H · 철수 사전작업 [변동가능]",
-   "start": "2027-01-18",
-   "end": "2027-01-19",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 양은진, 경영, 정승오, 민연우\n비고: 매장 특정되지 못함 (변동 가능)",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=ajJycG1yZWYzMjQybzdzdTU5Y2M3MGFuZTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "vnjuqg3rmq0hbd722qj4s5iqsg@google.com",
-   "summary": "금천H · 재고실사 철수작업 [변동가능]",
-   "start": "2027-01-19",
-   "end": "2027-01-20",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 박희광/허정환, 고대로, 윤새봄, 권용범\n비고: 매장 특정되지 못함 (변동 가능)",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=dm5qdXFnM3JtcTBoYmQ3MjJxajRzNWlxc2cgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
    "id": "5nioktmatkln8ephu98g44a020@google.com",
    "summary": "성담스퀘어 · 매니저 교체 재고실사",
    "start": "2027-01-19",
@@ -361,50 +416,6 @@
    "description": "인원(1명): 조승현\n비고: 일정 확정",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=NW5pb2t0bWF0a2xuOGVwaHU5OGc0NGEwMjAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "9obvqusg86vp560un3sbi2m7es@google.com",
-   "summary": "창원H · 철수 사전작업",
-   "start": "2027-01-20",
-   "end": "2027-01-21",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 문수익, 김진오, 정연우, 안상욱/허정환\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=OW9idnF1c2c4NnZwNTYwdW4zc2JpMm03ZXMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "u57j7jc7he0tt5meceebgtusgc@google.com",
-   "summary": "창원H · 재고실사 철수작업",
-   "start": "2027-01-21",
-   "end": "2027-01-22",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 문수익, 김진오, 정연우, 안상욱/허정환\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=dTU3ajdqYzdoZTB0dDVtZWNlZWJndHVzZ2MgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "u1mh02ruhf5vkb8j8jog13518o@google.com",
-   "summary": "강동H · 철수 사전작업",
-   "start": "2027-01-27",
-   "end": "2027-01-28",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 박희광/허정환, 경영, 정서아, 기획팀\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=dTFtaDAycnVoZjV2a2I4ajhqb2cxMzUxOG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
-  },
-  {
-   "id": "0gjed51qcru82uikh0nroh7fdk@google.com",
-   "summary": "강동H · 재고실사 철수작업",
-   "start": "2027-01-28",
-   "end": "2027-01-29",
-   "time": "",
-   "allDay": true,
-   "description": "인원(4명): 조승현/허정환, 최동창, 백민지, 정호영\n비고: 일정 확정",
-   "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=MGdqZWQ1MXFjcnU4MnVpa2gwbnJvaDdmZGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   }
  ]
 }
