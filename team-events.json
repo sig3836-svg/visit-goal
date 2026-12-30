@@ -2,7 +2,7 @@
  "ok": true,
  "calendar": "SV팀일정",
  "source": "google-calendar-gog-sync",
- "updated": "2026-12-31 00:33 KST",
+ "updated": "2026-12-31 00:41 KST",
  "range": {
   "from": "2026-12-01",
   "to": "2027-03-31"
@@ -231,15 +231,15 @@
    "htmlLink": "https://www.google.com/calendar/event?eid=aWJkMmpzNXJuYXIydmk1NzNwM2pwbDRvNDAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "qsdj782ho222nsct2ulq4vn0ls@google.com",
-   "summary": "구미H · 폐점 재고실사",
+   "id": "evdv3uhph5it1p3eabac401vt0@google.com",
+   "summary": "서귀포H · 폐점 재고실사",
    "start": "2027-01-04",
    "end": "2027-01-05",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 20,091개\n인원(5명): 문수익, 정연우, 김진오, 권용범, 정호영",
+   "description": "재고수량: 10,020개\n인원(4명): 문수익, 정연우, 김진오, 안상욱",
    "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=cXNkajc4MmhvMjIybnNjdDJ1bHE0dm4wbHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+   "htmlLink": "https://www.google.com/calendar/event?eid=ZXZkdjN1aHBoNWl0MXAzZWFiYWM0MDF2dDAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "nhe3udg4qv8buqc1p47s044n8o@google.com",
@@ -248,7 +248,7 @@
    "end": "2027-01-05",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 9,366개\n인원(4명): 양은진, 허정환, 김윤수, 김태언",
+   "description": "재고수량: 9,366개\n인원(4명): 양은진, 허정환, 김윤수, 김민",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=bmhlM3VkZzRxdjhidXFjMXA0N3MwNDRuOG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -270,7 +270,7 @@
    "end": "2027-01-06",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 8,198개\n인원(4명): 조승현, 최동창, 박상옥, 양유정",
+   "description": "재고수량: 8,198개\n인원(4명): 조승현, 최동창, 박상옥, 정서아",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MDNpdm91dDRxdXVtbm5na3F2MHIybHQ0ZG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -281,7 +281,7 @@
    "end": "2027-01-06",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 10,377개\n인원(4명): 박희광, 허정환, 김민, 김형준",
+   "description": "재고수량: 10,377개\n인원(4명): 박희광, 허정환, 김태언, 김형준",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=bGxtaG5xZjE1amlicHA5dTB1a2Q1dms5MTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -308,15 +308,15 @@
    "htmlLink": "https://www.google.com/calendar/event?eid=ZnRrbWZ2YWppNG1zdDZhOGxhdTlkZ3A3aGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
-   "id": "evdv3uhph5it1p3eabac401vt0@google.com",
-   "summary": "서귀포H · 폐점 재고실사",
+   "id": "qsdj782ho222nsct2ulq4vn0ls@google.com",
+   "summary": "구미H · 폐점 재고실사",
    "start": "2027-01-06",
    "end": "2027-01-07",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 10,020개\n인원(4명): 문수익, 정연우, 김진오, 안상욱",
+   "description": "재고수량: 20,091개\n인원(5명): 문수익, 정연우, 김진오, 권용범, 정호영",
    "location": "",
-   "htmlLink": "https://www.google.com/calendar/event?eid=ZXZkdjN1aHBoNWl0MXAzZWFiYWM0MDF2dDAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
+   "htmlLink": "https://www.google.com/calendar/event?eid=cXNkajc4MmhvMjIybnNjdDJ1bHE0dm4wbHMgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
   {
    "id": "4e4vklbhu149hf19oc1kqusjf0@google.com",
@@ -336,7 +336,7 @@
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 17,034개\n인원(5명): 양은진, 허정환, 김태언, 안상욱, 조승현",
+   "description": "재고수량: 17,034개\n인원(6명): 양은진, 허정환, 김태언, 안상욱, 조승현, 김민",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=N2syMjRqb2M1c21iMTcxcjJmazVnbDdzcG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -347,7 +347,7 @@
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 14,942개\n인원(5명): 박희광, 권용범, 정호영, 김형준, 김민",
+   "description": "재고수량: 14,942개\n인원(5명): 박희광, 권용범, 정호영, 김형준, 백민지",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=OWNydjBwNm1wdWZldW5mamFzZzZlNDduNzAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -391,7 +391,7 @@
    "end": "2027-01-09",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 12,278개\n인원(4명): 조승현, 허정환, 조성민, 안상욱",
+   "description": "재고수량: 12,278개\n인원(4명): 조승현, 허정환, 조성민, 김희준",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=bGZpajA3ZnU3aWtia2wya2FudTU3ZjF1b2MgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
