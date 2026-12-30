@@ -6213,7 +6213,7 @@
   .ocr-chip[aria-pressed="true"], .sp-store.is-active, .qf-stores .sp-store.is-active,
   .qpf-tpl.is-active, .qf-tpl.is-active, .sp-tail-btn.is-active, .qf-opt[aria-pressed="true"],
   .qf-car-pick.is-active, .qf-sv-pick.is-active, .sp-hq-btn.is-active,
-  .rt-top-btn.rt-next-plan[aria-pressed="true"], .tcm-day.is-sel,
+  .rt-top-btn.rt-next-plan[aria-pressed="true"], .rt-top-btn.rt-cur-week[aria-pressed="true"], .tcm-day.is-sel,
   .ref-tab.is-active, .density-btn.is-active, .htb.is-active {
     background: var(--v62-coral-bg) !important;
     border-color: var(--v62-coral-border) !important;
@@ -6254,7 +6254,7 @@
     border-color: var(--v62-blue-cta-border) !important;
     color: var(--v62-blue-cta-ink) !important;
   }
-  .rt-top-btn.rt-prev-load, .rt-top-btn.rt-next-plan, .rt-live-toggle, .rt-live-row.is-cur {
+  .rt-top-btn.rt-prev-load, .rt-top-btn.rt-next-plan, .rt-top-btn.rt-cur-week, .rt-live-toggle, .rt-live-row.is-cur {
     background: var(--v62-blue-bg) !important;
     border-color: var(--v62-blue-border) !important;
     color: var(--v62-blue-ink) !important;
@@ -6780,6 +6780,48 @@
   html.compact-mode .dist-row { min-height: 44px; }
 
   /* =========================================================================
+     v84 — ① 동선 보고: [금주 | 다음주] 전환 한 쌍 (이번 주 동선 보존·복귀)
+          ② 팀 현황(박희광님 전용): 📊 메뉴별 사용 현황 — 큰 메뉴 9개 · 누른 횟수만
+     ========================================================================= */
+  /* ① 동선 주 전환: 지난주 불러오기·휴무 설정은 그대로, 가운데를 [금주][다음주] 두 칸으로 */
+  .rt-week-seg { flex: 1.55 1 0; min-width: 0; display: flex; align-items: center; gap: 4px; }
+  .rt-week-seg .rt-top-btn { flex: 1 1 0; }
+  html.compact-mode .rt-week-seg { gap: 3px; }
+
+  /* ② 팀 현황 — 메뉴별 사용 현황 */
+  .mu-box { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .mu-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 0 2px 6px; }
+  .mu-title { font-size: 14.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); }
+  .mu-base { font-size: 11.5px; font-weight: 800; line-height: 1.3; color: var(--quiet); }
+  .mu-list { display: grid; gap: 5px; }
+  .mu-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+    column-gap: 7px; row-gap: 5px; padding: 6px 9px 7px; border-radius: 12px;
+    background: var(--v70-row-bg); border: 1.5px solid var(--v70-row-border);
+  }
+  .mu-name { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.22; color: var(--v70-ink); word-break: keep-all; }
+  .mu-tag { flex: none; display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 999px; background: var(--v70-warn-bg); border: 1px solid var(--v70-warn-border); color: var(--v70-warn-ink); font-size: 10.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+  .mu-people { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 0 8px; border-radius: 999px; background: var(--v70-ok-bg); border: 1.5px solid var(--v70-ok-border); color: var(--v70-ok-ink); font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mu-total { min-width: 48px; text-align: right; font-size: 12px; font-weight: 800; color: var(--v70-quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mu-bar { grid-column: 1 / -1; display: block; height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .mu-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--v70-cta-bg); }
+  .mu-row.is-unused { background: var(--v70-warn-bg); border-color: var(--v70-warn-border); }
+  .mu-row.is-unused .mu-name, .mu-row.is-unused .mu-total { color: var(--v70-warn-ink); }
+  .mu-row.is-unused .mu-people { background: transparent; border-color: var(--v70-warn-border); color: var(--v70-warn-ink); }
+  .mu-empty { padding: 10px 6px; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--quiet); word-break: keep-all; }
+  .mu-note { margin: 6px 2px 0; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--quiet); word-break: keep-all; }
+  html.compact-mode .mu-box { margin-top: 9px; padding-top: 8px; }
+  html.compact-mode .mu-title { font-size: 13.5px; }
+  html.compact-mode .mu-list { gap: 4px; }
+  html.compact-mode .mu-row { padding: 5px 8px 6px; row-gap: 4px; border-radius: 11px; }
+  html.compact-mode .mu-name { font-size: 12.5px; }
+  html.compact-mode .mu-people { min-height: 22px; padding: 0 7px; font-size: 11px; }
+  html.compact-mode .mu-total { min-width: 44px; font-size: 11px; }
+  html.compact-mode .mu-note, html.compact-mode .mu-base { font-size: 11px; }
+  html.bigtext .mu-name { font-size: 12.5px; }
+  html.bigtext .mu-people, html.bigtext .mu-total { font-size: 11px; }
+
+  /* =========================================================================
      v72 HPCLOSING — 홈플러스 폐점 일정 (독립 메뉴 · 독립 데이터 data/homeplus-closing.json)
      전용 블록: .hp-* / #panelHpClosing / .home-tile-hpclosing (v74: 확인 사항·크게 보기·A4 인쇄 제거)
      팀 일정(.tc* · .tcl* · .tc-sched)과 색·클래스를 섞지 않는다. 이 블록만 지우면 기능이 사라진다.
@@ -7092,6 +7134,10 @@
   .hp-crew[data-n="5"] { gap: 3px; }
   .hp-crew[data-n="5"] .hp-person { padding: 0 2px; }
   .hp-crew[data-n="5"] .hp-person.hp-lead { padding: 0 2px; }
+  /* v84 HP_CREW6: 6명 행(방학H) — 이름 칸이 좁아 글자를 조금 줄이고 좌우 패딩·간격을 줄여 390·360 모두 안 잘리게 */
+  .hp-crew[data-n="6"] { gap: 2px; }
+  .hp-crew[data-n="6"] .hp-person { padding: 0 1px; font-size: calc(13.5px * var(--hp-z,1)); }
+  .hp-crew[data-n="6"] .hp-person.hp-lead { padding: 0 1px; font-size: calc(14px * var(--hp-z,1)); }
   .hp-crew[data-n="3"] { gap: 4px; }
   /* v77 HP_COMPACT: 이름 칩 높이 30→26 (글자 크기·좌우 패딩 그대로) — v79 HP_UNIFORM: 4칸 균등 폭 · 높이 26px 고정 · border-box */
   .hp-person {
@@ -8239,7 +8285,7 @@
         <span class="hp-head-ico" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg></span>
         <div class="hp-head-txt">
           <h2 class="hp-head-title" id="hpTitle">홈플러스 폐점 일정</h2>
-          <span class="hp-head-upd" id="hpUpdated" aria-label="마지막 업데이트 시각">12/30 13:10</span>
+          <span class="hp-head-upd" id="hpUpdated" aria-label="마지막 업데이트 시각">12/31 00:40</span>
         </div>
         <button class="hp-img-btn" id="hpBtnImage" type="button" aria-label="폐점 일정 표를 PNG로 저장">📥 표 저장(PNG)</button>
       </div>
@@ -8265,10 +8311,14 @@
           <span class="rt-live-cap"><svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg><span>실시간 미리보기</span></span>
           <button class="rt-live-toggle" id="rtLiveToggle" type="button" aria-expanded="true" aria-controls="rtLiveAll">접기 ▴</button>
         </div>
-        <!-- v54: 상단 도구 줄 — [지난주 불러오기] · [다음 주 미리 짜기] · [휴무 설정]. (수정)은 기준 주 옆으로 이동 -->
+        <!-- v54: 상단 도구 줄 — [지난주 불러오기] · [금주|다음주] · [휴무 설정]. (수정)은 기준 주 옆으로 이동 -->
+        <!-- v84 CUR_WEEK: [다음 주 미리 짜기] 자리를 [금주|다음주] 한 쌍으로 — 금주를 누르면 이번 주 동선으로 바로 복귀 -->
         <div class="rt-top-acts" id="rtTopActs" role="group" aria-label="동선 보고 도구">
           <button class="rt-top-btn rt-prev-load" id="rtPrevLoad" type="button" aria-label="지난주 동선 불러오기">지난주 불러오기</button>
-          <button class="rt-top-btn rt-next-plan" id="rtNextPlan" type="button" aria-pressed="false" aria-label="다음 주 동선 미리 짜기">다음 주 미리 짜기</button>
+          <div class="rt-week-seg" id="rtWeekSeg" role="group" aria-label="주 선택 — 금주 · 다음주">
+            <button class="rt-top-btn rt-cur-week" id="rtThisWeek" type="button" aria-pressed="false" aria-label="금주 동선 보기 — 이번 주로 돌아가기">금주</button>
+            <button class="rt-top-btn rt-next-plan" id="rtNextPlan" type="button" aria-pressed="false" aria-label="다음 주 동선 미리 짜기">다음주</button>
+          </div>
           <button class="rt-top-btn rt-hol-link" id="rtHolOpen" type="button" aria-label="매장별 정기휴무 설정">휴무 설정</button>
         </div>
         <div class="rt-live-current" id="rtLiveCurrent" aria-live="polite"></div>
@@ -12371,6 +12421,7 @@
     else if (tab === 'calc') { setGoalView('calc'); tab = 'goal'; }
     var panels = { home: $('panelHome'), goal: $('panelGoal'), codes: $('panelCodes'), ref: $('panelRef'), bulk: $('panelBulk'), notices: $('panelNotices'), special: $('panelSpecial'), contract: $('panelContract'), route: $('panelRoute'), teamcal: $('panelTeamCal'), hpclosing: $('panelHpClosing') };   /* v72 HPCLOSING */
     if (!panels[tab]) tab = 'home';
+    try { if (typeof window.__vgMenuHit === 'function') window.__vgMenuHit(tab); } catch (e) {}   /* v84 MENU_HITS: 큰 메뉴 9개 누른 횟수만 기록(로그인 후 presence 로 숫자만 전송) */
     var prevTab = state.tab || 'home';
     if (navPushing && prevTab !== tab) {
       var snap = { tab: prevTab, goalView: state.goalView || 'stores' };
@@ -18244,14 +18295,23 @@
     rtRenderLive();
   }
 
-  // v54: 상단 [다음 주 미리 짜기] — 지금 보고 있는 주가 '오늘 기준 다음 주(월요일)'면 활성 표시(✓ 다음 주 보고 중)
+  // v54: 상단 [다음주] — 지금 보고 있는 주가 '오늘 기준 다음 주(월요일)'면 활성 표시(✓ 다음주)
+  // v84 CUR_WEEK: [금주|다음주] 한 쌍 — 지금 보고 있는 주에 따라 어느 쪽이 눌린 상태인지 분명히 보여 준다
   function rtRenderNextPlan() {
     var b = $('rtNextPlan');
-    if (!b) return;
-    var isNext = rt.monday === rtYmd(rtNextMonday());
-    b.setAttribute('aria-pressed', isNext ? 'true' : 'false');
-    b.textContent = isNext ? '✓ 다음 주 보고 중' : '다음 주 미리 짜기';
-    b.setAttribute('aria-label', isNext ? '지금 다음 주 동선을 보고 있어요' : '다음 주 동선 미리 짜기');
+    if (b) {
+      var isNext = rt.monday === rtYmd(rtNextMonday());
+      b.setAttribute('aria-pressed', isNext ? 'true' : 'false');
+      b.textContent = isNext ? '✓ 다음주' : '다음주';
+      b.setAttribute('aria-label', isNext ? '지금 다음 주 동선을 보고 있어요' : '다음 주 동선 미리 짜기');
+    }
+    var c = $('rtThisWeek');
+    if (c) {
+      var isThis = rt.monday === rtYmd(rtMondayOf(rtKstToday()));
+      c.setAttribute('aria-pressed', isThis ? 'true' : 'false');
+      c.textContent = isThis ? '✓ 금주' : '금주';
+      c.setAttribute('aria-label', isThis ? '지금 금주 동선을 보고 있어요' : '금주 동선 보기 — 이번 주로 돌아가기');
+    }
   }
   function rtRenderAll() {
     prepPurgeExpired();   // v49: 완료 후 7일 지난 챙길 것 자동 정리
@@ -18367,6 +18427,18 @@
     $('rtNextWeek').addEventListener('click', function () {
       var m = rtMondayDate();
       rtApplyWeek(rtYmd(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7)));
+    });
+
+    // v84 CUR_WEEK: 금주 — 오늘 기준 이번 주 월요일로 바로 복귀.
+    //   다음 주를 짜다가 잘못 눌렀어도 이번 주 동선은 주별 자리(vg_route_history)에 그대로 남아 있어 그대로 돌아온다.
+    var rtThisWeekBtn = $('rtThisWeek');
+    if (rtThisWeekBtn) rtThisWeekBtn.addEventListener('click', function () {
+      var target = rtYmd(rtMondayOf(rtKstToday()));
+      if (rt.monday === target) { snack('지금 금주 동선을 보고 있어요'); return; }
+      rtApplyWeek(target);
+      var dd = rtParseYmd(target) || rtKstToday();
+      var nm = rtPad2(dd.getMonth() + 1) + '/' + rtPad2(dd.getDate());
+      snack(rtWeekHasContent(rt.days) ? '금주(' + nm + '주) 동선을 불러왔어요' : '금주(' + nm + '주) 동선을 새로 짜요');
     });
 
     // v54: 다음 주 미리 짜기 — 오늘 기준 다음 주 월요일로 이동 (저장된 그 주 동선은 그대로 불러오고, 없으면 빈 주로 시작)
@@ -18792,21 +18864,110 @@
   }
   window.__vgMaybeShowWhatsNew = function () { try { maybeShowWhatsNew(); } catch (e) {} };
 
+  // ---------- v84: 메뉴별 사용 현황 — 큰 메뉴 9개를 누른 횟수만 숫자로 집계 (입력 내용·개인정보 0) ----------
+  //   · 기기 localStorage vg_menu_hits = { goal: n, route: n, ... } (vg_* 라 계정별 클라우드 kv 로 이어짐)
+  //   · presence/{uid} 문서에 menuHits = { 메뉴키: 숫자 } 만 덧붙여 보낸다 (merge) — 이름·버전·매장 수와 같은 자리
+  //   · 보내는 간격: 최대 30초에 1번 + 화면이 숨겨질 때 · 닫을 때 · 팀 현황을 열 때 (presence 쓰기 자체를 아낀다)
+  //   · 박희광님 전용 '팀 현황' 이 이 숫자만 읽어 '몇 명(%) · 총 몇 회' 로 보여 준다
+  var K_MENU_HITS = 'vg_menu_hits';
+  var MENU_TRACK = [
+    { key: 'goal', label: '방문목표' },
+    { key: 'route', label: '동선 보고' },
+    { key: 'notices', label: '취합·반품' },
+    { key: 'special', label: '스페셜 및 반복 업무' },
+    { key: 'contract', label: '매니저 계약' },
+    { key: 'teamcal', label: '팀 일정' },
+    { key: 'codes', label: '위탁매장 정보' },
+    { key: 'ref', label: '참고 자료' },
+    { key: 'hpclosing', label: '홈플러스 폐점 일정' }
+  ];
+  var MENU_TRACK_MAP = {};
+  MENU_TRACK.forEach(function (m) { MENU_TRACK_MAP[m.key] = 1; });
+  var MENU_HIT_MAX = 999999;
+  var MENU_HITS_SEND_EVERY = 30000;   // presence 로 나가는 메뉴 횟수는 30초에 최대 1번
+  var presenceMenuField = true;       // false = 이 세션에서 menuHits 필드가 거부됨 → menuHits 없이 presence 계속
+  var menuHitsPending = false, menuHitsTimer = null;
+
+  function menuHitsSanitize(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    MENU_TRACK.forEach(function (m) {
+      var v = raw[m.key];
+      if (v && typeof v === 'object' && typeof v.toNumber === 'function') v = v.toNumber();   // 숫자형 객체 방어
+      var n = (typeof v === 'number' || typeof v === 'string') ? Number(v) : NaN;
+      if (isFinite(n) && n > 0) out[m.key] = Math.min(MENU_HIT_MAX, Math.floor(n));
+    });
+    return out;
+  }
+  function menuHitsRead() {
+    var raw = lget(K_MENU_HITS), o = null;
+    if (raw) { try { o = JSON.parse(raw); } catch (e) { o = null; } }
+    return menuHitsSanitize(o);
+  }
+  function menuHitsWrite(map) {
+    try { window.localStorage.setItem(K_MENU_HITS, JSON.stringify(map)); } catch (e) {}
+  }
+  function menuHitsSchedule() {
+    if (menuHitsTimer) return;
+    var wait = Math.max(1200, MENU_HITS_SEND_EVERY - (Date.now() - presenceLastAt));
+    menuHitsTimer = setTimeout(function () { menuHitsTimer = null; menuHitsFlushNow(false); }, wait);
+  }
+  // setTab(큰 메뉴 9개)에서만 호출된다 — 누를 때마다 숫자 1 증가
+  window.__vgMenuHit = function (tab) {
+    if (!tab || !MENU_TRACK_MAP[tab]) return;
+    var map = menuHitsRead();
+    var cur = map[tab] || 0;
+    if (cur >= MENU_HIT_MAX) return;
+    map[tab] = cur + 1;
+    menuHitsWrite(map);
+    menuHitsPending = true;
+    menuHitsSchedule();
+  };
+  function menuHitsFlushNow(force) {
+    if (!currentUser || !fbDb || !FieldValue) return;
+    if (!force && !menuHitsPending) return;
+    if (menuHitsTimer) { clearTimeout(menuHitsTimer); menuHitsTimer = null; }
+    menuHitsPending = false;
+    touchPresence(true);   // force — 화면이 숨겨져 있어도 저장 (최신 menuHits 포함)
+  }
+  window.addEventListener('pagehide', function () { try { menuHitsFlushNow(true); } catch (e) {} });
+
   // ---------- 접속 현황(presence) 갱신 ----------
+  function writePresenceOnce(withMenu) {
+    var payload = {
+      name: currentName,
+      lastSeenAt: FieldValue.serverTimestamp(),
+      appVersion: (window.APP_VERSION || ''),
+      storeCount: vgLocalStoreCount()   // v70: 매장 수(개수만) — 팀 현황 '매장별 배포'에서 비어 있는 계정 구분용
+    };
+    if (withMenu) payload.menuHits = menuHitsRead();   // v84: 메뉴 누른 횟수(메뉴키:숫자)만 — 입력 내용·개인정보 0
+    return fbDb.collection('presence').doc(currentUser.uid).set(payload, { merge: true });
+  }
   function touchPresence(force) {
     if (!currentUser || !fbDb || !FieldValue) return;
     if (!force && document.visibilityState === 'hidden') return;
     var now = Date.now();
     if (!force && now - presenceLastAt < PRESENCE_EVERY) return;
     presenceLastAt = now;
+    menuHitsPending = false;
+    var hits = menuHitsRead();
+    var useMenu = presenceMenuField && Object.keys(hits).length > 0;
     try {
-      var p = fbDb.collection('presence').doc(currentUser.uid).set({
-        name: currentName,
-        lastSeenAt: FieldValue.serverTimestamp(),
-        appVersion: (window.APP_VERSION || ''),
-        storeCount: vgLocalStoreCount()   // v70: 매장 수(개수만) — 팀 현황 '매장별 배포'에서 비어 있는 계정 구분용
-      }, { merge: true });
+      var p = writePresenceOnce(useMenu);
       if (p && p.catch) p.catch(function (err) {
+        // v84: menuHits 필드가 규칙 등으로 거부되면 → menuHits 없이 다시 써서 lastSeenAt·storeCount·appVersion 은 계속 유지
+        if (useMenu) {
+          presenceMenuField = false;
+          try { console.warn('[v84] presence menuHits rejected — retry without menuHits', err && err.code); } catch (e) {}
+          try {
+            var p2 = writePresenceOnce(false);
+            if (p2 && p2.catch) p2.catch(function (err2) {
+              presenceLastAt = 0;
+              try { console.warn('[v47] presence write failed', err2); } catch (e) {}
+            });
+            return;
+          } catch (e2) {}
+        }
         presenceLastAt = 0;
         try { console.warn('[v47] presence write failed', err); } catch (e) {}
       });
@@ -18814,6 +18975,7 @@
   }
   function startPresence() {
     stopPresence();
+    presenceMenuField = true;
     touchPresence(true);
     presenceTimer = setInterval(function () {
       if (document.visibilityState === 'hidden') return;
@@ -18825,7 +18987,8 @@
     presenceLastAt = 0;
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState !== 'visible' || !currentUser) return;
+    if (document.visibilityState !== 'visible') { try { menuHitsFlushNow(true); } catch (e) {} return; }   // v84: 화면 숨김 때 메뉴 횟수 저장
+    if (!currentUser) return;
     touchPresence(false);
     checkTeamBadge(false);   // v64: 오너 계정에서만 5분 간격으로 1회 조용히 확인 (함수 안 isOwner 가드)
     try { maybeReceivePendingSeed(currentUser); } catch (e) {}   // v70: 받은 배포가 있으면 (계정이 비어 있을 때만) 채운다
@@ -18929,7 +19092,8 @@
     snap.forEach(function (doc) {
       var d = doc.data() || {};
       if (!d.name) return;
-      byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '', cnt: (typeof d.storeCount === 'number' && isFinite(d.storeCount)) ? d.storeCount : -1 };
+      byName[d.name] = { at: toMillis(d.lastSeenAt), ver: d.appVersion || '', cnt: (typeof d.storeCount === 'number' && isFinite(d.storeCount)) ? d.storeCount : -1,
+        hits: (d.menuHits && typeof d.menuHits === 'object') ? menuHitsSanitize(d.menuHits) : null };   // v84: 메뉴별 누른 횟수(메뉴키:숫자)만
     });
     teamPresenceLast = byName;   // v70: 매장별 배포 미리보기 — 비어 있는 계정 표시용
     return byName;
@@ -19043,6 +19207,11 @@
       + '<div class="team-list" id="teamList"></div>'
       + '<div class="team-acts"><button class="team-refresh" id="teamRefresh" type="button">↻ 새로고침</button>'
       + '<button class="team-close-btn" id="teamCloseBtn" type="button">닫기</button></div>'
+      + '<div class="mu-box" id="menuUsageBox" aria-label="메뉴별 사용 현황">'
+      + '<div class="mu-head"><span class="mu-title">📊 메뉴별 사용 현황</span><span class="mu-base" id="menuUsageBase"></span></div>'
+      + '<div class="mu-list" id="menuUsageList"></div>'
+      + '<p class="mu-note">※ 입력 내용은 저장하지 않고, 메뉴를 누른 횟수만 집계해요.</p>'
+      + '</div>'
       + '<div class="dist" id="distBox">'
       + '<button class="dist-toggle" id="distToggle" type="button" aria-expanded="false" aria-controls="distBody">'
       + '<span class="dist-toggle-ico" aria-hidden="true">📦</span>'
@@ -19082,6 +19251,7 @@
     if (!bd) return;
     bd.hidden = false;
     document.body.classList.add('modal-open');
+    try { menuHitsFlushNow(true); } catch (e) {}   // v84: 팀 현황을 열 때 내 메뉴 횟수도 바로 저장
     loadTeamStatus(false);
     try { distOnTeamOpen(); } catch (e) {}      // v70: 매장별 일괄 배포 (접힘 상태 복원 · 접속 현황 · 보낸 기록)
   }
@@ -19123,8 +19293,11 @@
     var btn = el('teamRefresh');
     if (manual && btn) btn.textContent = '불러오는 중…';
     list.innerHTML = '<div class="team-empty">불러오는 중…</div>';
+    var mu = el('menuUsageList');
+    if (mu) mu.innerHTML = '<div class="team-empty">불러오는 중…</div>';
     if (!fbDb) {
       list.innerHTML = '<div class="team-empty">지금은 불러올 수 없어요.</div>';
+      if (mu) mu.innerHTML = '<div class="team-empty">지금은 불러올 수 없어요.</div>';
       if (manual && btn) btn.textContent = '↻ 새로고침';
       return;
     }
@@ -19139,6 +19312,7 @@
         teamNewNames = teamNewNamesFrom(seen, byName);
       }
       renderTeamStatus(byName);                          // 새 접속 동료 행에 NEW 배지
+      try { renderTeamMenuUsage(byName); } catch (e) {}   // v84: 📊 메뉴별 사용 현황
       if (btn) btn.textContent = '↻ 새로고침';
       // v64 자동 확인 처리: NEW 를 띄운 뒤 지금 본 값으로 기준을 올리고 홈 배지(#teamBadge)를 바로 숨긴다
       teamSeenWrite(teamSeenAdvance(teamSeenRead(), byName));
@@ -19148,7 +19322,58 @@
       try { console.warn('[v47] team status read failed', err); } catch (e) {}
       var l = el('teamList');
       if (l) l.innerHTML = '<div class="team-empty">불러오지 못했어요. 잠시 후 ↻ 새로고침을 눌러 주세요.</div>';
+      var mu2 = el('menuUsageList');
+      if (mu2) mu2.innerHTML = '<div class="team-empty">불러오지 못했어요.</div>';
       if (btn) btn.textContent = '↻ 새로고침';
+    });
+  }
+  // v84: 📊 메뉴별 사용 현황 — 팀원(박희광 제외) 각자의 presence.menuHits(메뉴키:숫자)만 합산해 '몇 명(%) · 총 몇 회'
+  //   · 입력 내용·매장·금액은 전혀 보지 않는다 · 기록된 팀원 수를 기준으로 % 계산
+  //   · 많이 쓴 메뉴가 위, 0명(안 씀)은 맨 아래에 모아 눈에 띄게 표시
+  function renderTeamMenuUsage(byName) {
+    var list = el('menuUsageList');
+    if (!list) return;
+    var baseEl = el('menuUsageBase');
+    list.innerHTML = '';
+    var members = TEAM_ORDER.filter(function (n) { return n !== TEAM_SELF; });
+    var recorded = 0;
+    members.forEach(function (n) {
+      var rec = byName && byName[n];
+      if (rec && rec.hits && typeof rec.hits === 'object') recorded++;
+    });
+    if (baseEl) baseEl.textContent = recorded ? ('기록된 팀원 ' + recorded + '명 기준 · 박희광 제외') : '박희광 제외';
+    if (!recorded) {
+      var em = document.createElement('div');
+      em.className = 'mu-empty';
+      em.textContent = '아직 기록된 사용이 없어요. 팀원들이 새 버전 앱에서 메뉴를 누르면 여기에 차곡차곡 쌓여요.';
+      list.appendChild(em);
+      return;
+    }
+    var stats = MENU_TRACK.map(function (m, idx) {
+      var used = 0, total = 0;
+      members.forEach(function (n) {
+        var rec = byName[n];
+        var c = (rec && rec.hits && rec.hits[m.key]) ? rec.hits[m.key] : 0;
+        if (c > 0) used++;
+        total += c;
+      });
+      return { key: m.key, label: m.label, used: used, total: total, pct: Math.round(used * 100 / recorded), idx: idx };
+    });
+    stats.sort(function (a, b) { return (b.used - a.used) || (b.total - a.total) || (a.idx - b.idx); });
+    stats.forEach(function (s) {
+      var row = document.createElement('div');
+      row.className = 'mu-row' + (s.used === 0 ? ' is-unused' : '');
+      row.setAttribute('data-menu', s.key);
+      row.setAttribute('aria-label', s.label + ' — ' + s.used + '명(' + s.pct + '%), 총 ' + s.total + '회' + (s.used === 0 ? ' · 안 씀' : ''));
+      var nm = document.createElement('span'); nm.className = 'mu-name';
+      var tx = document.createElement('span'); tx.className = 'mu-name-tx'; tx.textContent = s.label; nm.appendChild(tx);
+      if (s.used === 0) { var tag = document.createElement('span'); tag.className = 'mu-tag'; tag.textContent = '안 씀'; nm.appendChild(tag); }
+      var ppl = document.createElement('span'); ppl.className = 'mu-people'; ppl.textContent = s.used + '명 (' + s.pct + '%)';
+      var tot = document.createElement('span'); tot.className = 'mu-total'; tot.textContent = '총 ' + s.total + '회';
+      var bar = document.createElement('span'); bar.className = 'mu-bar'; bar.setAttribute('aria-hidden', 'true');
+      var fill = document.createElement('i'); fill.style.width = s.pct + '%'; bar.appendChild(fill);
+      row.appendChild(nm); row.appendChild(ppl); row.appendChild(tot); row.appendChild(bar);
+      list.appendChild(row);
     });
   }
   document.addEventListener('keydown', function (ev) {
@@ -20851,7 +21076,7 @@
   var HP_CLOSING_DEFAULT = {
     title: '홈플러스 폐점 일정',
     notice: '홈플러스 단전으로 인한 긴급 폐점 일정 (변동 시 수시 업데이트)',
-    updatedAt: '2026-12-30 13:10',
+    updatedAt: '2026-12-31 00:40',
     showChecks: false,
     rows: [
       { date: '2026-12-30', dow: '수', store: '상봉H', stock: 16415, members: ['조승현', '윤상필', '이정은', '최동창'] },
@@ -20862,20 +21087,19 @@
       { date: '2026-12-31', dow: '목', store: '북수원H', stock: 9682, members: ['박희광', '정장원', '이시연', '오정호'] },
       { date: '2026-12-31', dow: '목', store: '수원영통H', stock: 9721, members: ['조승현', '김형준', '김희준', '권용범'] },
       { date: '2026-12-31', dow: '목', store: '울산H', stock: 2828, members: ['문수익', '김진오', '정연우', '-'] },
-      /* v80 HP_CREW: 1/4~1/8 15개 매장 추가(총 23개 매장) — 3·5명 행 포함 */
+      { date: '2027-01-04', dow: '월', store: '시화H', stock: 9366, members: ['양은진', '허정환', '김윤수', '김민'] },
       { date: '2027-01-04', dow: '월', store: '월드컵H', stock: 12505, members: ['조승현', '고대로', '정장원', '정승오'] },
-      { date: '2027-01-04', dow: '월', store: '시화H', stock: 9366, members: ['양은진', '허정환', '김윤수', '김태언'] },
-      { date: '2027-01-04', dow: '월', store: '구미H', stock: 20091, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] },
-      { date: '2027-01-05', dow: '화', store: '강동H', stock: 8198, members: ['조승현', '최동창', '박상옥', '양유정'] },
-      { date: '2027-01-05', dow: '화', store: '청라H', stock: 10377, members: ['박희광', '허정환', '김민', '김형준'] },
+      { date: '2027-01-04', dow: '월', store: '서귀포H', stock: 10020, members: ['문수익', '정연우', '김진오', '안상욱'] },
+      { date: '2027-01-05', dow: '화', store: '강동H', stock: 8198, members: ['조승현', '최동창', '박상옥', '정서아'] },
+      { date: '2027-01-05', dow: '화', store: '청라H', stock: 10377, members: ['박희광', '허정환', '김태언', '김형준'] },
       { date: '2027-01-05', dow: '화', store: '칠곡H', stock: 20234, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] },
       { date: '2027-01-06', dow: '수', store: '강서H', stock: 9502, members: ['박희광', '정서아', '정장원', '정승오'] },
       { date: '2027-01-06', dow: '수', store: '평촌H', stock: 10125, members: ['양은진', '허정환', '김태언', '김형준'] },
-      { date: '2027-01-06', dow: '수', store: '서귀포H', stock: 10020, members: ['문수익', '정연우', '김진오', '안상욱'] },
-      { date: '2027-01-07', dow: '목', store: '세종H', stock: 14942, members: ['박희광', '권용범', '정호영', '김형준', '김민'] },
-      { date: '2027-01-07', dow: '목', store: '방학H', stock: 17034, members: ['양은진', '허정환', '김태언', '안상욱', '조승현'] },
+      { date: '2027-01-06', dow: '수', store: '구미H', stock: 20091, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] },
+      { date: '2027-01-07', dow: '목', store: '세종H', stock: 14942, members: ['박희광', '권용범', '정호영', '김형준', '백민지'] },
+      { date: '2027-01-07', dow: '목', store: '방학H', stock: 17034, members: ['양은진', '허정환', '김태언', '안상욱', '조승현', '김민'] },
       { date: '2027-01-07', dow: '목', store: '창원H', stock: 9786, members: ['문수익', '정연우', '김진오'] },
-      { date: '2027-01-08', dow: '금', store: '인하H', stock: 12278, members: ['조승현', '허정환', '조성민', '안상욱'] },
+      { date: '2027-01-08', dow: '금', store: '인하H', stock: 12278, members: ['조승현', '허정환', '조성민', '김희준'] },
       { date: '2027-01-08', dow: '금', store: '오산H', stock: 10447, members: ['박희광', '이대성', '백민지', '정장원'] },
       { date: '2027-01-08', dow: '금', store: '아시아드H', stock: 15844, members: ['문수익', '정연우', '김진오', '권용범', '정호영'] }
     ],
