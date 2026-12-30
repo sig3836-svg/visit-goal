@@ -2105,8 +2105,10 @@
   .rt-day.is-active .rt-day-date { color: var(--teal-tab-ink); }
 
   .rt-editor { padding-bottom: 10px; }
-  .rt-editor-head { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; min-width: 0; }
+  .rt-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
   .rt-editor-day { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+  /* v85: 요일·날짜(#rtEditorDay)를 편집 머리줄 왼쪽으로 — 구분 버튼 1줄과 같은 높이 안에 들어가게 */
+  .rt-editor-head .rt-editor-day { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
   .rt-editor-hint { font-size: 11.5px; font-weight: 600; color: var(--quiet); text-align: right; line-height: 1.3; }
   .rt-type-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 7px; align-items: stretch; }
   /* v25: 두 줄 4열 — 1행 왼쪽 칸엔 요일 날짜(월 12/21), 그 오른쪽 연차·오전반차·오후반차 / 2행 직출·본사·정기휴무·대체휴무 */
@@ -5593,41 +5595,45 @@
      · 구분 버튼: 최소 높이 42/38px → 34px · 글자 14.5px → 13px(작게 12.5px) · 모서리 13px → 11px(작게 10px)
      · 행 사이 간격 4px(작게 3px) — 기존 id·data-rtype·aria-pressed·v44 주말·공휴일 색·라이트/다크 변수는 그대로
      ========================================================================= */
+  /* v85 — 동선 보고 구분: 3줄 → 기본 1줄(직출·본사·정기휴무·대체휴무·기타 ▾) + 기타 ▾ 펼침 5개
+     · 1행(.rt-type-row-main): 직출 | 본사 | 정기휴무 | 대체휴무 (4칸 균등) + [기타 ▾] (자동 폭 · 최소 50px)
+     · 기타 ▾ 를 누르면 .rt-type-row-more 가 한 줄로 펼쳐짐: 매장근무 | 지원근무 | 연차 | 오전반차 | 오후반차 (기본 hidden)
+     · 선택된 구분이 기타 안(매장근무·지원근무·연차·오전반차·오후반차)이면 접힌 상태에서 버튼 글자가 그 구분 이름으로 바뀌고 활성 색이 칠해진다
+     · 버튼 높이 34px · 글자 13px(작게 12.5px) · 모서리 11px(작게 10px) — 기존과 동일
+     · v52 요일·날짜(#rtEditorDay)는 편집 머리줄(.rt-editor-head) 왼쪽으로 이동 (자리만 옮기고 글자는 그대로 보이게) */
   #rtTypeRow.rt-type-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 5px; }
   #rtTypeRow > .rt-type-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 0; align-items: stretch; min-width: 0; }
-  #rtTypeRow > .rt-type-row.rt-type-row-top { grid-template-columns: auto repeat(3, minmax(0, 1fr)); }
-  #rtTypeRow .rt-editor-day { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
-  #rtTypeRow .rt-type-date { height: auto; align-self: center; padding: 0 8px 0 2px; }
+  #rtTypeRow > .rt-type-row.rt-type-row-main { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+  #rtTypeRow > .rt-type-row.rt-type-row-more { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #rtTypeRow > .rt-type-row.rt-type-row-more[hidden] { display: none; }
   #rtTypeRow .rt-type { min-height: 34px; padding: 0 2px; font-size: 13px; border-radius: 11px; line-height: 1.1; }
+  #rtTypeRow .rt-more-toggle {
+    min-height: 34px; min-width: 50px; padding: 0 6px; border: 1.5px solid var(--rt-type-border, var(--box-border)); border-radius: 11px;
+    background: var(--rt-type-bg, var(--card)); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  }
+  #rtTypeRow .rt-more-toggle:active { transform: scale(.96); }
+  #rtTypeRow .rt-more-toggle:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+  #rtTypeRow .rt-more-toggle[data-active="true"] { background: var(--v62-coral-bg); border-color: var(--v62-coral-border); color: var(--v62-coral-ink); }
 
   html.compact-mode #rtTypeRow.rt-type-rows { gap: 3px; margin-top: 3px; }
   html.compact-mode #rtTypeRow > .rt-type-row { gap: 3px; }
-  html.compact-mode #rtTypeRow .rt-editor-day { font-size: 20.5px; }
   html.compact-mode #rtTypeRow .rt-type { min-height: 34px; font-size: 12.5px; border-radius: 10px; }
+  html.compact-mode #rtTypeRow .rt-more-toggle { min-height: 34px; padding: 0 5px; font-size: 12.5px; border-radius: 10px; }
 
   @media (max-width: 359.98px) {
-    #rtTypeRow .rt-editor-day { font-size: 24px; }
     #rtTypeRow .rt-type { font-size: 12.5px; }
-    html.compact-mode #rtTypeRow .rt-editor-day { font-size: 19px; }
+    #rtTypeRow .rt-more-toggle { min-width: 44px; padding: 0 4px; font-size: 12px; }
+    html.compact-mode #rtTypeRow .rt-type { font-size: 12px; }
   }
   @media (max-width: 760px) and (max-height: 740px) {
     html:not(.compact-mode) #rtTypeRow.rt-type-rows { margin-top: 0; }
   }
-  /* 안드로이드 WebView '큰 글씨' 배율에서도 날짜가 버튼 자리를 밀어내지 않게 */
-  html.bigtext #rtTypeRow .rt-editor-day { font-size: 22px; }
+  /* 안드로이드 WebView '큰 글씨' 배율에서도 한 줄 유지 */
   html.bigtext #rtTypeRow .rt-type { font-size: 12px; }
-  html.bigtext.compact-mode #rtTypeRow .rt-editor-day { font-size: 18px; }
-
-  /* =========================================================================
-     v71 — 동선 보고 구분 3행: 매장근무 | 지원근무 (2칸 균등 분할)
-     · 기존 1행(요일·날짜 + 연차·오전반차·오후반차) / 2행(직출·본사·정기휴무·대체휴무)은 그대로
-     · 3행 버튼은 슬림 34px 유지(작게에서도 34px) · 행 간격은 기존 4px(작게 3px) 그대로
-     ========================================================================= */
-  #rtTypeRow > .rt-type-row.rt-type-row-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #rtTypeRow > .rt-type-row.rt-type-row-work .rt-type { min-height: 34px; }
-  html.compact-mode #rtTypeRow > .rt-type-row.rt-type-row-work .rt-type { min-height: 34px; }
-  html.compact-mode body[data-tab="route"] #rtTypeRow > .rt-type-row.rt-type-row-work .rt-type { min-height: 34px; }
-  /* v71: 3행이 늘어난 만큼 낮은 화면·작게에서는 위쪽 여백·안내줄만 조여 매장명 첫 줄이 한 화면에 남게 한다 (390×844 은 기존 그대로) */
+  html.bigtext #rtTypeRow .rt-more-toggle { font-size: 12px; padding: 0 5px; }
+  /* v71: 낮은 화면·작게에서는 위쪽 여백·안내줄만 조여 매장명 첫 줄이 한 화면에 남게 한다 (390×844 은 기존 그대로) */
   @media (max-width: 760px) and (max-height: 800px) {
     html:not(.compact-mode) body[data-tab="route"] .rt-editor-hint { display: none; }
     html:not(.compact-mode) body[data-tab="route"] .rt-live-toggle { min-height: 30px; padding: 0 9px; font-size: 11.5px; }
@@ -5636,7 +5642,7 @@
     html:not(.compact-mode) body[data-tab="route"] .rt-days { margin-bottom: 2px; }
   }
   @media (max-width: 760px) and (max-height: 740px) {
-    html.compact-mode body[data-tab="route"] .rt-editor-head { display: none; }
+    html.compact-mode body[data-tab="route"] .rt-editor-head .rt-editor-hint { display: none; }
     html.compact-mode body[data-tab="route"] .rt-live-row { line-height: 1.16; }
     html.compact-mode body[data-tab="route"] .rt-store-head { margin: 2px 1px 1px; }
     html.compact-mode body[data-tab="route"] .rt-editor { padding-top: 2px; padding-bottom: 2px; }
@@ -8350,26 +8356,24 @@
 
       <div class="rt-editor" id="rtEditor">
         <div class="rt-editor-head">
+          <span class="rt-editor-day" id="rtEditorDay">월</span>
           <span class="rt-editor-hint">요일 → 구분 → 매장 순서로 누르면 돼요</span>
         </div>
-        <!-- v52: 두 줄 유지 — 1행: 요일·날짜(자동 폭) + 연차·오전반차·오후반차 / 2행: 직출·본사·정기휴무·대체휴무 (4등분) -->
+        <!-- v85: 구분 1줄(직출·본사·정기휴무·대체휴무·기타 ▾) + 기타 ▾ 펼침 5개(매장근무·지원근무·연차·오전반차·오후반차) — 기본 접힘 -->
         <div class="rt-type-rows" id="rtTypeRow" role="group" aria-label="구분">
-          <div class="rt-type-row rt-type-row-top">
-            <span class="rt-editor-day rt-type-date" id="rtEditorDay">월</span>
-            <button class="rt-type" type="button" data-rtype="연차" aria-pressed="false">연차</button>
-            <button class="rt-type" type="button" data-rtype="오전반차" aria-pressed="false">오전반차</button>
-            <button class="rt-type" type="button" data-rtype="오후반차" aria-pressed="false">오후반차</button>
-          </div>
-          <div class="rt-type-row rt-type-row-bottom">
+          <div class="rt-type-row rt-type-row-main">
             <button class="rt-type" type="button" data-rtype="직출" aria-pressed="false">직출</button>
             <button class="rt-type" type="button" data-rtype="본사" aria-pressed="false">본사</button>
             <button class="rt-type" type="button" data-rtype="정기휴무" aria-pressed="false">정기휴무</button>
             <button class="rt-type" type="button" data-rtype="대체휴무" aria-pressed="false">대체휴무</button>
+            <button class="rt-more-toggle" id="rtMoreToggle" type="button" aria-expanded="false" aria-controls="rtMoreRow" aria-label="기타 구분 펼치기 — 매장근무·지원근무·연차·오전반차·오후반차">기타 ▾</button>
           </div>
-          <!-- v71: 3행 매장근무 | 지원근무 (2칸 균등) -->
-          <div class="rt-type-row rt-type-row-work">
+          <div class="rt-type-row rt-type-row-more" id="rtMoreRow" hidden>
             <button class="rt-type" type="button" data-rtype="매장근무" aria-pressed="false">매장근무</button>
             <button class="rt-type" type="button" data-rtype="지원근무" aria-pressed="false">지원근무</button>
+            <button class="rt-type" type="button" data-rtype="연차" aria-pressed="false">연차</button>
+            <button class="rt-type" type="button" data-rtype="오전반차" aria-pressed="false">오전반차</button>
+            <button class="rt-type" type="button" data-rtype="오후반차" aria-pressed="false">오후반차</button>
           </div>
         </div>
         <div class="rt-store-head" id="rtStoreHead">
@@ -17584,6 +17588,8 @@
   // v25: 기타 → 대체휴무 교체 + 연차·오전반차·오후반차 추가. '기타'는 예전 저장값 호환용으로만 남긴다.
   // v71: 매장근무 · 지원근무 추가 + 직출·본사 뒤에 오전반차/오후반차 연결(day.half)
   var RT_TYPES = ['직출', '본사', '정기휴무', '대체휴무', '연차', '오전반차', '오후반차', '매장근무', '지원근무', '기타'];
+  // v85: 구분 기본 1을(직출·본사·정기휴무·대체휴무·기타 ▾) + 기타 ▾ 안에 접어 둔 5개
+  var RT_MORE_TYPES = ['매장근무', '지원근무', '연차', '오전반차', '오후반차'];
   // v71: 반차와 연결되는 구분은 직출 · 본사 두 가지 (희광님: "본사,직출 다음에 반차 적용되게 해줘")
   //   · day.type 은 기존 그대로(직출/본사/...) 두고, 반차는 보조 필드 day.half('' | '오전반차' | '오후반차')에 담는다.
   //   · 단독 오전반차/오후반차는 예전과 똑같이 day.type = '오전반차'/'오후반차' (day.half = '') → 기존 저장값·옛 버전 100% 호환.
@@ -18239,6 +18245,27 @@
     }, 4000);
   }
 
+  // v85: 기타 ▾ 펼침 — 기본 접힘. 요일을 바꾸거나 주를 옮기면 다시 접힌다(매장명이 바로 보이게).
+  var rtMoreOpen = false;
+  function rtMoreActive(day) {
+    var t = day && day.type ? day.type : '';
+    if (RT_MORE_TYPES.indexOf(t) >= 0) return t;
+    var h = rtDayHalf(day);
+    if (h && RT_MORE_TYPES.indexOf(h) >= 0) return h;
+    return '';
+  }
+  function rtRenderMore() {
+    var tg = $('rtMoreToggle'), row = $('rtMoreRow');
+    if (!tg || !row) return;
+    var act = rtMoreActive(rt.days[rt.sel] || rtEmptyDay());
+    row.hidden = !rtMoreOpen;
+    tg.setAttribute('aria-expanded', rtMoreOpen ? 'true' : 'false');
+    tg.setAttribute('data-active', act ? 'true' : 'false');
+    // 접힌 상태에서 기타 안 구분이 선택돼 있으면 버튼 글자가 그 구분 이름으로 바뀐다 (예: 연차 ▾)
+    tg.textContent = rtMoreOpen ? '기타 ▴' : (act ? act + ' ▾' : '기타 ▾');
+    var base = rtMoreOpen ? '기타 구분 접기' : '기타 구분 펼치기 — 매장근무·지원근무·연차·오전반차·오후반차';
+    tg.setAttribute('aria-label', act ? (base + ' (지금 ' + act + ')') : base);
+  }
   function rtRenderEditor() {
     var day = rt.days[rt.sel];
     $('rtEditorDay').textContent = RT_DAYS[rt.sel] + ' ' + rtDayDate(rt.sel);
@@ -18248,6 +18275,7 @@
       var on = (rtype === day.type) || (rtIsHalfType(rtype) && rtDayHalf(day) === rtype);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    rtRenderMore();   /* v85: 기타 ▾ 토글·펼침 상태 갱신 */
     var isOff = day.type === '정기휴무' || day.type === '연차';
     $('rtStoreHead').hidden = isOff;
     $('rtStores').hidden = isOff;
@@ -18317,6 +18345,7 @@
     prepPurgeExpired();   // v49: 완료 후 7일 지난 챙길 것 자동 정리
     var wd = $('rtWeekDate');
     if (wd) wd.value = rt.monday;
+    rtMoreOpen = false;   /* v85: 주를 옮기면 기타 펼침은 접힌 기본으로 */
     rtRenderEditToggle();
     rtRenderNextPlan();
     rtRenderTabs();
@@ -18339,10 +18368,13 @@
       if (!isFinite(i) || i < 0 || i > 6 || i === rt.sel) return;
       rt.sel = i;
       rtSuggest = null;
+      rtMoreOpen = false;   /* v85: 요일을 바꾸면 기타 펼침은 접힌 기본으로 */
       rtRenderTabs();
       rtRenderEditor();
     });
     $('rtTypeRow').addEventListener('click', function (ev) {
+      var mt = ev.target && ev.target.closest ? ev.target.closest('#rtMoreToggle') : null;
+      if (mt) { rtMoreOpen = !rtMoreOpen; rtRenderMore(); return; }   /* v85: 기타 ▾ 펼침/접기 */
       var b = ev.target && ev.target.closest ? ev.target.closest('.rt-type') : null;
       if (!b) return;
       var t = b.getAttribute('data-rtype');
