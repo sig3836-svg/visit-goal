@@ -2,7 +2,7 @@
  "ok": true,
  "calendar": "SV팀일정",
  "source": "google-calendar-gog-sync",
- "updated": "2026-12-31 00:41 KST",
+ "updated": "2026-12-31 20:26 KST",
  "range": {
   "from": "2026-12-01",
   "to": "2027-03-31"
@@ -248,7 +248,7 @@
    "end": "2027-01-05",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 9,366개\n인원(4명): 양은진, 허정환, 김윤수, 김민",
+   "description": "재고수량: 9,366개\n인원(5명): 양은진, 허정환, 김윤수, 김민, 권용범\n차량: 탑차 — 허정환",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=bmhlM3VkZzRxdjhidXFjMXA0N3MwNDRuOG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -259,7 +259,7 @@
    "end": "2027-01-05",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 12,505개\n인원(4명): 조승현, 고대로, 정장원, 정승오",
+   "description": "재고수량: 12,505개\n인원(5명): 조승현, 고대로, 정장원, 정승오, 정호영\n차량: 카니발 — 정장원",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=ZmZ0dmk5ZjhlZTQ0YjFhcXNlbXRvczFkbGcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -270,7 +270,7 @@
    "end": "2027-01-06",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 8,198개\n인원(4명): 조승현, 최동창, 박상옥, 정서아",
+   "description": "재고수량: 8,198개\n인원(4명): 조승현, 최동창, 박상옥, 정서아\n차량: 카니발 — 조승현",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=MDNpdm91dDRxdXVtbm5na3F2MHIybHQ0ZG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -281,7 +281,7 @@
    "end": "2027-01-06",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 10,377개\n인원(4명): 박희광, 허정환, 김태언, 김형준",
+   "description": "재고수량: 10,377개\n인원(5명): 박희광, 허정환, 김태언, 김형준, 양은진\n차량: 탑차 — 박희광",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=bGxtaG5xZjE1amlicHA5dTB1a2Q1dms5MTAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -303,7 +303,7 @@
    "end": "2027-01-07",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 9,502개\n인원(4명): 박희광, 정서아, 정장원, 정승오",
+   "description": "재고수량: 9,502개\n인원(5명): 박희광, 정서아, 정장원, 정승오, 조승현\n차량: 탑차 — 박희광",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=ZnRrbWZ2YWppNG1zdDZhOGxhdTlkZ3A3aGsgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -325,7 +325,7 @@
    "end": "2027-01-07",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 10,125개\n인원(4명): 양은진, 허정환, 김태언, 김형준",
+   "description": "재고수량: 10,125개\n인원(5명): 양은진, 허정환, 김태언, 김형준, 민연우\n차량: 카니발 — 허정환",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=NGU0dmtsYmh1MTQ5aGYxOW9jMWtxdXNqZjAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -336,7 +336,7 @@
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 17,034개\n인원(6명): 양은진, 허정환, 김태언, 안상욱, 조승현, 김민",
+   "description": "재고수량: 17,034개\n인원(6명): 양은진, 허정환, 김태언, 안상욱, 조승현, 정장원\n차량: 카니발 — 허정환",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=N2syMjRqb2M1c21iMTcxcjJmazVnbDdzcG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -347,7 +347,7 @@
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 14,942개\n인원(5명): 박희광, 권용범, 정호영, 김형준, 백민지",
+   "description": "재고수량: 14,942개\n인원(5명): 박희광, 권용범, 김형준, 백민지, 김민\n차량: 탑차 — 박희광",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=OWNydjBwNm1wdWZldW5mamFzZzZlNDduNzAgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -358,7 +358,7 @@
    "end": "2027-01-08",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 9,786개\n인원(3명): 문수익, 정연우, 김진오",
+   "description": "재고수량: 9,786개\n인원(4명): 문수익, 정연우, 김진오, 김희준",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=OWxsaGQ3Zm9jaGszZDcxZWMyZmQxajQ0OGcgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -369,7 +369,7 @@
    "end": "2027-01-09",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 15,844개\n인원(5명): 문수익, 정연우, 김진오, 권용범, 정호영",
+   "description": "재고수량: 15,844개\n인원(4명): 문수익, 정연우, 김진오, 김희준",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=YnB1NzRtMXByYnJoZ24yanNsaWZxYjM4dG8gZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -380,7 +380,7 @@
    "end": "2027-01-09",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 10,447개\n인원(4명): 박희광, 이대성, 백민지, 정장원",
+   "description": "재고수량: 10,447개\n인원(5명): 박희광, 이대성, 백민지, 정장원, 정승오\n차량: 탑차 — 박희광",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=ZzNhdjYxam9wN2w4cGhjaHJnZjNiamZhbDggZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
@@ -391,7 +391,7 @@
    "end": "2027-01-09",
    "time": "",
    "allDay": true,
-   "description": "재고수량: 12,278개\n인원(4명): 조승현, 허정환, 조성민, 김희준",
+   "description": "재고수량: 12,278개\n인원(5명): 조승현, 허정환, 조성민, 정호영, 김태언\n차량: 카니발 — 허정환",
    "location": "",
    "htmlLink": "https://www.google.com/calendar/event?eid=bGZpajA3ZnU3aWtia2wya2FudTU3ZjF1b2MgZTQ3ZjlhYjk5Y2U5ZTk4YTkyYmRmMzg5MTZlMWRlNzhmZWJkOTU5NDEzMWJlNTIxMzM0MDI0Njc2ZmI2MjliMUBn"
   },
