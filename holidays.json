@@ -1,7 +1,7 @@
 {
- "version": "v44-2026-12_2027-01",
- "generatedAt": "2026-12-24",
- "note": "롯데마트·홈플러스·이마트 6명 SV 담당 지점 정기휴무. 이마트=공식 API(2027-01 전체·2026-12 남은 날짜)와 공식 기준 12월 전체 정리 대조, 롯데마트·홈플러스=공식 매장 안내 2026-12 + 확인된 정기휴무 규칙. 2027-01 공식 게시 전인 롯데마트·홈플러스는 janPredicted=true(규칙으로 계산).",
+ "version": "v44-2027-01-official",
+ "generatedAt": "2027-01-02",
+ "note": "롯데마트·홈플러스·이마트 6명 SV 담당 지점 83곳 + 몰·백화점·아울렛·문고·롯데슈퍼 16곳 정기휴무(2027-01-02 확인). 2027-01: 이마트 28곳 공식 API · 롯데마트 33곳 공식 매장찾기 = 전부 공식 확인. 홈플러스 22곳은 공식 홈페이지 접속 불가·kinfo \"미공개\"로 규칙 예측(janPredicted=true) 유지. 추가 16곳 중 14곳 공식 확인(무휴 포함), 영풍문고 동탄롯데·천안 2곳은 미확인(verified=false).",
  "publicHolidays": {
   "2026-01-01": "신정",
   "2026-02-16": "설날 연휴",
@@ -57,7 +57,7 @@
    "branch": "077호점(상봉홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -71,7 +71,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=652",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "수원영통홈플러스": {
    "chain": "homeplus",
@@ -79,7 +79,7 @@
    "branch": "015호점(수원영통홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -93,7 +93,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=669",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "금천홈플러스": {
    "chain": "homeplus",
@@ -101,7 +101,7 @@
    "branch": "019호점(금천홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -115,7 +115,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=606",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "북수원홈플러스": {
    "chain": "homeplus",
@@ -123,7 +123,7 @@
    "branch": "028호점(북수원홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -137,7 +137,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=587",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "평촌홈플러스": {
    "chain": "homeplus",
@@ -145,7 +145,7 @@
    "branch": "032호점(평촌홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -159,7 +159,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=630",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "다산이마트": {
    "chain": "emart",
@@ -207,7 +207,6 @@
    "name": "롯데마트 이천점",
    "branch": "058호점(이천롯데마트점)(C)",
    "owner": "양은진",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -217,11 +216,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "화성봉담이마트": {
    "chain": "emart",
@@ -248,7 +248,6 @@
    "name": "롯데마트 안산점",
    "branch": "082호점(안산롯데마트점)(C)",
    "owner": "양은진",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "매월 10일·4주 일",
    "verified": true,
    "dates": [
@@ -258,18 +257,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": "https://namu.wiki/w/롯데마트%20안산점"
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "시흥배곧롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 시흥배곧점",
    "branch": "119호점(시흥배곧롯데마트점)(C)",
    "owner": "양은진",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -279,18 +278,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "시흥롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 시흥점",
    "branch": "123호점(시흥롯데마트점)(C)",
    "owner": "양은진",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -300,11 +299,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "왕십리이마트": {
    "chain": "emart",
@@ -332,7 +332,7 @@
    "branch": "146호점(시화홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -346,14 +346,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=656",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "의왕롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 의왕점",
    "branch": "147호점(의왕롯데마트점)(C)",
    "owner": "양은진",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -363,11 +362,12 @@
     "2027-01-27"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "오산홈플러스": {
    "chain": "homeplus",
@@ -375,7 +375,7 @@
    "branch": "153호점(오산홈플러스점)(C)",
    "owner": "양은진",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -389,14 +389,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=648",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "양덕롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 양덕점",
    "branch": "110호점(양덕롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -406,11 +405,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "부산연제이마트": {
    "chain": "emart",
@@ -437,7 +437,6 @@
    "name": "롯데마트 남악점",
    "branch": "021호점(목포남악롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -447,18 +446,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "목포맥스롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 맥스 목포점",
    "branch": "036호점(목포맥스롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -468,11 +467,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "진주이마트": {
    "chain": "emart",
@@ -499,7 +499,6 @@
    "name": "롯데마트 진주점",
    "branch": "050호점(진주롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -509,18 +508,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "부산사상롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 사상점",
    "branch": "068호점(부산사상롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -530,11 +529,12 @@
     "2027-01-25"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "양산이마트": {
    "chain": "emart",
@@ -561,7 +561,6 @@
    "name": "롯데마트 동래점",
    "branch": "072호점(동래롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -571,11 +570,12 @@
     "2027-01-25"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "창원홈플러스": {
    "chain": "homeplus",
@@ -583,7 +583,7 @@
    "branch": "085호점(창원홈플러스점)(C)",
    "owner": "정연우",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -597,7 +597,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=621",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "아시아드홈플러스": {
    "chain": "homeplus",
@@ -605,7 +605,7 @@
    "branch": "091호점(아시아드홈플러스점)(C)",
    "owner": "정연우",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -619,7 +619,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=660",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "부산금정이마트": {
    "chain": "emart",
@@ -646,7 +646,6 @@
    "name": "롯데마트 화명점",
    "branch": "116호점(부산화명롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -656,11 +655,12 @@
     "2027-01-25"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "창원이마트": {
    "chain": "emart",
@@ -687,7 +687,6 @@
    "name": "롯데마트 마산점",
    "branch": "120호점(마산롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -697,18 +696,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "광복롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 광복점",
    "branch": "128호점(광복롯데마트점)(C)",
    "owner": "정연우",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -718,11 +717,12 @@
     "2027-01-25"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "해운대이마트": {
    "chain": "emart",
@@ -749,7 +749,6 @@
    "name": "롯데마트 익산점",
    "branch": "038호점(익산롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -759,11 +758,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "동구미이마트": {
    "chain": "emart",
@@ -791,7 +791,7 @@
    "branch": "018호점(세종홈플러스점)(C)",
    "owner": "문수익",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -805,14 +805,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=653",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "울산롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 울산점",
    "branch": "025호점(울산롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2주 수·4주 일",
    "verified": true,
    "dates": [
@@ -822,18 +821,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": "https://ismartopen.com/lottemart"
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "당진롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 당진점",
    "branch": "026호점(당진롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -843,18 +842,18 @@
     "2027-01-27"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "서산롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 서산점",
    "branch": "042호점(서산롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -864,18 +863,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "군산롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 군산점",
    "branch": "045호점(군산롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -885,11 +884,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "서귀포홈플러스": {
    "chain": "homeplus",
@@ -897,7 +897,7 @@
    "branch": "065호점(서귀포홈플러스점)(C)",
    "owner": "문수익",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2주 금·4주 토",
    "verified": true,
    "dates": [
@@ -911,14 +911,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=567",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": "https://ismartopen.com/homeplus"
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "구미롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 구미점",
    "branch": "067호점(구미롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -928,18 +927,18 @@
     "2027-01-27"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "대덕롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 대덕점",
    "branch": "070호점(대덕롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -949,11 +948,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "구미홈플러스": {
    "chain": "homeplus",
@@ -961,7 +961,7 @@
    "branch": "097호점(구미홈플러스점)(C)",
    "owner": "문수익",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -975,7 +975,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=604",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "청주이마트": {
    "chain": "emart",
@@ -1023,7 +1023,7 @@
    "branch": "131호점(울산홈플러스점)(C)",
    "owner": "문수익",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2주 수·4주 일",
    "verified": true,
    "dates": [
@@ -1037,14 +1037,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=674",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": "https://ismartopen.com/homeplus"
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "서청주롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 서청주점",
    "branch": "133호점(서청주롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -1054,18 +1053,18 @@
     "2027-01-27"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "서대전롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 서대전점",
    "branch": "136호점(서대전롯데마트점)(C)",
    "owner": "문수익",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1075,11 +1074,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "칠성이마트": {
    "chain": "emart",
@@ -1126,7 +1126,6 @@
    "name": "롯데마트 대구율하점",
    "branch": "033호점(대구율하롯데마트점)(C)",
    "owner": "김진오",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -1136,18 +1135,18 @@
     "2027-01-25"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "김천롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 김천점",
    "branch": "041호점(김천롯데마트점)(C)",
    "owner": "김진오",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -1157,18 +1156,18 @@
     "2027-01-27"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "천안성정롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 성정점",
    "branch": "043호점(천안성정롯데마트점)(C)",
    "owner": "김진오",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1178,11 +1177,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "김천이마트": {
    "chain": "emart",
@@ -1229,7 +1229,6 @@
    "name": "롯데마트 충주점",
    "branch": "086호점(충주롯데마트점)(C)",
    "owner": "김진오",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "매월 10일·25일",
    "verified": true,
    "dates": [
@@ -1239,11 +1238,12 @@
     "2027-01-25"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": "https://www.daangn.com/kr/local-profile/롯데마트-충주점-6t8kpxwq5262/"
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "칠곡홈플러스": {
    "chain": "homeplus",
@@ -1251,7 +1251,7 @@
    "branch": "102호점(칠곡홈플러스점)(C)",
    "owner": "김진오",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -1265,7 +1265,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=627",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "천안터미널이마트": {
    "chain": "emart",
@@ -1313,7 +1313,7 @@
    "branch": "143호점(성서홈플러스점)(C)",
    "owner": "김진오",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 월",
    "verified": true,
    "dates": [
@@ -1327,7 +1327,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=571",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "상주이마트": {
    "chain": "emart",
@@ -1375,7 +1375,7 @@
    "branch": "007호점(인하홈플러스점)(C)",
    "owner": "조승현",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1389,7 +1389,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=682",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "청라홈플러스": {
    "chain": "homeplus",
@@ -1397,7 +1397,7 @@
    "branch": "016호점(청라홈플러스점)(C)",
    "owner": "조승현",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1411,14 +1411,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=650",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "김포공항롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 김포공항점",
    "branch": "035호점(김포공항롯데마트점)(C)",
    "owner": "조승현",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1428,18 +1427,18 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "인천계양롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 계양점",
    "branch": "048호점(인천계양롯데마트점)(C)",
    "owner": "조승현",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1449,11 +1448,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "화정이마트": {
    "chain": "emart",
@@ -1520,7 +1520,6 @@
    "name": "롯데마트 김포한강점",
    "branch": "079호점(김포한강롯데마트점)(C)",
    "owner": "조승현",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -1530,11 +1529,12 @@
     "2027-01-27"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "동해이마트": {
    "chain": "emart",
@@ -1561,7 +1561,6 @@
    "name": "롯데마트 춘천점",
    "branch": "095호점(춘천롯데마트점)(C)",
    "owner": "조승현",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1571,11 +1570,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "강서홈플러스": {
    "chain": "homeplus",
@@ -1583,7 +1583,7 @@
    "branch": "106호점(강서홈플러스점)(C)",
    "owner": "조승현",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1597,14 +1597,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=595",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "인천삼산롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 삼산점",
    "branch": "142호점(인천삼산롯데마트점)(C)",
    "owner": "조승현",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1614,11 +1613,12 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
   },
   "인천연수이마트": {
    "chain": "emart",
@@ -1646,7 +1646,7 @@
    "branch": "152호점(월드컵홈플러스점)(C)",
    "owner": "조승현",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1660,7 +1660,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=677",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "의정부홈플러스": {
    "chain": "homeplus",
@@ -1668,7 +1668,7 @@
    "branch": "049호점(의정부홈플러스점)(C)",
    "owner": "박희광",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 수",
    "verified": true,
    "dates": [
@@ -1682,7 +1682,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=679",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "진접이마트": {
    "chain": "emart",
@@ -1730,7 +1730,7 @@
    "branch": "024호점(강동홈플러스점)(C)",
    "owner": "박희광",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1744,7 +1744,7 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=593",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "방학홈플러스": {
    "chain": "homeplus",
@@ -1752,7 +1752,7 @@
    "branch": "054호점(방학홈플러스점)(C)",
    "owner": "박희광",
    "operating": true,
-   "janNote": "2027-01 공식 게시 전(공식 매장안내는 다음 휴무일 1개만 표시) — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
+   "janNote": "2027-01 공식 매장안내(공식 홈페이지 400/502 접속 불가) 미확인 · kinfo 기준 \"미공개\" — 2026-12 공식 휴무일에서 확인한 규칙으로 계산(예측)",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1766,14 +1766,13 @@
    "janPredicted": true,
    "source": "https://my.homeplus.co.kr/store/store_detail?storId=579",
    "sourceDec": "https://homeplus.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://homeplus.kinfo.co.kr/2027-01/"
   },
   "중계롯데마트": {
    "chain": "lottemart",
    "name": "롯데마트 중계점",
    "branch": "062호점(중계롯데마트점)(C)",
    "owner": "박희광",
-   "janNote": "2027-01 공식 게시 전 — 2026-12 공식 휴무일에서 확인한 규칙으로 계산",
    "pattern": "2·4주 일",
    "verified": true,
    "dates": [
@@ -1783,12 +1782,275 @@
     "2027-01-24"
    ],
    "decVerified": true,
-   "janVerified": false,
-   "janPredicted": true,
+   "janVerified": true,
+   "janPredicted": false,
    "source": "https://company.lottemart.com/shop/shop_search.asp",
    "sourceDec": "https://lottemart.kinfo.co.kr/2026-12/",
-   "sourceJan": ""
+   "sourceJan": "https://company.lottemart.com/shop/shop_search.asp",
+   "sourceJanSub": "https://lottemart.kinfo.co.kr/2027-01/"
+  },
+  "광명스타필드마켓": {
+   "chain": "emart",
+   "name": "스타필드 마켓 광명점",
+   "branch": "014호점(광명스타필드마켓점)",
+   "owner": "양은진",
+   "pattern": "2·4주 일",
+   "verified": true,
+   "dates": [
+    "2027-01-10",
+    "2027-01-24"
+   ],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://emartapp.emart.com/branch/view.do?id=1112",
+   "sourceJan": "https://store.emart.com/branch/holidayList.do?year=2027&month=01",
+   "note": "이마트 운영 스타필드 마켓 — 이마트 공식 점포 휴점일 API 2027-01: 1/10(일)·1/24(일)"
+  },
+  "AK&기흥": {
+   "chain": "ak",
+   "name": "AK플라자 기흥",
+   "branch": "029호점(AK&기흥점)(C)",
+   "owner": "박희광",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://static-m.akplaza.com/store/introduce?store=52",
+   "sourceJan": "https://static-m.akplaza.com/store/introduce?store=52",
+   "note": "AK플라자 공식 점포 안내 이달의 휴점일 무휴(2027-01) — 설·추석 당일만 휴점"
+  },
+  "AK&홍대": {
+   "chain": "ak",
+   "name": "AK플라자 홍대",
+   "branch": "030호점(AK&홍대점)",
+   "owner": "조승현",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://static-m.akplaza.com/store/introduce?store=51",
+   "sourceJan": "https://static-m.akplaza.com/store/introduce?store=51",
+   "note": "AK플라자 공식 점포 안내 이달의 휴점일 무휴(2027-01) — 설·추석 당일만 휴점"
+  },
+  "AK&광명": {
+   "chain": "ak",
+   "name": "AK플라자 광명",
+   "branch": "094호점(AK&광명점)",
+   "owner": "양은진",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://static-m.akplaza.com/store/introduce?store=11",
+   "sourceJan": "https://static-m.akplaza.com/store/introduce?store=11",
+   "note": "AK플라자 공식 점포 안내 이달의 휴점일 무휴(2027-01) — 설·추석 당일만 휴점"
+  },
+  "AK몰수원": {
+   "chain": "ak",
+   "name": "AK플라자 수원",
+   "branch": "100호점(AK몰수원점)",
+   "owner": "양은진",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://static-m.akplaza.com/store/introduce?store=02",
+   "sourceJan": "https://static-m.akplaza.com/store/introduce?store=02",
+   "note": "AK플라자 공식 점포 안내 이달의 휴점일 무휴(2027-01) — 설·추석 당일만 휴점"
+  },
+  "애플아울렛": {
+   "chain": "outlet",
+   "name": "애플아울렛",
+   "branch": "059호점(애플아울렛점)",
+   "owner": "정연우",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://www.sasang.go.kr/tour/index.sasang?menuCd=DOM_000000605003000000",
+   "sourceJan": "https://info.koreacharts.com/tour/1303709/contents.html",
+   "note": "부산 사상구 공식 관광안내 365일 연중무휴 · 한국관광공사 TourAPI 2027-01-01 갱신 연중무휴"
+  },
+  "성담스퀘어": {
+   "chain": "mall",
+   "name": "성담스퀘어",
+   "branch": "066호점(성담스퀘어점)",
+   "owner": "양은진",
+   "pattern": "2·4주 일",
+   "verified": true,
+   "dates": [
+    "2027-01-10",
+    "2027-01-24"
+   ],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "http://www.siheung.go.kr/main/contents.do?mId=0203090200",
+   "sourceJan": "http://www.siheung.go.kr/main/contents.do?mId=0203090200",
+   "note": "시흥시 공식 무인민원발급기 설치현황(성담스퀘어 10:00~24:00, 2·4주차 일요일 휴무) 기준"
+  },
+  "대구수성롯데슈퍼": {
+   "chain": "lottemart",
+   "name": "롯데슈퍼 수성점",
+   "branch": "083호점(대구수성롯데슈퍼점)",
+   "owner": "김진오",
+   "pattern": "2·4주 월",
+   "verified": true,
+   "dates": [
+    "2027-01-11",
+    "2027-01-25"
+   ],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://pf.kakao.com/_SfTwd",
+   "sourceJan": "https://pf.kakao.com/_SfTwd",
+   "note": "롯데슈퍼 수성점 공식 카카오톡채널: 정기휴무 매월 둘째·넷째 월요일(매주 일요일 영업)"
+  },
+  "강서NC": {
+   "chain": "mall",
+   "name": "NC백화점 강서점",
+   "branch": "099호점(강서NC점)",
+   "owner": "조승현",
+   "pattern": "매월 공지",
+   "verified": true,
+   "dates": [
+    "2027-01-18"
+   ],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://www.elandretail.com/store09.do?branchID=00110005&lang=000600KO",
+   "sourceJan": "https://www.elandretail.com/store09.do?branchID=00110005&lang=000600KO",
+   "note": "이랜드리테일 공식 점포 안내: 27.1.18(월) 정기휴점(설·추석 당일 휴점). 정기휴점일은 달마다 공지"
+  },
+  "용인동백쥬네브몰": {
+   "chain": "mall",
+   "name": "쥬네브몰",
+   "branch": "088호점(용인동백쥬네브몰점)(C)",
+   "owner": "박희광",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://junwavemall.com/bbs/board.php?bo_table=news&wr_id=3",
+   "sourceJan": "https://junwavemall.com/bbs/board.php?bo_table=news&wr_id=3",
+   "note": "쥬네브몰 공식 공지 \"매장 영업시간 안내\" 연중무휴(10:10~21:00). 같은 건물 이마트 동백점은 별도로 1/10·1/24 휴점(이마트 공식)"
+  },
+  "동탄영풍문고": {
+   "chain": "book",
+   "name": "영풍문고 동탄롯데점",
+   "branch": "111호점(동탄영풍문고점)(C)",
+   "owner": "박희광",
+   "pattern": "미확인",
+   "verified": false,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": false,
+   "janPredicted": false,
+   "source": "https://www.ypbooks.co.kr/shopInfo/4400",
+   "sourceJan": "https://www.ypbooks.co.kr/shopInfo/4400",
+   "note": "영풍문고 공식 매장안내에 휴무일 항목 없음(영업시간만). 입점 롯데백화점 동탄점 2027-01 공식 정기휴점일은 1/1(금, 지난 날짜) → 1월 남은 기간 정기휴무 없음. 서점 자체 휴무 공지 미확인"
+  },
+  "인천교보문고": {
+   "chain": "book",
+   "name": "교보문고 인천점",
+   "branch": "113호점(인천교보문고점)",
+   "owner": "조승현",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://store.kyobobook.co.kr/store-info/025",
+   "sourceJan": "https://store.kyobobook.co.kr/store-info/025",
+   "note": "교보문고 공식 매장안내 주간 운영시간(2027-01-02~08) 전일 10:00~21:30·휴무 표시 없음(정기휴무 없음, 명절 별도)"
+  },
+  "건대스타시티": {
+   "chain": "mall",
+   "name": "스타시티몰",
+   "branch": "115호점(건대스타시티점)(C)",
+   "owner": "박희광",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://www.starctmall.com/about/opening",
+   "sourceJan": "https://www.starctmall.com/about/opening",
+   "note": "스타시티 공식 영업시간 안내: 스타시티 영업시간 10:00~23:00 연중무휴(롯데백화점 1/1·이마트 자양점 2·4주 일은 별도)"
+  },
+  "천안영풍문고": {
+   "chain": "book",
+   "name": "영풍문고 천안점",
+   "branch": "122호점(천안영풍문고점)",
+   "owner": "김진오",
+   "pattern": "미확인",
+   "verified": false,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": false,
+   "janPredicted": false,
+   "source": "https://www.ypbooks.co.kr/shopInfo/8250",
+   "sourceJan": "https://www.ypbooks.co.kr/shopInfo/8250",
+   "note": "영풍문고 공식 매장안내에 휴무일 항목 없음. 입점 모다아울렛 천안아산(펜타포트) 공식 홈페이지 정상영업·연중무휴(설·추석 당일 제외) → 1월 정기휴무 없음. 서점 자체 휴무 공지 미확인"
+  },
+  "위례스타필드": {
+   "chain": "starfield",
+   "name": "스타필드 시티 위례",
+   "branch": "127호점(위례스타필드점)(C)",
+   "owner": "박희광",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://www.starfield.co.kr/wirye/about/operatingHour.do",
+   "sourceJan": "https://www.starfield.co.kr/wirye/about/operatingHour.do",
+   "note": "스타필드 시티 위례 공식 운영시간: 365일 연중 무휴(신세계백화점·트레이더스 별도 — 트레이더스는 2·4주 수 휴점)"
+  },
+  "코엑스스타필드": {
+   "chain": "starfield",
+   "name": "스타필드 코엑스몰",
+   "branch": "144호점(코엑스스타필드점)(C)",
+   "owner": "박희광",
+   "pattern": "무휴",
+   "verified": true,
+   "dates": [],
+   "decVerified": false,
+   "janVerified": true,
+   "janPredicted": false,
+   "source": "https://www.starfield.co.kr/coexmall/main.do",
+   "sourceJan": "https://info.koreacharts.com/tour/1984944/contents.html",
+   "note": "공식 페이지 2027-01-02 운영시간 10:30~22:00·정기휴무 안내 없음 · 한국관광공사/서울관광(2026-12 갱신) 연중무휴"
   }
  },
- "unverified": []
+ "unverified": [
+  {
+   "key": "동탄영풍문고",
+   "name": "영풍문고 동탄롯데점",
+   "reason": "영풍문고 공식 매장안내에 휴무일 없음 — 입점 롯데백화점 동탄점 정기휴점 1/1(금, 지남)만 확인"
+  },
+  {
+   "key": "천안영풍문고",
+   "name": "영풍문고 천안점",
+   "reason": "영풍문고 공식 매장안내에 휴무일 없음 — 입점 모다아울렛 펜타포트 연중무휴(공식)"
+  }
+ ]
 }
