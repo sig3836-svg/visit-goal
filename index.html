@@ -17763,7 +17763,7 @@
         if (rec.decVerified) addTag('12월 공식', 'is-official');
         if (rec.janVerified) addTag('2027년 1월 공식', 'is-official');
         else if (rec.janPredicted) addTag('2027년 1월 예측 · 공식 게시 전', 'is-pred');
-        if (rec.pattern) addTag('2월~ 규칙 기준', 'is-rule');
+        if (rec.pattern && rec.pattern !== '미확인' && rec.pattern !== '매월 공지') addTag('2월~ 규칙 기준', 'is-rule');
         if (tags.children.length) info.appendChild(tags);
       }
       var sel = document.createElement('select'); sel.className = 'rt-hol-sel';
