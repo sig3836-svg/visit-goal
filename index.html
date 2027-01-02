@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>
-  /* v51: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
+  /* v87: 버전 · 업데이트 안내 — 앞으로 업데이트할 때는 아래 두 값만 바꾸면 됩니다.
      (로그인 후 홈에 처음 들어올 때 vg_last_seen_version 과 APP_VERSION 이 다르면 버전마다 1회 표시) */
-  var APP_VERSION = 'v51';
+  var APP_VERSION = 'v87';
   var RELEASE_NOTES = {
-    version: 'v51',
+    version: 'v87',
     title: '업데이트 안내',
     summary: [
-      "근무일 · 목표 계산에서 다음 달 목표를 미리 정해 둘 수 있어요 — '다음 달 (1월)'을 누르면 총일수·공휴일·정기휴무가 저절로 채워져요",
-      "다음 달 값은 그 달 전용으로 따로 저장돼요 — 이번 달 설정과 매장별 달성 기록은 하나도 바뀌지 않아요",
-      "다음 달 화면에서 보고 문구 복사·표 이미지 저장을 누르면 그 달 기준으로 나와요"
+      "해가 바뀌어도 '근무일 · 목표 계산'이 새 달로 저절로 넘어가요 — 12월에 멈춰 있던 화면이 1월로 바뀌어요",
+      "지난달에 '다음 달' 화면에서 미리 맞춰 둔 값은 새 달이 되면 이번 달 기준 설정으로 그대로 올라와요",
+      "달을 연도까지 기억해요 — 새로고침해도 지난달로 되돌아가지 않아요"
     ],
     details: [
-      { title: '① 이번 달 | 다음 달 — 두 칸 버튼', text: "근무일 · 목표 계산 맨 위에서 '이번 달 (12월)'과 '다음 달 (1월)'을 오갈 수 있어요. 다음 달을 보고 있으면 '다음 달 미리 설정' 배지가 눈에 띄게 떠요." },
-      { title: '② 총일수 · 공휴일 · 정기휴무 자동 채움', text: "다음 달을 처음 열면 총일수(31일), 법정공휴일(신정 1일), 정기휴무(토·일 10일)가 미리 채워져 있어요. 필요하면 숫자를 고치면 그대로 저장돼요." },
-      { title: '③ 이번 달은 그대로', text: "다음 달에서 고친 값은 그 달 전용으로 따로 저장돼요. 이번 달 기준 설정과 매장별 달성 기록은 그대로 남고, '새 달 시작'은 이번 달 화면에서만 눌러요." },
-      { title: '④ 보고 문구 · 표 이미지도 고른 달 기준', text: "다음 달 화면에서 '보고 문구 복사하기'나 '표 이미지 저장'을 누르면 1월 매장 방문 목표로 만들어져요." }
+      { title: '① 새 달로 저절로 넘어가요', text: "지난달에 쓰던 화면을 새 달에 열면 기준월이 새 달로 바뀌고, 총일수 · 공휴일 · 정기휴무도 새 달 달력에 맞게 다시 채워져요." },
+      { title: '② 미리 맞춰 둔 다음 달 값이 그대로', text: "지난달에 '다음 달' 화면에서 맞춰 둔 연차 · 공휴일 · 정기휴무 값은 새 달이 되면 이번 달 기준 설정으로 올라와요." },
+      { title: '③ 기준월 ◀ ▶ 도 해를 넘겨요', text: "기준월의 ◀ ▶ 버튼으로 12월과 1월을 오가도 연도가 이어져요. 달을 바꾸면 옆의 '다음 달' 도 그 다음 달로 함께 바뀌어요." }
     ]
   };
   (function () {
@@ -9058,19 +9057,54 @@
     { key: 'support', label: '신규점 지원', min: 0, max: 31 }
   ];
 
-  function currentMonth() { return new Date().getMonth() + 1; }
-  function daysInMonth(month) { return new Date(new Date().getFullYear(), month, 0).getDate(); }
+  function currentMonth() { return todayStart().getMonth() + 1; }
+  function daysInMonth(month, year) {
+    var y = (typeof year === 'number' && isFinite(year)) ? year : todayStart().getFullYear();
+    return new Date(y, month, 0).getDate();
+  }
+
+  // v87: 기준월은 연도까지 함께(YYYY-MM) 다룬다 — 해가 바뀌어도 지난 달(12월)에 멈춰 있지 않게
+  function ymKeyOf(y, m) { return y + '-' + pad2(m); }
+  function ymInfoOf(y, m) { return { y: y, m: m, key: ymKeyOf(y, m) }; }
+  function addMonthInfo(info, delta) {
+    var t = info.y * 12 + (info.m - 1) + delta;
+    return ymInfoOf(Math.floor(t / 12), (t % 12) + 1);
+  }
+  // v87: 저장된 기준월 읽기 — 새 형식 'YYYY-MM' 과 예전 형식 '12'(연도 없음) 둘 다 읽는다.
+  //   예전 형식은 지금 달보다 뒤 번호면 작년 달로 본다 (2027-01 에 남은 '12' → 2026-12)
+  function parseSavedYm(raw) {
+    var s0 = String(raw == null ? '' : raw).replace(/^\s+|\s+$/g, '');
+    if (!s0) return null;
+    var t = todayStart();
+    var m = s0.match(/^(\d{4})-(\d{2})$/);
+    if (m) {
+      var y = parseInt(m[1], 10), mo = parseInt(m[2], 10);
+      if (mo >= 1 && mo <= 12) return ymInfoOf(y, mo);
+      return null;
+    }
+    m = s0.match(/^(\d{1,2})$/);
+    if (m) {
+      var mn = parseInt(m[1], 10);
+      if (mn >= 1 && mn <= 12) {
+        var yy = (mn > (t.getMonth() + 1)) ? (t.getFullYear() - 1) : t.getFullYear();
+        return ymInfoOf(yy, mn);
+      }
+    }
+    return null;
+  }
+  // v87: 오늘 기준 실제 이번 달
+  function realMonthInfo() {
+    var t = todayStart();
+    return ymInfoOf(t.getFullYear(), t.getMonth() + 1);
+  }
 
   // v51: 근무일 · 목표 계산 — 이번 달 / 다음 달 미리 설정
+  //   v87: '이번 달' 은 지금 보고 있는 기준월(state.year·state.month) — 월을 옮기면 버튼 이름도 같이 움직인다
   function thisMonthInfo() {
-    var t = todayStart();
-    return { y: t.getFullYear(), m: t.getMonth() + 1 };
+    return ymInfoOf(state.year, state.month);
   }
   function nextMonthInfo() {
-    var t = todayStart();
-    var y = t.getFullYear(), m = t.getMonth() + 2;
-    if (m > 12) { m = 1; y += 1; }
-    return { y: y, m: m, key: y + '-' + pad2(m) };
+    return addMonthInfo(thisMonthInfo(), 1);
   }
   function goalDaysKey(info) { return 'vg_goal_calc_next_' + info.key; }
   // v51: 다음 달 첫 화면에 채워 둘 값 — 총일수 · 법정공휴일(인라인 공휴일 데이터) · 정기휴무(토·일)
@@ -9116,6 +9150,7 @@
   };
 
   var state = {
+    year: todayStart().getFullYear(),   // v87: 기준월 연도 (month 와 짝)
     month: currentMonth(),
     days: { total: 31, annual: 0, holiday: 0, off: 0, office: 0, special: 0, support: 0 },
     nextMonth: null,      // v51: 다음 달 미리 설정 { y, m, key }
@@ -9148,8 +9183,8 @@
     return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
   }
 
-  function defaultDays(month) {
-    return { total: daysInMonth(month), annual: 0, holiday: 0, off: 0, office: 0, special: 0, support: 0 };
+  function defaultDays(month, year) {
+    return { total: daysInMonth(month, year), annual: 0, holiday: 0, off: 0, office: 0, special: 0, support: 0 };
   }
 
   // ---- contract info helpers (계약 시작일 · 종료일 · 수수료) ----
@@ -9309,29 +9344,79 @@
     return fallback;
   }
 
+  // v87: 저장된 기준월을 오늘 달과 견주어 — 지난 달에 멈춰 있으면 이번 달로 넘긴다.
+  //   · 이 실제 달에 처음 들어왔을 때(vg_month_roll 이 다를 때) 한 번만 넘긴다 → 사용자가 기준월 ◀ 로
+  //     지난 달을 직접 골라 둔 것은 그대로 둔다.
+  //   · 그 달에 미리 정해 둔 값(vg_goal_calc_next_{YYYY-MM})이 있으면 이번 달 기준 설정으로 올리고,
+  //     없으면 그 달 달력 기준 기본값(총일수·법정공휴일·정기휴무)으로 채운다.
+  //   · 넘기기 전 지난 달 기준 설정(vg_days)은 vg_days_prev_{YYYY-MM} 에 한 번만 남겨 둔다.
+  //   · 바뀔 것이 없으면 저장하지 않는다.
+  function loadMonthState() {
+    var realNow = realMonthInfo();
+    var rawMonth = read(K.month);
+    var savedYm = parseSavedYm(rawMonth);
+    var rollSeen = read('vg_month_roll') || '';
+    var firstInMonth = (rollSeen !== realNow.key);
+    var ym = realNow;
+    var rolledOver = false;
+    if (firstInMonth && savedYm && savedYm.key < realNow.key) {
+      rolledOver = true;              // 지난 달에 멈춰 있음 → 이번 달로
+    } else if (savedYm) {
+      ym = savedYm;                   // 이번 달 · 미리 옮겨 둔 달 · 사용자가 직접 고른 달
+    }
+    state.year = ym.y;
+    state.month = ym.m;
+    state.days = defaultDays(state.month, state.year);
+
+    if (rolledOver) {
+      var presetRaw = read(goalDaysKey(ym));
+      var presetDays = null;
+      if (presetRaw !== null && presetRaw !== '') {
+        try {
+          var po = JSON.parse(presetRaw);
+          if (po && typeof po === 'object') {
+            presetDays = goalMonthDefaults(ym.y, ym.m);
+            DAY_FIELDS.forEach(function (f) {
+              var pv = parseInt(po[f.key], 10);
+              if (isFinite(pv)) presetDays[f.key] = clamp(pv, f.min, f.max);
+            });
+          }
+        } catch (e) {}
+      }
+      state.days = presetDays || goalMonthDefaults(ym.y, ym.m);
+      var oldDaysRaw = read(K.days);
+      if (oldDaysRaw !== null && oldDaysRaw !== '' && read('vg_days_prev_' + savedYm.key) === null) {
+        write('vg_days_prev_' + savedYm.key, oldDaysRaw);
+      }
+      if (read(K.days) !== JSON.stringify(state.days)) write(K.days, JSON.stringify(state.days));
+      write(K.month, ym.key);
+    } else {
+      if (rawMonth !== null && rawMonth !== '' && rawMonth !== ym.key) {
+        write(K.month, ym.key);       // 예전 숫자 형식('12')·알아볼 수 없는 옛 값 → 'YYYY-MM' 으로 한 번 정리
+      }
+      var dj = read(K.days);
+      if (dj === null || dj === '') {
+        state.days = goalMonthDefaults(ym.y, ym.m);   // 저장된 기준 설정이 없으면 그 달 달력 기준으로 자동 채움
+      } else {
+        try {
+          var obj = JSON.parse(dj);
+          if (obj && typeof obj === 'object') {
+            DAY_FIELDS.forEach(function (f) {
+              var v = parseInt(obj[f.key], 10);
+              if (isFinite(v)) state.days[f.key] = clamp(v, f.min, f.max);
+            });
+          }
+        } catch (e) {}
+      }
+    }
+    if (firstInMonth) write('vg_month_roll', realNow.key);   // 이 실제 달은 이미 한 번 견줬다
+  }
+
   // ---- load saved values (never writes defaults back on load) ----
   function loadState() {
-    state.month = currentMonth();
+    loadMonthState();   // v87: 기준월(연도 포함) · 월 넘김 · 다음 달 값 복원
     state.other = 0;
 
-    var m = read(K.month);
-    if (m !== null && m !== '') {
-      var mn = parseInt(m, 10);
-      if (isFinite(mn)) state.month = clamp(mn, 1, 12);
-    }
-    state.days = defaultDays(state.month);
-    var dj = read(K.days);
-    if (dj !== null) {
-      try {
-        var obj = JSON.parse(dj);
-        if (obj && typeof obj === 'object') {
-          DAY_FIELDS.forEach(function (f) {
-            var v = parseInt(obj[f.key], 10);
-            if (isFinite(v)) state.days[f.key] = clamp(v, f.min, f.max);
-          });
-        }
-      } catch (e) {}
-    }
     // v51: 다음 달 미리 설정 — 저장값이 있으면 그 값, 없으면 총일수·공휴일·정기휴무 자동 채움
     state.nextMonth = nextMonthInfo();
     state.nextDays = loadNextDays(state.nextMonth);
@@ -9395,7 +9480,7 @@
   function activeDays() { return calcMonthView === 'next' ? (state.nextDays || state.days) : state.days; }
   function activeMonthNum() { return calcMonthView === 'next' ? state.nextMonth.m : state.month; }
   function saveOther() { write(K.other, String(state.other)); }
-  function saveMonth() { write(K.month, String(state.month)); }
+  function saveMonth() { write(K.month, ymKeyOf(state.year, state.month)); }   // v87: 연도 포함 저장
 
   // ---- calculation ----
   function calcOf(d) {
@@ -10866,8 +10951,11 @@
   // ---- events ----
   $('monthMinus').addEventListener('click', function () {
     if (calcMonthView === 'next') return;   // v51: 다음 달 화면에서는 기준월 고정
-    state.month = state.month === 1 ? 12 : state.month - 1;
+    var prevYm = addMonthInfo(thisMonthInfo(), -1);   // v87: 1월 ◀ → 작년 12월 (연도 이어짐)
+    state.year = prevYm.y; state.month = prevYm.m;
     saveMonth();
+    state.nextMonth = nextMonthInfo();
+    state.nextDays = loadNextDays(state.nextMonth);
     renderDays();
     bump($('monthVal'));
     renderSummary();
@@ -10875,8 +10963,11 @@
   });
   $('monthPlus').addEventListener('click', function () {
     if (calcMonthView === 'next') return;   // v51: 다음 달 화면에서는 기준월 고정
-    state.month = state.month === 12 ? 1 : state.month + 1;
+    var nextYm = addMonthInfo(thisMonthInfo(), 1);    // v87: 12월 ▶ → 내년 1월 (연도 이어짐)
+    state.year = nextYm.y; state.month = nextYm.m;
     saveMonth();
+    state.nextMonth = nextMonthInfo();
+    state.nextDays = loadNextDays(state.nextMonth);
     renderDays();
     bump($('monthVal'));
     renderSummary();
